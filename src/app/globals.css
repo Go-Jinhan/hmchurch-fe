@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #18181b;        /* Charcoal Black (Zinc 900) - Primary text */
+  --color-brand-navy-light: #27272a;  /* Dark Gray (Zinc 800) */
+  --color-brand-gold: #52525b;        /* Slate Gray (Zinc 600) - Clean Muted Point */
+  --color-brand-gold-dark: #3f3f46;   /* Zinc 700 */
+  --color-brand-beige: #ffffff;       /* Pure White (Main Background) */
+  --color-brand-grey: #f4f4f5;        /* Cool Gray (Zinc 100) - Card & Section Background */
+}
+
+:root {
+  --background: #ffffff; /* brand-beige */
+  --foreground: #18181b; /* brand-navy */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #18181b;
+    --foreground: #f4f4f5;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #71717a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+
+
