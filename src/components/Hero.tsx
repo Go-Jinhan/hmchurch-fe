@@ -39,7 +39,7 @@ export default function Hero() {
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
         {/* Background Image Container (Completely static as requested) */}
         <div
-          className="absolute inset-0 w-full h-full bg-[url('/images/church-img-edited.png')] bg-cover bg-center"
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.png')] bg-cover bg-center"
         />
 
         {/* Bright White Overlay */}
