@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 분당한마음개혁교회 공식 웹사이트 (Frontend)
 
-## Getting Started
+역사적 개혁주의 신학 정체성과 성경 중심적 가치를 현대적이고 격조 높은 디자인으로 전달하는 분당한마음개혁교회(Hanmaum Reformed Reformed)의 공식 웹사이트 프론트엔드 프로젝트입니다.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🏛️ 디자인 시스템 및 테마 컨셉
+
+교회의 경건하고 따뜻한 건축양식 모티프를 바탕으로, 단순한 흑백 대비에서 벗어나 풍성한 색감과 뛰어난 가독성을 동시에 만족하도록 튜닝된 프리미엄 테마 시스템입니다.
+
+### 🎨 테마 컬러 구성 (Tailwind v4)
+* **라이트 모드 (Warm Milk-Tea & Cream)**
+  * **기본 배경**: 따뜻한 온기가 감도는 밀크티 크림 베이지 (`#F5EFEB`)
+  * **카드/레이어 배경**: 은은한 베이지 바탕 위에서 명확하게 입체감을 주는 순백색 (`#FFFFFF`)
+  * **텍스트**: 깊이감과 가독성을 극대화한 카라멜 에스프레소 브라운 (`#2A1A10`)
+* **다크 모드 (Warm Cinnamon Cocoa)**
+  * **기본 배경**: 삭막한 새까만 검은색을 걷어내고 밝고 따뜻한 온기를 품은 시나몬 코코아 브라운 (`#302016`)
+  * **카드/레이어 배경**: 한 톤 밝은 시나몬 초콜릿 브라운 (`#453123`)으로 카드 경계부 시각적 입체감 부여
+  * **텍스트**: 포근하고 부드러운 맑은 웜 아이보리 (`#FCFAF7`) 및 모래색 샌드 그레이 (`#DBCAB9`)
+* **포인트 & 액센트 컬러**
+  * **브랜드 골드**: 라이트 모드에서는 가독성을 보장하는 다크 브론즈 골드 (`#9E6F48`), 다크 모드에서는 스스로 빛나는 화사한 샴페인 골드 (`#EAD0B9`)로 반응형 듀얼라이징 적용
+  * **크림슨 버건디 (Crimson Burgundy)**: 예수 그리스도의 언약과 보혈을 상징하는 깊고 붉은색 (`#991B1B` / `#F87171`)
+  * **딥 포레스트 그린 (Deep Forest Green)**: 생명과 평화를 상징하는 깊은 숲색 (`#14532D` / `#4ADE80`)
+
+### 🧭 네비게이션 헤더 글래스모피즘
+헤더의 불투명도를 투명하게 비치지도 답답하게 꽉 막히지도 않은 황금비율 **90%~92% 미세 투명감**과 **백드롭 블러(Backdrop Blur)** 효과로 마감하여, 스크롤 시 뒷 배경의 흐름을 품격 있게 수용하면서 최상의 메뉴 텍스트 가독성을 지켰습니다.
+
+---
+
+## 🛠️ 기술 스택 (Tech Stack)
+
+* **프레임워크**: Next.js (App Router, Turbopack 컴파일러)
+* **스타일링**: Tailwind CSS v4, Vanilla CSS
+* **모션 애니메이션**: Framer Motion (히어로 인트로 도어 오프닝 모션 및 스크롤 연동 트랜지션)
+* **언어**: TypeScript
+
+---
+
+## 📂 디렉토리 구조 (Directory Structure)
+
+```text
+src/
+├── app/                  # Next.js App Router 페이지 및 전역 CSS
+│   ├── about/            # 교회 소개 (신앙 표준 및 신학 계보)
+│   ├── contact/          # 찾아오시는 길 (스마트 지도 연동)
+│   ├── pastor/           # 목회자 소개 및 저서 목록
+│   ├── services/         # 예배 안내 및 교리교육 과정 소개
+│   ├── globals.css       # 글로벌 디자인 시스템 및 모드별 CSS 변수 정의
+│   └── page.tsx          # 메인 페이지 (비전 카드 및 퀵 메뉴)
+├── components/           # 공용 UI 컴포넌트
+│   ├── Header.tsx        # 글래스모피즘이 적용된 글로벌 네비게이션 바
+│   ├── Footer.tsx        # 패밀리 사이트 및 교회 정보 푸터
+│   └── Hero.tsx          # 인트로 슬라이딩 도어 개방 효과가 탑재된 히어로 영역
+└── public/               # 이미지, 아이콘 등 정적 자원
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 실행 방법 (Getting Started)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 의존성 패키지 설치
+```bash
+npm install
+```
 
-## Learn More
+### 로컬 개발 서버 실행 (Turbopack)
+```bash
+npm run dev
+```
+실행 후 `http://localhost:3000`에서 로컬 사이트를 확인할 수 있습니다.
 
-To learn more about Next.js, take a look at the following resources:
+### 프로덕션 빌드 및 검증
+```bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌿 브랜치 전략 (Branch Strategy)
+* **`main`**: 안정적으로 검증 및 배포가 완료된 운영 코드 브랜치
+* **`dev`**: 신규 기능 및 스타일 개선 작업이 활발히 진행되는 개발 주 브랜치
+  * *모든 신규 기능 추가 및 버그 수정은 `dev` 브랜치를 기준으로 진행되며, 최종 빌드 검증 후 `main` 브랜치로 병합(Pull Request)됩니다.*
