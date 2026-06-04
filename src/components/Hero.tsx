@@ -35,10 +35,10 @@ export default function Hero() {
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
         {/* 배경 이미지 컨테이너 (블러 처리된 꽉 찬 배경 + 축소되어 전체가 보이는 중앙 이미지) */}
         <div
-          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.png')] bg-cover bg-center filter blur-xl scale-110 opacity-40 dark:opacity-20"
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-cover bg-center filter blur-xl scale-110 opacity-40 dark:opacity-20"
         />
         <div
-          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.png')] bg-contain bg-no-repeat bg-center opacity-90 dark:opacity-80"
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-contain bg-no-repeat bg-center opacity-90 dark:opacity-80"
         />
 
         {/* 아이보리/어두운 갈색 동적 오버레이 */}
@@ -55,7 +55,7 @@ export default function Hero() {
           initial={{ x: "0%" }}
           animate={isLoaded ? { x: "-100%" } : { x: "0%" }}
           transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="absolute left-0 top-0 w-1/2 h-full bg-[url('/images/left-door.png')] bg-cover bg-right bg-no-repeat z-40 drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
+          className="absolute left-[-2.5vw] top-0 w-[53%] h-full bg-[url('/images/left-door-cropped.png')] bg-cover bg-left bg-no-repeat z-40 drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
         />
 
         {/* 오른쪽 문 */}
@@ -63,7 +63,7 @@ export default function Hero() {
           initial={{ x: "0%" }}
           animate={isLoaded ? { x: "100%" } : { x: "0%" }}
           transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="absolute right-0 top-0 w-1/2 h-full bg-[url('/images/right-door.png')] bg-cover bg-left bg-no-repeat z-40 drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
+          className="absolute right-[-2.5vw] top-0 w-[53%] h-full bg-[url('/images/right-door-cropped.png')] bg-cover bg-right bg-no-repeat z-40 drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
         />
         {/* ======================================================== */}
 
@@ -132,7 +132,7 @@ export default function Hero() {
           transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
           className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
           onClick={() => {
-            window.scrollTo({
+            window.scrollBy({
               top: window.innerHeight * 0.8,
               behavior: "smooth",
             });
