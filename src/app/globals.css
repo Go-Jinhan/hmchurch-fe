@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-brand-navy: #18181b;        /* Charcoal Black (Zinc 900) - Primary text */
-  --color-brand-navy-light: #27272a;  /* Dark Gray (Zinc 800) */
-  --color-brand-gold: #52525b;        /* Slate Gray (Zinc 600) - Clean Muted Point */
-  --color-brand-gold-dark: #3f3f46;   /* Zinc 700 */
-  --color-brand-beige: #ffffff;       /* Pure White (Main Background) */
-  --color-brand-grey: #f4f4f5;        /* Cool Gray (Zinc 100) - Card & Section Background */
+  --color-brand-navy: #24140a;        /* 아주 진한 갈색 (라이트 텍스트 / 다크 배경) */
+  --color-brand-navy-light: #382212;  /* 진갈색 (라이트 보조 텍스트 / 다크 카드 배경) */
+  --color-brand-gold: #c29976;        /* 밝고 화사한 황갈색 포인트 */
+  --color-brand-gold-dark: #a87f5d;   /* 다소 어두운 황갈색 */
+  --color-brand-beige: #faf7f0;       /* 밝은 아이보리 (라이트 배경) */
+  --color-brand-grey: #f5f2eb;        /* 연한 모래색 (라이트 카드 배경) */
 }
 
 :root {
-  --background: #ffffff; /* brand-beige */
-  --foreground: #18181b; /* brand-navy */
+  --background: #faf7f0; /* 라이트 모드 기본 배경 */
+  --foreground: #24140a; /* 라이트 모드 기본 글자 */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #18181b;
-    --foreground: #f4f4f5;
-  }
+/* 다크 모드 (.dark 클래스가 html 등에 지정되었을 때) */
+.dark {
+  --background: #24140a; /* 다크 모드 기본 배경 */
+  --foreground: #f5f2eb; /* 다크 모드 기본 글자 */
 }
 
 body {
