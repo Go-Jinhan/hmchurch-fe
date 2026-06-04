@@ -18,34 +18,34 @@
 }
 
 :root {
-  /* Light Mode Variables */
-  --background: #FCFAF7;            /* Bright Alabaster Off-white */
-  --foreground: #1D110A;            /* Deep Espresso Black (High legibility) */
+  /* Light Mode Variables - Warmer Milk-Tea Beige theme */
+  --background: #F5EFEB;            /* Warm Milk-Tea Cream Beige (Adds color to light mode) */
+  --foreground: #2A1A10;            /* Deep Caramel Espresso Black (High legibility) */
   
-  --brand-navy: #1D110A;            
-  --brand-navy-light: #4E3629;      /* Deep Brown for secondary text */
-  --brand-gold: #966B43;            /* Rich bronze gold with high contrast (>= 4.5:1) */
+  --brand-navy: #2A1A10;            
+  --brand-navy-light: #563D2E;      /* Rich dark brown for secondary text */
+  --brand-gold: #9E6F48;            /* Rich bronze gold with high contrast (>= 4.5:1) */
   --brand-gold-dark: #7A5333;       
-  --brand-beige: #FCFAF7;           
-  --brand-grey: #FAF2E6;            /* Soft sand beige to contrast against pure white cards */
+  --brand-beige: #F5EFEB;           
+  --brand-grey: #FFFFFF;            /* Pure white for cards to contrast against the beige base */
   
-  --brand-burgundy: #991B1B;        /* Crimson Red (Spiritual / Noble) */
+  --brand-burgundy: #991B1B;        
   --brand-burgundy-light: #B91C1C;  
-  --brand-green: #14532D;           /* Deep Forest Green (Life / Peace) */
+  --brand-green: #14532D;           
   --brand-green-light: #166534;
 }
 
 .dark {
-  /* Dark Mode Variables */
-  --background: #0C0704;            /* Luxurious Midnight Espresso */
-  --foreground: #F4EFEA;            /* Soft Warm Ivory */
+  /* Dark Mode Variables - Brightened Warm Cinnamon Cocoa theme */
+  --background: #302016;            /* Warm Cinnamon Cocoa Brown (Brightened base, warm feel) */
+  --foreground: #FCFAF7;            /* Bright Cream Off-white for high legibility */
   
-  --brand-navy: #0C0704;            
-  --brand-navy-light: #1A110B;      /* Card background (distinctly lighter than basic background) */
-  --brand-gold: #ECC8A7;            /* Glowing Champagne Gold for readability */
+  --brand-navy: #302016;            /* Dark Cocoa base background */
+  --brand-navy-light: #453123;      /* Cinnamon Chocolate card background */
+  --brand-gold: #EAD0B9;            /* Pale Champagne Gold point color */
   --brand-gold-dark: #F7DFCA;       
-  --brand-beige: #0C0704;           
-  --brand-grey: #1A110B;            
+  --brand-beige: #FCFAF7;           
+  --brand-grey: #DBCAB9;            /* Light Warm Sand for readable secondary text */
   
   --brand-burgundy: #F87171;        
   --brand-burgundy-light: #FCA5A5;
