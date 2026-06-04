@@ -8,8 +8,10 @@ const VISION_ITEMS = [
   {
     title: "오직 성경 (Sola Scriptura)",
     description: "신구약 성경 66권을 신앙과 생활의 최종 권위로 믿고 따르며 성경 중심의 신앙을 세워갑니다.",
+    color: "brand-burgundy",
+    hoverColor: "group-hover:text-brand-burgundy",
     icon: (
-      <svg className="w-8 h-8 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg className="w-8 h-8 text-brand-burgundy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
       </svg>
     ),
@@ -17,6 +19,8 @@ const VISION_ITEMS = [
   {
     title: "웨스트민스터 신앙고백",
     description: "1647년 웨스트민스터 신앙고백서와 대·소요리문답을 신앙고백과 교리의 표준으로 사용합니다.",
+    color: "brand-gold",
+    hoverColor: "group-hover:text-brand-gold",
     icon: (
       <svg className="w-8 h-8 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -26,8 +30,10 @@ const VISION_ITEMS = [
   {
     title: "강해설교와 공예배",
     description: "성경 본문의 뜻을 문맥대로 풀어내는 강해설교와 하나님이 명하신 정돈된 공예배를 추구합니다.",
+    color: "brand-green",
+    hoverColor: "group-hover:text-brand-green",
     icon: (
-      <svg className="w-8 h-8 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg className="w-8 h-8 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
       </svg>
     ),
@@ -40,24 +46,32 @@ const CARD_LINKS = [
     description: "성경대로 예배하는 분당한마음개혁교회의 고백과 방향을 소개합니다.",
     href: "/about",
     bg: "bg-white dark:bg-brand-navy-light",
+    accent: "hover:border-brand-burgundy/30 dark:hover:border-brand-burgundy/40",
+    textHover: "group-hover:text-brand-burgundy",
   },
   {
     title: "목사님 소개",
     description: "조직신학 교수이자 담임목회자이신 신원균 목사님을 소개합니다.",
     href: "/pastor",
-    bg: "bg-brand-grey dark:bg-brand-navy",
+    bg: "bg-white dark:bg-brand-navy-light",
+    accent: "hover:border-brand-gold/40 dark:hover:border-brand-gold/40",
+    textHover: "group-hover:text-brand-gold",
   },
   {
     title: "예배 안내",
     description: "성경의 예배 원리를 소중히 지키는 주일 공예배 일정을 확인하세요.",
     href: "/services",
     bg: "bg-white dark:bg-brand-navy-light",
+    accent: "hover:border-brand-green/30 dark:hover:border-brand-green/40",
+    textHover: "group-hover:text-brand-green",
   },
   {
     title: "찾아오시는 길",
     description: "교회 위치 정보와 함께 상세 길찾기를 제공합니다.",
     href: "/contact",
-    bg: "bg-brand-grey dark:bg-brand-navy",
+    bg: "bg-white dark:bg-brand-navy-light",
+    accent: "hover:border-brand-gold/40 dark:hover:border-brand-gold/40",
+    textHover: "group-hover:text-brand-gold",
   },
 ];
 
@@ -68,13 +82,17 @@ const ONLINE_CHANNELS = [
     value: "@hanmaumch",
     href: "https://www.youtube.com/@hanmaumch",
     icon: "📺",
+    accent: "hover:border-brand-burgundy/30",
+    textHover: "group-hover:text-brand-burgundy",
   },
   {
     name: "네이버카페",
     detail: "교회 소식, 주보 및 공지사항을 확인할 수 있는 커뮤니티입니다.",
     value: "cafe.naver.com/hmchurch",
     href: "https://cafe.naver.com/hmchurch",
-    icon: "카페",
+    icon: "🟩",
+    accent: "hover:border-brand-green/30",
+    textHover: "group-hover:text-brand-green",
   },
   {
     name: "온라인 상담",
@@ -82,6 +100,8 @@ const ONLINE_CHANNELS = [
     value: "대표 메일 및 링크 문의",
     href: "https://cafe.naver.com/hmchurch",
     icon: "✉️",
+    accent: "hover:border-brand-gold/40",
+    textHover: "group-hover:text-brand-gold",
   },
 ];
 
@@ -92,7 +112,7 @@ export default function Home() {
       <Hero />
 
       {/* 2. Vision Section */}
-      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light">
+      <section className="py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-brand-navy-light/20">
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -119,15 +139,19 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: index * 0.15 }}
-                className="bg-brand-grey dark:bg-brand-navy p-8 rounded-2xl border border-brand-gold/10 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col items-center text-center gap-4 group"
+                className="bg-white dark:bg-brand-navy-light p-8 rounded-2xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-lg transition-all duration-350 flex flex-col items-center text-center gap-4 group"
               >
-                <div className="p-4 bg-brand-beige dark:bg-brand-navy-light rounded-full shadow-inner group-hover:scale-110 transition-transform duration-300">
+                <div className={`p-4 rounded-full shadow-inner transition-all duration-300 group-hover:scale-110 
+                  ${item.color === 'brand-burgundy' ? 'bg-brand-burgundy/10 dark:bg-brand-burgundy/20' : ''}
+                  ${item.color === 'brand-gold' ? 'bg-brand-gold/10 dark:bg-brand-gold/20' : ''}
+                  ${item.color === 'brand-green' ? 'bg-brand-green/10 dark:bg-brand-green/20' : ''}
+                `}>
                   {item.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors">
+                <h3 className={`text-xl font-semibold text-brand-navy dark:text-brand-grey transition-colors ${item.hoverColor}`}>
                   {item.title}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm leading-relaxed">
+                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-sm leading-relaxed">
                   {item.description}
                 </p>
               </motion.div>
@@ -137,7 +161,7 @@ export default function Home() {
       </section>
 
       {/* 3. Quick Links Grid Section */}
-      <section className="py-24 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy">
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -163,12 +187,12 @@ export default function Home() {
               >
                 <Link
                   href={card.href}
-                  className={`block h-full p-8 rounded-2xl border border-brand-gold/10 ${card.bg} hover:border-brand-gold/40 dark:hover:border-brand-gold/40 transition-all duration-300 transform hover:-translate-y-1 group`}
+                  className={`block h-full p-8 rounded-2xl border border-brand-gold/15 ${card.bg} ${card.accent} shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 group`}
                 >
-                  <h3 className="text-lg font-semibold text-brand-navy dark:text-brand-grey mb-2 group-hover:text-brand-gold transition-colors">
+                  <h3 className={`text-lg font-semibold text-brand-navy dark:text-brand-grey mb-2 transition-colors ${card.textHover}`}>
                     {card.title}
                   </h3>
-                  <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-xs leading-relaxed mb-6">
+                  <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed mb-6">
                     {card.description}
                   </p>
                   <span className="text-xs text-brand-gold font-medium inline-flex items-center gap-1.5 group-hover:gap-3 transition-all duration-300">
@@ -185,8 +209,8 @@ export default function Home() {
       </section>
 
       {/* 4. Weekly Scripture Section */}
-      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light text-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#b88a64_1px,transparent_1px)] [background-size:16px_16px] dark:opacity-[0.02]" />
+      <section className="py-24 px-6 md:px-12 bg-brand-grey/20 dark:bg-brand-navy-light/10 text-center relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#966b43_1px,transparent_1px)] [background-size:16px_16px] dark:opacity-[0.02]" />
         
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.div
@@ -196,7 +220,7 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center gap-6"
           >
-            <span className="p-2 bg-brand-grey dark:bg-brand-navy rounded-full text-brand-gold">
+            <span className="p-2.5 bg-white dark:bg-brand-navy-light rounded-full text-brand-gold shadow-sm">
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M13 14.725c0-5.141 3.892-10.519 10-11.725l.944 2c-4.38 1.433-5.944 4.505-5.944 6.891h4.944v8.109h-9.944zm-13 0c0-5.141 3.892-10.519 10-11.725l.944 2c-4.38 1.433-5.944 4.505-5.944 6.891h4.944v8.109h-9.944z" />
               </svg>
@@ -211,8 +235,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Online Channel Section (NEW) */}
-      <section className="py-24 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy border-t border-black/[0.03]">
+      {/* 5. Online Channel Section */}
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy border-t border-black/[0.02] dark:border-white/[0.02]">
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -242,13 +266,13 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
-                className="bg-brand-beige dark:bg-brand-navy-light p-8 rounded-2xl border border-brand-gold/10 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-4 text-left group"
+                className={`bg-white dark:bg-brand-navy-light p-8 rounded-2xl border border-brand-gold/10 ${item.accent} shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-4 text-left group`}
               >
                 <div className="text-2xl">{item.icon}</div>
-                <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors">
+                <h3 className={`text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
                   {item.name}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-xs leading-relaxed flex-grow">
+                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed flex-grow">
                   {item.detail}
                 </p>
                 <span className="text-xs text-brand-gold font-mono tracking-wider mt-4 block">

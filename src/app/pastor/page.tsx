@@ -70,8 +70,8 @@ export default function PastorPage() {
   return (
     <div className="w-full min-h-screen bg-brand-beige dark:bg-brand-navy pt-28">
       {/* 1. Header Banner */}
-      <section className="py-20 px-6 md:px-12 bg-brand-grey text-center text-brand-navy relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#b88a64_1px,transparent_1px)] [background-size:20px_20px]" />
+      <section className="py-20 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy-light/40 text-center relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#966b43_1px,transparent_1px)] [background-size:20px_20px]" />
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col gap-4">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
@@ -85,7 +85,7 @@ export default function PastorPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold tracking-tight text-brand-navy"
+            className="text-4xl md:text-5xl font-bold tracking-tight text-brand-navy dark:text-brand-grey"
           >
             목사님 소개
           </motion.h1>
@@ -93,7 +93,7 @@ export default function PastorPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-brand-navy-light/80 font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
+            className="text-brand-navy-light/80 dark:text-brand-grey/80 font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
           >
             바른 개혁 신학과 주님의 사랑으로 교회를 돌보시는 담임목사님을 소개합니다.
           </motion.p>
@@ -101,7 +101,7 @@ export default function PastorPage() {
       </section>
 
       {/* 2. Message and Photo */}
-      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light">
+      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light/30">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-16 items-start">
           
           {/* Photo Placeholder card with profile info */}
@@ -110,9 +110,9 @@ export default function PastorPage() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-1 bg-brand-grey dark:bg-brand-navy rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md sticky top-32"
+            className="lg:col-span-1 bg-white dark:bg-brand-navy-light rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md sticky top-32"
           >
-            <div className="h-[380px] bg-gradient-to-b from-brand-gold/10 to-brand-navy/60 flex items-center justify-center relative">
+            <div className="h-[380px] bg-gradient-to-b from-brand-gold/10 to-brand-navy/60 dark:from-brand-gold/5 dark:to-black flex items-center justify-center relative border-b border-brand-gold/10">
               <div className="flex flex-col items-center text-center gap-2">
                 <span className="text-4xl font-bold text-brand-navy dark:text-brand-grey">신 원 균</span>
                 <span className="text-xs text-brand-gold tracking-widest font-semibold uppercase">Senior Pastor (Ph.D.)</span>
@@ -172,7 +172,7 @@ export default function PastorPage() {
             </div>
             
             <div className="mt-8 text-right">
-              <p className="text-brand-navy-light/60 text-xs">분당한마음개혁교회 담임목사</p>
+              <p className="text-brand-navy-light/60 dark:text-brand-grey/60 text-xs">분당한마음개혁교회 담임목사</p>
               <p className="text-xl font-bold text-brand-navy dark:text-brand-grey mt-1">신원균 목사 드림</p>
             </div>
           </motion.div>
@@ -181,7 +181,7 @@ export default function PastorPage() {
       </section>
 
       {/* 3. Publications Section */}
-      <section className="py-24 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy">
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -203,7 +203,7 @@ export default function PastorPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: index * 0.12 }}
-                className="bg-brand-beige dark:bg-brand-navy-light rounded-3xl border border-brand-gold/10 p-6 shadow-sm flex flex-col sm:flex-row gap-6 items-center group"
+                className="bg-brand-grey/30 dark:bg-brand-navy-light rounded-3xl border border-brand-gold/10 p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row gap-6 items-center group hover:border-brand-gold/30"
               >
                 {/* Book Cover Cover with CSS Gradient */}
                 <div className={`w-32 h-44 rounded-lg shadow-md bg-gradient-to-br ${book.gradient} flex-shrink-0 flex flex-col justify-between p-3 text-white border-l-4 border-white/20 select-none group-hover:scale-105 transition-transform duration-300`}>
@@ -223,7 +223,7 @@ export default function PastorPage() {
                     <h3 className="text-base font-bold text-brand-navy dark:text-brand-grey mt-1 mb-2 group-hover:text-brand-gold transition-colors line-clamp-2">
                       {book.title}
                     </h3>
-                    <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-xs leading-relaxed line-clamp-4 font-light">
+                    <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed line-clamp-4 font-light">
                       {book.description}
                     </p>
                   </div>

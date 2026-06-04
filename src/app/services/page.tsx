@@ -58,8 +58,8 @@ export default function ServicesPage() {
   return (
     <div className="w-full min-h-screen bg-brand-beige dark:bg-brand-navy pt-28">
       {/* 1. Header Banner */}
-      <section className="py-20 px-6 md:px-12 bg-brand-grey text-center text-brand-navy relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#b88a64_1px,transparent_1px)] [background-size:20px_20px]" />
+      <section className="py-20 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy-light/40 text-center relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#966b43_1px,transparent_1px)] [background-size:20px_20px]" />
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col gap-4">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
@@ -73,7 +73,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold tracking-tight text-brand-navy"
+            className="text-4xl md:text-5xl font-bold tracking-tight text-brand-navy dark:text-brand-grey"
           >
             예배 및 훈련 안내
           </motion.h1>
@@ -81,7 +81,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-brand-navy-light/80 font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
+            className="text-brand-navy-light/80 dark:text-brand-grey/80 font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
           >
             성경대로 예배하는 분당한마음개혁교회의 예배 일정과 체계적인 교리 교육 커리큘럼을 소개합니다.
           </motion.p>
@@ -89,7 +89,7 @@ export default function ServicesPage() {
       </section>
 
       {/* 2. Schedule Tables */}
-      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light">
+      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light/30">
         <div className="max-w-7xl mx-auto flex flex-col gap-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -103,10 +103,10 @@ export default function ServicesPage() {
               <h2 className="text-2xl font-bold text-brand-navy dark:text-brand-grey">예배 시간표</h2>
             </div>
             
-            <div className="w-full overflow-x-auto rounded-2xl border border-brand-gold/10 shadow-sm">
+            <div className="w-full overflow-x-auto rounded-2xl border border-brand-gold/15 bg-white dark:bg-brand-navy-light shadow-sm">
               <table className="w-full text-left border-collapse min-w-[500px] text-sm">
                 <thead>
-                  <tr className="bg-brand-grey dark:bg-brand-navy text-brand-navy dark:text-brand-grey font-bold border-b border-brand-gold/10">
+                  <tr className="bg-brand-grey dark:bg-brand-navy/60 text-brand-navy dark:text-brand-grey font-bold border-b border-brand-gold/15">
                     <th className="p-5 w-[30%]">예배 및 모임</th>
                     <th className="p-5 w-[25%]">시간</th>
                     <th className="p-5 w-[20%]">장소</th>
@@ -115,7 +115,7 @@ export default function ServicesPage() {
                 </thead>
                 <tbody className="divide-y divide-brand-gold/10 text-brand-navy-light/80 dark:text-brand-grey/80">
                   {MAIN_SERVICES.map((service) => (
-                    <tr key={service.name} className="hover:bg-brand-grey dark:hover:bg-brand-navy/30 transition-colors">
+                    <tr key={service.name} className="hover:bg-brand-grey/50 dark:hover:bg-brand-navy/30 transition-colors">
                       <td className="p-5 font-semibold text-brand-navy dark:text-brand-grey">{service.name}</td>
                       <td className="p-5 text-brand-gold font-semibold">{service.time}</td>
                       <td className="p-5">{service.place}</td>
@@ -125,13 +125,13 @@ export default function ServicesPage() {
                 </tbody>
               </table>
             </div>
-            <p className="text-brand-navy-light/60 text-xs mt-2 italic">※ 모든 예배는 성경적인 예배의 원리에 따라 드립니다.</p>
+            <p className="text-brand-navy-light/60 dark:text-brand-grey/55 text-xs mt-2 italic">※ 모든 예배는 성경적인 예배의 원리에 따라 드립니다.</p>
           </motion.div>
         </div>
       </section>
 
       {/* 3. Worship Features (예배의 다름) */}
-      <section className="py-24 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy border-t border-brand-gold/10">
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy border-t border-brand-gold/10">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -153,13 +153,13 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-brand-beige dark:bg-brand-navy-light p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex flex-col gap-3"
+                className="bg-brand-grey/40 dark:bg-brand-navy-light p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex flex-col gap-3 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300"
               >
                 <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey flex items-center gap-2">
                   <span className="w-1.5 h-4 bg-brand-gold rounded" />
                   {item.title}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-xs md:text-sm leading-relaxed font-light">
+                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs md:text-sm leading-relaxed font-light">
                   {item.desc}
                 </p>
               </motion.div>
@@ -169,7 +169,7 @@ export default function ServicesPage() {
       </section>
 
       {/* 4. Core Education Curriculum (교리 교육 안내) */}
-      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light">
+      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light/20">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -181,7 +181,7 @@ export default function ServicesPage() {
             <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Christian Education</span>
             <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey mt-2">체계적인 교리교육 과정</h2>
             <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
-            <p className="text-xs text-brand-navy-light/60 mt-2 max-w-lg mx-auto">
+            <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/70 mt-2 max-w-lg mx-auto">
               교리는 사람의 생각이 아니라 성경이 가르치는 핵심을 정리한 신앙의 기준입니다.
             </p>
           </motion.div>
@@ -194,12 +194,12 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-brand-grey dark:bg-brand-navy p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex gap-6 items-start"
+                className="bg-white dark:bg-brand-navy-light p-8 rounded-3xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md transition-all duration-300 flex gap-6 items-start"
               >
                 <div className="text-3xl font-bold text-brand-gold">{item.num}</div>
                 <div className="flex flex-col gap-2">
                   <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey">{item.name}</h3>
-                  <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-xs leading-relaxed font-light">{item.desc}</p>
+                  <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed font-light">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -208,7 +208,7 @@ export default function ServicesPage() {
       </section>
 
       {/* 5. Welcome Messages for Newcomers (처음 오신 분들) */}
-      <section className="py-24 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy border-t border-brand-gold/10">
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy border-t border-brand-gold/10">
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -230,13 +230,13 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-brand-beige dark:bg-brand-navy-light p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex flex-col gap-4 hover:shadow-md transition-shadow duration-300"
+                className="bg-brand-grey/40 dark:bg-brand-navy-light p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex flex-col gap-4 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300"
               >
                 <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey text-left flex items-center gap-2">
                   <span className="w-1.5 h-4 bg-brand-gold rounded" />
                   {msg.title}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-xs md:text-sm leading-relaxed text-left font-light flex-grow">
+                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs md:text-sm leading-relaxed text-left font-light flex-grow">
                   {msg.desc}
                 </p>
               </motion.div>

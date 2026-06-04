@@ -3,29 +3,61 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-brand-navy: #24140a;        /* 아주 진한 갈색 (라이트 텍스트 / 다크 배경) */
-  --color-brand-navy-light: #382212;  /* 진갈색 (라이트 보조 텍스트 / 다크 카드 배경) */
-  --color-brand-gold: #c29976;        /* 밝고 화사한 황갈색 포인트 */
-  --color-brand-gold-dark: #a87f5d;   /* 다소 어두운 황갈색 */
-  --color-brand-beige: #faf7f0;       /* 밝은 아이보리 (라이트 배경) */
-  --color-brand-grey: #f5f2eb;        /* 연한 모래색 (라이트 카드 배경) */
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-light: var(--brand-navy-light);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-dark: var(--brand-gold-dark);
+  --color-brand-beige: var(--brand-beige);
+  --color-brand-grey: var(--brand-grey);
+  
+  /* Rich, premium colors for design variety and spiritual symbolism */
+  --color-brand-burgundy: var(--brand-burgundy);
+  --color-brand-burgundy-light: var(--brand-burgundy-light);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-light: var(--brand-green-light);
 }
 
 :root {
-  --background: #faf7f0; /* 라이트 모드 기본 배경 */
-  --foreground: #24140a; /* 라이트 모드 기본 글자 */
+  /* Light Mode Variables */
+  --background: #FCFAF7;            /* Bright Alabaster Off-white */
+  --foreground: #1D110A;            /* Deep Espresso Black (High legibility) */
+  
+  --brand-navy: #1D110A;            
+  --brand-navy-light: #4E3629;      /* Deep Brown for secondary text */
+  --brand-gold: #966B43;            /* Rich bronze gold with high contrast (>= 4.5:1) */
+  --brand-gold-dark: #7A5333;       
+  --brand-beige: #FCFAF7;           
+  --brand-grey: #FAF2E6;            /* Soft sand beige to contrast against pure white cards */
+  
+  --brand-burgundy: #991B1B;        /* Crimson Red (Spiritual / Noble) */
+  --brand-burgundy-light: #B91C1C;  
+  --brand-green: #14532D;           /* Deep Forest Green (Life / Peace) */
+  --brand-green-light: #166534;
 }
 
-/* 다크 모드 (.dark 클래스가 html 등에 지정되었을 때) */
 .dark {
-  --background: #24140a; /* 다크 모드 기본 배경 */
-  --foreground: #f5f2eb; /* 다크 모드 기본 글자 */
+  /* Dark Mode Variables */
+  --background: #0C0704;            /* Luxurious Midnight Espresso */
+  --foreground: #F4EFEA;            /* Soft Warm Ivory */
+  
+  --brand-navy: #0C0704;            
+  --brand-navy-light: #1A110B;      /* Card background (distinctly lighter than basic background) */
+  --brand-gold: #ECC8A7;            /* Glowing Champagne Gold for readability */
+  --brand-gold-dark: #F7DFCA;       
+  --brand-beige: #0C0704;           
+  --brand-grey: #1A110B;            
+  
+  --brand-burgundy: #F87171;        
+  --brand-burgundy-light: #FCA5A5;
+  --brand-green: #4ADE80;           
+  --brand-green-light: #86EFAC;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Custom Scrollbar for premium feel */
@@ -36,11 +68,11 @@ body {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #71717a;
+  background: var(--brand-gold);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+  background: var(--brand-gold-dark);
 }
 
 
