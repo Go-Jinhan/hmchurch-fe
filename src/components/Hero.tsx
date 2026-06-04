@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[180vh] bg-brand-beige"
+      className="relative w-full h-[180vh] bg-white"
     >
       {/* 콘텐츠를 고정하기 위한 Sticky 뷰포트 컨테이너 */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
@@ -44,7 +44,7 @@ export default function Hero() {
         {/* 아이보리/어두운 갈색 동적 오버레이 */}
         <motion.div
           style={{ opacity: overlayOpacity }}
-          className="absolute inset-0 bg-brand-beige dark:bg-brand-navy"
+          className="absolute inset-0 bg-white dark:bg-brand-navy"
         />
 
         {/* ========================================================

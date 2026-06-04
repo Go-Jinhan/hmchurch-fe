@@ -72,8 +72,8 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 ${
         isScrolled
-          ? "bg-brand-beige/92 dark:bg-brand-navy/92 backdrop-blur-md shadow-md border-b border-brand-gold/10 py-4.5"
-          : "bg-brand-beige/90 dark:bg-brand-navy/90 backdrop-blur-sm py-6"
+          ? "bg-white/92 dark:bg-brand-navy/92 backdrop-blur-md shadow-md border-b border-brand-gold/10 py-4.5"
+          : "bg-white/90 dark:bg-brand-navy/90 backdrop-blur-sm py-6"
       } ${
         shouldShow ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       } transition-all duration-500`}
