@@ -267,7 +267,7 @@ export default function Header() {
                     href="https://cafe.naver.com/hmchurch"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full text-center py-2.5 bg-brand-gold hover:bg-brand-gold-dark text-white font-semibold rounded-full text-[11px] tracking-wider transition-colors shadow-sm"
+                    className="w-full text-center py-2.5 bg-[#03C75A] hover:bg-[#02b350] text-white font-semibold rounded-full text-[11px] tracking-wider transition-colors shadow-sm shadow-[#03C75A]/10 hover:shadow-[#03C75A]/20"
                   >
                     네이버 카페
                   </a>
