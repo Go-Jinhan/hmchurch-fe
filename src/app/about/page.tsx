@@ -35,8 +35,8 @@ export default function AboutPage() {
   return (
     <div className="w-full min-h-screen bg-brand-beige dark:bg-brand-navy pt-28">
       {/* 1. Header Banner */}
-      <section className="py-20 px-6 md:px-12 bg-zinc-100 text-center text-zinc-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#52525b_1px,transparent_1px)] [background-size:20px_20px]" />
+      <section className="py-20 px-6 md:px-12 bg-brand-grey text-center text-brand-navy relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#b88a64_1px,transparent_1px)] [background-size:20px_20px]" />
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col gap-4">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
@@ -50,7 +50,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900"
+            className="text-4xl md:text-5xl font-bold tracking-tight text-brand-navy"
           >
             교회 소개
           </motion.h1>
@@ -58,7 +58,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-zinc-600 font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
+            className="text-brand-navy-light/80 font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
           >
             성경을 배우고, 성경대로 예배하는 분당한마음개혁교회입니다.
           </motion.p>
@@ -66,7 +66,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Core Vision Detail */}
-      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy-light">
+      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -76,15 +76,15 @@ export default function AboutPage() {
             className="flex flex-col gap-6"
           >
             <span className="text-brand-gold text-sm font-semibold tracking-wider">Vision & Identity</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-navy dark:text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
               역사적 개혁주의 전통을<br />묵묵히 계승하는 교회
             </h2>
             <div className="h-1 w-12 bg-brand-gold"></div>
-            <p className="text-zinc-500 dark:text-zinc-400 text-sm md:text-base leading-relaxed">
+            <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm md:text-base leading-relaxed">
               분당한마음개혁교회는 삼위일체 하나님을 온전히 예배하며, 성경의 권위에 절대 복종하는 정통 장로교회입니다.
               사람의 생각과 유행이 아닌, 오직 하나님의 말씀인 성경 66권이 가르치는 바를 성경적 질서와 원리 그대로 순종하기 위해 몸부림치는 공동체입니다.
             </p>
-            <p className="text-zinc-500 dark:text-zinc-400 text-sm md:text-base leading-relaxed">
+            <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm md:text-base leading-relaxed">
               성도 한 명 한 명이 교리적으로 확고히 세워져 흔들리지 않는 신앙의 기준을 가지도록 체계적인 교리 교육을 가르치고 있습니다.
               신앙의 선조들이 걸었던 정통 신앙의 유산을 배우고자 하시는 모든 분들을 따뜻하게 맞이합니다.
             </p>
@@ -95,13 +95,13 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey shadow-lg border border-black/[0.05] flex flex-col justify-end p-8 text-white"
+            className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-brand-grey"
           >
             <div className="absolute inset-0 bg-gradient-to-tr from-brand-navy via-brand-navy-light to-brand-gold/10" />
             <div className="relative z-10">
               <span className="text-brand-gold text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>
               <h3 className="text-xl md:text-2xl font-bold mb-2">성경을 배우고, 성경대로 예배한다</h3>
-              <p className="text-zinc-300 text-xs md:text-sm font-light leading-relaxed">
+              <p className="text-brand-grey/80 text-xs md:text-sm font-light leading-relaxed">
                 오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는 역사적 개혁교회의 핵심 강령을 목회와 삶 속에서 실천합니다.
               </p>
             </div>
@@ -120,7 +120,7 @@ export default function AboutPage() {
             className="text-center mb-16"
           >
             <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Creeds & Confessions</span>
-            <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">교회가 사용하는 신앙고백 문서</h2>
+            <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey mt-2">교회가 사용하는 신앙고백 문서</h2>
             <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
           </motion.div>
 
@@ -132,13 +132,13 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="bg-white dark:bg-brand-navy-light p-6 rounded-2xl border border-black/[0.03] dark:border-white/[0.03] shadow-sm flex flex-col gap-2"
+                className="bg-brand-beige dark:bg-brand-navy-light p-6 rounded-2xl border border-brand-gold/10 shadow-sm flex flex-col gap-2"
               >
-                <h3 className="text-lg font-bold text-brand-navy dark:text-white flex items-center gap-2">
+                <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey flex items-center gap-2">
                   <span className="w-1.5 h-4 bg-brand-gold rounded" />
                   {doc.name}
                 </h3>
-                <p className="text-zinc-500 dark:text-zinc-400 text-xs leading-relaxed">
+                <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-xs leading-relaxed">
                   {doc.desc}
                 </p>
               </motion.div>
@@ -148,7 +148,7 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Theological Lineage (믿음의 선조들) (NEW) */}
-      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy-light">
+      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -158,8 +158,8 @@ export default function AboutPage() {
             className="text-center mb-16"
           >
             <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Theological Lineage</span>
-            <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">믿음의 선조들</h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">분당한마음개혁교회가 따르는 올바른 신앙의 계보</p>
+            <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey mt-2">믿음의 선조들</h2>
+            <p className="text-xs text-brand-navy-light/80 dark:text-brand-grey/80 mt-2">분당한마음개혁교회가 따르는 올바른 신앙의 계보</p>
             <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
           </motion.div>
 
@@ -171,13 +171,13 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="bg-brand-grey dark:bg-brand-navy p-6 rounded-2xl border border-black/[0.02] dark:border-white/[0.02] text-center flex flex-col justify-center gap-2 group hover:border-brand-gold/30 transition-all duration-300"
+                className="bg-brand-grey dark:bg-brand-navy p-6 rounded-2xl border border-brand-gold/10 text-center flex flex-col justify-center gap-2 group hover:border-brand-gold/30 transition-all duration-300"
               >
                 <span className="text-xs text-brand-gold font-mono block tracking-wider">{person.period}</span>
-                <h4 className="text-base font-bold text-brand-navy dark:text-white group-hover:text-brand-gold transition-colors">
+                <h4 className="text-base font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors">
                   {person.name}
                 </h4>
-                <span className="text-[10px] text-zinc-400 font-light block leading-tight">{person.eng}</span>
+                <span className="text-[10px] text-brand-navy-light/60 font-light block leading-tight">{person.eng}</span>
               </motion.div>
             ))}
           </div>
