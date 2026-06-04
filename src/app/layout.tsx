@@ -11,8 +11,11 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: "한마음교회 (HM CHURCH)",
-  description: "하나님을 기쁘시게, 세상을 아름답게 하는 한마음교회입니다.",
+  title: "한마음개혁교회",
+  description: "장로교 개혁주의를 표방하는 분당 한마음개혁교회입니다.",
+  icons: {
+    icon: "/favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -30,4 +33,3 @@ export default function RootLayout({
     </html>
   );
 }
-
