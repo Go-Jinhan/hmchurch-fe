@@ -132,9 +132,9 @@ export default function Hero() {
           transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
           className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
           onClick={() => {
-            window.scrollBy({
-              top: window.innerHeight * 0.8,
+            document.getElementById("vision-section")?.scrollIntoView({
               behavior: "smooth",
+              block: "start",
             });
           }}
         >

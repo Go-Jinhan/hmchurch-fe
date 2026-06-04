@@ -112,7 +112,7 @@ export default function Home() {
       <Hero />
 
       {/* 2. Vision Section */}
-      <section className="py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-brand-navy-light/20">
+      <section id="vision-section" className="py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-brand-navy-light/20">
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
