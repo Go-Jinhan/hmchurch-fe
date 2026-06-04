@@ -18,16 +18,16 @@
 }
 
 :root {
-  /* Light Mode Variables - Warmer Milk-Tea Beige theme */
-  --background: #F5EFEB;            /* Warm Milk-Tea Cream Beige (Adds color to light mode) */
-  --foreground: #2A1A10;            /* Deep Caramel Espresso Black (High legibility) */
+  /* Light Mode Variables - Richer Warm Sand Beige theme */
+  --background: #EADFC9;            /* Rich Sand-Vanilla Beige (Clear visible color) */
+  --foreground: #2C1D13;            /* Deep Espresso Brown (High contrast legibility) */
   
-  --brand-navy: #2A1A10;            
-  --brand-navy-light: #563D2E;      /* Rich dark brown for secondary text */
+  --brand-navy: #2C1D13;            
+  --brand-navy-light: #583F2F;      /* Rich dark brown for secondary text */
   --brand-gold: #9E6F48;            /* Rich bronze gold with high contrast (>= 4.5:1) */
   --brand-gold-dark: #7A5333;       
-  --brand-beige: #F5EFEB;           
-  --brand-grey: #FFFFFF;            /* Pure white for cards to contrast against the beige base */
+  --brand-beige: #EADFC9;           
+  --brand-grey: #FCFAF6;            /* Soft Vanilla Cream for cards to stay warm (instead of stark white) */
   
   --brand-burgundy: #991B1B;        
   --brand-burgundy-light: #B91C1C;  
