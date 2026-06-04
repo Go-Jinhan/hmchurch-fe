@@ -63,7 +63,7 @@ export default function Hero() {
           initial={{ x: "0%" }}
           animate={isLoaded ? { x: "100%" } : { x: "0%" }}
           transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="absolute right-0 top-0 w-1/2 h-full bg-[url('/images/rright-door.png')] bg-cover bg-left bg-no-repeat z-40 drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
+          className="absolute right-0 top-0 w-1/2 h-full bg-[url('/images/right-door.png')] bg-cover bg-left bg-no-repeat z-40 drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
         />
         {/* ======================================================== */}
 
