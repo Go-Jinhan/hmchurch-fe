@@ -178,36 +178,95 @@ export default function Header() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: "-100%" }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 top-0 left-0 right-0 bottom-0 bg-brand-beige dark:bg-brand-navy z-40 md:hidden flex flex-col justify-center items-center gap-8 px-6"
+            exit={{ opacity: 0, y: "-100%" }}
+            transition={{ type: "spring", bounce: 0.05, duration: 0.4 }}
+            className="fixed inset-0 bg-brand-beige dark:bg-brand-navy z-40 md:hidden flex flex-col justify-between px-8 pt-28 pb-12 overflow-y-auto"
           >
-            <div className="flex flex-col gap-6 text-center">
+            {/* 메뉴 목록 */}
+            <div className="flex flex-col gap-6 my-auto">
               {NAV_ITEMS.map((item, index) => {
                 const isActive = pathname === item.href;
                 return (
                   <motion.div
                     key={item.href}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.08 }}
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.08, type: "spring", stiffness: 100 }}
                   >
                     <Link
                       href={item.href}
-                      className={`text-2xl font-semibold ${
-                        isActive
-                          ? "text-brand-gold"
-                          : "text-brand-navy dark:text-zinc-300"
-                      } hover:text-brand-gold transition-colors`}
+                      className="group relative flex items-center justify-between py-3.5 border-b border-brand-gold/10 dark:border-brand-grey/10"
                     >
-                      {item.name}
+                      <span
+                        className={`text-2xl font-bold tracking-wide transition-colors ${
+                          isActive
+                            ? "text-brand-gold"
+                            : "text-brand-navy dark:text-brand-grey group-hover:text-brand-gold"
+                        }`}
+                      >
+                        {item.name}
+                      </span>
+                      
+                      {isActive ? (
+                        <span className="w-2.5 h-2.5 rounded-full bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.6)]" />
+                      ) : (
+                        <svg
+                          className="w-5 h-5 text-brand-navy/30 dark:text-brand-grey/30 group-hover:text-brand-gold transition-colors transform group-hover:translate-x-1"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                        </svg>
+                      )}
                     </Link>
                   </motion.div>
                 );
               })}
             </div>
+
+            {/* 하단 정보 및 유틸리티 버튼 */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="flex flex-col gap-6 border-t border-brand-gold/20 dark:border-brand-gold/10 pt-8"
+            >
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs text-brand-gold font-bold tracking-widest uppercase">
+                  대한예수교장로회(대신)
+                </span>
+                <span className="text-base font-extrabold text-brand-navy dark:text-brand-grey">
+                  분당한마음개혁교회
+                </span>
+                <span className="text-xs text-brand-navy-light/80 dark:text-brand-grey/60 leading-relaxed">
+                  주소: 경기도 성남시 분당구 (상세위치는 카페 문의)<br />
+                  성경을 바르게 배우고, 성경의 원리대로 예배합니다.
+                </span>
+              </div>
+
+              {/* 빠른 바로가기 링크 버튼 */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="https://cafe.naver.com/hmchurch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 text-center py-3 bg-brand-gold hover:bg-brand-gold-dark text-white font-semibold rounded-full text-xs tracking-wider transition-colors shadow-md hover:shadow-brand-gold/20"
+                >
+                  네이버 카페
+                </a>
+                <a
+                  href="https://www.youtube.com/@hanmaumch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 text-center py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full text-xs tracking-wider transition-colors shadow-md hover:shadow-red-600/20"
+                >
+                  공식 유튜브
+                </a>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
