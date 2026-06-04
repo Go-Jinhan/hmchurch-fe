@@ -50,10 +50,6 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-brand-gold/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-brand-navy-light/60 dark:text-brand-grey/50">
         <p>© {currentYear} 분당한마음개혁교회. All rights reserved.</p>
-        <div className="flex gap-4">
-          <Link href="/about" className="hover:text-brand-gold transition-colors">개인정보처리방침</Link>
-          <Link href="/about" className="hover:text-brand-gold transition-colors">이용약관</Link>
-        </div>
       </div>
     </footer>
   );
