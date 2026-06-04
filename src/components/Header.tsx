@@ -82,7 +82,7 @@ export default function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           <span className="text-xl font-extrabold tracking-wider text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold">
-            HANMAUM REFORMED
+            분당한마음교회
           </span>
           <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform"></span>
           <span className="text-xs text-brand-navy-light dark:text-brand-grey/70 font-bold tracking-widest hidden sm:inline-block">
