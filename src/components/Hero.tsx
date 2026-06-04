@@ -44,7 +44,7 @@ export default function Hero() {
         {/* 아이보리/어두운 갈색 동적 오버레이 */}
         <motion.div
           style={{ opacity: overlayOpacity }}
-          className="absolute inset-0 bg-white dark:bg-brand-navy"
+          className="absolute inset-0 bg-white dark:bg-[#9a7b5e]"
         />
 
         {/* ========================================================
@@ -55,7 +55,7 @@ export default function Hero() {
           initial={{ x: "0%" }}
           animate={isLoaded ? { x: "-100%" } : { x: "0%" }}
           transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="absolute left-[-2.5vw] top-0 w-[53%] h-full bg-[url('/images/left-door-cropped.png')] bg-cover bg-left bg-no-repeat z-40 drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
+          className="absolute left-[-2.5vw] top-0 w-[53%] h-full bg-[url('/images/left-door-cropped.png')] bg-[size:100%_100%] md:bg-cover bg-left bg-no-repeat z-40 drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
         />
 
         {/* 오른쪽 문 */}
@@ -63,7 +63,7 @@ export default function Hero() {
           initial={{ x: "0%" }}
           animate={isLoaded ? { x: "100%" } : { x: "0%" }}
           transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="absolute right-[-2.5vw] top-0 w-[53%] h-full bg-[url('/images/right-door-cropped.png')] bg-cover bg-right bg-no-repeat z-40 drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
+          className="absolute right-[-2.5vw] top-0 w-[53%] h-full bg-[url('/images/right-door-cropped.png')] bg-[size:100%_100%] md:bg-cover bg-right bg-no-repeat z-40 drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
         />
         {/* ======================================================== */}
 
@@ -76,7 +76,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 0.8 }}
-            className="text-brand-gold font-bold tracking-widest text-sm md:text-base uppercase"
+            className="text-brand-gold dark:text-[#6e492b] font-bold tracking-widest text-sm md:text-base uppercase"
           >
             성경을 배우고, 성경대로 예배하는 교회
           </motion.span>
@@ -85,10 +85,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 40 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.2, delay: 1.0 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-brand-navy dark:text-brand-grey tracking-tight leading-tight"
+            className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-brand-navy dark:text-brand-navy tracking-tight leading-tight"
           >
             분당<br />
-            <span className="text-brand-gold">
+            <span className="text-brand-gold dark:text-[#7A5333]">
               한마음개혁교회
             </span>
           </motion.h1>
@@ -97,7 +97,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 1.2 }}
-            className="text-brand-navy-light dark:text-brand-grey/80 text-base md:text-xl font-normal max-w-2xl leading-relaxed mt-2"
+            className="text-brand-navy-light dark:text-[#2C1D13] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2"
           >
             우리 교회는 신구약 성경 66권을 신앙과 생활의 최종 권위로 믿으며,<br />
             웨스트민스터 신앙고백서와 대소요리문답을 따르는 개혁주의 교회입니다.
@@ -111,7 +111,7 @@ export default function Hero() {
           >
             <a
               href="/services"
-              className="px-8 py-3.5 bg-brand-gold hover:bg-brand-gold-dark text-white rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
+              className="px-8 py-3.5 bg-brand-gold dark:bg-[#7A5333] hover:bg-brand-gold-dark dark:hover:bg-[#583f2a] text-white rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
             >
               예배 시간 및 안내
             </a>
@@ -119,7 +119,7 @@ export default function Hero() {
               href="https://cafe.naver.com/hmchurch"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 border border-brand-gold/30 hover:border-brand-navy dark:hover:border-brand-grey text-brand-navy dark:text-brand-grey bg-brand-beige/80 hover:bg-brand-beige dark:bg-brand-navy-light/40 dark:hover:bg-brand-navy-light/60 rounded-full font-semibold transition-all duration-300 text-sm shadow-sm"
+              className="px-8 py-3.5 border border-brand-gold/30 dark:border-[#7A5333]/50 hover:border-brand-navy dark:hover:border-[#2C1D13] text-brand-navy dark:text-[#2C1D13] bg-brand-beige/80 hover:bg-brand-beige dark:bg-[#9a7b5e]/25 dark:hover:bg-[#9a7b5e]/45 rounded-full font-semibold transition-all duration-300 text-sm shadow-sm"
             >
               네이버 카페 방문
             </a>
