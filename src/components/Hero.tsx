@@ -14,61 +14,60 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Track scroll position in container from 0 to 1
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
+  // 윈도우 스크롤 픽셀 위치를 직접 추적 (바운딩 박스 계산 오류 예방)
+  const { scrollY } = useScroll();
 
-  // Text position: starts slightly lower and moves to center as user scrolls down
-  const yText = useTransform(scrollYProgress, [0, 0.03], ["40px", "0px"]);
+  // 텍스트 위치: 스크롤 시작 후 450px에 걸쳐 서서히 중앙으로 이동
+  const yText = useTransform(scrollY, [0, 450], ["40px", "0px"]);
   
-  // Text opacity: completely invisible at start, fades in on scroll to 0.03
-  const opacityText = useTransform(scrollYProgress, [0, 0.03], [0, 1]);
+  // 텍스트 투명도: 스크롤 0~450px 동안 서서히 페이드인되어 계속 노출됨
+  const opacityText = useTransform(scrollY, [0, 450], [0, 1]);
 
-  // Bright white overlay opacity: starts clear (0.05) and gets slightly transparent white (0.85)
-  // as the user scrolls, creating a translucent white paper effect for the text at 0.03
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.03], [0.05, 0.85]);
+  // 밝은 흰색 오버레이 투명도: 스크롤 0~450px 동안 서서히 반투명한 흰색(0.85)이 되어 배경을 덮고 유지됨
+  const overlayOpacity = useTransform(scrollY, [0, 450], [0.05, 0.85]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[300vh] bg-zinc-50"
+      className="relative w-full h-[180vh] bg-brand-beige"
     >
-      {/* Sticky viewport container to pin content */}
+      {/* 콘텐츠를 고정하기 위한 Sticky 뷰포트 컨테이너 */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
-        {/* Background Image Container (Completely static as requested) */}
+        {/* 배경 이미지 컨테이너 (블러 처리된 꽉 찬 배경 + 축소되어 전체가 보이는 중앙 이미지) */}
         <div
-          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.png')] bg-cover bg-center"
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.png')] bg-cover bg-center filter blur-xl scale-110 opacity-40 dark:opacity-20"
+        />
+        <div
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.png')] bg-contain bg-no-repeat bg-center opacity-90 dark:opacity-80"
         />
 
-        {/* Bright White Overlay */}
+        {/* 아이보리/어두운 갈색 동적 오버레이 */}
         <motion.div
           style={{ opacity: overlayOpacity }}
-          className="absolute inset-0 bg-white"
+          className="absolute inset-0 bg-brand-beige dark:bg-brand-navy"
         />
 
         {/* ========================================================
-            ACTUAL BUNDANG REFORMED CHURCH DOORS (IMAGE SLIDING)
+            분당한마음개혁교회 문 (이미지 슬라이딩 효과)
            ======================================================== */}
-        {/* Left Door */}
+        {/* 왼쪽 문 */}
         <motion.div
           initial={{ x: "0%" }}
           animate={isLoaded ? { x: "-100%" } : { x: "0%" }}
           transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="absolute left-0 top-0 w-1/2 h-full bg-[url('/images/door_left_cropped.jpg')] bg-cover bg-right z-40 shadow-[15px_0_30px_rgba(0,0,0,0.3)]"
+          className="absolute left-0 top-0 w-1/2 h-full bg-[url('/images/left-door.png')] bg-cover bg-right bg-no-repeat z-40 drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
         />
 
-        {/* Right Door */}
+        {/* 오른쪽 문 */}
         <motion.div
           initial={{ x: "0%" }}
           animate={isLoaded ? { x: "100%" } : { x: "0%" }}
           transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="absolute right-0 top-0 w-1/2 h-full bg-[url('/images/door_right_cropped.jpg')] bg-cover bg-left z-40 shadow-[-15px_0_30px_rgba(0,0,0,0.3)]"
+          className="absolute right-0 top-0 w-1/2 h-full bg-[url('/images/rright-door.png')] bg-cover bg-left bg-no-repeat z-40 drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
         />
         {/* ======================================================== */}
 
-        {/* Hero Content */}
+        {/* 히어로 콘텐츠 */}
         <motion.div
           style={{ y: yText, opacity: opacityText }}
           className="relative z-10 text-center px-6 max-w-4xl flex flex-col items-center gap-6"
@@ -76,7 +75,7 @@ export default function Hero() {
           <motion.span
             initial={{ opacity: 0, y: 30 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 1.6 }}
+            transition={{ duration: 1, delay: 0.8 }}
             className="text-brand-gold font-bold tracking-widest text-sm md:text-base uppercase"
           >
             성경을 배우고, 성경대로 예배하는 교회
@@ -85,8 +84,8 @@ export default function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.2, delay: 1.8 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-zinc-900 tracking-tight leading-tight"
+            transition={{ duration: 1.2, delay: 1.0 }}
+            className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-brand-navy dark:text-brand-grey tracking-tight leading-tight"
           >
             분당<br />
             <span className="text-brand-gold">
@@ -97,8 +96,8 @@ export default function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 2.0 }}
-            className="text-zinc-700 text-base md:text-xl font-normal max-w-2xl leading-relaxed mt-2"
+            transition={{ duration: 1, delay: 1.2 }}
+            className="text-brand-navy-light dark:text-brand-grey/80 text-base md:text-xl font-normal max-w-2xl leading-relaxed mt-2"
           >
             우리 교회는 신구약 성경 66권을 신앙과 생활의 최종 권위로 믿으며,<br />
             웨스트민스터 신앙고백서와 대소요리문답을 따르는 개혁주의 교회입니다.
@@ -107,7 +106,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isLoaded ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.6, delay: 2.2 }}
+            transition={{ duration: 0.6, delay: 1.4 }}
             className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
@@ -120,28 +119,28 @@ export default function Hero() {
               href="https://cafe.naver.com/hmchurch"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 border border-zinc-300 hover:border-zinc-800 text-zinc-800 bg-white/80 hover:bg-white rounded-full font-semibold transition-all duration-300 text-sm shadow-sm"
+              className="px-8 py-3.5 border border-brand-gold/30 hover:border-brand-navy dark:hover:border-brand-grey text-brand-navy dark:text-brand-grey bg-brand-beige/80 hover:bg-brand-beige dark:bg-brand-navy-light/40 dark:hover:bg-brand-navy-light/60 rounded-full font-semibold transition-all duration-300 text-sm shadow-sm"
             >
               네이버 카페 방문
             </a>
           </motion.div>
         </motion.div>
 
-        {/* Bottom Scroll Indicator */}
+        {/* 하단 스크롤 표시기 */}
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
           className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
           onClick={() => {
             window.scrollTo({
-              top: window.innerHeight * 3.0,
+              top: window.innerHeight * 0.8,
               behavior: "smooth",
             });
           }}
         >
-          <span className="text-xs text-zinc-400 tracking-widest font-semibold">SCROLL</span>
+          <span className="text-xs text-brand-gold tracking-widest font-semibold">SCROLL</span>
           <svg
-            className="w-5 h-5 text-zinc-400"
+            className="w-5 h-5 text-brand-gold"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
