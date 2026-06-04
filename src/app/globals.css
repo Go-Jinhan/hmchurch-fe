@@ -18,8 +18,8 @@
 }
 
 :root {
-  /* Light Mode Variables - Richer Warm Sand Beige theme */
-  --background: #EADFC9;            /* Rich Sand-Vanilla Beige (Clear visible color) */
+  /* Light Mode Variables - Richer Warm Sand Beige theme with Caramel Gold Sectors */
+  --background: #EADFC9;            /* Rich Sand-Vanilla Beige (Base background) */
   --foreground: #2C1D13;            /* Deep Espresso Brown (High contrast legibility) */
   
   --brand-navy: #2C1D13;            
@@ -27,7 +27,7 @@
   --brand-gold: #9E6F48;            /* Rich bronze gold with high contrast (>= 4.5:1) */
   --brand-gold-dark: #7A5333;       
   --brand-beige: #EADFC9;           
-  --brand-grey: #FCFAF6;            /* Soft Vanilla Cream for cards to stay warm (instead of stark white) */
+  --brand-grey: #D6AF8A;            /* Warm Caramel Gold for dynamic sectors, headers, and accents */
   
   --brand-burgundy: #991B1B;        
   --brand-burgundy-light: #B91C1C;  
