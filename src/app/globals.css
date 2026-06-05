@@ -35,7 +35,7 @@
   --brand-green-light: #166534;
 }
 
-.dark {
+html.dark, .dark {
   /* Dark Mode Variables - Brightened Warm Cinnamon Cocoa theme */
   --background: #302016;            /* Warm Cinnamon Cocoa Brown (Brightened base, warm feel) */
   --foreground: #FCFAF7;            /* Bright Cream Off-white for high legibility */

@@ -35,8 +35,8 @@ export default function AboutPage() {
   return (
     <div className="w-full min-h-screen bg-brand-beige dark:bg-brand-navy pt-28">
       {/* 1. Header Banner */}
-      <section className="py-20 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy-light/40 text-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#966b43_1px,transparent_1px)] [background-size:20px_20px]" />
+      <section className="py-20 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy-light/70 border-b border-brand-gold/15 text-center relative overflow-hidden">
+        <div className="absolute inset-0 opacity-15 dark:opacity-25 bg-[radial-gradient(var(--brand-gold)_1px,transparent_1px)] [background-size:20px_20px]" />
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col gap-4">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
