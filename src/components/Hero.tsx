@@ -35,16 +35,16 @@ export default function Hero() {
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
         {/* 배경 이미지 컨테이너 (블러 처리된 꽉 찬 배경 + 축소되어 전체가 보이는 중앙 이미지) */}
         <div
-          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-cover bg-center filter blur-xl scale-110 opacity-40 dark:opacity-20"
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-cover bg-center filter blur-xl scale-110 opacity-40 dark:opacity-40"
         />
         <div
-          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-contain bg-no-repeat bg-center opacity-90 dark:opacity-80"
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-contain bg-no-repeat bg-center opacity-90 dark:opacity-90"
         />
 
-        {/* 아이보리/어두운 갈색 동적 오버레이 */}
+        {/* 아이보리/어두운 갈색 동적 오버레이 -> 다크모드에서도 흰색(bg-white)으로 통일 */}
         <motion.div
           style={{ opacity: overlayOpacity }}
-          className="absolute inset-0 bg-white dark:bg-[#9a7b5e]"
+          className="absolute inset-0 bg-white dark:bg-white"
         />
 
         {/* ========================================================
@@ -76,7 +76,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 0.8 }}
-            className="text-brand-gold dark:text-[#6e492b] font-bold tracking-widest text-sm md:text-base uppercase"
+            className="text-[#9E6F48] dark:text-[#9E6F48] font-bold tracking-widest text-sm md:text-base uppercase"
           >
             성경을 배우고, 성경대로 예배하는 교회
           </motion.span>
@@ -85,10 +85,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 40 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.2, delay: 1.0 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-brand-navy dark:text-brand-navy tracking-tight leading-tight"
+            className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight"
           >
             분당<br />
-            <span className="text-brand-gold dark:text-[#7A5333]">
+            <span className="text-[#9E6F48] dark:text-[#9E6F48]">
               한마음개혁교회
             </span>
           </motion.h1>
@@ -97,7 +97,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 1.2 }}
-            className="text-brand-navy-light dark:text-[#2C1D13] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2"
+            className="text-[#583F2F] dark:text-[#583F2F] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2"
           >
             우리 교회는 신구약 성경 66권을 신앙과 생활의 최종 권위로 믿으며,<br />
             웨스트민스터 신앙고백서와 대소요리문답을 따르는 개혁주의 교회입니다.
@@ -111,7 +111,7 @@ export default function Hero() {
           >
             <a
               href="/services"
-              className="px-8 py-3.5 bg-brand-gold dark:bg-[#7A5333] hover:bg-brand-gold-dark dark:hover:bg-[#583f2a] text-white rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
+              className="px-8 py-3.5 bg-[#9E6F48] dark:bg-[#9E6F48] hover:bg-[#7A5333] dark:hover:bg-[#7A5333] text-white rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
             >
               예배 시간 및 안내
             </a>
@@ -119,7 +119,7 @@ export default function Hero() {
               href="https://cafe.naver.com/hmchurch"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 border border-brand-gold/30 dark:border-[#7A5333]/50 hover:border-brand-navy dark:hover:border-[#2C1D13] text-brand-navy dark:text-[#2C1D13] bg-brand-beige/80 hover:bg-brand-beige dark:bg-[#9a7b5e]/25 dark:hover:bg-[#9a7b5e]/45 rounded-full font-semibold transition-all duration-300 text-sm shadow-sm"
+              className="px-8 py-3.5 border border-[#9E6F48]/30 dark:border-[#9E6F48]/30 hover:border-[#2C1D13] dark:hover:border-[#2C1D13] text-[#2C1D13] dark:text-[#2C1D13] bg-[#EADFC9]/80 hover:bg-[#EADFC9] dark:bg-[#EADFC9]/80 dark:hover:bg-[#EADFC9] rounded-full font-semibold transition-all duration-300 text-sm shadow-sm"
             >
               네이버 카페 방문
             </a>
@@ -138,9 +138,9 @@ export default function Hero() {
             });
           }}
         >
-          <span className="text-xs text-brand-gold tracking-widest font-semibold">SCROLL</span>
+          <span className="text-xs text-[#9E6F48] tracking-widest font-semibold">SCROLL</span>
           <svg
-            className="w-5 h-5 text-brand-gold"
+            className="w-5 h-5 text-[#9E6F48]"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
