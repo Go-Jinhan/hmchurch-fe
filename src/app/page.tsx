@@ -45,7 +45,7 @@ const CARD_LINKS = [
     title: "교회 소개",
     description: "성경대로 예배하는 분당한마음개혁교회의 고백과 방향을 소개합니다.",
     href: "/about",
-    bg: "bg-white dark:bg-brand-navy-light",
+    bg: "bg-white dark:bg-[#4A3527]",
     accent: "hover:border-brand-burgundy/30 dark:hover:border-brand-burgundy/40",
     textHover: "group-hover:text-brand-burgundy",
   },
@@ -53,7 +53,7 @@ const CARD_LINKS = [
     title: "목사님 소개",
     description: "조직신학 교수이자 담임목회자이신 신원균 목사님을 소개합니다.",
     href: "/pastor",
-    bg: "bg-white dark:bg-brand-navy-light",
+    bg: "bg-white dark:bg-[#4A3527]",
     accent: "hover:border-brand-gold/40 dark:hover:border-brand-gold/40",
     textHover: "group-hover:text-brand-gold",
   },
@@ -61,7 +61,7 @@ const CARD_LINKS = [
     title: "예배 안내",
     description: "성경의 예배 원리를 소중히 지키는 주일 공예배 일정을 확인하세요.",
     href: "/services",
-    bg: "bg-white dark:bg-brand-navy-light",
+    bg: "bg-white dark:bg-[#4A3527]",
     accent: "hover:border-brand-green/30 dark:hover:border-brand-green/40",
     textHover: "group-hover:text-brand-green",
   },
@@ -69,7 +69,7 @@ const CARD_LINKS = [
     title: "찾아오시는 길",
     description: "교회 위치 정보와 함께 상세 길찾기를 제공합니다.",
     href: "/contact",
-    bg: "bg-white dark:bg-brand-navy-light",
+    bg: "bg-white dark:bg-[#4A3527]",
     accent: "hover:border-brand-gold/40 dark:hover:border-brand-gold/40",
     textHover: "group-hover:text-brand-gold",
   },
@@ -112,7 +112,7 @@ export default function Home() {
       <Hero />
 
       {/* 2. Vision Section */}
-      <section id="vision-section" className="py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-brand-navy-light/20">
+      <section id="vision-section" className="py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-[#3F2C20]">
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -139,7 +139,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: index * 0.15 }}
-                className="bg-white dark:bg-brand-navy-light p-8 rounded-2xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-lg transition-all duration-350 flex flex-col items-center text-center gap-4 group"
+                className="bg-white dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-lg transition-all duration-350 flex flex-col items-center text-center gap-4 group"
               >
                 <div className={`p-4 rounded-full shadow-inner transition-all duration-300 group-hover:scale-110 
                   ${item.color === 'brand-burgundy' ? 'bg-brand-burgundy/10 dark:bg-brand-burgundy/20' : ''}
@@ -161,7 +161,7 @@ export default function Home() {
       </section>
 
       {/* 3. Quick Links Grid Section */}
-      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy">
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -209,7 +209,7 @@ export default function Home() {
       </section>
 
       {/* 4. Weekly Scripture Section */}
-      <section className="py-24 px-6 md:px-12 bg-brand-grey/20 dark:bg-brand-navy-light/10 text-center relative overflow-hidden">
+      <section className="py-24 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#966b43_1px,transparent_1px)] [background-size:16px_16px] dark:opacity-[0.02]" />
         
         <div className="max-w-4xl mx-auto relative z-10">
@@ -226,7 +226,7 @@ export default function Home() {
               </svg>
             </span>
             <p className="text-xl md:text-2xl lg:text-3xl font-light italic text-brand-navy dark:text-brand-grey leading-relaxed max-w-3xl">
-              "하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라."
+              &ldquo;하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라.&rdquo;
             </p>
             <span className="text-brand-navy-light/60 dark:text-brand-grey/60 text-sm tracking-wider font-medium">
               — 요한복음 4장 24절
@@ -236,7 +236,7 @@ export default function Home() {
       </section>
 
       {/* 5. Online Channel Section */}
-      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy border-t border-black/[0.02] dark:border-white/[0.02]">
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] border-t border-black/[0.02] dark:border-white/[0.04]">
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -266,7 +266,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
-                className={`bg-white dark:bg-brand-navy-light p-8 rounded-2xl border border-brand-gold/10 ${item.accent} shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-4 text-left group`}
+                className={`bg-white dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/10 ${item.accent} shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-4 text-left group`}
               >
                 <div className="text-2xl">{item.icon}</div>
                 <h3 className={`text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>

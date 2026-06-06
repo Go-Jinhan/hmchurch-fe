@@ -4,7 +4,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-brand-grey dark:bg-brand-navy-light text-brand-navy-light/70 dark:text-brand-grey/70 py-16 px-6 md:px-12 border-t border-brand-gold/10">
+    <footer className="bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/70 py-16 px-6 md:px-12 border-t border-brand-gold/10">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
         {/* Left Column: Brand and Slogan */}
         <div className="flex flex-col gap-4">

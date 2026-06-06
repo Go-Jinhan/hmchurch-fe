@@ -33,16 +33,16 @@ const THEOLOGICAL_LINEAGE = [
 
 export default function AboutPage() {
   return (
-    <div className="w-full min-h-screen bg-brand-beige dark:bg-brand-navy pt-28">
+    <div className="w-full min-h-screen bg-brand-beige dark:bg-[#2A1B12] pt-28">
       {/* 1. Header Banner */}
-      <section className="py-20 px-6 md:px-12 bg-brand-grey dark:bg-brand-navy-light/70 border-b border-brand-gold/15 text-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 dark:opacity-25 bg-[radial-gradient(var(--brand-gold)_1px,transparent_1px)] [background-size:20px_20px]" />
+      <section className="py-20 px-6 md:px-12 bg-brand-grey dark:bg-[#DBCAB9] border-b border-brand-gold/15 dark:border-[#7A5333]/20 text-center relative overflow-hidden">
+        <div className="absolute inset-0 opacity-15 dark:opacity-20 bg-[radial-gradient(var(--brand-gold)_1px,transparent_1px)] dark:bg-[radial-gradient(#7A5333_1px,transparent_1px)] [background-size:20px_20px]" />
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col gap-4">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-brand-gold text-xs font-bold tracking-widest uppercase"
+            className="text-brand-gold dark:text-[#7A5333] text-xs font-bold tracking-widest uppercase"
           >
             Introduction
           </motion.span>
@@ -50,7 +50,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold tracking-tight text-brand-navy dark:text-brand-grey"
+            className="text-4xl md:text-5xl font-bold tracking-tight text-brand-navy dark:text-[#2C1D13]"
           >
             교회 소개
           </motion.h1>
@@ -58,7 +58,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-brand-navy-light/80 dark:text-brand-grey/80 font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
+            className="text-brand-navy-light/80 dark:text-[#583F2F] font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
           >
             성경을 배우고, 성경대로 예배하는 분당한마음개혁교회입니다.
           </motion.p>
@@ -66,7 +66,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Core Vision Detail */}
-      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light/30">
+      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -95,7 +95,7 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-brand-navy-light shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white"
+            className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white"
           >
             <div className="absolute inset-0 bg-gradient-to-tr from-brand-navy via-brand-navy-light to-brand-gold/10 dark:from-black dark:via-[#1a110b] dark:to-transparent" />
             <div className="relative z-10">
@@ -110,7 +110,7 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Confession Documents Section */}
-      <section className="py-24 px-6 md:px-12 bg-white dark:bg-brand-navy">
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -132,7 +132,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="bg-brand-grey/40 dark:bg-brand-navy-light p-6 rounded-2xl border border-brand-gold/10 shadow-sm flex flex-col gap-2 hover:border-brand-gold/30 transition-all duration-300"
+                className="bg-brand-grey/40 dark:bg-[#4A3527] p-6 rounded-2xl border border-brand-gold/10 shadow-sm flex flex-col gap-2 hover:border-brand-gold/30 transition-all duration-300"
               >
                 <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey flex items-center gap-2">
                   <span className="w-1.5 h-4 bg-brand-gold rounded" />
@@ -148,7 +148,7 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Theological Lineage (믿음의 선조들) */}
-      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-brand-navy-light/20">
+      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#38261B]">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -171,7 +171,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="bg-white dark:bg-brand-navy-light p-6 rounded-2xl border border-brand-gold/10 text-center flex flex-col justify-center gap-2 group hover:border-brand-gold/30 hover:shadow-md transition-all duration-300"
+                className="bg-white dark:bg-[#4A3527] p-6 rounded-2xl border border-brand-gold/10 text-center flex flex-col justify-center gap-2 group hover:border-brand-gold/30 hover:shadow-md transition-all duration-300"
               >
                 <span className="text-xs text-brand-gold font-mono block tracking-wider">{person.period}</span>
                 <h4 className="text-base font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors">
