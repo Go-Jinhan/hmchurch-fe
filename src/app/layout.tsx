@@ -13,9 +13,6 @@ const notoSansKr = Noto_Sans_KR({
 export const metadata: Metadata = {
   title: "한마음개혁교회",
   description: "장로교 개혁주의를 표방하는 분당 한마음개혁교회입니다.",
-  icons: {
-    icon: "/favicon.png",
-  },
 };
 
 export default function RootLayout({
