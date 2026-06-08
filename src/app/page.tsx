@@ -285,9 +285,9 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="text-center max-w-2xl mb-16"
           >
-            <span className="text-xs text-brand-gold font-semibold uppercase tracking-widest">온라인 안내</span>
+            <span className="text-xs text-brand-gold font-semibold uppercase tracking-widest">Online Community</span>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-brand-navy dark:text-brand-grey mt-2">
-              온라인으로도 함께합니다
+              온라인 안내
             </h2>
             <div className="h-1 w-12 bg-brand-gold mx-auto mt-4"></div>
             <p className="text-brand-navy-light dark:text-brand-grey text-sm mt-4">
