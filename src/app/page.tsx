@@ -5,7 +5,7 @@ import ChannelIcon from "@/components/ChannelIcon";
 import type { ChannelIconName } from "@/components/ChannelIcon";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CHURCH_LINKS } from "@/data/churchLinks";
+import { CAFE_GUIDE_LINKS, CHURCH_LINKS } from "@/data/churchLinks";
 
 const VISION_ITEMS = [
   {
@@ -165,7 +165,7 @@ export default function Home() {
               성경을 배우고 성경대로 예배하는 교회
             </h2>
             <div className="h-1 w-12 bg-brand-gold mx-auto mb-6"></div>
-            <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm md:text-base leading-relaxed">
+            <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
               분당한마음개혁교회는 전통적인 종교개혁 정신과 역사적 개혁주의 정체성을 계승하며,<br />
               바른 교리와 성경적인 예배 질서 확립을 위해 힘씁니다.
             </p>
@@ -191,7 +191,7 @@ export default function Home() {
                 <h3 className={`text-xl font-semibold text-brand-navy dark:text-brand-grey transition-colors ${item.hoverColor}`}>
                   {item.title}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-sm leading-relaxed">
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed">
                   {item.description}
                 </p>
               </motion.div>
@@ -232,7 +232,7 @@ export default function Home() {
                   <h3 className={`text-lg font-semibold text-brand-navy dark:text-brand-grey mb-2 transition-colors ${card.textHover}`}>
                     {card.title}
                   </h3>
-                  <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed mb-6">
+                  <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed mb-6">
                     {card.description}
                   </p>
                   <span className="text-xs text-brand-gold font-medium inline-flex items-center gap-1.5 group-hover:gap-3 transition-all duration-300">
@@ -265,10 +265,10 @@ export default function Home() {
                 <path d="M13 14.725c0-5.141 3.892-10.519 10-11.725l.944 2c-4.38 1.433-5.944 4.505-5.944 6.891h4.944v8.109h-9.944zm-13 0c0-5.141 3.892-10.519 10-11.725l.944 2c-4.38 1.433-5.944 4.505-5.944 6.891h4.944v8.109h-9.944z" />
               </svg>
             </span>
-            <p className="text-xl md:text-2xl lg:text-3xl font-light italic text-brand-navy dark:text-brand-grey leading-relaxed max-w-3xl">
+            <p className="text-xl md:text-2xl lg:text-3xl font-normal italic text-brand-navy dark:text-brand-grey leading-relaxed max-w-3xl">
               &ldquo;하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라.&rdquo;
             </p>
-            <span className="text-brand-navy-light/60 dark:text-brand-grey/60 text-sm tracking-wider font-medium">
+            <span className="text-brand-navy-light/80 dark:text-brand-grey/85 text-sm tracking-wider font-medium">
               — 요한복음 4장 24절
             </span>
           </motion.div>
@@ -285,12 +285,12 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="text-center max-w-2xl mb-16"
           >
-            <span className="text-xs text-brand-gold font-semibold uppercase tracking-widest">Online Community</span>
+            <span className="text-xs text-brand-gold font-semibold uppercase tracking-widest">온라인 안내</span>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-brand-navy dark:text-brand-grey mt-2">
               온라인으로도 함께합니다
             </h2>
             <div className="h-1 w-12 bg-brand-gold mx-auto mt-4"></div>
-            <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm mt-4">
+            <p className="text-brand-navy-light dark:text-brand-grey text-sm mt-4">
               해외와 지방에 계셔도 언제든 온라인 채널을 통해 설교 영상 및 교제, 문의를 이어가실 수 있습니다.
             </p>
           </motion.div>
@@ -317,7 +317,7 @@ export default function Home() {
                 <h3 className={`text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
                   {item.name}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed flex-grow">
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed flex-grow">
                   {item.detail}
                 </p>
                 <span className="text-xs text-brand-gold font-mono tracking-wider mt-4 block">
@@ -326,6 +326,32 @@ export default function Home() {
               </motion.a>
             ))}
           </div>
+
+          <motion.a
+            href={CAFE_GUIDE_LINKS.onlineRegistration.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-8 flex w-full flex-col gap-3 rounded-2xl border border-brand-gold/25 bg-brand-beige/60 p-8 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:bg-brand-beige/80 hover:shadow-md dark:bg-[#4A3527] dark:hover:bg-[#4A3527] sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+                Online Registration
+              </span>
+              <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
+                주변에 개혁교회가 없는 분들을 위한 {CAFE_GUIDE_LINKS.onlineRegistration.label}
+              </h3>
+              <p className="text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+                원거리나 해외에서 함께 예배와 교제를 이어가고 싶은 분들은 네이버 카페의 등록 안내글을 확인해 주세요.
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#03C75A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00A84E]">
+              안내글 보기
+            </span>
+          </motion.a>
         </div>
       </section>
     </div>
