@@ -1,8 +1,11 @@
 "use client";
 
 import Hero from "@/components/Hero";
+import ChannelIcon from "@/components/ChannelIcon";
+import type { ChannelIconName } from "@/components/ChannelIcon";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { CHURCH_LINKS } from "@/data/churchLinks";
 
 const VISION_ITEMS = [
   {
@@ -45,7 +48,7 @@ const CARD_LINKS = [
     title: "교회 소개",
     description: "성경대로 예배하는 분당한마음개혁교회의 고백과 방향을 소개합니다.",
     href: "/about",
-    bg: "bg-white dark:bg-[#4A3527]",
+    bg: "bg-brand-beige/45 hover:bg-brand-beige/70 dark:bg-[#4A3527] dark:hover:bg-[#4A3527]",
     accent: "hover:border-brand-burgundy/30 dark:hover:border-brand-burgundy/40",
     textHover: "group-hover:text-brand-burgundy",
   },
@@ -53,7 +56,7 @@ const CARD_LINKS = [
     title: "목사님 소개",
     description: "조직신학 교수이자 담임목회자이신 신원균 목사님을 소개합니다.",
     href: "/pastor",
-    bg: "bg-white dark:bg-[#4A3527]",
+    bg: "bg-brand-beige/45 hover:bg-brand-beige/70 dark:bg-[#4A3527] dark:hover:bg-[#4A3527]",
     accent: "hover:border-brand-gold/40 dark:hover:border-brand-gold/40",
     textHover: "group-hover:text-brand-gold",
   },
@@ -61,7 +64,7 @@ const CARD_LINKS = [
     title: "예배 안내",
     description: "성경의 예배 원리를 소중히 지키는 주일 공예배 일정을 확인하세요.",
     href: "/services",
-    bg: "bg-white dark:bg-[#4A3527]",
+    bg: "bg-brand-beige/45 hover:bg-brand-beige/70 dark:bg-[#4A3527] dark:hover:bg-[#4A3527]",
     accent: "hover:border-brand-green/30 dark:hover:border-brand-green/40",
     textHover: "group-hover:text-brand-green",
   },
@@ -69,39 +72,76 @@ const CARD_LINKS = [
     title: "찾아오시는 길",
     description: "교회 위치 정보와 함께 상세 길찾기를 제공합니다.",
     href: "/contact",
-    bg: "bg-white dark:bg-[#4A3527]",
+    bg: "bg-brand-beige/45 hover:bg-brand-beige/70 dark:bg-[#4A3527] dark:hover:bg-[#4A3527]",
     accent: "hover:border-brand-gold/40 dark:hover:border-brand-gold/40",
     textHover: "group-hover:text-brand-gold",
   },
 ];
 
-const ONLINE_CHANNELS = [
+type OnlineChannel = {
+  name: string;
+  detail: string;
+  value: string;
+  href: string;
+  icon: ChannelIconName;
+  accent: string;
+  textHover: string;
+};
+
+const ONLINE_CHANNELS: OnlineChannel[] = [
   {
-    name: "유튜브 예배",
+    name: "유튜브",
     detail: "주일예배와 신앙 강좌 설교를 언제든 시청할 수 있습니다.",
-    value: "@hanmaumch",
-    href: "https://www.youtube.com/@hanmaumch",
-    icon: "📺",
+    value: CHURCH_LINKS.youtube.value,
+    href: CHURCH_LINKS.youtube.href,
+    icon: "youtube",
     accent: "hover:border-brand-burgundy/30",
     textHover: "group-hover:text-brand-burgundy",
   },
   {
-    name: "네이버카페",
+    name: "네이버 카페",
     detail: "교회 소식, 주보 및 공지사항을 확인할 수 있는 커뮤니티입니다.",
-    value: "cafe.naver.com/hmchurch",
-    href: "https://cafe.naver.com/hmchurch",
-    icon: "🟩",
+    value: CHURCH_LINKS.naverCafe.value,
+    href: CHURCH_LINKS.naverCafe.href,
+    icon: "naverCafe",
     accent: "hover:border-brand-green/30",
     textHover: "group-hover:text-brand-green",
+  },
+  {
+    name: "네이버 밴드",
+    detail: "교회 공동체 소식과 나눔을 밴드에서 확인할 수 있습니다.",
+    value: CHURCH_LINKS.naverBand.value,
+    href: CHURCH_LINKS.naverBand.href,
+    icon: "naverBand",
+    accent: "hover:border-brand-green/30",
+    textHover: "group-hover:text-brand-green",
+  },
+  {
+    name: "페이스북",
+    detail: "분당한마음개혁교회의 외부 소식과 안내를 페이스북에서도 만날 수 있습니다.",
+    value: CHURCH_LINKS.facebook.value,
+    href: CHURCH_LINKS.facebook.href,
+    icon: "facebook",
+    accent: "hover:border-brand-navy/30",
+    textHover: "group-hover:text-[#1877F2] dark:group-hover:text-[#1877F2]",
+  },
+  {
+    name: "인스타그램",
+    detail: "교회 소식과 현장 사진을 인스타그램에서 확인할 수 있습니다.",
+    value: CHURCH_LINKS.instagram.value,
+    href: CHURCH_LINKS.instagram.href,
+    icon: "instagram",
+    accent: "hover:border-brand-burgundy/30",
+    textHover: "group-hover:text-brand-burgundy",
   },
   {
     name: "편하게 질문해주세요",
     detail: "신앙고백이나 예배에 대해 궁금하신 점을 언제든 편하게 질문해주세요.",
     value: "질문 게시판 바로가기",
     href: "https://cafe.naver.com/f-e/cafes/20136214/menus/145?viewType=L",
-    icon: "✉️",
+    icon: "message",
     accent: "hover:border-brand-gold/40",
-    textHover: "group-hover:text-brand-gold",
+    textHover: "group-hover:text-[#D4A017] dark:group-hover:text-[#FFD54F]",
   },
 ];
 
@@ -187,7 +227,7 @@ export default function Home() {
               >
                 <Link
                   href={card.href}
-                  className={`block h-full p-8 rounded-2xl border border-brand-gold/15 ${card.bg} ${card.accent} shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 group`}
+                  className={`block h-full p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${card.bg} ${card.accent} shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 group`}
                 >
                   <h3 className={`text-lg font-semibold text-brand-navy dark:text-brand-grey mb-2 transition-colors ${card.textHover}`}>
                     {card.title}
@@ -255,7 +295,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
             {ONLINE_CHANNELS.map((item, index) => (
               <motion.a
                 href={item.href}
@@ -266,9 +306,14 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
-                className={`bg-white dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/10 ${item.accent} shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-4 text-left group`}
+                className={`bg-brand-beige/45 dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${item.accent} shadow-sm hover:bg-brand-beige/70 dark:hover:bg-[#4A3527] hover:shadow-md transition-all duration-300 flex flex-col gap-4 text-left group`}
               >
-                <div className="text-2xl">{item.icon}</div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-brand-gold/15 bg-brand-grey/30 dark:border-white/5 dark:bg-white/5 transition-transform duration-300 group-hover:scale-110">
+                  <ChannelIcon
+                    name={item.icon}
+                    className="h-8 w-8"
+                  />
+                </div>
                 <h3 className={`text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
                   {item.name}
                 </h3>
