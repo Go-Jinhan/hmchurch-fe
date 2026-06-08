@@ -141,21 +141,21 @@ export default function Footer() {
             </a>
             <span className="text-brand-gold/30">·</span>
             <a
-              href={CHURCH_LINKS.facebook.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-black dark:hover:text-white transition-colors"
-            >
-              페이스북
-            </a>
-            <span className="text-brand-gold/30">·</span>
-            <a
               href={CHURCH_LINKS.instagram.href}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-black dark:hover:text-white transition-colors"
             >
               인스타그램
+            </a>
+            <span className="text-brand-gold/30">·</span>
+            <a
+              href={CHURCH_LINKS.facebook.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-black dark:hover:text-white transition-colors"
+            >
+              페이스북
             </a>
           </div>
         </div>
