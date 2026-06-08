@@ -5,6 +5,14 @@ export const PASTOR_PHONE = {
   href: "tel:+821051306803",
 } as const;
 
+export const CAFE_GUIDE_LINKS = {
+  onlineRegistration: {
+    label: "한마음교회 온라인 등록 안내",
+    value: "네이버 카페 등록 안내글",
+    href: "https://cafe.naver.com/f-e/cafes/20136214/articles/47423?menuid=53&referrerAllArticles=false",
+  },
+} as const;
+
 export const CHURCH_LINKS = {
   naverCafe: {
     label: "네이버 카페",
