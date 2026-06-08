@@ -86,7 +86,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={copyAddress}
-                className="cursor-pointer text-left text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-white transition-colors"
+                className="cursor-pointer text-left text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
                 aria-label="교회 주소 복사"
               >
                 {CHURCH_ADDRESS}
@@ -101,14 +101,14 @@ export default function Footer() {
               <span className="text-brand-navy dark:text-brand-grey font-bold">연락처:</span>
               <a
                 href={PASTOR_PHONE.href}
-                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-white transition-colors"
+                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {PASTOR_PHONE.label}
               </a>
               <button
                 type="button"
                 onClick={copyPastorName}
-                className="cursor-pointer text-xs font-semibold text-brand-navy-light/70 hover:text-white dark:text-brand-grey/45 transition-colors"
+                className="cursor-pointer text-xs font-semibold text-brand-navy-light/70 hover:text-brand-navy dark:hover:text-white transition-colors"
                 aria-label="목사님 성함 복사"
               >
                 (신원균 목사님)
@@ -127,7 +127,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.naverCafe.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-white transition-colors"
+                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.naverCafe.value}
               </a>
@@ -140,7 +140,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.youtube.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-white transition-colors"
+                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.youtube.value}
               </a>
@@ -153,7 +153,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.naverBand.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-white transition-colors"
+                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.naverBand.value}
               </a>
@@ -166,7 +166,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.facebook.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-white transition-colors"
+                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.facebook.value}
               </a>
@@ -179,7 +179,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.instagram.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-white transition-colors"
+                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.instagram.value}
               </a>
