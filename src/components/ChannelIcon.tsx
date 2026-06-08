@@ -41,46 +41,12 @@ export default function ChannelIcon({
       );
     case "naverBand":
       return (
-        <svg {...commonProps}>
-          <defs>
-            <linearGradient id="band-gradient" x1="12" y1="1" x2="12" y2="23" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#75EC41" />
-              <stop offset="1" stopColor="#00B53A" />
-            </linearGradient>
-          </defs>
-          <rect width="24" height="24" rx="6" fill="url(#band-gradient)" />
-          {/* 바깥 기둥 및 아치 */}
-          <path
-            d="M7.75 16.5V7.5a3.25 3.25 0 0 1 6.5 0v3.0"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.8"
-          />
-          {/* 바깥 큰 원 */}
-          <circle
-            cx="14.25"
-            cy="13.75"
-            r="4.75"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.8"
-          />
-          {/* 안쪽 작은 원 */}
-          <circle
-            cx="14.25"
-            cy="13.75"
-            r="2.25"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.8"
-          />
-        </svg>
+        <img
+          src="/images/naver-band.jpeg"
+          alt="네이버 밴드"
+          className={`${className} rounded-[6px] object-cover`}
+          aria-hidden="true"
+        />
       );
     case "facebook":
       return (
