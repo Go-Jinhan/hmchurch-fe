@@ -1,16 +1,84 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
+import {
+  CHURCH_ADDRESS,
+  CHURCH_LOT_ADDRESS,
+  PASTOR_PHONE,
+} from "@/data/churchLinks";
+
+function MapPlatformIcon({ platform }: { platform: "kakao" | "naver" | "google" }) {
+  if (platform === "kakao") {
+    return (
+      <svg aria-hidden="true" className="h-6 w-6 shrink-0" viewBox="0 0 24 24">
+        <path
+          d="M12 3.25a7 7 0 0 0-7 7c0 5.25 7 11.75 7 11.75s7-6.5 7-11.75a7 7 0 0 0-7-7Z"
+          fill="#006CFF"
+        />
+        <circle cx="12" cy="10.25" r="2.35" fill="#FFD43B" />
+      </svg>
+    );
+  }
+
+  if (platform === "naver") {
+    return (
+      <svg aria-hidden="true" className="h-6 w-6 shrink-0" viewBox="0 0 24 24">
+        <path
+          d="M12 1.5a8 8 0 0 0-8 8c0 5.9 8 13 8 13s8-7.1 8-13a8 8 0 0 0-8-8Z"
+          fill="#03C75A"
+        />
+        <circle cx="12" cy="9.5" r="6.1" fill="#2DB7F5" />
+        <path
+          d="M8.65 6.45h2.05l2.65 4.05V6.45h2v6.1H13.3l-2.65-4.02v4.02h-2v-6.1Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg aria-hidden="true" className="h-6 w-6 shrink-0" viewBox="0 0 24 24">
+      <path
+        d="M12 2.5a7.25 7.25 0 0 0-7.25 7.25C4.75 15.2 12 21.5 12 21.5s7.25-6.3 7.25-11.75A7.25 7.25 0 0 0 12 2.5Z"
+        fill="#EA4335"
+      />
+      <path d="M12 2.5a7.25 7.25 0 0 1 6.32 3.7L12 10.2V2.5Z" fill="#4285F4" />
+      <path d="m12 10.2 6.32-4a7.2 7.2 0 0 1 .93 3.55c0 1.2-.35 2.5-.9 3.75L12 10.2Z" fill="#34A853" />
+      <path d="m12 10.2 6.35 3.3C16.3 17.95 12 21.5 12 21.5V10.2Z" fill="#FBBC04" />
+      <circle cx="12" cy="9.75" r="2.65" fill="#FFFFFF" />
+      <circle cx="12" cy="9.75" r="1.35" fill="#4285F4" />
+    </svg>
+  );
+}
 
 export default function ContactPage() {
-  const address = "경기도 성남시 분당구 (상세 위치는 네이버 카페에 문의해 주세요)";
-  const searchKeyword = "분당한마음개혁교회";
-  const phone = "공식 카페를 통해 문의해 주세요";
+  const [isAddressCopied, setIsAddressCopied] = useState(false);
+  const searchKeyword = CHURCH_ADDRESS;
+  const googleMapSearchKeyword = "경기도 성남시 분당구 야탑로 243";
   
-  // KakaoMap, NaverMap, GoogleMap search URL using church name
+  // KakaoMap, NaverMap, GoogleMap search URL using the church address
   const kakaoMapUrl = `https://map.kakao.com/?q=${encodeURIComponent(searchKeyword)}`;
   const naverMapUrl = `https://map.naver.com/v5/search/${encodeURIComponent(searchKeyword)}`;
-  const googleMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchKeyword)}`;
+  const googleMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(googleMapSearchKeyword)}`;
+
+  const copyAddress = async () => {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(CHURCH_ADDRESS);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = CHURCH_ADDRESS;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    setIsAddressCopied(true);
+    window.setTimeout(() => setIsAddressCopied(false), 1800);
+  };
 
   return (
     <div className="w-full min-h-screen bg-brand-beige dark:bg-[#2A1B12] pt-28">
@@ -75,7 +143,20 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-brand-navy dark:text-brand-grey text-base">교회 위치</h4>
-                  <p className="mt-1 font-light">{address}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <p className="font-light">{CHURCH_ADDRESS}</p>
+                    <button
+                      type="button"
+                      onClick={copyAddress}
+                      className="text-xs font-semibold text-brand-gold hover:text-brand-gold-dark dark:hover:text-white transition-colors"
+                      aria-label="교회 주소 복사"
+                    >
+                      {isAddressCopied ? "복사됨" : "주소 복사"}
+                    </button>
+                  </div>
+                  <p className="mt-1 text-xs text-brand-navy-light/65 dark:text-brand-grey/60">
+                    ({CHURCH_LOT_ADDRESS})
+                  </p>
                 </div>
               </div>
 
@@ -86,8 +167,19 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-brand-navy dark:text-brand-grey text-base">연락처</h4>
-                  <p className="mt-1 font-light">{phone}</p>
+                  <h4 className="font-semibold text-brand-navy dark:text-brand-grey text-base">
+                    연락처
+                  </h4>
+                  <p className="mt-1 font-light">
+                    연락처:{" "}
+                    <a
+                      href={PASTOR_PHONE.href}
+                      className="hover:text-brand-gold transition-colors"
+                    >
+                      {PASTOR_PHONE.label}
+                    </a>{" "}
+                    (신원균 목사님)
+                  </p>
                 </div>
               </div>
             </div>
@@ -98,24 +190,27 @@ export default function ContactPage() {
                 href={kakaoMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-6 py-3 bg-[#fee500] hover:bg-[#e6cf00] text-black font-medium rounded-2xl shadow-sm transition-colors text-sm"
+                className="flex items-center justify-center gap-2.5 px-6 py-3 bg-[#FFD43B] hover:bg-[#F4C928] text-[#2C1D13] font-semibold rounded-2xl border border-[#D9B400] shadow-[0_3px_10px_rgba(120,91,0,0.14)] transition-all text-sm"
               >
+                <MapPlatformIcon platform="kakao" />
                 카카오맵 길찾기
               </a>
               <a
                 href={naverMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-6 py-3 bg-[#03cf5d] hover:bg-[#02b350] text-white font-medium rounded-2xl shadow-sm transition-colors text-sm"
+                className="flex items-center justify-center gap-2.5 px-6 py-3 bg-[#00B956] hover:bg-[#00A84E] text-white font-semibold rounded-2xl border border-[#009B48] shadow-[0_3px_10px_rgba(0,98,45,0.18)] transition-all text-sm"
               >
+                <MapPlatformIcon platform="naver" />
                 네이버 지도 길찾기
               </a>
               <a
                 href={googleMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-6 py-3 bg-brand-navy-light hover:bg-brand-navy text-brand-beige font-medium rounded-2xl shadow-sm transition-colors text-sm dark:bg-brand-gold dark:hover:bg-brand-gold-dark"
+                className="flex items-center justify-center gap-2.5 px-6 py-3 bg-[#3B78E7] hover:bg-[#326ACF] text-white font-semibold rounded-2xl border border-[#2D62C4] shadow-[0_3px_10px_rgba(26,79,170,0.2)] transition-all text-sm dark:bg-[#3B78E7] dark:hover:bg-[#4A86ED]"
               >
+                <MapPlatformIcon platform="google" />
                 구글 지도 길찾기
               </a>
             </div>
@@ -127,19 +222,41 @@ export default function ContactPage() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="w-full h-[350px] lg:h-[450px] bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md flex items-center justify-center relative group hover:border-brand-gold/30 transition-all duration-300"
+            className="w-full h-[350px] lg:h-[450px] bg-[#00B956] dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-[#009B48]/60 dark:border-brand-gold/10 shadow-md relative group hover:border-[#03C75A]/60 dark:hover:border-brand-gold/30 transition-all duration-300"
           >
-            <div className="absolute inset-0 bg-gradient-to-tr from-brand-navy/10 via-brand-navy/5 to-brand-gold/10" />
-            <div className="relative z-10 text-center flex flex-col items-center gap-4 p-6">
-              <div className="p-4 bg-brand-grey dark:bg-[#2A1B12] rounded-full shadow-md text-brand-gold group-hover:scale-110 transition-transform">
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                </svg>
+            <div className="absolute inset-0 opacity-45 bg-[linear-gradient(135deg,rgba(255,255,255,0.48)_0%,rgba(255,255,255,0)_42%),radial-gradient(circle_at_18%_20%,rgba(45,183,245,0.28),transparent_28%),radial-gradient(circle_at_82%_72%,rgba(0,80,37,0.28),transparent_32%)]" />
+            <div className="absolute inset-0 opacity-25 bg-[linear-gradient(90deg,rgba(255,255,255,0.32)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.32)_1px,transparent_1px)] [background-size:38px_38px]" />
+            <div className="relative z-10 flex h-full flex-col items-center justify-center gap-5 p-8 text-center">
+              <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/80 shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+                <MapPlatformIcon platform="naver" />
               </div>
-              <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">모바일 스마트 지도 연동</h3>
-              <p className="text-xs text-brand-navy-light/80 dark:text-brand-grey/70 max-w-sm leading-relaxed">
-                클릭 시 네이버, 카카오, 구글 지도로 이동하여 실시간 내비게이션 및 길찾기를 이용하실 수 있습니다.
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-bold uppercase tracking-[0.28em] text-white/70">
+                  Naver Map
+                </span>
+                <h3 className="text-2xl font-extrabold text-white dark:text-brand-grey">
+                  네이버 지도로 교회 위치 확인
+                </h3>
+                <p className="mx-auto max-w-sm text-xs leading-relaxed text-white/82 dark:text-brand-grey/70">
+                  네이버 지도에서 주소와 주변 도로를 확인하고, 앱에서 거리뷰와 길찾기를 바로 이용하실 수 있습니다.
+                </p>
+              </div>
+            </div>
+            <div className="absolute inset-x-4 bottom-4 flex flex-col gap-2 rounded-2xl bg-white/92 p-4 shadow-lg backdrop-blur-sm dark:bg-[#2A1B12]/92 sm:inset-x-6">
+              <h3 className="text-sm font-bold text-brand-navy dark:text-brand-grey">
+                교회 위치 미리보기
+              </h3>
+              <p className="text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/70">
+                네이버 지도에서 교회 주소를 열어 주변 건물과 도로를 확인하실 수 있습니다.
               </p>
+              <a
+                href={naverMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex w-fit items-center rounded-full bg-[#03C75A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#00A84E] transition-colors"
+              >
+                네이버 지도에서 보기
+              </a>
             </div>
           </motion.div>
 
@@ -201,7 +318,7 @@ export default function ContactPage() {
                 첫 방문 및 예배 참석 안내
               </h3>
               <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs md:text-sm leading-relaxed font-light">
-                온라인으로 함께하시는 해외 및 원거리 거주 성도님들을 위해 예배 유튜브 라이브 생중계 및 카페 소식을 실시간으로 제공합니다. 처음 방문 시 오프라인 상세 위치를 반드시 사전에 확인 후 참석해 주시기 바랍니다.
+                온라인으로 함께하시는 해외 및 원거리 거주 성도님들을 위해 예배 유튜브 라이브 생중계 및 카페 소식을 실시간으로 제공합니다. 처음 방문 시 위 주소와 지도 경로를 확인 후 참석해 주시기 바랍니다.
               </p>
             </motion.div>
           </div>
