@@ -1,10 +1,59 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import {
+  CHURCH_ADDRESS,
+  CHURCH_LOT_ADDRESS,
+  CHURCH_LINKS,
+  PASTOR_PHONE,
+  PRIMARY_ONLINE_LINKS,
+  SOCIAL_LINKS,
+} from "@/data/churchLinks";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const [isAddressCopied, setIsAddressCopied] = useState(false);
+  const [isNameCopied, setIsNameCopied] = useState(false);
+
+  const copyAddress = async () => {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(CHURCH_ADDRESS);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = CHURCH_ADDRESS;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    setIsAddressCopied(true);
+    window.setTimeout(() => setIsAddressCopied(false), 1800);
+  };
+
+  const copyPastorName = async () => {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText("신원균 목사님");
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = "신원균 목사님";
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    setIsNameCopied(true);
+    window.setTimeout(() => setIsNameCopied(false), 1800);
+  };
 
   return (
-    <footer className="bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/70 py-16 px-6 md:px-12 border-t border-brand-gold/10">
+    <footer className="bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/90 py-16 px-6 md:px-12 border-t border-brand-gold/10">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
         {/* Left Column: Brand and Slogan */}
         <div className="flex flex-col gap-4">
@@ -12,7 +61,7 @@ export default function Footer() {
             HANMAUM REFORMED
             <span className="h-1.5 w-1.5 rounded-full bg-brand-gold"></span>
           </Link>
-          <p className="text-sm text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed max-w-sm">
+          <p className="text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed max-w-sm">
             대한예수교장로회(대신) 분당한마음개혁교회입니다.<br />
             성경을 바르게 배우고, 성경의 원리대로 건강한 공예배를 드리는 개혁 공동체입니다.
           </p>
@@ -22,33 +71,75 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <h3 className="text-brand-navy dark:text-brand-grey text-sm font-semibold tracking-wider uppercase">바로가기</h3>
           <div className="grid grid-cols-2 gap-2 text-sm">
-            <Link href="/about" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey/80 transition-colors">교회 소개</Link>
-            <Link href="/pastor" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey/80 transition-colors">목사님 소개</Link>
-            <Link href="/services" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey/80 transition-colors">예배 안내</Link>
-            <Link href="/contact" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey/80 transition-colors">찾아오시는 길</Link>
-            <a href="https://cafe.naver.com/hmchurch" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey/80 transition-colors col-span-2">네이버 카페 바로가기</a>
-            <a href="https://www.youtube.com/@hanmaumch" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey/80 transition-colors col-span-2">유튜브 채널 바로가기</a>
+            <Link href="/about" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors">교회 소개</Link>
+            <Link href="/pastor" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors">목사님 소개</Link>
+            <Link href="/services" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors">예배 안내</Link>
+            <Link href="/contact" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors">찾아오시는 길</Link>
+            {PRIMARY_ONLINE_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors col-span-2"
+              >
+                {link.label} 바로가기
+              </a>
+            ))}
           </div>
         </div>
 
         {/* Right Column: Contact Info */}
         <div className="flex flex-col gap-4">
           <h3 className="text-brand-navy dark:text-brand-grey text-sm font-semibold tracking-wider uppercase">교회 안내</h3>
-          <div className="flex flex-col gap-2 text-sm text-brand-navy-light dark:text-brand-grey/80">
+          <div className="flex flex-col gap-2 text-sm text-brand-navy-light dark:text-brand-grey">
+            <button
+              type="button"
+              onClick={copyAddress}
+              className="text-left hover:text-brand-gold transition-colors"
+              aria-label="교회 주소 복사"
+            >
+              <strong className="text-brand-navy dark:text-brand-grey">주소:</strong> {CHURCH_ADDRESS}
+              <span className="block text-xs opacity-75">
+                ({CHURCH_LOT_ADDRESS}) · {isAddressCopied ? "복사됨" : "클릭하여 복사"}
+              </span>
+            </button>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <p>
+                <strong className="text-brand-navy dark:text-brand-grey">연락처:</strong>{" "}
+                <a href={PASTOR_PHONE.href} className="hover:text-brand-gold transition-colors">
+                  {PASTOR_PHONE.label}
+                </a>
+              </p>
+              <button
+                type="button"
+                onClick={copyPastorName}
+                className="cursor-pointer text-xs font-semibold text-brand-navy-light/70 hover:text-brand-gold dark:text-brand-grey/70 dark:hover:text-white transition-colors"
+                aria-label="목사님 성함 복사"
+              >
+                (신원균 목사님)
+              </button>
+              {isNameCopied && (
+                <span className="text-xs font-semibold text-brand-gold">
+                  이름 복사됨
+                </span>
+              )}
+            </div>
             <p>
-              <strong className="text-brand-navy dark:text-brand-grey">주소:</strong> 경기도 성남시 분당구 (상세위치는 카페 문의)
+              <strong className="text-brand-navy dark:text-brand-grey">네이버 카페:</strong> {CHURCH_LINKS.naverCafe.value}
             </p>
             <p>
-              <strong className="text-brand-navy dark:text-brand-grey">네이버 카페:</strong> cafe.naver.com/hmchurch
+              <strong className="text-brand-navy dark:text-brand-grey">유튜브:</strong> {CHURCH_LINKS.youtube.value}
             </p>
             <p>
-              <strong className="text-brand-navy dark:text-brand-grey">유튜브:</strong> @hanmaumch
+              <strong className="text-brand-navy dark:text-brand-grey">SNS:</strong>{" "}
+              {SOCIAL_LINKS.map((link) => link.shortLabel).join(" · ")}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-brand-gold/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-brand-navy-light/60 dark:text-brand-grey/50">
+      <div className="max-w-7xl mx-auto mt-12 pt-8 border-t-2 border-brand-gold/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-brand-navy-light/80 dark:text-brand-grey/50">
         <p>© {currentYear} 분당한마음개혁교회. All rights reserved.</p>
       </div>
     </footer>

@@ -54,7 +54,7 @@ function MapPlatformIcon({ platform }: { platform: "kakao" | "naver" | "google" 
 
 export default function ContactPage() {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
-  const [isPhoneCopied, setIsPhoneCopied] = useState(false);
+  const [isNameCopied, setIsNameCopied] = useState(false);
   const searchKeyword = CHURCH_ADDRESS;
   const googleMapSearchKeyword = "경기도 성남시 분당구 야탑로 243";
   
@@ -83,12 +83,12 @@ export default function ContactPage() {
     window.setTimeout(() => setIsAddressCopied(false), 1800);
   };
 
-  const copyPhone = async () => {
+  const copyPastorName = async () => {
     if (navigator.clipboard) {
-      await navigator.clipboard.writeText(PASTOR_PHONE.label);
+      await navigator.clipboard.writeText("신원균 목사님");
     } else {
       const textarea = document.createElement("textarea");
-      textarea.value = PASTOR_PHONE.label;
+      textarea.value = "신원균 목사님";
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
@@ -97,8 +97,8 @@ export default function ContactPage() {
       textarea.remove();
     }
 
-    setIsPhoneCopied(true);
-    window.setTimeout(() => setIsPhoneCopied(false), 1800);
+    setIsNameCopied(true);
+    window.setTimeout(() => setIsNameCopied(false), 1800);
   };
 
   return (
@@ -127,7 +127,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-brand-navy-light dark:text-[#583F2F] font-normal text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
+            className="text-brand-navy-light/80 dark:text-[#583F2F] font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
           >
             분당한마음개혁교회로 오시는 교통편 및 지도 정보를 안내해 드립니다.
           </motion.p>
@@ -154,7 +154,7 @@ export default function ContactPage() {
               <div className="h-1 w-12 bg-brand-gold"></div>
             </div>
 
-            <div className="flex flex-col gap-6 text-brand-navy-light dark:text-brand-grey text-sm leading-relaxed">
+            <div className="flex flex-col gap-6 text-brand-navy-light/80 dark:text-brand-grey/80 text-sm leading-relaxed">
               <div className="flex items-start gap-4">
                 <div className="p-3 bg-brand-grey dark:bg-[#4A3527] text-brand-gold rounded-xl">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -165,7 +165,7 @@ export default function ContactPage() {
                 <div>
                   <h4 className="font-semibold text-brand-navy dark:text-brand-grey text-base">교회 위치</h4>
                   <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <p className="font-normal">{CHURCH_ADDRESS}</p>
+                    <p className="font-light">{CHURCH_ADDRESS}</p>
                     <button
                       type="button"
                       onClick={copyAddress}
@@ -203,15 +203,15 @@ export default function ContactPage() {
                     </p>
                     <button
                       type="button"
-                      onClick={copyPhone}
+                      onClick={copyPastorName}
                       className="cursor-pointer text-xs font-semibold text-brand-gold hover:text-brand-gold-dark dark:hover:text-white transition-colors"
-                      aria-label="목사님 연락처 복사"
+                      aria-label="목사님 성함 복사"
                     >
                       (신원균 목사님)
                     </button>
-                    {isPhoneCopied && (
+                    {isNameCopied && (
                       <span className="text-xs font-semibold text-brand-gold">
-                        번호 복사됨
+                        이름 복사됨
                       </span>
                     )}
                   </div>
@@ -257,10 +257,10 @@ export default function ContactPage() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="w-full min-h-[350px] lg:min-h-[450px] bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/15 shadow-md relative group hover:border-brand-gold/30 transition-all duration-300"
+            className="w-full bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/15 shadow-md relative group hover:border-brand-gold/30 transition-all duration-300"
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(158,111,72,0.16),transparent_32%),radial-gradient(circle_at_80%_70%,rgba(3,199,90,0.16),transparent_34%)]" />
-            <div className="relative z-10 flex min-h-[350px] lg:min-h-[450px] flex-col items-center justify-center gap-6 p-8 text-center">
+            <div className="relative z-10 flex flex-col gap-6 p-6 md:p-8 text-center">
               <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-[#03C75A]/10 text-[#03C75A] shadow-inner transition-transform duration-300 group-hover:scale-105">
                 <svg aria-hidden="true" className="h-10 w-10" viewBox="0 0 24 24" fill="none">
                   <path
@@ -288,6 +288,16 @@ export default function ContactPage() {
                 <p className="mx-auto max-w-sm text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
                   네이버 카페에 정리된 상세 안내글에서 교회 위치와 방문 안내를 확인하실 수 있습니다.
                 </p>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-brand-gold/15 bg-brand-beige/45 shadow-sm dark:bg-[#2A1B12]">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!4v1780955452948!6m8!1m7!1sxaEJtwQvx7d7ABLZ09uBEQ!2m2!1d37.40715371619061!2d127.1454510508209!3f9.785748440643307!4f18.54267006373638!5f0.4000000000000002"
+                  title="분당한마음개혁교회 주변 거리뷰"
+                  className="h-[320px] w-full border-0 md:h-[390px]"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
               <a
                 href={cafeDirectionsUrl}
