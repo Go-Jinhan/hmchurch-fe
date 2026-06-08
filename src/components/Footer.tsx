@@ -119,7 +119,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.naverCafe.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
                 title="네이버 카페 바로가기"
               >
                 <ChannelIcon name="naverCafe" className="h-6 w-6 rounded-[6px]" />
@@ -128,7 +128,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.youtube.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
                 title="공식 유튜브 바로가기"
               >
                 <ChannelIcon name="youtube" className="h-6 w-6 rounded-[6px]" />
@@ -137,7 +137,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.naverBand.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
                 title="네이버 밴드 바로가기"
               >
                 <ChannelIcon name="naverBand" className="h-6 w-6 rounded-[6px]" />
@@ -146,7 +146,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.instagram.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
                 title="인스타그램 바로가기"
               >
                 <ChannelIcon name="instagram" className="h-6 w-6 rounded-[6px]" />
@@ -155,7 +155,7 @@ export default function Footer() {
                 href={CHURCH_LINKS.facebook.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
                 title="페이스북 바로가기"
               >
                 <ChannelIcon name="facebook" className="h-6 w-6 rounded-[6px]" />
