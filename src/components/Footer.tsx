@@ -8,6 +8,7 @@ import {
   CHURCH_LINKS,
   PASTOR_PHONE,
 } from "@/data/churchLinks";
+import ChannelIcon from "@/components/ChannelIcon";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -65,7 +66,7 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Right Column: Contact & Online Channels (Compact Horizontal Layout) */}
+        {/* Right Column: Contact & Online Channels (Compact Horizontal Layout with Icons) */}
         <div className="flex flex-col gap-3 text-xs md:text-sm lg:items-end">
           {/* 주소 및 연락처 가로 정렬 */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-brand-navy-light dark:text-brand-grey">
@@ -110,53 +111,56 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 소셜 및 온라인 링크들 가로 정렬 */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-brand-navy-light/85 dark:text-brand-grey/65 text-xs mt-1">
+          {/* 소셜 및 온라인 링크들 가로 정렬 (아이콘 버전) */}
+          <div className="flex items-center gap-x-3 text-xs mt-1.5">
             <span className="font-bold text-brand-navy dark:text-brand-grey mr-1">온라인 채널:</span>
-            <a
-              href={CHURCH_LINKS.naverCafe.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-black dark:hover:text-white transition-colors"
-            >
-              네이버 카페
-            </a>
-            <span className="text-brand-gold/30">·</span>
-            <a
-              href={CHURCH_LINKS.youtube.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-black dark:hover:text-white transition-colors"
-            >
-              유튜브
-            </a>
-            <span className="text-brand-gold/30">·</span>
-            <a
-              href={CHURCH_LINKS.naverBand.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-black dark:hover:text-white transition-colors"
-            >
-              네이버 밴드
-            </a>
-            <span className="text-brand-gold/30">·</span>
-            <a
-              href={CHURCH_LINKS.instagram.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-black dark:hover:text-white transition-colors"
-            >
-              인스타그램
-            </a>
-            <span className="text-brand-gold/30">·</span>
-            <a
-              href={CHURCH_LINKS.facebook.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-black dark:hover:text-white transition-colors"
-            >
-              페이스북
-            </a>
+            <div className="flex items-center gap-2.5">
+              <a
+                href={CHURCH_LINKS.naverCafe.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                title="네이버 카페 바로가기"
+              >
+                <ChannelIcon name="naverCafe" className="h-6 w-6 rounded-[6px]" />
+              </a>
+              <a
+                href={CHURCH_LINKS.youtube.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                title="공식 유튜브 바로가기"
+              >
+                <ChannelIcon name="youtube" className="h-6 w-6 rounded-[6px]" />
+              </a>
+              <a
+                href={CHURCH_LINKS.naverBand.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                title="네이버 밴드 바로가기"
+              >
+                <ChannelIcon name="naverBand" className="h-6 w-6 rounded-[6px]" />
+              </a>
+              <a
+                href={CHURCH_LINKS.instagram.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                title="인스타그램 바로가기"
+              >
+                <ChannelIcon name="instagram" className="h-6 w-6 rounded-[6px]" />
+              </a>
+              <a
+                href={CHURCH_LINKS.facebook.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                title="페이스북 바로가기"
+              >
+                <ChannelIcon name="facebook" className="h-6 w-6 rounded-[6px]" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
