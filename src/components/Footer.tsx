@@ -56,12 +56,14 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
         {/* Left Column: Brand and Slogan */}
         <div className="flex flex-col gap-3 max-w-md">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-3 text-brand-navy dark:text-brand-grey font-extrabold text-base tracking-wider">
             <img
               src="/images/church-logo-img.png"
               alt="분당한마음개혁교회 로고"
-              className="h-9 w-auto object-contain dark:brightness-95"
+              className="h-8 w-auto object-contain dark:brightness-95"
             />
+            HANMAUM REFORMED
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-gold"></span>
           </Link>
           <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
             대한예수교장로회(대신) 분당한마음개혁교회입니다.<br />
