@@ -42,10 +42,43 @@ export default function ChannelIcon({
     case "naverBand":
       return (
         <svg {...commonProps}>
-          <rect width="24" height="24" rx="6" fill="#00B93A" />
+          <defs>
+            <linearGradient id="band-gradient" x1="12" y1="1" x2="12" y2="23" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#75EC41" />
+              <stop offset="1" stopColor="#00B53A" />
+            </linearGradient>
+          </defs>
+          <rect width="24" height="24" rx="6" fill="url(#band-gradient)" />
+          {/* 바깥 기둥 및 아치 */}
           <path
-            d="M16.4 12.8a4.4 4.4 0 0 0-4.4-4.4c-1.2 0-2.2.5-3 1.2V7.1a3.1 3.1 0 0 1 6.2 0v1.7h2.5V7.1a5.6 5.6 0 1 0-11.2 0v5.7a4.4 4.4 0 1 0 8.8 0h-2.5a1.9 1.9 0 1 1-3.8 0c0-1 .9-1.9 1.9-1.9a1.9 1.9 0 0 1 1.9 1.9h2.5a4.4 4.4 0 0 0-4.4-4.4 4.4 4.4 0 0 0-4.4 4.4 4.4 4.4 0 0 0 4.4 4.4c1.2 0 2.2-.5 3-1.2v2.5a3.1 3.1 0 0 1-6.2 0v-1.7H5.2v1.7a5.6 5.6 0 1 0 11.2 0v-5.7z"
-            fill="#FFFFFF"
+            d="M7.75 16.5V7.5a3.25 3.25 0 0 1 6.5 0v3.0"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.8"
+          />
+          {/* 바깥 큰 원 */}
+          <circle
+            cx="14.25"
+            cy="13.75"
+            r="4.75"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.8"
+          />
+          {/* 안쪽 작은 원 */}
+          <circle
+            cx="14.25"
+            cy="13.75"
+            r="2.25"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.8"
           />
         </svg>
       );
