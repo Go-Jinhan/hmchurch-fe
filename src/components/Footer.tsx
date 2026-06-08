@@ -7,8 +7,6 @@ import {
   CHURCH_LOT_ADDRESS,
   CHURCH_LINKS,
   PASTOR_PHONE,
-  PRIMARY_ONLINE_LINKS,
-  SOCIAL_LINKS,
 } from "@/data/churchLinks";
 
 export default function Footer() {
@@ -75,17 +73,6 @@ export default function Footer() {
             <Link href="/pastor" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors">목사님 소개</Link>
             <Link href="/services" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors">예배 안내</Link>
             <Link href="/contact" className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors">찾아오시는 길</Link>
-            {PRIMARY_ONLINE_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-brand-gold dark:hover:text-brand-gold text-brand-navy-light dark:text-brand-grey transition-colors col-span-2"
-              >
-                {link.label} 바로가기
-              </a>
-            ))}
           </div>
         </div>
 
@@ -96,7 +83,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={copyAddress}
-              className="text-left hover:text-brand-gold transition-colors"
+              className="cursor-pointer text-left hover:text-brand-gold transition-colors"
               aria-label="교회 주소 복사"
             >
               <strong className="text-brand-navy dark:text-brand-grey">주소:</strong> {CHURCH_ADDRESS}
@@ -126,14 +113,59 @@ export default function Footer() {
               )}
             </div>
             <p>
-              <strong className="text-brand-navy dark:text-brand-grey">네이버 카페:</strong> {CHURCH_LINKS.naverCafe.value}
+              <strong className="text-brand-navy dark:text-brand-grey">네이버 카페:</strong>{" "}
+              <a
+                href={CHURCH_LINKS.naverCafe.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-gold transition-colors"
+              >
+                {CHURCH_LINKS.naverCafe.value}
+              </a>
             </p>
             <p>
-              <strong className="text-brand-navy dark:text-brand-grey">유튜브:</strong> {CHURCH_LINKS.youtube.value}
+              <strong className="text-brand-navy dark:text-brand-grey">유튜브:</strong>{" "}
+              <a
+                href={CHURCH_LINKS.youtube.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-gold transition-colors"
+              >
+                {CHURCH_LINKS.youtube.value}
+              </a>
             </p>
             <p>
-              <strong className="text-brand-navy dark:text-brand-grey">SNS:</strong>{" "}
-              {SOCIAL_LINKS.map((link) => link.shortLabel).join(" · ")}
+              <strong className="text-brand-navy dark:text-brand-grey">네이버 밴드:</strong>{" "}
+              <a
+                href={CHURCH_LINKS.naverBand.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-gold transition-colors"
+              >
+                {CHURCH_LINKS.naverBand.value}
+              </a>
+            </p>
+            <p>
+              <strong className="text-brand-navy dark:text-brand-grey">페이스북:</strong>{" "}
+              <a
+                href={CHURCH_LINKS.facebook.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-gold transition-colors"
+              >
+                {CHURCH_LINKS.facebook.value}
+              </a>
+            </p>
+            <p>
+              <strong className="text-brand-navy dark:text-brand-grey">인스타그램:</strong>{" "}
+              <a
+                href={CHURCH_LINKS.instagram.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-gold transition-colors"
+              >
+                {CHURCH_LINKS.instagram.value}
+              </a>
             </p>
           </div>
         </div>
