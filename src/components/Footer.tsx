@@ -79,29 +79,36 @@ export default function Footer() {
         {/* Right Column: Contact Info */}
         <div className="flex flex-col gap-4">
           <h3 className="text-brand-navy dark:text-brand-grey text-sm font-semibold tracking-wider uppercase">교회 안내</h3>
-          <div className="flex flex-col gap-2 text-sm text-brand-navy-light dark:text-brand-grey">
-            <button
-              type="button"
-              onClick={copyAddress}
-              className="cursor-pointer text-left hover:text-brand-gold transition-colors"
-              aria-label="교회 주소 복사"
-            >
-              <strong className="text-brand-navy dark:text-brand-grey">주소:</strong> {CHURCH_ADDRESS}
-              <span className="block text-xs opacity-75">
-                ({CHURCH_LOT_ADDRESS}) · {isAddressCopied ? "복사됨" : "클릭하여 복사"}
-              </span>
-            </button>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <p>
-                <strong className="text-brand-navy dark:text-brand-grey">연락처:</strong>{" "}
-                <a href={PASTOR_PHONE.href} className="hover:text-brand-gold transition-colors">
-                  {PASTOR_PHONE.label}
-                </a>
-              </p>
+          <div className="flex flex-col gap-4 text-sm">
+            {/* 주소 */}
+            <div className="flex flex-col gap-1.5 items-start">
+              <span className="text-brand-navy dark:text-brand-grey font-bold">주소:</span>
+              <button
+                type="button"
+                onClick={copyAddress}
+                className="cursor-pointer text-left text-brand-navy-light/65 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
+                aria-label="교회 주소 복사"
+              >
+                {CHURCH_ADDRESS}
+                <span className="block text-xs opacity-75 mt-0.5 font-light">
+                  ({CHURCH_LOT_ADDRESS}) · {isAddressCopied ? "복사됨" : "클릭하여 복사"}
+                </span>
+              </button>
+            </div>
+
+            {/* 연락처 */}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+              <span className="text-brand-navy dark:text-brand-grey font-bold">연락처:</span>
+              <a
+                href={PASTOR_PHONE.href}
+                className="text-brand-navy-light/65 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
+              >
+                {PASTOR_PHONE.label}
+              </a>
               <button
                 type="button"
                 onClick={copyPastorName}
-                className="cursor-pointer text-xs font-semibold text-brand-navy-light/70 hover:text-brand-gold dark:text-brand-grey/70 dark:hover:text-white transition-colors"
+                className="cursor-pointer text-xs font-semibold text-brand-navy-light/45 hover:text-brand-navy dark:text-brand-grey/45 dark:hover:text-white transition-colors"
                 aria-label="목사님 성함 복사"
               >
                 (신원균 목사님)
@@ -112,57 +119,67 @@ export default function Footer() {
                 </span>
               )}
             </div>
-            <p>
-              <strong className="text-brand-navy dark:text-brand-grey">네이버 카페:</strong>{" "}
+
+            {/* 네이버 카페 */}
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-brand-navy dark:text-brand-grey font-bold">네이버 카페:</span>
               <a
                 href={CHURCH_LINKS.naverCafe.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand-gold transition-colors"
+                className="text-brand-navy-light/65 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.naverCafe.value}
               </a>
             </p>
-            <p>
-              <strong className="text-brand-navy dark:text-brand-grey">유튜브:</strong>{" "}
+
+            {/* 유튜브 */}
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-brand-navy dark:text-brand-grey font-bold">유튜브:</span>
               <a
                 href={CHURCH_LINKS.youtube.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand-gold transition-colors"
+                className="text-brand-navy-light/65 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.youtube.value}
               </a>
             </p>
-            <p>
-              <strong className="text-brand-navy dark:text-brand-grey">네이버 밴드:</strong>{" "}
+
+            {/* 네이버 밴드 */}
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-brand-navy dark:text-brand-grey font-bold">네이버 밴드:</span>
               <a
                 href={CHURCH_LINKS.naverBand.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand-gold transition-colors"
+                className="text-brand-navy-light/65 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.naverBand.value}
               </a>
             </p>
-            <p>
-              <strong className="text-brand-navy dark:text-brand-grey">페이스북:</strong>{" "}
+
+            {/* 페이스북 */}
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-brand-navy dark:text-brand-grey font-bold">페이스북:</span>
               <a
                 href={CHURCH_LINKS.facebook.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand-gold transition-colors"
+                className="text-brand-navy-light/65 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.facebook.value}
               </a>
             </p>
-            <p>
-              <strong className="text-brand-navy dark:text-brand-grey">인스타그램:</strong>{" "}
+
+            {/* 인스타그램 */}
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-brand-navy dark:text-brand-grey font-bold">인스타그램:</span>
               <a
                 href={CHURCH_LINKS.instagram.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand-gold transition-colors"
+                className="text-brand-navy-light/65 dark:text-brand-grey/65 hover:text-brand-navy dark:hover:text-white transition-colors"
               >
                 {CHURCH_LINKS.instagram.value}
               </a>
