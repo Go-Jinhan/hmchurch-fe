@@ -31,13 +31,12 @@ export default function ChannelIcon({
       );
     case "naverCafe":
       return (
-        <svg {...commonProps}>
-          <rect width="24" height="24" rx="6" fill="#03C75A" />
-          <path
-            d="M6.5 6.5h3.15l4.7 6.75V6.5h3.15v11h-3.15l-4.7-6.75v6.75H6.5v-11Z"
-            fill="#FFFFFF"
-          />
-        </svg>
+        <img
+          src="/images/naver-cafe.jpeg"
+          alt="네이버 카페"
+          className={`${className} rounded-[6px] object-cover`}
+          aria-hidden="true"
+        />
       );
     case "naverBand":
       return (

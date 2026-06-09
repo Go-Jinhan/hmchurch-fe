@@ -58,7 +58,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-brand-navy-light/80 dark:text-[#583F2F] font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
+            className="text-brand-navy-light dark:text-[#583F2F] font-normal text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
           >
             성경을 배우고, 성경대로 예배하는 분당한마음개혁교회입니다.
           </motion.p>
@@ -80,11 +80,11 @@ export default function AboutPage() {
               역사적 개혁주의 전통을<br />묵묵히 계승하는 교회
             </h2>
             <div className="h-1 w-12 bg-brand-gold"></div>
-            <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm md:text-base leading-relaxed">
+            <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
               분당한마음개혁교회는 삼위일체 하나님을 온전히 예배하며, 성경의 권위에 절대 복종하는 정통 장로교회입니다.
               사람의 생각과 유행이 아닌, 오직 하나님의 말씀인 성경 66권이 가르치는 바를 성경적 질서와 원리 그대로 순종하기 위해 몸부림치는 공동체입니다.
             </p>
-            <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm md:text-base leading-relaxed">
+            <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
               성도 한 명 한 명이 교리적으로 확고히 세워져 흔들리지 않는 신앙의 기준을 가지도록 체계적인 교리 교육을 가르치고 있습니다.
               신앙의 선조들이 걸었던 정통 신앙의 유산을 배우고자 하시는 모든 분들을 따뜻하게 맞이합니다.
             </p>
@@ -101,7 +101,7 @@ export default function AboutPage() {
             <div className="relative z-10">
               <span className="text-brand-gold text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>
               <h3 className="text-xl md:text-2xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
-              <p className="text-white/80 text-xs md:text-sm font-light leading-relaxed">
+              <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed">
                 오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는 역사적 개혁교회의 핵심 강령을 목회와 삶 속에서 실천합니다.
               </p>
             </div>
@@ -138,7 +138,7 @@ export default function AboutPage() {
                   <span className="w-1.5 h-4 bg-brand-gold rounded" />
                   {doc.name}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed">
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed">
                   {doc.desc}
                 </p>
               </motion.div>
@@ -159,7 +159,7 @@ export default function AboutPage() {
           >
             <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Theological Lineage</span>
             <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey mt-2">믿음의 선조들</h2>
-            <p className="text-xs text-brand-navy-light/80 dark:text-brand-grey/70 mt-2">분당한마음개혁교회가 따르는 올바른 신앙의 계보</p>
+            <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 mt-2">분당한마음개혁교회가 따르는 올바른 신앙의 계보</p>
             <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
           </motion.div>
 
@@ -177,7 +177,7 @@ export default function AboutPage() {
                 <h4 className="text-base font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors">
                   {person.name}
                 </h4>
-                <span className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/50 font-light block leading-tight">{person.eng}</span>
+                <span className="text-[10px] text-brand-navy-light/80 dark:text-brand-grey/50 font-normal block leading-tight">{person.eng}</span>
               </motion.div>
             ))}
           </div>

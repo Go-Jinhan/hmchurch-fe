@@ -109,7 +109,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   },
   {
     name: "네이버 밴드",
-    detail: "교회 공동체 소식과 나눔을 밴드에서 확인할 수 있습니다.",
+    detail: "웨스트민스터 신학회 네이버 밴드입니다.",
     value: CHURCH_LINKS.naverBand.value,
     href: CHURCH_LINKS.naverBand.href,
     icon: "naverBand",
@@ -265,7 +265,7 @@ export default function Home() {
                 <path d="M13 14.725c0-5.141 3.892-10.519 10-11.725l.944 2c-4.38 1.433-5.944 4.505-5.944 6.891h4.944v8.109h-9.944zm-13 0c0-5.141 3.892-10.519 10-11.725l.944 2c-4.38 1.433-5.944 4.505-5.944 6.891h4.944v8.109h-9.944z" />
               </svg>
             </span>
-            <p className="text-xl md:text-2xl lg:text-3xl font-normal italic text-brand-navy dark:text-brand-grey leading-relaxed max-w-3xl">
+            <p className="text-xl md:text-2xl lg:text-3xl lg:whitespace-nowrap font-normal italic text-brand-navy dark:text-brand-grey leading-relaxed max-w-3xl lg:max-w-none">
               &ldquo;하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라.&rdquo;
             </p>
             <span className="text-brand-navy-light/80 dark:text-brand-grey/85 text-sm tracking-wider font-medium">

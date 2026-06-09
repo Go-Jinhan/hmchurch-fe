@@ -169,7 +169,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={copyAddress}
-                      className="text-xs font-semibold text-brand-gold hover:text-brand-gold-dark dark:hover:text-white transition-colors"
+                      className="cursor-pointer text-xs font-semibold text-brand-gold hover:text-brand-gold-dark dark:hover:text-white transition-colors"
                       aria-label="교회 주소 복사"
                     >
                       {isAddressCopied ? "복사됨" : "주소 복사"}
@@ -183,9 +183,9 @@ export default function ContactPage() {
 
               <div className="flex items-start gap-4">
                 <div className="p-3 bg-brand-grey dark:bg-[#4A3527] text-brand-gold rounded-xl">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
                 </div>
                 <div>
                   <h4 className="font-semibold text-brand-navy dark:text-brand-grey text-base">
@@ -261,23 +261,6 @@ export default function ContactPage() {
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(158,111,72,0.16),transparent_32%),radial-gradient(circle_at_80%_70%,rgba(3,199,90,0.16),transparent_34%)]" />
             <div className="relative z-10 flex flex-col gap-6 p-6 md:p-8 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-[#03C75A]/10 text-[#03C75A] shadow-inner transition-transform duration-300 group-hover:scale-105">
-                <svg aria-hidden="true" className="h-10 w-10" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M7 4.5h7.5A3.5 3.5 0 0 1 18 8v4a3.5 3.5 0 0 1-3.5 3.5H11l-4 3v-3A3.5 3.5 0 0 1 3.5 12V8A3.5 3.5 0 0 1 7 4.5Z"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.8"
-                  />
-                  <path
-                    d="M8 8.25h6.5M8 11h5M8 13.75h3.5"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeWidth="1.8"
-                  />
-                </svg>
-              </div>
               <div className="flex flex-col gap-2">
                 <span className="text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">
                   Directions Guide
@@ -289,11 +272,15 @@ export default function ContactPage() {
                   네이버 카페에 정리된 상세 안내글에서 교회 위치와 방문 안내를 확인하실 수 있습니다.
                 </p>
               </div>
-              <div className="overflow-hidden rounded-2xl border border-brand-gold/15 bg-brand-beige/45 shadow-sm dark:bg-[#2A1B12]">
+              <div className="relative overflow-hidden rounded-2xl border border-brand-gold/15 bg-brand-beige/45 shadow-sm dark:bg-[#2A1B12] h-[320px] md:h-[390px]">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!4v1780955452948!6m8!1m7!1sxaEJtwQvx7d7ABLZ09uBEQ!2m2!1d37.40715371619061!2d127.1454510508209!3f9.785748440643307!4f18.54267006373638!5f0.4000000000000002"
                   title="분당한마음개혁교회 주변 거리뷰"
-                  className="h-[320px] w-full border-0 md:h-[390px]"
+                  className="absolute left-0 w-full border-0"
+                  style={{
+                    top: "-50px",
+                    height: "calc(100% + 85px)",
+                  }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

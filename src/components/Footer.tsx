@@ -55,36 +55,39 @@ export default function Footer() {
     <footer className="bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/90 py-10 px-6 md:px-12 border-t border-brand-gold/10">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
         {/* Left Column: Brand and Slogan */}
-        <div className="flex flex-col gap-3 max-w-md">
-          <Link href="/" className="flex items-center gap-3 text-brand-navy dark:text-brand-grey font-extrabold text-base tracking-wider">
+        <div className="flex items-start gap-3 max-w-md">
+          <Link href="/" className="shrink-0 mt-0.5">
             <img
               src="/images/church-logo-img.png"
               alt="분당한마음개혁교회 로고"
               className="h-8 w-auto object-contain dark:brightness-95"
             />
-            HANMAUM REFORMED CHURCH
           </Link>
-          <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
-            대한예수교장로회(대신) 분당한마음개혁교회입니다.<br />
-            성경을 바르게 배우고, 성경의 원리대로 건강한 공예배를 드리는 개혁 공동체입니다.
-          </p>
+          <div className="flex flex-col gap-1">
+            <Link href="/" className="text-brand-navy dark:text-brand-grey font-extrabold text-base tracking-wider hover:opacity-80 transition-opacity">
+              HANMAUM REFORMED CHURCH
+            </Link>
+            <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
+              대한예수교장로회(대신) 분당한마음개혁교회
+            </p>
+          </div>
         </div>
 
         {/* Right Column: Contact & Online Channels (Compact Horizontal Layout with Icons) */}
         <div className="flex flex-col gap-3 text-xs md:text-sm lg:items-end">
           {/* 주소 및 연락처 가로 정렬 */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-brand-navy-light dark:text-brand-grey">
-            <div className="flex items-center gap-1.5">
-              <span className="font-bold text-brand-navy dark:text-brand-grey">주소:</span>
+            <div className="flex items-center gap-1.5 flex-wrap md:flex-nowrap">
+              <span className="font-bold text-brand-navy dark:text-brand-grey whitespace-nowrap">주소:</span>
               <button
                 type="button"
                 onClick={copyAddress}
                 className="cursor-pointer text-left text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-black dark:hover:text-white transition-colors"
                 aria-label="교회 주소 복사"
               >
-                {CHURCH_ADDRESS}
+                <span>{CHURCH_ADDRESS}</span>
                 <span className="inline-block text-xs opacity-75 ml-1 font-light">
-                  ({CHURCH_LOT_ADDRESS}) · {isAddressCopied ? "복사됨" : "복사"}
+                  <span className="hidden sm:inline">({CHURCH_LOT_ADDRESS})</span> · {isAddressCopied ? "복사됨" : "복사"}
                 </span>
               </button>
             </div>
@@ -114,63 +117,63 @@ export default function Footer() {
               )}
             </div>
           </div>
-
-          {/* 소셜 및 온라인 링크들 가로 정렬 (아이콘 버전) */}
-          <div className="flex items-center gap-x-3 text-xs mt-1.5">
-            <span className="font-bold text-brand-navy dark:text-brand-grey mr-1">온라인 채널:</span>
-            <div className="flex items-center gap-2.5">
-              <a
-                href={CHURCH_LINKS.naverCafe.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="네이버 카페 바로가기"
-              >
-                <ChannelIcon name="naverCafe" className="h-6 w-6 rounded-[6px]" />
-              </a>
-              <a
-                href={CHURCH_LINKS.youtube.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="공식 유튜브 바로가기"
-              >
-                <ChannelIcon name="youtube" className="h-6 w-6 rounded-[6px]" />
-              </a>
-              <a
-                href={CHURCH_LINKS.naverBand.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="네이버 밴드 바로가기"
-              >
-                <ChannelIcon name="naverBand" className="h-6 w-6 rounded-[6px]" />
-              </a>
-              <a
-                href={CHURCH_LINKS.instagram.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="인스타그램 바로가기"
-              >
-                <ChannelIcon name="instagram" className="h-6 w-6 rounded-[6px]" />
-              </a>
-              <a
-                href={CHURCH_LINKS.facebook.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="페이스북 바로가기"
-              >
-                <ChannelIcon name="facebook" className="h-6 w-6 rounded-[6px]" />
-              </a>
-            </div>
-          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-brand-gold/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-brand-navy-light/80 dark:text-brand-grey/50">
+      <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-brand-gold/15 flex flex-col-reverse md:flex-row items-center justify-between gap-4 text-xs text-brand-navy-light/80 dark:text-brand-grey/50">
         <p>© {currentYear} 분당한마음개혁교회. All rights reserved.</p>
+
+        {/* 소셜 및 온라인 링크들 가로 정렬 (아이콘 버전) */}
+        <div className="flex items-center gap-x-3 text-xs">
+          <span className="hidden md:inline font-bold text-brand-navy dark:text-brand-grey mr-1">온라인 채널:</span>
+          <div className="flex items-center gap-2.5">
+            <a
+              href={CHURCH_LINKS.naverCafe.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+              title="네이버 카페 바로가기"
+            >
+              <ChannelIcon name="naverCafe" className="h-6 w-6 rounded-[6px]" />
+            </a>
+            <a
+              href={CHURCH_LINKS.youtube.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+              title="공식 유튜브 바로가기"
+            >
+              <ChannelIcon name="youtube" className="h-6 w-6 rounded-[6px]" />
+            </a>
+            <a
+              href={CHURCH_LINKS.naverBand.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+              title="네이버 밴드 바로가기"
+            >
+              <ChannelIcon name="naverBand" className="h-6 w-6 rounded-[6px]" />
+            </a>
+            <a
+              href={CHURCH_LINKS.instagram.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+              title="인스타그램 바로가기"
+            >
+              <ChannelIcon name="instagram" className="h-6 w-6 rounded-[6px]" />
+            </a>
+            <a
+              href={CHURCH_LINKS.facebook.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+              title="페이스북 바로가기"
+            >
+              <ChannelIcon name="facebook" className="h-6 w-6 rounded-[6px]" />
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

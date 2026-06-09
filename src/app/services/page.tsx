@@ -12,27 +12,27 @@ const MAIN_SERVICES = [
 const WORSHIP_FEATURES = [
   {
     title: "성경봉독",
-    desc: "예배 가운데 임재하시는 하나님을 경외함으로, 선포되는 말씀을 다 함께 일어서서 엄숙히 읽고 듣습니다.",
+    desc: "예배 가운데 하나님의 말씀을 함께 읽습니다.",
   },
   {
     title: "강해설교",
-    desc: "인위적인 유행과 예화를 지양하고, 성경 본문이 가르치는 본연의 구속사적 의미를 맥락에 따라 차례대로 온전히 전합니다.",
+    desc: "성경 본문의 의미를 따라 순서대로 배우고 이해합니다.",
   },
   {
     title: "시편찬송",
-    desc: "하나님께서 기록하여 주신 시편 가사 그대로를 엄숙하게 함께 마음 모아 찬송하며 삼위일체 하나님을 높입니다.",
+    desc: "성경에 기록된 시편을 함께 찬송하며 하나님께 예배합니다.",
   },
   {
     title: "공적 기도",
-    desc: "대표자가 성경적 질서에 따라 회중을 대표하여 간절히 드리는 기도에 성도들이 온전한 아멘으로 함께 화답합니다.",
+    desc: "교회를 대표하여 드리는 기도에 함께 아멘으로 화답합니다.",
   },
   {
     title: "성례",
-    desc: "그리스도께서 친히 정해주신 거룩한 세례와 성찬을 깊이 묵상하며 성도들의 신앙 고백과 영적 거룩을 귀하게 돌봅니다.",
+    desc: "세례와 성찬을 하나님께서 정하신 은혜의 방법으로 소중히 여깁니다.",
   },
   {
     title: "공예배의 질서",
-    desc: "모든 공예배는 인간의 감정이나 연출이 아니라 오직 성경이 규정한 원리와 교회의 거룩한 질서 안에서 엄숙히 진행됩니다.",
+    desc: "모든 예배는 성경의 원리와 교회의 질서 안에서 드려집니다.",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-brand-navy-light/80 dark:text-[#583F2F] font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
+            className="text-brand-navy-light dark:text-[#583F2F] font-normal text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
           >
             성경대로 예배하는 분당한마음개혁교회의 예배 일정과 체계적인 교리 교육 커리큘럼을 소개합니다.
           </motion.p>
@@ -113,19 +113,19 @@ export default function ServicesPage() {
                     <th className="p-5 w-[25%]">대상</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-brand-gold/10 text-brand-navy-light/80 dark:text-brand-grey/80">
+                <tbody className="divide-y divide-brand-gold/10 text-brand-navy-light dark:text-brand-grey">
                   {MAIN_SERVICES.map((service) => (
                     <tr key={service.name} className="hover:bg-brand-grey/50 dark:hover:bg-brand-navy/30 transition-colors">
                       <td className="p-5 font-semibold text-brand-navy dark:text-brand-grey">{service.name}</td>
                       <td className="p-5 text-brand-gold font-semibold">{service.time}</td>
                       <td className="p-5">{service.place}</td>
-                      <td className="p-5 font-light">{service.target}</td>
+                      <td className="p-5 font-normal">{service.target}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-brand-navy-light/60 dark:text-brand-grey/55 text-xs mt-2 italic">※ 모든 예배는 성경적인 예배의 원리에 따라 드립니다.</p>
+            <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm mt-2 italic">※ 모든 예배는 성경적인 예배의 원리에 따라 드립니다.</p>
           </motion.div>
         </div>
       </section>
@@ -159,7 +159,7 @@ export default function ServicesPage() {
                   <span className="w-1.5 h-4 bg-brand-gold rounded" />
                   {item.title}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs md:text-sm leading-relaxed font-light">
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal">
                   {item.desc}
                 </p>
               </motion.div>
@@ -181,7 +181,7 @@ export default function ServicesPage() {
             <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Christian Education</span>
             <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey mt-2">체계적인 교리교육 과정</h2>
             <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
-            <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/70 mt-2 max-w-lg mx-auto">
+            <p className="text-xs text-brand-navy-light/80 dark:text-brand-grey/90 mt-2 max-w-lg mx-auto">
               교리는 사람의 생각이 아니라 성경이 가르치는 핵심을 정리한 신앙의 기준입니다.
             </p>
           </motion.div>
@@ -199,7 +199,7 @@ export default function ServicesPage() {
                 <div className="text-3xl font-bold text-brand-gold">{item.num}</div>
                 <div className="flex flex-col gap-2">
                   <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey">{item.name}</h3>
-                  <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed font-light">{item.desc}</p>
+                  <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -236,7 +236,7 @@ export default function ServicesPage() {
                   <span className="w-1.5 h-4 bg-brand-gold rounded" />
                   {msg.title}
                 </h3>
-                <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs md:text-sm leading-relaxed text-left font-light flex-grow">
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed text-left font-normal flex-grow">
                   {msg.desc}
                 </p>
               </motion.div>

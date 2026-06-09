@@ -4,6 +4,13 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  CHURCH_ADDRESS,
+  CHURCH_LOT_ADDRESS,
+  PASTOR_PHONE,
+  PRIMARY_ONLINE_LINKS,
+} from "@/data/churchLinks";
+import ChannelIcon from "@/components/ChannelIcon";
 
 const NAV_ITEMS = [
   { name: "교회 소개", href: "/about" },
@@ -17,17 +24,60 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const [shouldShow, setShouldShow] = useState(pathname !== "/");
+  const [isAddressCopied, setIsAddressCopied] = useState(false);
+
+  const copyAddress = async () => {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(CHURCH_ADDRESS);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = CHURCH_ADDRESS;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    setIsAddressCopied(true);
+    window.setTimeout(() => setIsAddressCopied(false), 1800);
+  };
+
+  const [isNameCopied, setIsNameCopied] = useState(false);
+
+  const copyPastorName = async () => {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText("신원균 목사님");
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = "신원균 목사님";
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    setIsNameCopied(true);
+    window.setTimeout(() => setIsNameCopied(false), 1800);
+  };
 
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const initialTheme = savedTheme || systemTheme;
-    setTheme(initialTheme);
-    document.documentElement.classList.toggle("dark", initialTheme === "dark");
+    const timer = window.setTimeout(() => {
+      const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      const initialTheme = savedTheme || systemTheme;
+      setTheme(initialTheme);
+      setMounted(true);
+      document.documentElement.classList.toggle("dark", initialTheme === "dark");
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const toggleTheme = () => {
@@ -50,22 +100,25 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
-
   // 메인 페이지일 경우 대문 오프닝 모션(약 2.4초)이 끝난 후 헤더가 페이드인 되도록 제어
   useEffect(() => {
     if (pathname === "/") {
-      setShouldShow(false);
-      const timer = setTimeout(() => {
+      const hideTimer = window.setTimeout(() => {
+        setShouldShow(false);
+      }, 0);
+      const showTimer = window.setTimeout(() => {
         setShouldShow(true);
       }, 2400);
-      return () => clearTimeout(timer);
-    } else {
-      setShouldShow(true);
+      return () => {
+        window.clearTimeout(hideTimer);
+        window.clearTimeout(showTimer);
+      };
     }
+
+    const timer = window.setTimeout(() => {
+      setShouldShow(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   return (
@@ -80,14 +133,18 @@ export default function Header() {
       } transition-all duration-500`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <span className="text-xl font-extrabold tracking-wider text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold">
-            HANMAUM REFORMED
+        <Link href="/" className="flex items-center gap-3 group">
+          <img
+            src="/images/church-logo-img.png"
+            alt="분당한마음개혁교회 로고"
+            className="h-7 md:h-8 w-auto object-contain dark:brightness-95"
+          />
+          <span className="text-base md:text-lg lg:text-xl font-extrabold tracking-wider text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold">
+            HANMAUM REFORMED CHURCH
           </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform"></span>
-          <span className="text-xs text-brand-navy-light dark:text-brand-grey/70 font-bold tracking-widest hidden sm:inline-block">
-            분당한마음개혁교회
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden lg:inline-block"></span>
+          <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden lg:inline-block">
+            대한예수교장로회(대신)
           </span>
         </Link>
 
@@ -100,7 +157,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="relative text-sm font-semibold tracking-wide text-brand-navy-light dark:text-brand-grey/80 hover:text-brand-gold dark:hover:text-brand-gold transition-colors py-2"
+                  className="relative text-sm font-semibold tracking-wide text-brand-navy-light dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold transition-colors py-2"
                 >
                   {item.name}
                   {isActive && (
@@ -211,6 +268,7 @@ export default function Header() {
                     >
                       <Link
                         href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
                         className="group relative flex items-center justify-between py-3 border-b border-brand-gold/10 dark:border-brand-grey/10"
                       >
                         <span
@@ -255,30 +313,71 @@ export default function Header() {
                   <span className="text-sm font-extrabold text-brand-navy dark:text-brand-grey">
                     분당한마음개혁교회
                   </span>
-                  <span className="text-[11px] text-brand-navy-light/80 dark:text-brand-grey/60 leading-relaxed">
-                    주소: 경기도 성남시 분당구 (상세위치 카페 문의)<br />
+                  <span className="text-[11px] text-brand-navy-light dark:text-brand-grey/85 leading-relaxed">
+                    <button
+                      type="button"
+                      onClick={copyAddress}
+                      className="text-left hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer"
+                      aria-label="교회 주소 복사"
+                    >
+                      주소: {CHURCH_ADDRESS}
+                      <span className="text-[10px] ml-1 text-brand-gold font-bold">
+                        {isAddressCopied ? " · 복사됨" : " · 복사"}
+                      </span>
+                    </button>
+                    <br />
+                    ({CHURCH_LOT_ADDRESS})<br />
+                    연락처:{" "}
+                    <a href={PASTOR_PHONE.href} className="hover:text-brand-gold transition-colors">
+                      {PASTOR_PHONE.label}
+                    </a>{" "}
+                    <button
+                      type="button"
+                      onClick={copyPastorName}
+                      className="hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer text-xs font-semibold"
+                      aria-label="목사님 성함 복사"
+                    >
+                      (신원균 목사님)
+                      {isNameCopied && (
+                        <span className="text-[10px] ml-1 text-brand-gold font-bold">
+                          복사됨
+                        </span>
+                      )}
+                    </button>
+                    <br />
                     성경을 바르게 배우고, 성경의 원리대로 예배합니다.
                   </span>
                 </div>
 
                 {/* 빠른 바로가기 링크 버튼 */}
-                <div className="flex flex-col gap-2">
-                  <a
-                    href="https://cafe.naver.com/hmchurch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full text-center py-2.5 bg-[#03C75A] hover:bg-[#02b350] text-white font-semibold rounded-full text-[11px] tracking-wider transition-colors shadow-sm shadow-[#03C75A]/10 hover:shadow-[#03C75A]/20"
-                  >
-                    네이버 카페
-                  </a>
-                  <a
-                    href="https://www.youtube.com/@hanmaumch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full text-center py-2.5 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full text-[11px] tracking-wider transition-colors shadow-sm"
-                  >
-                    공식 유튜브
-                  </a>
+                <div className="grid grid-cols-2 gap-2">
+                  {PRIMARY_ONLINE_LINKS.map((link) => {
+                    const iconName =
+                      link.shortLabel === "카페"
+                        ? "naverCafe"
+                        : link.shortLabel === "유튜브"
+                        ? "youtube"
+                        : link.shortLabel === "밴드"
+                        ? "naverBand"
+                        : link.shortLabel === "페이스북"
+                        ? "facebook"
+                        : link.shortLabel === "인스타"
+                        ? "instagram"
+                        : "message";
+
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full flex items-center justify-center gap-1.5 py-2.5 bg-[#D6AF8A] dark:bg-[#4A3527] border border-brand-gold/20 hover:border-brand-gold text-brand-navy dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold font-semibold rounded-full text-[11px] tracking-wider transition-all shadow-xs"
+                      >
+                        <ChannelIcon name={iconName} className="h-3.5 w-3.5 rounded-[4px] flex-shrink-0" />
+                        <span>{link.shortLabel}</span>
+                      </a>
+                    );
+                  })}
                 </div>
               </motion.div>
             </motion.div>
