@@ -1,13 +1,25 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { ALL_BOOKS, BOOK_ITEMS } from "@/data/pastorBooks";
+
+type ProfileTab = "career" | "books" | "theses";
+
+const PROFILE_TABS: { id: ProfileTab; label: string }[] = [
+  { id: "career", label: "상세 이력 및 경력" },
+  { id: "books", label: "전체 저서 목록" },
+  { id: "theses", label: "학술 논문 목록" },
+];
 
 const BIO_ITEMS = {
   education: [
-    "안양대학교 졸업",
-    "안양대학교 신학대학원 졸업 (M.Div. eq.)",
-    "대한신학대학원대학교 졸업 (Th.M. 조직신학)",
-    "칼빈대학교 신학대학원 졸업 (Ph.D. 공동학위/조직신학)",
+    "1989년 안양대학교 관광경영학과 (학사)",
+    "1998년 안양대학교 신학대학원 조직신학 (석사 / 지도교수: 김영규, 김성봉)",
+    "2005년 대한신학대학원 신학과 조직신학 (Th.M. / 지도교수: 조석만, 김향주, 이종전)",
+    "2010년 칼빈대학교 대학원 조직신학 (Ph.D. / 지도교수: 박일민, 김의환, 김석환, 박혜근)",
   ],
   career: [
     "분당한마음개혁교회 담임목사",
@@ -21,52 +33,62 @@ const BIO_ITEMS = {
   ],
 };
 
-const BOOK_ITEMS = [
-  {
-    title: "웨스트민스터 소요리문답 해설",
-    year: "1647년 초판 번역 및 총회 회의록 참고",
-    publisher: "푸른나무",
-    description: "역사적 웨스트민스터 소요리문답의 1647년 영문 초판을 정확하게 대조 번역하고 해설하여 개혁주의 신앙 교육에 깊이를 더해줍니다.",
-    gradient: "from-zinc-700 to-zinc-900",
-  },
-  {
-    title: "개혁주의에 기초한 구약성경해설",
-    year: "성경 연구서",
-    publisher: "푸른나무",
-    description: "개혁주의 신학 체계와 말씀 원리에 기초하여 창세기부터 말라기까지 구약 성경 전체의 거대한 구속사적 흐름을 명쾌하게 해설합니다.",
-    gradient: "from-stone-700 to-stone-900",
-  },
-  {
-    title: "개혁주의에 기초한 신약성경해설",
-    year: "성경 연구서",
-    publisher: "푸른나무",
-    description: "마태복음부터 요한계시록까지 신약 성경 27권의 핵심 메시지와 개혁 신학적 신앙 해석을 담아낸 체계적인 강해 지침서입니다.",
-    gradient: "from-zinc-800 to-zinc-950",
-  },
-  {
-    title: "웨스트민스터 다섯 가지 표준문서",
-    year: "번역 및 해설서",
-    publisher: "푸른나무",
-    description: "신앙고백서, 대요리문답, 소요리문답, 정치형태, 예배모범 등 장로교회의 근간이 되는 5대 표준문서의 원리와 실제 고백을 수록했습니다.",
-    gradient: "from-neutral-700 to-neutral-900",
-  },
-  {
-    title: "웨스트민스터 신앙고백서 33가지 성경 핵심교리",
-    year: "교리 공부 교재",
-    publisher: "디다스코",
-    description: "웨스트민스터 신앙고백서가 제시하는 33개 조항의 장로교 핵심 정체성과 조직신학 교리들을 대중적이고 명쾌한 성경 강해로 풀어냈습니다.",
-    gradient: "from-stone-850 to-stone-950",
-  },
-  {
-    title: "장로교회와 장로정치제도",
-    year: "교회 제도서",
-    publisher: "푸른나무",
-    description: "성경이 증언하고 역사적 교회가 검증해 온 성경적인 교회 정치 질서인 '장로제도'의 유래와 원리, 현대 교회 적용법을 수록한 전문서적입니다.",
-    gradient: "from-neutral-800 to-zinc-900",
-  },
+const DETAILED_CAREER = [
+  "1998년 초이리교회(예장/대신) 교육전도사",
+  "1999년 한마음교회 담임목사 하남시 첫 개척, 2005년 성남시 이전",
+  "2000년 대신교단 경동노회 목사 안수식",
+  "1996년 ~ 2023년 한국성경신앙신학회(고 조석만) 서기",
+  "1996년 ~ 2008년 개혁주의 성경연구소(김영규) 정회원",
+  "1997년 ~ 2000년 대한신학대학원대학교 조직신학회(김향주) 간사",
+  "2003년 ~ 2004년 대한신학교, 대한신학연구원 교수 (조직신학, 히브리어, 헬라어)",
+  "2004년 대한신학대학원대학교 교수 (히브리어)",
+  "2005년 합동총회신학교 교수 (교리사, 요나서)",
+  "2003년 ~ 2010년 한마음 성경원어, 영어강의 (신학생 대상)",
+  "2003년 ~ 2010년 한마음사립문고 관장",
+  "2010년 ~ 2022년 개혁신학회(김의환), 한국성경신학회(이승구), 개혁주의설교연구원(서창원) 정회원",
+  "2010년 ~ 2017년 개혁신학포럼(김향주) 회계, 학술위원",
+  "2011년 Canada Christian College (한국지부) 교수 (헬라어, 조직신학)",
+  "2012년 ~ 2013년 WCC반대본부 신학자문위원, 조직신학분과",
+  "2016년 대신교단 경동노회 재정부장",
+  "2017년 대신교단 경동노회 회의록 서기, 교육부 부서기",
+  "2018년 대신교단 경동노회 교육부장",
+  "2012년 ~ 2023년 대신교단 경동노회 기소·신학위 부서기",
+  "2015년 ~ 2022년 대신교단 미래목회연구소 학술위원 (조직신학 분과)",
+  "2015년 ~ 2018년 대신총회 신학위원회 상임위원 (조직신학 분과)",
+  "2015년 ~ 2018년 대신총회 웨스트민스터 표준문서 교단공역본 번역위원장",
+  "2016년 ~ 개혁파신학연구소(이종전) 학술위원",
+  "2015년 ~ 2018년 제주국제연합신학교 교수 (조직신학, 신조학)",
+  "2017년 ~ 2022년 창원영남신학교 교수 (조직신학)",
+  "2017년 ~ 2023년 대신총회신학연구원 조직신학 책임교수",
+  "2018년 ~ 웨스트민스터 신학회 회장",
+  "2023년 ~ 대한신학대학원대학교 조직신학 겸임교수",
+];
+
+const THESES = [
+  "“칼빈이 제시한 율법의 3용법이 개혁주의 신앙고백서에 끼친 영향 고찰”, 안양대학교",
+  "“스코틀랜드 제2치리서가 웨스트민스터 정치형식(조례)에 끼친 영향”, 대한신학대학원대학교",
+  "“스코틀랜드 신앙고백서와 웨스트민스터 신앙고백서의 교회론적 구조와 언약신학적 특징 연구”, 칼빈대학교",
+  "“개혁교회를 위한 신조연구”(2011), 개혁신학포럼",
+  "“개혁주의 성경해석원리와 칼빈의 성경해석원리 비교 연구”(2012), 개혁신학포럼",
+  "“John Knox 여성치리권에 대한 첫 번째 나팔 번역 소개”(2012), 개혁신학포럼",
+  "“WCC와 개혁주의 교리의 차이점”(2013), WCC반대운동본부 신학위원회",
+  "“개혁파 교회의 성경적 헌금원리” (십일조 헌금 분석)(2014), 청교도연구소",
+  "“개혁교회의 시편찬송에 대한 연구”(2014), 청교도연구소",
+  "“개혁교회가 고백하는 사도신조(신경)의 가치” (2014), 청교도연구소",
+  "“신앙고백이 왜 중요한가?”(2015), 개혁신학포럼",
+  "“소요리 문답의 잘못된 교육방법과 올바른 교육방법의 차이”(2016), 개혁주의신학연구소",
+  "“웨스트민스터 신앙고백의 칭의론”(2016), 개혁신학포럼",
+  "“웨스트민스터 신앙고백서의 국가관” (양심의 자유와 복종)(2017), 개혁주의신학연구소",
+  "“대신총회 교회(헌)법이 제시하는 노회정치원리”(2017), 대신총회, 동노회",
+  "“웨스트민스터 신앙고백서 1903년 수정판의 신학적 문제점”(2018), 대신개혁정론",
+  "“조석만 목사와 루이스 벌콥(L. Berkhof)의 조직신학 서론 비교 1”(2019), 한국성경신앙신학회",
+  "“어린이 세례와 성찬에 대한 개혁주의적 비판 연구”(2021), 대신총회 신학위원회",
+  "“장로교적 개혁주의란 무엇인가?” (부제: 장로파와 회중파의 불연속성)(2022), 청목회",
 ];
 
 export default function PastorPage() {
+  const [activeTab, setActiveTab] = useState<ProfileTab>("career");
+
   return (
     <div className="w-full min-h-screen bg-brand-beige dark:bg-[#2A1B12] pt-28">
       {/* 1. Header Banner */}
@@ -112,26 +134,36 @@ export default function PastorPage() {
             transition={{ duration: 0.8 }}
             className="lg:col-span-1 bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md sticky top-32"
           >
-            <div className="h-[380px] bg-gradient-to-b from-brand-gold/10 to-brand-navy/60 dark:from-brand-gold/5 dark:to-black flex items-center justify-center relative border-b border-brand-gold/10">
-              <div className="flex flex-col items-center text-center gap-2">
-                <span className="text-4xl font-bold text-brand-navy dark:text-brand-grey">신 원 균</span>
-                <span className="text-xs text-brand-gold tracking-widest font-semibold uppercase">Senior Pastor (Ph.D.)</span>
-              </div>
+            <div className="aspect-square w-full relative overflow-hidden border-b border-brand-gold/10 bg-white dark:bg-[#32221A]">
+              {/* 은은한 웜톤 보정을 위한 백그라운드 효과 */}
+              <div className="absolute inset-0 bg-brand-beige/10 dark:bg-brand-navy-light/5 pointer-events-none z-10" />
+              
+              <Image
+                src="/images/pastor-profile.png"
+                alt="신원균 담임목사"
+                fill
+                sizes="(max-width: 1024px) 100vw, 400px"
+                className="object-cover object-center filter sepia-[15%] contrast-[102%] brightness-[98%] dark:brightness-[90%] dark:contrast-[98%]"
+                priority
+              />
+
+              {/* 홈페이지 테마에 맞추어 이미지를 조화롭게 믹스해주는 오버레이 필터 */}
+              <div className="absolute inset-0 bg-[#583F2F]/5 dark:bg-[#EAD0B9]/5 mix-blend-multiply pointer-events-none z-20" />
             </div>
             
             <div className="p-8">
               <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey mb-6">신원균 담임목사</h3>
               
-              <div className="flex flex-col gap-6 text-xs text-brand-navy-light/80 dark:text-brand-grey/80 leading-relaxed">
+              <div className="flex flex-col gap-6 text-sm text-brand-navy dark:text-brand-beige leading-relaxed">
                 <div>
-                  <h4 className="text-brand-gold font-bold mb-2 tracking-wider">학력</h4>
-                  <ul className="list-disc list-inside space-y-1 pl-1 font-light">
+                  <h4 className="text-brand-gold font-bold mb-2 tracking-wider text-sm md:text-base">학력</h4>
+                  <ul className="list-disc list-inside space-y-2 pl-1 font-normal">
                     {BIO_ITEMS.education.map((edu) => <li key={edu}>{edu}</li>)}
                   </ul>
                 </div>
                 <div>
-                  <h4 className="text-brand-gold font-bold mb-2 tracking-wider">주요 경력</h4>
-                  <ul className="list-disc list-inside space-y-1 pl-1 font-light">
+                  <h4 className="text-brand-gold font-bold mb-2 tracking-wider text-sm md:text-base">주요 경력</h4>
+                  <ul className="list-disc list-inside space-y-2 pl-1 font-normal">
                     {BIO_ITEMS.career.map((car) => <li key={car}>{car}</li>)}
                   </ul>
                 </div>
@@ -181,7 +213,7 @@ export default function PastorPage() {
       </section>
 
       {/* 3. Publications Section */}
-      <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
+      <section id="books" className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] border-t border-brand-gold/10 scroll-mt-28">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -203,34 +235,129 @@ export default function PastorPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: index * 0.12 }}
-                className="bg-brand-grey/30 dark:bg-[#4A3527] rounded-3xl border border-brand-gold/10 p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row gap-6 items-center group hover:border-brand-gold/30"
+                className="h-full"
               >
-                {/* Book Cover Cover with CSS Gradient */}
-                <div className={`w-32 h-44 rounded-lg shadow-md bg-gradient-to-br ${book.gradient} flex-shrink-0 flex flex-col justify-between p-3 text-white border-l-4 border-white/20 select-none group-hover:scale-105 transition-transform duration-300`}>
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[8px] tracking-widest uppercase text-white/50">REFORMED</span>
-                    <h4 className="text-xs font-bold leading-tight line-clamp-3">{book.title}</h4>
+                <Link
+                  href={`/pastor/books/${book.slug}`}
+                  className="bg-brand-grey/30 dark:bg-[#4A3527] rounded-3xl border border-brand-gold/10 p-6 shadow-sm hover:shadow-md transition-all duration-300 flex h-full flex-col sm:flex-row gap-6 items-center group hover:border-brand-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                >
+                  {/* Book Cover Image */}
+                  <div className="w-32 h-44 rounded-lg shadow-md relative overflow-hidden flex-shrink-0 select-none group-hover:scale-105 transition-transform duration-300 bg-brand-grey dark:bg-[#32221A] border border-brand-gold/10">
+                    <Image
+                      src={book.image}
+                      alt={book.title}
+                      fill
+                      sizes="128px"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/5 dark:bg-white/5 pointer-events-none" />
                   </div>
-                  <div className="text-right">
-                    <span className="text-[8px] text-white/60 font-light">{book.publisher}</span>
-                  </div>
-                </div>
 
-                {/* Book Details */}
-                <div className="flex flex-col justify-between h-full w-full">
-                  <div>
-                    <span className="text-[10px] text-brand-gold font-semibold tracking-wider">{book.publisher}</span>
-                    <h3 className="text-base font-bold text-brand-navy dark:text-brand-grey mt-1 mb-2 group-hover:text-brand-gold transition-colors line-clamp-2">
-                      {book.title}
-                    </h3>
-                    <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed line-clamp-4 font-light">
-                      {book.description}
-                    </p>
+                  {/* Book Details */}
+                  <div className="flex flex-col justify-between h-full w-full">
+                    <div>
+                      <span className="text-[10px] text-brand-gold font-semibold tracking-wider">{book.category}</span>
+                      <h3 className="text-base font-bold text-brand-navy dark:text-brand-grey mt-1 mb-2 group-hover:text-brand-gold transition-colors line-clamp-2">
+                        {book.title}
+                      </h3>
+                      <p className="text-brand-navy-light/80 dark:text-brand-grey/70 text-xs leading-relaxed line-clamp-4 font-light">
+                        {book.description}
+                      </p>
+                    </div>
+                    <span className="mt-5 text-xs font-bold text-brand-gold group-hover:text-brand-navy dark:group-hover:text-white transition-colors duration-300">
+                      자세히 보기
+                    </span>
                   </div>
-                </div>
+                </Link>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 2.5 Detailed Profile & Research Activity */}
+      <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#20140D] border-t border-brand-gold/10">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-12"
+          >
+            <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Academic & Ministry</span>
+            <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">상세 이력 및 학술 활동</h2>
+            <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
+          </motion.div>
+
+          {/* Tab Headers */}
+          <div className="flex justify-center border-b border-brand-gold/20 dark:border-brand-gold/10 mb-12 max-w-2xl mx-auto gap-2">
+            {PROFILE_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-6 py-3 text-xs md:text-sm font-bold tracking-wide transition-all relative ${
+                  activeTab === tab.id
+                    ? "text-brand-gold dark:text-brand-gold"
+                    : "text-brand-navy-light/60 dark:text-brand-grey/50 hover:text-brand-navy dark:hover:text-brand-grey"
+                }`}
+              >
+                {tab.label}
+                {activeTab === tab.id && (
+                  <motion.div
+                    layoutId="activeTabUnderline"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-gold"
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+
+          {/* Tab Content */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.4 }}
+              className="bg-brand-grey/10 dark:bg-[#32221A] p-8 md:p-10 rounded-3xl border border-brand-gold/10 shadow-sm"
+            >
+              {activeTab === "career" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                  {DETAILED_CAREER.map((item, idx) => (
+                    <div key={idx} className="flex gap-3 items-start py-2.5 border-b border-brand-gold/10 dark:border-brand-gold/10">
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-gold mt-2.5 flex-shrink-0" />
+                      <span className="text-sm md:text-base text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {activeTab === "books" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                  {ALL_BOOKS.map((item, idx) => (
+                    <div key={idx} className="flex gap-3 items-start py-2.5 border-b border-brand-gold/10 dark:border-brand-gold/10">
+                      <span className="text-sm text-brand-gold font-bold flex-shrink-0 mt-0.5 font-mono">[{idx + 1}]</span>
+                      <span className="text-sm md:text-base text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {activeTab === "theses" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                  {THESES.map((item, idx) => (
+                    <div key={idx} className="flex gap-3 items-start py-2.5 border-b border-brand-gold/10 dark:border-brand-gold/10">
+                      <span className="text-sm text-brand-gold font-bold flex-shrink-0 mt-0.5 font-mono">[{idx + 1}]</span>
+                      <span className="text-sm md:text-base text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
     </div>
