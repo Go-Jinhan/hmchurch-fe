@@ -228,8 +228,10 @@ const TIMELINE_SEGMENTS = [
   { year: 1500, ratio: 0.15 },
   { year: 1520, ratio: 0.23 },
   { year: 1600, ratio: 0.28 },
-  { year: 1700, ratio: 0.45 },
-  { year: 1900, ratio: 0.80 },
+  { year: 1700, ratio: 0.35 },
+  { year: 1800, ratio: 0.42 },
+  { year: 1850, ratio: 0.46 },
+  { year: 1900, ratio: 0.65 },
   { year: 2026, ratio: 1.00 },
 ];
 
@@ -508,7 +510,10 @@ function TheologicalLineageSection() {
     
     // 특정 인물 위치 강제 조정 (호버 포커스 및 곡선 제어용)
     if (person.name === "프란시스 튜레틴") {
-      idealY += 150; // 카드를 아래로 내려서 곡선이 아래쪽으로 향하게 함
+      idealY += 80; // 카드를 아래로 내려서 곡선이 아래쪽으로 부드럽게 향하게 함
+    }
+    if (person.name === "찰스 하지") {
+      idealY += 80; // 하지의 카드도 약간 아래쪽 곡선을 형성하도록 조정
     }
     
     let y = idealY;
@@ -791,7 +796,7 @@ function TheologicalLineageSection() {
                       className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-5 py-2 text-xs md:text-sm font-bold tracking-widest border rounded-full flex items-center gap-2 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
                     >
                       <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse" />
-                      A.D. 500 - 1500 중세 침묵기
+                      A.D. 500 - 1500 중세 암흑기
                     </motion.span>
                   </div>
                 </motion.div>
