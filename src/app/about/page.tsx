@@ -845,68 +845,57 @@ function TheologicalLineageSection() {
 
               let absolutePath = "";
               const r = isDesktop ? 24 : 8;
+              const targetY = person.name === "조석만 박사" ? cardY : absoluteCardCenterY;
+
+              // 기본적으로 중앙 부근에서 꺾이도록 함
+              let baseMidX = (startX + endX) / 2;
+              let minSafeDist = isDesktop ? 140 : 12;
 
               if (person.name === "조석만 박사") {
-                // 조석만 박사의 선은 카드의 윗면(cardY)에 ㄱ자 형태로 꽂히도록 드로잉
-                const endXPosition = isDesktop ? containerWidth * 0.32 : 24 + gap;
-                const safeMidX = endXPosition;
-                const turnY1 = nodeY - r;
+                // 조석만 박사님 선만 유독 가로로 너무 길게 나가는 것을 방지하기 위해 일찍 세로로 꺾이도록(20% 지점) 예외 처리
+                baseMidX = startX + (endX - startX) * 0.2;
+                minSafeDist = isDesktop ? 90 : 12;
+              }
+
+              const verticalOffset = isDesktop
+                ? (isLeft ? -12 - (index * 2) : 12 + (index * 2))
+                : 0;
+              const midX = baseMidX + verticalOffset;
+              const isUp = targetY > nodeY;
+
+              if (Math.abs(targetY - nodeY) > r * 2) {
+                const toMidDir = midX > startX ? 1 : -1;
+                const toEndDir = endX > midX ? 1 : -1;
                 
-                absolutePath = isDesktop ? `
+                // Ensure the bending point is safely past the text
+                let safeMidX = midX;
+                if (isLeft && startX - safeMidX < minSafeDist) {
+                  safeMidX = startX - minSafeDist;
+                } else if (!isLeft && safeMidX - startX < minSafeDist) {
+                  safeMidX = startX + minSafeDist;
+                }
+
+                const turnY1 = nodeY + (isUp ? r : -r);
+                const turnY2 = targetY - (isUp ? r : -r);
+
+                absolutePath = `
                   M ${startX} ${nodeY}
-                  H ${safeMidX + r}
+                  H ${safeMidX - toMidDir * r}
                   Q ${safeMidX} ${nodeY}, ${safeMidX} ${turnY1}
-                  V ${cardY}
-                `.trim().replace(/\s+/g, " ") : `
-                  M ${startX} ${nodeY}
-                  H ${safeMidX}
-                  V ${cardY}
+                  V ${turnY2}
+                  Q ${safeMidX} ${targetY}, ${safeMidX + toEndDir * r} ${targetY}
+                  H ${endX}
                 `.trim().replace(/\s+/g, " ");
               } else {
-                // 기본적으로 중앙 부근에서 꺾이도록 함
-                let baseMidX = (startX + endX) / 2;
-                let minSafeDist = isDesktop ? 140 : 12;
-
-                const verticalOffset = isDesktop
-                  ? (isLeft ? -12 - (index * 2) : 12 + (index * 2))
-                  : 0;
-                const midX = baseMidX + verticalOffset;
-                const isUp = absoluteCardCenterY > nodeY;
-
-                if (Math.abs(absoluteCardCenterY - nodeY) > r * 2) {
-                  const toMidDir = midX > startX ? 1 : -1;
-                  const toEndDir = endX > midX ? 1 : -1;
-                  
-                  // Ensure the bending point is safely past the text
-                  let safeMidX = midX;
-                  if (isLeft && startX - safeMidX < minSafeDist) {
-                    safeMidX = startX - minSafeDist;
-                  } else if (!isLeft && safeMidX - startX < minSafeDist) {
-                    safeMidX = startX + minSafeDist;
-                  }
-
-                  const turnY1 = nodeY + (isUp ? r : -r);
-                  const turnY2 = absoluteCardCenterY - (isUp ? r : -r);
-
-                  absolutePath = `
-                    M ${startX} ${nodeY}
-                    H ${safeMidX - toMidDir * r}
-                    Q ${safeMidX} ${nodeY}, ${safeMidX} ${turnY1}
-                    V ${turnY2}
-                    Q ${safeMidX} ${absoluteCardCenterY}, ${safeMidX + toEndDir * r} ${absoluteCardCenterY}
-                    H ${endX}
-                  `.trim().replace(/\s+/g, " ");
+                if (Math.abs(targetY - nodeY) < 1) {
+                  absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
                 } else {
-                  if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
-                    absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
-                  } else {
-                    // Add a safe straight horizontal line before starting the C curve
-                    const minSafeDist = isDesktop ? 140 : 12;
-                    const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
-                    const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
-                    
-                    absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
-                  }
+                  // Add a safe straight horizontal line before starting the C curve
+                  const minSafeDist = isDesktop ? 140 : 12;
+                  const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
+                  const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
+                  
+                  absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${targetY}, ${endX} ${targetY}`;
                 }
               }
 
