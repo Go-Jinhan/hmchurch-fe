@@ -359,29 +359,6 @@ function TheologicalLineageSection() {
   const [containerWidth, setContainerWidth] = useState(1152);
 
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-  const galleryTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const handleGalleryOpen = () => {
-    if (galleryTimeoutRef.current) {
-      clearTimeout(galleryTimeoutRef.current);
-      galleryTimeoutRef.current = null;
-    }
-    setIsGalleryOpen(true);
-  };
-
-  const handleGalleryClose = () => {
-    galleryTimeoutRef.current = setTimeout(() => {
-      setIsGalleryOpen(false);
-    }, 200);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (galleryTimeoutRef.current) {
-        clearTimeout(galleryTimeoutRef.current);
-      }
-    };
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -523,9 +500,7 @@ function TheologicalLineageSection() {
             <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey">믿음의 선조들</h2>
             <div className="md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 z-10">
               <button
-                onMouseEnter={handleGalleryOpen}
-                onMouseLeave={handleGalleryClose}
-                onClick={() => setIsGalleryOpen(!isGalleryOpen)}
+                onClick={() => setIsGalleryOpen(true)}
                 className="inline-flex items-center gap-2 rounded-full border border-brand-gold bg-brand-gold/10 px-5 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white dark:bg-black/20"
               >
                 <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -982,8 +957,6 @@ function TheologicalLineageSection() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ type: "spring", duration: 0.4 }}
-                onMouseEnter={handleGalleryOpen}
-                onMouseLeave={handleGalleryClose}
                 className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-brand-gold/25 bg-white shadow-2xl dark:bg-[#4A3527] dark:shadow-black/60 flex flex-col max-h-[85vh] pointer-events-auto"
               >
                 {/* 모달 헤더 */}
