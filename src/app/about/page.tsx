@@ -47,7 +47,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "원류",
     birthPlace: "북아프리카 타가스테",
     activityPlace: "북아프리카 히포",
-    keyWorks: "고백록 (참회록), 신국론",
+    keyWorks: "고백록, 신국론, 삼위일체론, 기독교 교양",
     portrait: "/images/forefather/어거스틴.png",
   },
   {
@@ -62,7 +62,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "어거스틴의 은혜론 계승",
     birthPlace: "프랑스 누아용",
     activityPlace: "스위스 제네바",
-    keyWorks: "기독교 강요 (Institutes of the Christian Religion)",
+    keyWorks: "기독교 강요, 제네바 요리문답, 성경 주석(로마서, 시편 등)",
     portrait: "/images/forefather/존칼빈.png",
   },
   {
@@ -77,7 +77,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "칼빈의 제자, 장로교 창시",
     birthPlace: "스코틀랜드 해딩턴",
     activityPlace: "스코틀랜드 에든버러",
-    keyWorks: "스코틀랜드 종교개혁사",
+    keyWorks: "스코틀랜드 종교개혁사, 제1 치리서, 예정론에 관한 소고",
     portrait: "/images/forefather/존낙스.png",
   },
   {
@@ -92,7 +92,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "칼빈의 신학적 후계자",
     birthPlace: "프랑스 베즐레",
     activityPlace: "스위스 제네바",
-    keyWorks: "신약성경 라틴어 번역 및 주석",
+    keyWorks: "신약성경 라틴어 번역 및 주석, 기독교 신앙고백",
     portrait: "/images/forefather/베자.png",
   },
   {
@@ -107,7 +107,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "도르트 신조 옹호자",
     birthPlace: "스위스 제네바",
     activityPlace: "스위스 제네바",
-    keyWorks: "변증신학 강요 (Institutes of Elenctic Theology)",
+    keyWorks: "변증신학 강요 (전 3권), 그리스도의 만족에 관하여",
     portrait: "/images/forefather/튜레틴 (1).png",
   },
   {
@@ -122,7 +122,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "프린스턴 전통",
     birthPlace: "미국 필라델피아",
     activityPlace: "미국 프린스턴",
-    keyWorks: "조직신학 (Systematic Theology)",
+    keyWorks: "조직신학 (전 3권), 로마서 주석, 고린도전서 주석",
     portrait: "/images/forefather/핫지 (1).png",
   },
   {
@@ -137,7 +137,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "핫지의 후계자",
     birthPlace: "미국 켄터키",
     activityPlace: "미국 프린스턴",
-    keyWorks: "성경의 영감과 권위",
+    keyWorks: "성경의 영감과 권위, 개혁신학과 정통주의, 칼빈과 칼빈주의",
     portrait: "/images/forefather/워필드.png",
   },
   {
@@ -152,7 +152,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "네덜란드 개혁주의 부흥",
     birthPlace: "네덜란드 마슬라위스",
     activityPlace: "네덜란드 암스테르담",
-    keyWorks: "칼빈주의 강연, 일반은혜론",
+    keyWorks: "칼빈주의 강연, 일반은혜론, 성령의 사역, 반혁명 국가학",
     portrait: "/images/forefather/카이퍼.png",
   },
   {
@@ -167,7 +167,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "카이퍼와 함께 네덜란드 신학 주도",
     birthPlace: "네덜란드 호헤베인",
     activityPlace: "네덜란드 캄펜 & 암스테르담",
-    keyWorks: "개혁교의학 (Reformed Dogmatics)",
+    keyWorks: "개혁교의학 (전 4권), 하나님의 큰 일, 찬양의 제사",
     portrait: "/images/forefather/바빙크.png",
   },
   {
@@ -182,7 +182,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "바빙크의 신학을 미국에 전달",
     birthPlace: "네덜란드 에먼",
     activityPlace: "미국 그랜드래피즈",
-    keyWorks: "조직신학 (Systematic Theology)",
+    keyWorks: "조직신학 (Systematic Theology), 기독교 교리사",
     portrait: "/images/forefather/벌콥 (1).png",
   },
   {
@@ -197,7 +197,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "워필드의 제자, 웨스트민스터 신학교 설립",
     birthPlace: "미국 메릴랜드",
     activityPlace: "미국 웨스트민스터 신학교",
-    keyWorks: "기독교와 자유주의, 바울 종교의 기원",
+    keyWorks: "기독교와 자유주의, 바울 종교의 기원, 신약 헬라어 입문",
     portrait: "/images/forefather/메이첸.png",
   },
   {
@@ -212,7 +212,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "메이첸과 함께 신학교 설립",
     birthPlace: "네덜란드 흐로테하스트",
     activityPlace: "미국 웨스트민스터 신학교",
-    keyWorks: "변증학 (The Defense of the Faith)",
+    keyWorks: "변증학, 기독교 지식론, 칼빈주의 변증학",
     portrait: "/images/forefather/반틸(1).png",
   },
   {
@@ -227,7 +227,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "메이첸과 반 틸의 제자",
     birthPlace: "평안북도 벽동",
     activityPlace: "대한민국 서울",
-    keyWorks: "교의신학 (전 7권)",
+    keyWorks: "교의신학 (전 7권), 기독교 근대신학 난제 선평",
     portrait: "/images/forefather/박형룡박사.png",
   },
   {
@@ -242,7 +242,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "메이첸과 반 틸의 제자",
     birthPlace: "평안북도 철산",
     activityPlace: "대한민국 서울 & 부산",
-    keyWorks: "성경 주석 (신구약 66권 전권)",
+    keyWorks: "성경 주석 (신구약 66권 전권), 개혁주의 신학, 성경신학",
     portrait: "/images/forefather/박윤선박사.png",
   },
   {
@@ -257,7 +257,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "한국 성경신앙신학회 창립 및 계승",
     birthPlace: "함경남도 함흥",
     activityPlace: "대한민국 안양",
-    keyWorks: "조직신학 (개혁파 관점의 교의학)",
+    keyWorks: "조직신학 (상/하), 성경적 구원론, 개혁파 성령론",
     portrait: "/images/forefather/조석만박사.png",
   },
 ].sort((a, b) => a.birthYear - b.birthYear);
@@ -723,7 +723,7 @@ function TheologicalLineageSection() {
                 ) : (
                   <>
                     <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M7 4v16M7 8h9M7 12h11M7 16h7" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16M12 8H6m6 4h6m-6 4H8m4 4h5" />
                     </svg>
                     연표 보기
                   </>
