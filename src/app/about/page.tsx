@@ -848,7 +848,7 @@ function TheologicalLineageSection() {
             return (
               <div
                 key={year}
-                className={`absolute flex items-center z-20 -translate-y-1/2 ${
+                className={`absolute flex items-center z-10 -translate-y-1/2 ${
                   isDesktop ? "left-1/2 -translate-x-1/2" : "left-6 -translate-x-1/2"
                 }`}
                 style={{ top: `${y}px` }}
