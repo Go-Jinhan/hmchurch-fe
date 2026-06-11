@@ -1417,7 +1417,7 @@ function TheologicalLineageSection() {
 
                             {/* Books (주요 저서) */}
                             <div className="bg-brand-beige/30 dark:bg-black/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-3">
-                              <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">Books (주요 저서)</span>
+                              <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">주요 저서 (Books)</span>
                               <div className="mt-2 flex items-start gap-1.5">
                                 <span className="mt-0.5 text-xs text-brand-gold">📖</span>
                                 <p className="text-sm leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-bold break-keep">
@@ -1497,7 +1497,7 @@ export default function AboutPage() {
               성도 한 명 한 명이 교리적으로 확고히 세워져 흔들리지 않는 신앙의 기준을 가지도록 체계적인 교리 교육을 가르치고 있습니다.
               신앙의 선조들이 걸었던 정통 신앙의 유산을 배우고자 하시는 모든 분들을 따뜻하게 맞이합니다.
             </p>
-            <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
+            <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed font-bold">
               저희 분당한마음개혁교회는 대한예수교장로회(대신)총회 소속이며 장로교 개혁주의와 우파정치를 추구하고 WCC, WEA, NCCK를 반대합니다.
             </p>
           </motion.div>
