@@ -287,7 +287,8 @@ const TIMELINE_SEGMENTS = [
   { year: 1905, ratio: 0.765 },
   { year: 1934, ratio: 0.820 },
   { year: 1945, ratio: 0.860 },
-  { year: 1948, ratio: 0.885 },
+  { year: 1948, ratio: 0.905 },
+  { year: 1957, ratio: 0.923 },
   { year: 2000, ratio: 0.950 },
   { year: 2026, ratio: 1.000 },
 ];
@@ -663,7 +664,7 @@ function TheologicalLineageSection() {
       } else if (person.name === "벌콥") {
         scrollTargetY += 250; // 많이 아래쪽으로 포커싱
       } else if (person.name === "반 틸") {
-        scrollTargetY += 200; // 살짝 위쪽으로 타협 조정 (기존 280)
+        scrollTargetY += 230; // 약간만 더 아래쪽으로 포커싱 (기존 200)
       } else if (person.name === "박형룡 박사") {
         scrollTargetY -= 80; // 조금 위쪽으로 포커싱
       }
