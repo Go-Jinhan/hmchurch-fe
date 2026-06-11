@@ -1096,7 +1096,7 @@ function TheologicalLineageSection() {
                             <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
                               {person.name}
                             </h4>
-                            <span className="shrink-0 rounded-full bg-brand-gold/10 border border-brand-gold/20 px-2 py-0.5 text-[8px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-2 py-0.5 text-[8px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
                               {person.stream}
                             </span>
                           </div>
