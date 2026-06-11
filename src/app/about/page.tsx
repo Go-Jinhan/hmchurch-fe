@@ -528,10 +528,6 @@ function TheologicalLineageSection() {
       });
     }
 
-    if (hoveredIndex === index) {
-      handleMouseLeave();
-      return;
-    }
     setHoveredIndex(index);
     originalScrollY.current = window.scrollY;
     hoverMousePos.current = { x: e.clientX, y: e.clientY };
@@ -660,7 +656,7 @@ function TheologicalLineageSection() {
           <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
         </motion.div>
 
-        {viewMode === "timeline" ? (
+        <div style={{ display: viewMode === "timeline" ? "block" : "none" }}>
           <div
             ref={containerRef}
             className="relative mx-auto max-w-6xl"
@@ -1103,7 +1099,9 @@ function TheologicalLineageSection() {
             );
           })}
         </div>
-        ) : (
+      </div>
+        
+      <div style={{ display: viewMode === "gallery" ? "block" : "none" }}>
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1167,7 +1165,7 @@ function TheologicalLineageSection() {
               </div>
             </div>
           </motion.div>
-        )}
+        </div>
 
         {/* 신학자 상세 프로필 모달 */}
         <AnimatePresence>
