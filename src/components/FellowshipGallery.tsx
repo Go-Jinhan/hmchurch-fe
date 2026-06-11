@@ -298,7 +298,7 @@ export default function FellowshipGallery() {
                 onClick={() => setSelectedCategory(category)}
                 className={`cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
                   isActive
-                    ? "bg-brand-gold text-white dark:bg-brand-gold-dark shadow-sm"
+                    ? "bg-brand-gold text-white dark:bg-brand-gold-dark dark:text-[#38261B] shadow-sm"
                     : "bg-white/60 text-brand-navy-light hover:bg-white dark:bg-[#4A3527]/50 dark:text-brand-grey dark:hover:bg-[#4A3527]"
                 }`}
               >
