@@ -286,7 +286,7 @@ const TIMELINE_SEGMENTS = [
   { year: 1900, ratio: 0.750 },
   { year: 1905, ratio: 0.765 },
   { year: 1934, ratio: 0.820 },
-  { year: 2000, ratio: 0.920 },
+  { year: 2000, ratio: 0.950 },
   { year: 2026, ratio: 1.000 },
 ];
 
@@ -418,6 +418,7 @@ function TheologicalLineageSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const [containerWidth, setContainerWidth] = useState(1152);
+  const [windowWidth, setWindowWidth] = useState(1280);
 
   const [viewMode, setViewMode] = useState<"timeline" | "gallery">("timeline");
   const galleryCaptureRef = useRef<HTMLDivElement>(null);
@@ -537,15 +538,16 @@ function TheologicalLineageSection() {
     if (!containerRef.current) return;
     const updateWidth = () => {
       setContainerWidth(containerRef.current?.offsetWidth || 1152);
+      setWindowWidth(window.innerWidth);
     };
     updateWidth();
     window.addEventListener("resize", updateWidth);
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
 
-  const isDesktop = containerWidth >= 768;
-  const cardHeight = isDesktop ? 340 : 280;
-  const totalHeight = isDesktop ? 4000 : 3400;
+  const isDesktop = windowWidth >= 1250;
+  const cardHeight = isDesktop ? 340 : 580;
+  const totalHeight = isDesktop ? 4000 : 7500;
   const gap = isDesktop ? 60 : 30;
 
   const cardPositions: number[] = [];
@@ -571,7 +573,7 @@ function TheologicalLineageSection() {
       idealY += 100; // 워필드의 카드를 아래쪽으로 내려서 곡선이 살짝 아래쪽으로 꺾이게 함
     }
     if (["메이첸", "반틸", "박형룡 박사", "박윤선 박사", "조석만 박사"].includes(person.name)) {
-      idealY -= 800; // 오프셋을 강력하게 주어 앞 사람 카드 쪽으로 위로 확 당김
+      idealY -= isDesktop ? 800 : 200; // 오프셋을 강력하게 주어 앞 사람 카드 쪽으로 위로 확 당김 (모바일은 덜 당김)
     }
     
     let y = idealY;
@@ -592,11 +594,11 @@ function TheologicalLineageSection() {
         lastRightY = y;
       }
     } else {
-      // 모바일도 마찬가지로 분기 적용
-      let gapLimit = person.birthYear >= 1800 ? 240 : cardHeight + 20; 
+      // 모바일도 마찬가지로 분기 적용하되, 풀 카드가 되므로 간격을 훨씬 넓힘
+      let gapLimit = person.birthYear >= 1800 ? 550 : cardHeight + 60; 
       
       if (person.name === "박형룡 박사") {
-        gapLimit = 280; // 모바일에서도 이전 카드와 여유를 살짝만 둠
+        gapLimit = 580; // 모바일에서도 이전 카드와 여유를 살짝만 둠
       }
 
       y = Math.max(idealY, lastMobileY === 60 ? 60 : lastMobileY + gapLimit);
@@ -1154,65 +1156,144 @@ function TheologicalLineageSection() {
                     right: isDesktop ? (isLeft ? "auto" : (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "8%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%"))) : "auto",
                   }}
                 >
-                  <div className="group grid min-h-[220px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]">
-                    <div className="relative overflow-hidden bg-[#1F1712]">
-                      <motion.div
-                        initial={{ scale: 1.15, y: 10 }}
-                        variants={{
-                          inactive: { scale: 1.15, y: 10, filter: "grayscale(1) contrast(0.9) sepia(0.3)" },
-                          active: { scale: 1, y: 0, filter: "grayscale(0) contrast(1.1) sepia(0.25)", transition: { duration: 0.8, ease: "easeOut" } },
-                        }}
-                        className={`absolute inset-0 ${person.portrait ? "" : `lineage-portrait lineage-portrait-${portraitTone}`}`}
-                      >
-                        {person.portrait && (
-                          <Image
-                            src={person.portrait}
-                            alt={`${person.name} 초상`}
-                            fill
-                            sizes="(max-width: 768px) 120px, 160px"
-                            className="object-cover object-top"
-                          />
-                        )}
-                      </motion.div>
-                      <motion.div
-                        aria-hidden="true"
-                        animate={{ x: ["-120%", "130%"], opacity: [0, 0.25, 0] }}
-                        transition={{ duration: 4.8, repeat: Infinity, delay: index * 0.23, ease: "easeInOut" }}
-                        className="absolute inset-y-0 w-12 rotate-12 bg-white/20 blur-md"
-                      />
+                  {isDesktop ? (
+                    // 기존 데스크탑용 작은 카드
+                    <div className="group grid min-h-[220px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]">
+                      <div className="relative overflow-hidden bg-[#1F1712]">
+                        <motion.div
+                          initial={{ scale: 1.15, y: 10 }}
+                          variants={{
+                            inactive: { scale: 1.15, y: 10, filter: "grayscale(1) contrast(0.9) sepia(0.3)" },
+                            active: { scale: 1, y: 0, filter: "grayscale(0) contrast(1.1) sepia(0.25)", transition: { duration: 0.8, ease: "easeOut" } },
+                          }}
+                          className={`absolute inset-0 ${person.portrait ? "" : `lineage-portrait lineage-portrait-${portraitTone}`}`}
+                        >
+                          {person.portrait && (
+                            <Image
+                              src={person.portrait}
+                              alt={`${person.name} 초상`}
+                              fill
+                              sizes="(max-width: 768px) 120px, 160px"
+                              className="object-cover object-top"
+                            />
+                          )}
+                        </motion.div>
+                        <motion.div
+                          aria-hidden="true"
+                          animate={{ x: ["-120%", "130%"], opacity: [0, 0.25, 0] }}
+                          transition={{ duration: 4.8, repeat: Infinity, delay: index * 0.23, ease: "easeInOut" }}
+                          className="absolute inset-y-0 w-12 rotate-12 bg-white/20 blur-md"
+                        />
+                      </div>
 
-                    </div>
-
-                    <div className="relative flex flex-col justify-between gap-4 p-4 sm:p-5">
-                      <div>
-                        <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full bg-brand-gold/10 px-2.5 py-0.5 text-[11px] font-bold text-brand-gold">
-                            {person.stream}
-                          </span>
-                          <span className="text-xs font-mono font-extrabold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80">
-                            {person.period}
-                          </span>
+                      <div className="relative flex flex-col justify-between gap-4 p-4 sm:p-5">
+                        <div>
+                          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-full bg-brand-gold/10 px-2.5 py-0.5 text-[11px] font-bold text-brand-gold">
+                              {person.stream}
+                            </span>
+                            <span className="text-xs font-mono font-extrabold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80">
+                              {person.period}
+                            </span>
+                          </div>
+                          <h3 className="text-xl font-extrabold text-brand-navy transition-colors group-hover:text-brand-gold dark:text-brand-grey">
+                            {person.name}
+                          </h3>
+                          <p className="text-[11px] leading-tight text-brand-navy-light/75 dark:text-brand-grey/60 font-bold tracking-wide mt-0.5">{person.eng}</p>
+                          <ul className="mt-2 flex flex-col gap-1 text-[10px] text-brand-navy-light/70 dark:text-brand-grey/70 pl-0.5">
+                            <li className="truncate flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-brand-gold/60 shrink-0"></span><span>출생: {person.birthPlace}</span></li>
+                            <li className="truncate flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-brand-gold/60 shrink-0"></span><span>활동: {person.activityPlace}</span></li>
+                          </ul>
                         </div>
-                        <h3 className="text-xl font-extrabold text-brand-navy transition-colors group-hover:text-brand-gold dark:text-brand-grey">
-                          {person.name}
-                        </h3>
-                        <p className="text-[11px] leading-tight text-brand-navy-light/75 dark:text-brand-grey/60 font-bold tracking-wide mt-0.5">{person.eng}</p>
-                        <ul className="mt-2 flex flex-col gap-1 text-[10px] text-brand-navy-light/70 dark:text-brand-grey/70 pl-0.5">
-                          <li className="truncate flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-brand-gold/60 shrink-0"></span><span>출생: {person.birthPlace}</span></li>
-                          <li className="truncate flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-brand-gold/60 shrink-0"></span><span>활동: {person.activityPlace}</span></li>
-                        </ul>
-                      </div>
 
-                      <div className="space-y-1.5 pt-1">
-                        <p className="text-sm font-bold leading-snug text-brand-navy dark:text-brand-grey break-keep">
-                          {person.influence}
-                        </p>
-                        <p className="border-l-2 border-brand-gold/40 pl-2 text-xs leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/90 font-medium break-keep">
-                          {person.relation}
-                        </p>
+                        <div className="space-y-1.5 pt-1">
+                          <p className="text-sm font-bold leading-snug text-brand-navy dark:text-brand-grey break-keep">
+                            {person.influence}
+                          </p>
+                          <p className="border-l-2 border-brand-gold/40 pl-2 text-xs leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/90 font-medium break-keep">
+                            {person.relation}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  ) : (
+                    // 모바일용 풀-상세 카드
+                    <div className="group flex flex-col overflow-hidden rounded-2xl border border-brand-gold/25 bg-white shadow-xl dark:bg-[#4A3527] dark:shadow-black/60 relative">
+                      {/* 복사 버튼 */}
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleCopyProfileText(person);
+                        }}
+                        className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[10px] font-bold text-white transition-colors hover:bg-brand-gold border-0 shadow-sm backdrop-blur-md"
+                      >
+                        {copiedProfile ? (
+                          <>
+                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+                            복사됨
+                          </>
+                        ) : (
+                          <>
+                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                            복사
+                          </>
+                        )}
+                      </button>
+
+                      {/* 상단 이미지 및 기본 정보 */}
+                      <div className="flex flex-row p-4 gap-4 bg-brand-beige/30 dark:bg-[#38261B]/60 border-b border-brand-gold/10">
+                        <div className="relative w-24 h-28 shrink-0 overflow-hidden rounded-xl border border-brand-gold/20 shadow-sm bg-[#1F1712]">
+                          {person.portrait && (
+                            <Image src={person.portrait} alt={`${person.name} 초상`} fill sizes="96px" className="object-cover object-top" />
+                          )}
+                        </div>
+                        <div className="flex flex-col justify-center">
+                          <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+                            <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[10px] font-bold text-brand-gold">{person.stream}</span>
+                            <span className="text-[10px] font-mono font-extrabold text-brand-navy-light/80 dark:text-brand-grey/80">{person.period}</span>
+                          </div>
+                          <h3 className="text-xl font-extrabold text-brand-navy dark:text-brand-grey pr-6 leading-tight">{person.name}</h3>
+                          <p className="text-[11px] font-bold text-brand-navy-light/70 dark:text-brand-grey/60 mt-1">{person.eng}</p>
+                        </div>
+                      </div>
+                      
+                      {/* 상세 정보 영역 */}
+                      <div className="p-4 flex flex-col gap-4">
+                        <div className="grid grid-cols-2 gap-2 pb-3 border-b border-brand-gold/10">
+                          <div>
+                            <span className="text-[9px] font-black uppercase tracking-widest text-brand-gold block">출생 지역</span>
+                            <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey">{person.birthPlace}</span>
+                          </div>
+                          <div>
+                            <span className="text-[9px] font-black uppercase tracking-widest text-brand-gold block">주 활동지</span>
+                            <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey">{person.activityPlace}</span>
+                          </div>
+                        </div>
+
+                        <div>
+                          <p className="text-sm font-bold text-brand-navy dark:text-brand-grey break-keep">{person.influence}</p>
+                          <p className="text-xs font-medium text-brand-navy-light/80 dark:text-brand-grey/70 break-keep mt-1.5 border-l-2 border-brand-gold/40 pl-2">{person.relation}</p>
+                        </div>
+
+                        <div className="bg-brand-beige/50 dark:bg-black/20 rounded-xl p-3 border-l-2 border-brand-gold/50">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-brand-gold block mb-1">Theological Focus</span>
+                          <p className="text-xs leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-medium break-keep">
+                            {person.name}은(는) 개혁주의 정통 신학적 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
+                          </p>
+                        </div>
+
+                        <div>
+                          <span className="text-[10px] font-black uppercase tracking-wider text-brand-gold block mb-1">주요 저서 (Books)</span>
+                          <div className="flex items-start gap-1.5 bg-brand-beige/20 dark:bg-black/10 rounded-lg p-2.5">
+                            <span className="text-[10px] text-brand-gold mt-0.5">📖</span>
+                            <p className="text-xs font-bold leading-snug text-brand-navy-light/95 dark:text-brand-grey/90 break-keep">
+                              {person.keyWorks}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </motion.div>
 
                 {isDesktop && (
@@ -1224,8 +1305,8 @@ function TheologicalLineageSection() {
                       scale: hoveredIndex === index ? 1.02 : 0.95,
                     }}
                     transition={{ duration: 0.35, ease: "easeOut" }}
-                    className={`absolute pointer-events-auto flex flex-col justify-center transition-all duration-300 ${
-                      hoveredIndex === index ? "z-[70]" : "z-10"
+                    className={`absolute flex flex-col justify-center transition-all duration-300 ${
+                      hoveredIndex === index ? "z-[70] pointer-events-auto" : "z-10 pointer-events-none"
                     }`}
                     style={{
                       top: `${cardY}px`,
@@ -1297,7 +1378,7 @@ function TheologicalLineageSection() {
                 <h3 className="font-serif text-2xl font-black text-brand-navy dark:text-brand-grey mt-2 tracking-widest">믿음의 선조들 계보</h3>
                 <div className="mx-auto mt-3 h-[1.5px] w-24 bg-brand-gold/45" />
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 min-[1250px]:grid-cols-4 min-[1440px]:grid-cols-5 gap-5">
                 {THEOLOGICAL_LINEAGE.map((person, index) => {
                   const portraitTone = index % 5;
                   return (
