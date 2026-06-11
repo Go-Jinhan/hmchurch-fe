@@ -249,7 +249,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
 const LINEAGE_START_YEAR = 0;
 const LINEAGE_END_YEAR = 2026;
 const LINEAGE_YEAR_RANGE = LINEAGE_END_YEAR - LINEAGE_START_YEAR;
-const LINEAGE_ERA_MARKS = [0, 200, 400, 1000, 1500, 1600, 1700, 1800, 1900, 2000, 2026];
+const LINEAGE_ERA_MARKS = [0, 200, 400, 1000, 1500, 1517, 1600, 1700, 1800, 1900, 2000, 2026];
 
 const TIMELINE_SEGMENTS = [
   { year: 0, ratio: 0.0 },
@@ -260,6 +260,8 @@ const TIMELINE_SEGMENTS = [
   { year: 1000, ratio: 0.138 },
   { year: 1500, ratio: 0.180 },
   { year: 1509, ratio: 0.200 },
+  { year: 1514, ratio: 0.228 },
+  { year: 1517, ratio: 0.260 },
   { year: 1520, ratio: 0.296 },
   { year: 1600, ratio: 0.368 },
   { year: 1700, ratio: 0.470 },
@@ -447,6 +449,8 @@ function TheologicalLineageSection() {
 
   const [isBreakActive, setIsBreakActive] = useState(false);
   const [isBreakHovered, setIsBreakHovered] = useState(false);
+  const [isReformationActive, setIsReformationActive] = useState(false);
+  const [isReformationHovered, setIsReformationHovered] = useState(false);
   const [activeLineage, setActiveLineage] = useState<boolean[]>([]);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   
@@ -467,6 +471,9 @@ function TheologicalLineageSection() {
     const ch = containerHeightRef.current;
     const targetRatio = getYearY(1000, th) / ch;
     setIsBreakActive(latest >= targetRatio - triggerOffset);
+
+    const targetRatio1517 = getYearY(1517, th) / ch;
+    setIsReformationActive(latest >= targetRatio1517 - triggerOffset);
 
     const newActive = THEOLOGICAL_LINEAGE.map((person) => {
       const targetRatio = getYearY(person.birthYear, th) / ch;
@@ -873,6 +880,33 @@ function TheologicalLineageSection() {
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                       A.D. 500 - 1500 중세 암흑기
+                    </motion.span>
+                  </div>
+                </motion.div>
+              );
+            }
+
+            if (year === 1517) {
+              return (
+                <motion.div
+                  key={year}
+                  animate={isReformationActive || isReformationHovered ? "active" : "inactive"}
+                  className="absolute flex items-center justify-center z-20 -translate-y-1/2 w-full pointer-events-none"
+                  style={{ top: `${y}px` }}
+                >
+                  <div className="w-full max-w-lg flex items-center justify-center relative">
+                    <motion.div
+                      variants={breakLineVariants}
+                      className="absolute inset-x-0 border-t border-dashed border-brand-gold/40 origin-center"
+                    />
+                    <motion.span
+                      variants={breakVariants}
+                      onMouseEnter={() => setIsReformationHovered(true)}
+                      onMouseLeave={() => setIsReformationHovered(false)}
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
+                      A.D. 1517 종교개혁
                     </motion.span>
                   </div>
                 </motion.div>
