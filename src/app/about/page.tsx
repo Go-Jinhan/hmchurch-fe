@@ -270,6 +270,7 @@ const TIMELINE_SEGMENTS = [
   { year: 1900, ratio: 0.750 },
   { year: 1905, ratio: 0.765 },
   { year: 1934, ratio: 0.820 },
+  { year: 2000, ratio: 0.860 },
   { year: 2026, ratio: 1.000 },
 ];
 
@@ -590,11 +591,13 @@ function TheologicalLineageSection() {
         // 핫지, 워필드를 클릭했을 때는 화면을 더 아래로 스크롤하여 연표 끝이 잘 보이도록 조정 (카드는 위로 올라감)
         scrollTargetY += 200;
       } else if (person.name === "카이퍼") {
-        scrollTargetY += 20; // 화면을 약간만 더 아래로 내림
+        scrollTargetY += 200; // 화면을 더 넉넉히 아래로 내려서 포커싱
       } else if (person.name === "바빙크") {
-        scrollTargetY -= 50; // 살짝 위쪽으로 포커싱
+        scrollTargetY += 50; // 살짝 아래쪽으로 포커싱
       } else if (person.name === "벌콥") {
-        scrollTargetY -= 30; // 아주 살짝만 위쪽으로 포커싱
+        scrollTargetY += 250; // 많이 아래쪽으로 포커싱
+      } else if (person.name === "반 틸") {
+        scrollTargetY += 250; // 많이 아래쪽으로 포커싱
       }
       
       isAutoScrolling.current = true;
