@@ -1465,25 +1465,25 @@ function TheologicalLineageSection() {
                       </div>
 
                       {/* 정보 */}
-                      <div className="p-3.5 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl border-t border-brand-gold/10">
-                        <div className="flex flex-col gap-0.5">
-                          <span className="text-xs font-mono tracking-wider text-brand-gold font-extrabold">
+                      <div className="p-5 sm:p-3.5 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl border-t border-brand-gold/10">
+                        <div className="flex flex-col gap-1 sm:gap-0.5">
+                          <span className="text-sm sm:text-xs font-mono tracking-wider text-brand-gold font-extrabold">
                             A.D. {person.period}
                           </span>
-                          <div className="flex items-center justify-between gap-1.5 mt-1">
-                            <h4 className="text-base font-extrabold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
+                          <div className="flex items-center justify-between gap-1.5 mt-1 sm:mt-0.5">
+                            <h4 className="text-xl sm:text-base font-extrabold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
                               {person.name}
                             </h4>
-                            <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-2.5 py-1 text-[10px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-3 py-1 sm:px-2.5 sm:py-1 text-xs sm:text-[10px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
                               {person.stream}
                             </span>
                           </div>
-                          <p className="text-[10px] text-brand-navy-light/75 dark:text-[#DBCAB9] font-bold truncate mt-0.5 tracking-wide">
+                          <p className="text-xs sm:text-[10px] text-brand-navy-light/75 dark:text-[#DBCAB9] font-bold truncate mt-0.5 tracking-wide">
                             {person.eng}
                           </p>
-                          <ul className="mt-2 flex flex-col gap-1 text-[9px] font-medium text-brand-navy-light/70 dark:text-[#DBCAB9]/80 pl-0.5">
-                            <li className="truncate flex items-center gap-1.5"><span className="w-0.5 h-0.5 rounded-full bg-brand-gold/60 shrink-0"></span><span>출생: {person.birthPlace}</span></li>
-                            <li className="truncate flex items-center gap-1.5"><span className="w-0.5 h-0.5 rounded-full bg-brand-gold/60 shrink-0"></span><span>활동: {person.activityPlace}</span></li>
+                          <ul className="mt-3 sm:mt-2 flex flex-col gap-1.5 sm:gap-1 text-xs sm:text-[9px] font-medium text-brand-navy-light/70 dark:text-[#DBCAB9]/80 pl-0.5">
+                            <li className="truncate flex items-center gap-2 sm:gap-1.5"><span className="w-1 h-1 sm:w-0.5 sm:h-0.5 rounded-full bg-brand-gold/60 shrink-0"></span><span>출생: {person.birthPlace}</span></li>
+                            <li className="truncate flex items-center gap-2 sm:gap-1.5"><span className="w-1 h-1 sm:w-0.5 sm:h-0.5 rounded-full bg-brand-gold/60 shrink-0"></span><span>활동: {person.activityPlace}</span></li>
                           </ul>
                         </div>
                       </div>
