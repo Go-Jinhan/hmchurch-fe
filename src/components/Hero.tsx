@@ -110,18 +110,16 @@ export default function Hero() {
             className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
-              href="/services"
+              href="/about"
               className="px-8 py-3.5 bg-[#9E6F48] dark:bg-[#9E6F48] hover:bg-[#7A5333] dark:hover:bg-[#7A5333] text-white rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
             >
-              예배 시간 및 안내
+              교회 소개
             </a>
             <a
-              href="https://cafe.naver.com/hmchurch"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/services"
               className="px-8 py-3.5 border border-[#9E6F48]/30 dark:border-[#9E6F48]/30 hover:border-[#2C1D13] dark:hover:border-[#2C1D13] text-[#2C1D13] dark:text-[#2C1D13] bg-[#EADFC9]/80 hover:bg-[#EADFC9] dark:bg-[#EADFC9]/80 dark:hover:bg-[#EADFC9] rounded-full font-semibold transition-all duration-300 text-sm shadow-sm"
             >
-              네이버 카페 방문
+              예배 안내
             </a>
           </motion.div>
         </motion.div>
