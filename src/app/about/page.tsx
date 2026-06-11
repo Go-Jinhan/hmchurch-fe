@@ -844,57 +844,72 @@ function TheologicalLineageSection() {
               }
 
               let absolutePath = "";
-              
-              // 기본적으로 중앙 부근에서 꺾이도록 함
-              let baseMidX = (startX + endX) / 2;
-              let minSafeDist = isDesktop ? 140 : 12;
+              const r = isDesktop ? 24 : 8;
 
               if (person.name === "조석만 박사") {
-                // 조석만 박사님 선만 유독 가로로 너무 길게 나가는 것을 방지하기 위해 일찍 세로로 꺾이도록(20% 지점) 예외 처리
-                baseMidX = startX + (endX - startX) * 0.2;
-                minSafeDist = isDesktop ? 90 : 12;
-              }
-
-              const verticalOffset = isDesktop
-                ? (isLeft ? -12 - (index * 2) : 12 + (index * 2))
-                : 0;
-              const midX = baseMidX + verticalOffset;
-              const r = isDesktop ? 24 : 8;
-              const isUp = absoluteCardCenterY > nodeY;
-
-              if (Math.abs(absoluteCardCenterY - nodeY) > r * 2) {
-                const toMidDir = midX > startX ? 1 : -1;
-                const toEndDir = endX > midX ? 1 : -1;
+                // 조석만 박사의 선은 카드의 오른쪽 윗면 모서리를 타고 들어가 윗면과 연결되도록 드로잉
+                const endXPosition = isDesktop ? containerWidth * 0.40 : 24 + gap;
+                const safeMidX = endXPosition;
+                const turnY1 = nodeY - r;
+                const turnY2 = cardY + r;
                 
-                // Ensure the bending point is safely past the text
-                let safeMidX = midX;
-                if (isLeft && startX - safeMidX < minSafeDist) {
-                  safeMidX = startX - minSafeDist;
-                } else if (!isLeft && safeMidX - startX < minSafeDist) {
-                  safeMidX = startX + minSafeDist;
-                }
-
-                const turnY1 = nodeY + (isUp ? r : -r);
-                const turnY2 = absoluteCardCenterY - (isUp ? r : -r);
-
-                absolutePath = `
+                absolutePath = isDesktop ? `
                   M ${startX} ${nodeY}
-                  H ${safeMidX - toMidDir * r}
+                  H ${safeMidX + r}
                   Q ${safeMidX} ${nodeY}, ${safeMidX} ${turnY1}
                   V ${turnY2}
-                  Q ${safeMidX} ${absoluteCardCenterY}, ${safeMidX + toEndDir * r} ${absoluteCardCenterY}
-                  H ${endX}
+                  Q ${safeMidX} ${cardY}, ${safeMidX - r} ${cardY}
+                  H ${safeMidX - 30}
+                `.trim().replace(/\s+/g, " ") : `
+                  M ${startX} ${nodeY}
+                  H ${safeMidX}
+                  V ${cardY}
                 `.trim().replace(/\s+/g, " ");
               } else {
-                if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
-                  absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
-                } else {
-                  // Add a safe straight horizontal line before starting the C curve
-                  const minSafeDist = isDesktop ? 140 : 12;
-                  const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
-                  const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
+                // 기본적으로 중앙 부근에서 꺾이도록 함
+                let baseMidX = (startX + endX) / 2;
+                let minSafeDist = isDesktop ? 140 : 12;
+
+                const verticalOffset = isDesktop
+                  ? (isLeft ? -12 - (index * 2) : 12 + (index * 2))
+                  : 0;
+                const midX = baseMidX + verticalOffset;
+                const isUp = absoluteCardCenterY > nodeY;
+
+                if (Math.abs(absoluteCardCenterY - nodeY) > r * 2) {
+                  const toMidDir = midX > startX ? 1 : -1;
+                  const toEndDir = endX > midX ? 1 : -1;
                   
-                  absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
+                  // Ensure the bending point is safely past the text
+                  let safeMidX = midX;
+                  if (isLeft && startX - safeMidX < minSafeDist) {
+                    safeMidX = startX - minSafeDist;
+                  } else if (!isLeft && safeMidX - startX < minSafeDist) {
+                    safeMidX = startX + minSafeDist;
+                  }
+
+                  const turnY1 = nodeY + (isUp ? r : -r);
+                  const turnY2 = absoluteCardCenterY - (isUp ? r : -r);
+
+                  absolutePath = `
+                    M ${startX} ${nodeY}
+                    H ${safeMidX - toMidDir * r}
+                    Q ${safeMidX} ${nodeY}, ${safeMidX} ${turnY1}
+                    V ${turnY2}
+                    Q ${safeMidX} ${absoluteCardCenterY}, ${safeMidX + toEndDir * r} ${absoluteCardCenterY}
+                    H ${endX}
+                  `.trim().replace(/\s+/g, " ");
+                } else {
+                  if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
+                    absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
+                  } else {
+                    // Add a safe straight horizontal line before starting the C curve
+                    const minSafeDist = isDesktop ? 140 : 12;
+                    const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
+                    const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
+                    
+                    absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
+                  }
                 }
               }
 
@@ -1198,7 +1213,7 @@ function TheologicalLineageSection() {
                     zIndex: 60,
                     boxShadow: "0 0 50px 10px rgba(158, 111, 72, 0.4)", 
                     borderColor: "rgba(158, 111, 72, 1)",
-                    transition: { type: "spring", stiffness: 400, damping: 25 } 
+                    transition: { type: "spring", stiffness: 700, damping: 20 } 
                   }}
                   onClick={(e) => handleClick(index, e)}
                   className={`absolute rounded-2xl pointer-events-auto cursor-pointer transition-all duration-150 hover:z-[60] ${
@@ -1363,8 +1378,8 @@ function TheologicalLineageSection() {
                       x: hoveredIndex === index ? 0 : isLeft ? 45 : -45,
                       scale: hoveredIndex === index ? 1.02 : 0.95,
                     }}
-                    transition={{ duration: 0.35, ease: "easeOut" }}
-                    className={`absolute flex flex-col justify-center transition-all duration-300 ${
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    className={`absolute flex flex-col justify-center transition-all duration-150 ${
                       hoveredIndex === index ? "z-[70] pointer-events-auto" : "z-10 pointer-events-none"
                     }`}
                     style={{
