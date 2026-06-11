@@ -329,7 +329,7 @@ const cardVariants = {
     y: 0,
     filter: "blur(0px)",
     borderColor: "rgba(158,111,72,0.58)",
-    boxShadow: "0 20px 50px rgba(44, 29, 19, 0.15)",
+    boxShadow: "0 0 40px 5px rgba(158, 111, 72, 0.25)",
     transition: {
       duration: 0.5,
       ease: [0.25, 1, 0.5, 1] as const,
@@ -466,46 +466,6 @@ function TheologicalLineageSection() {
   const totalHeight = isDesktop ? 4000 : 3400;
   const gap = isDesktop ? 60 : 30;
 
-  const handleMouseEnter = (index: number, e: React.MouseEvent) => {
-    if (!activeLineage[index]) return;
-    setHoveredIndex(index);
-    originalScrollY.current = window.scrollY;
-    hoverMousePos.current = { x: e.clientX, y: e.clientY };
-
-    const person = THEOLOGICAL_LINEAGE[index];
-    const birthY = getYearY(person.birthYear, totalHeight);
-    const deathY = getYearY(person.deathYear, totalHeight);
-    if (containerRef.current) {
-      const absoluteTop = containerRef.current.getBoundingClientRect().top + window.scrollY;
-      
-      // 생애 중간 지점(midY)을 기준으로 하되, 카드가 화면 밖으로 벗어나지 않도록(birthY 근처) 상한선을 둡니다.
-      let centerY = absoluteTop + (birthY + deathY) / 2;
-      const maxCenterY = absoluteTop + birthY + 250; 
-      if (centerY > maxCenterY) {
-        centerY = maxCenterY;
-      }
-      
-      isAutoScrolling.current = true;
-      window.scrollTo({ top: centerY - window.innerHeight / 2, behavior: "smooth" });
-      setTimeout(() => { isAutoScrolling.current = false; }, 1000);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setHoveredIndex(null);
-    originalScrollY.current = null;
-  };
-
-  const handleGlobalMouseMove = (e: React.MouseEvent) => {
-    if (hoveredIndex === null || !hoverMousePos.current || isAutoScrolling.current) return;
-    const dx = e.clientX - hoverMousePos.current.x;
-    const dy = e.clientY - hoverMousePos.current.y;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    if (dist > 150) { // 호버 후 마우스를 150px 이상 이동하면 원래 상태로 복귀
-      handleMouseLeave();
-    }
-  };
-
   const cardPositions: number[] = [];
   let lastLeftY = 60;
   let lastRightY = 60;
@@ -519,14 +479,21 @@ function TheologicalLineageSection() {
     if (person.name === "프란시스 튜레틴") {
       idealY += 80; // 카드를 아래로 내려서 곡선이 아래쪽으로 부드럽게 향하게 함
     }
-    if (person.name === "찰스 하지") {
-      idealY += 80; // 하지의 카드도 약간 아래쪽 곡선을 형성하도록 조정
+    if (person.name === "핫지") {
+      idealY -= 120; // 핫지의 카드를 위쪽으로 올려서 곡선이 위쪽으로 꺾이게 함
+    }
+    if (person.name === "워필드") {
+      idealY += 100; // 워필드의 카드를 아래쪽으로 내려서 곡선이 살짝 아래쪽으로 꺾이게 함
+    }
+    if (["메이첸", "반틸", "박형룡 박사", "박윤선 박사", "조석만 박사"].includes(person.name)) {
+      idealY -= 800; // 오프셋을 강력하게 주어 앞 사람 카드 쪽으로 위로 확 당김
     }
     
     let y = idealY;
     if (isDesktop) {
       const isLeft = index % 2 === 0;
-      const gapLimit = cardHeight + 40;
+      // 1800년대 이전은 예전 코드로 복구하여 넉넉하게, 이후는 260으로 타이트하게 설정
+      const gapLimit = person.birthYear >= 1800 ? 260 : cardHeight + 40; 
       if (isLeft) {
         y = Math.max(idealY, lastLeftY === 60 ? 60 : lastLeftY + gapLimit);
         lastLeftY = y;
@@ -535,7 +502,8 @@ function TheologicalLineageSection() {
         lastRightY = y;
       }
     } else {
-      const gapLimit = cardHeight + 20;
+      // 모바일도 마찬가지로 분기 적용
+      const gapLimit = person.birthYear >= 1800 ? 240 : cardHeight + 20; 
       y = Math.max(idealY, lastMobileY === 60 ? 60 : lastMobileY + gapLimit);
       lastMobileY = y;
     }
@@ -547,6 +515,56 @@ function TheologicalLineageSection() {
   
   containerHeightRef.current = containerHeight;
   totalHeightRef.current = totalHeight;
+
+  const handleClick = (index: number, e: React.MouseEvent) => {
+    // 아직 활성화되지 않은 신학자를 클릭한 경우, 해당 신학자까지 활성화 처리
+    if (!activeLineage[index]) {
+      setActiveLineage((prev) => {
+        const nextActive = [...prev];
+        for (let i = 0; i <= index; i++) {
+          nextActive[i] = true;
+        }
+        return nextActive;
+      });
+    }
+
+    if (hoveredIndex === index) {
+      handleMouseLeave();
+      return;
+    }
+    setHoveredIndex(index);
+    originalScrollY.current = window.scrollY;
+    hoverMousePos.current = { x: e.clientX, y: e.clientY };
+
+    if (containerRef.current) {
+      const absoluteTop = containerRef.current.getBoundingClientRect().top + window.scrollY;
+      
+      // 신학자 카드의 중심이 화면 중앙에 오도록 스크롤 위치 계산
+      const cardCenterY = absoluteTop + cardPositions[index] + (cardHeight / 2);
+      let scrollTargetY = cardCenterY - window.innerHeight / 2;
+      
+      const person = THEOLOGICAL_LINEAGE[index];
+      if (person.name === "핫지" || person.name === "워필드") {
+        // 핫지, 워필드를 클릭했을 때는 화면을 더 아래로 스크롤하여 연표 끝이 잘 보이도록 조정 (카드는 위로 올라감)
+        scrollTargetY += 200;
+      } else if (person.name === "카이퍼") {
+        scrollTargetY += 20; // 화면을 약간만 더 아래로 내림
+      } else if (person.name === "바빙크") {
+        scrollTargetY -= 50; // 살짝 위쪽으로 포커싱
+      } else if (person.name === "벌콥") {
+        scrollTargetY -= 30; // 아주 살짝만 위쪽으로 포커싱
+      }
+      
+      isAutoScrolling.current = true;
+      window.scrollTo({ top: scrollTargetY, behavior: "smooth" });
+      setTimeout(() => { isAutoScrolling.current = false; }, 1000);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredIndex(null);
+    originalScrollY.current = null;
+  };
 
   // 컨테이너 전체 높이를 기준으로 선이 채워지도록 하여 스크롤과 완벽하게 동기화합니다.
   const timelineMaxHeight = containerHeight;
@@ -657,7 +675,6 @@ function TheologicalLineageSection() {
           {hoveredIndex !== null && (
             <div 
               className="fixed inset-0 z-[65] cursor-default" 
-              onMouseMove={handleGlobalMouseMove} 
               onClick={handleMouseLeave}
             />
           )}
@@ -715,8 +732,8 @@ function TheologicalLineageSection() {
                 const toMidDir = midX > startX ? 1 : -1;
                 const toEndDir = endX > midX ? 1 : -1;
                 
-                // Ensure the bending point is safely past the text (at least 105px away on desktop)
-                const minSafeDist = isDesktop ? 105 : 12;
+                // Ensure the bending point is safely past the text (at least 140px away on desktop)
+                const minSafeDist = isDesktop ? 140 : 12;
                 let safeMidX = midX;
                 if (isLeft && startX - safeMidX < minSafeDist) {
                   safeMidX = startX - minSafeDist;
@@ -740,7 +757,7 @@ function TheologicalLineageSection() {
                   absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
                 } else {
                   // Add a safe straight horizontal line before starting the C curve
-                  const minSafeDist = isDesktop ? 105 : 12;
+                  const minSafeDist = isDesktop ? 140 : 12;
                   const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
                   const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
                   
@@ -875,7 +892,8 @@ function TheologicalLineageSection() {
                 <motion.div
                   variants={nodeVariants}
                   animate={isActive ? "active" : "inactive"}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border bg-[#071326] pointer-events-auto flex items-center justify-center"
+                  onClick={(e) => handleClick(index, e)}
+                  className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border bg-[#071326] pointer-events-auto flex items-center justify-center cursor-pointer"
                   style={{
                     left: `${startX}px`,
                     top: `${nodeY}px`,
@@ -968,9 +986,15 @@ function TheologicalLineageSection() {
                 <motion.div
                   variants={cardVariants}
                   animate={isActive ? "active" : "inactive"}
-                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                  onMouseEnter={(e) => handleMouseEnter(index, e)}
-                  className={`absolute pointer-events-auto transition-all duration-300 ${
+                  whileHover={{ 
+                    y: -8, 
+                    scale: 1.05,
+                    boxShadow: "0 0 50px 10px rgba(158, 111, 72, 0.4)", 
+                    borderColor: "rgba(158, 111, 72, 1)",
+                    transition: { type: "spring", stiffness: 400, damping: 25 } 
+                  }}
+                  onClick={(e) => handleClick(index, e)}
+                  className={`absolute rounded-2xl pointer-events-auto cursor-pointer transition-all duration-150 ${
                     hoveredIndex !== null
                       ? hoveredIndex === index
                         ? "z-[80] scale-[1.03]"
@@ -980,8 +1004,8 @@ function TheologicalLineageSection() {
                   style={{
                     top: `${cardY}px`,
                     width: isDesktop ? "32%" : `calc(100% - ${24 + gap + 16}px)`,
-                    left: isDesktop ? (isLeft ? "2%" : "auto") : `${24 + gap}px`,
-                    right: isDesktop ? (isLeft ? "auto" : "2%") : "auto",
+                    left: isDesktop ? (isLeft ? (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%") : "auto") : `${24 + gap}px`,
+                    right: isDesktop ? (isLeft ? "auto" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%")) : "auto",
                   }}
                 >
                   <div className="group grid min-h-[220px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]">
