@@ -223,7 +223,7 @@ const TIMELINE_SEGMENTS = [
   { year: 0, ratio: 0.0 },
   { year: 200, ratio: 0.035 },
   { year: 400, ratio: 0.07 },
-  { year: 500, ratio: 0.08 },
+  { year: 500, ratio: 0.075 },
   { year: 1500, ratio: 0.18 },
   { year: 1700, ratio: 0.45 },
   { year: 1900, ratio: 0.80 },
@@ -653,7 +653,7 @@ function TheologicalLineageSection() {
                       <stop offset="50%" stopColor="#d4af37" stopOpacity="1" />
                       <stop offset="100%" stopColor="#9e6f48" stopOpacity="0.4" />
                     </linearGradient>
-                    <filter id={`glow-${index}`} x="-20%" y="-20%" width="140%" height="140%">
+                    <filter id={`glow-${index}`} filterUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%">
                       <feGaussianBlur stdDeviation="3" result="blur" />
                       <feMerge>
                         <feMergeNode in="blur" />
@@ -1075,7 +1075,7 @@ function TheologicalLineageSection() {
                               )}
                             </div>
                             <div className="absolute inset-0 bg-gradient-to-t from-[#0c0502]/60 via-transparent to-transparent opacity-80" />
-                            <span className="absolute left-2.5 top-2.5 rounded-full bg-brand-gold/90 px-2 py-0.5 text-[8px] font-bold text-white tracking-wider">
+                            <span className="absolute left-2.5 top-2.5 rounded-full bg-brand-gold/90 px-2 py-0.5 text-[8px] font-bold text-white tracking-wider dark:bg-[#E5D5C5] dark:text-[#2C1D13]">
                               {person.stream}
                             </span>
                           </div>
