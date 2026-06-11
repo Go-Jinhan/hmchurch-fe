@@ -221,10 +221,13 @@ const LINEAGE_ERA_MARKS = [0, 200, 400, 1000, 1500, 1600, 1700, 1800, 1900, 2000
 
 const TIMELINE_SEGMENTS = [
   { year: 0, ratio: 0.0 },
-  { year: 200, ratio: 0.035 },
-  { year: 400, ratio: 0.07 },
-  { year: 500, ratio: 0.075 },
-  { year: 1500, ratio: 0.18 },
+  { year: 200, ratio: 0.02 },
+  { year: 400, ratio: 0.04 },
+  { year: 500, ratio: 0.043 },
+  { year: 1000, ratio: 0.09 },
+  { year: 1500, ratio: 0.15 },
+  { year: 1520, ratio: 0.23 },
+  { year: 1600, ratio: 0.28 },
   { year: 1700, ratio: 0.45 },
   { year: 1900, ratio: 0.80 },
   { year: 2026, ratio: 1.00 },
@@ -359,7 +362,7 @@ function TheologicalLineageSection() {
   const [mounted, setMounted] = useState(false);
   const [containerWidth, setContainerWidth] = useState(1152);
 
-  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<"timeline" | "gallery">("timeline");
   const galleryCaptureRef = useRef<HTMLDivElement>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -371,7 +374,7 @@ function TheologicalLineageSection() {
       await new Promise((resolve) => setTimeout(resolve, 150));
       
       const blob = await toBlob(galleryCaptureRef.current, {
-        backgroundColor: document.documentElement.classList.contains("dark") ? "#4A3527" : "#ffffff",
+        backgroundColor: document.documentElement.classList.contains("dark") ? "#38261B" : "#fbf9f4",
         style: {
           borderRadius: "0px",
         },
@@ -495,16 +498,39 @@ function TheologicalLineageSection() {
   };
 
   const cardPositions: number[] = [];
-  let lastY = 60;
+  let lastLeftY = 60;
+  let lastRightY = 60;
+  let lastMobileY = 60;
 
-  THEOLOGICAL_LINEAGE.forEach((person) => {
+  THEOLOGICAL_LINEAGE.forEach((person, index) => {
     const cardCenterYOffset = isDesktop ? 130 : 115;
-    const idealY = getYearY(person.birthYear, totalHeight) - cardCenterYOffset;
-    const gapLimit = isDesktop ? 160 : cardHeight;
-    const y = Math.max(idealY, lastY + gapLimit);
+    let idealY = getYearY(person.birthYear, totalHeight) - cardCenterYOffset;
+    
+    // 특정 인물 위치 강제 조정 (호버 포커스 및 곡선 제어용)
+    if (person.name === "프란시스 튜레틴") {
+      idealY += 150; // 카드를 아래로 내려서 곡선이 아래쪽으로 향하게 함
+    }
+    
+    let y = idealY;
+    if (isDesktop) {
+      const isLeft = index % 2 === 0;
+      const gapLimit = cardHeight + 40;
+      if (isLeft) {
+        y = Math.max(idealY, lastLeftY === 60 ? 60 : lastLeftY + gapLimit);
+        lastLeftY = y;
+      } else {
+        y = Math.max(idealY, lastRightY === 60 ? 60 : lastRightY + gapLimit);
+        lastRightY = y;
+      }
+    } else {
+      const gapLimit = cardHeight + 20;
+      y = Math.max(idealY, lastMobileY === 60 ? 60 : lastMobileY + gapLimit);
+      lastMobileY = y;
+    }
     cardPositions.push(y);
-    lastY = y;
   });
+
+  const maxLastY = isDesktop ? Math.max(lastLeftY, lastRightY) : lastMobileY;
 
   const timelineMaxHeight = getYearY(2026, totalHeight);
   const timelineHeight = useTransform(timelineScaleY, [0, 1], [0, timelineMaxHeight]);
@@ -535,15 +561,61 @@ function TheologicalLineageSection() {
           <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">Theological Lineage</span>
           <div className="relative mt-2 flex flex-col items-center justify-center gap-4 md:flex-row md:justify-center">
             <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey">믿음의 선조들</h2>
-            <div className="md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 z-10">
+            <div className="md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 flex items-center gap-3 z-10">
+              {viewMode === "gallery" && (
+                <button 
+                  onClick={handleCopyImage}
+                  disabled={copyStatus === "loading"}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold bg-brand-gold/10 px-4 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white cursor-pointer disabled:opacity-50"
+                >
+                  {copyStatus === "loading" ? (
+                    <>
+                      <span className="w-3.5 h-3.5 rounded-full border-2 border-brand-gold border-t-transparent animate-spin" />
+                      복사 중...
+                    </>
+                  ) : copyStatus === "success" ? (
+                    <>
+                      <svg className="w-3.5 h-3.5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+                      </svg>
+                      복사 완료!
+                    </>
+                  ) : copyStatus === "error" ? (
+                    <>
+                      <svg className="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                      실패
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                      </svg>
+                      이미지 복사
+                    </>
+                  )}
+                </button>
+              )}
               <button
-                onClick={() => setIsGalleryOpen(true)}
+                onClick={() => setViewMode(viewMode === "timeline" ? "gallery" : "timeline")}
                 className="inline-flex items-center gap-2 rounded-full border border-brand-gold bg-brand-gold/10 px-5 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white dark:bg-black/20 cursor-pointer"
               >
-                <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                </svg>
-                갤러리 보기
+                {viewMode === "timeline" ? (
+                  <>
+                    <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    갤러리 보기
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    연표 보기
+                  </>
+                )}
               </button>
             </div>
           </div>
@@ -553,11 +625,12 @@ function TheologicalLineageSection() {
           <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
         </motion.div>
 
-        <div
-          ref={containerRef}
-          className="relative mx-auto max-w-6xl"
-          style={{ height: `${lastY + 400}px` }}
-        >
+        {viewMode === "timeline" ? (
+          <div
+            ref={containerRef}
+            className="relative mx-auto max-w-6xl"
+            style={{ height: `${maxLastY + 400}px` }}
+          >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: hoveredIndex !== null ? 1 : 0 }}
@@ -637,9 +710,9 @@ function TheologicalLineageSection() {
                 `.trim().replace(/\s+/g, " ");
               } else {
                 if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
-                  absolutePath = `M ${startX} ${nodeY} H ${endX}`;
+                  absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
                 } else {
-                  absolutePath = `M ${startX} ${nodeY} H ${midX} V ${absoluteCardCenterY} H ${endX}`;
+                  absolutePath = `M ${startX} ${nodeY} C ${midX} ${nodeY}, ${midX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
                 }
               }
 
@@ -764,7 +837,7 @@ function TheologicalLineageSection() {
                 style={{
                   top: "0px",
                   height: `${totalHeight}px`,
-                  zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 70 : 10) : 10,
+                  zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 80 : 10) : 10,
                 }}
               >
                 <motion.div
@@ -868,7 +941,7 @@ function TheologicalLineageSection() {
                   className={`absolute pointer-events-auto transition-all duration-300 ${
                     hoveredIndex !== null
                       ? hoveredIndex === index
-                        ? "z-[70] scale-[1.03]"
+                        ? "z-[80] scale-[1.03]"
                         : "z-10 opacity-20 filter blur-[1px]"
                       : "z-20"
                   }`}
@@ -974,135 +1047,65 @@ function TheologicalLineageSection() {
             );
           })}
         </div>
-
-        {/* 갤러리 전체보기 모달 팝업 */}
-        <AnimatePresence>
-          {isGalleryOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10">
-              {/* 백드롭 오버레이 */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setIsGalleryOpen(false)}
-                className="absolute inset-0 bg-[#0c0502]/60 backdrop-blur-sm cursor-pointer"
-              />
-              
-              {/* 모달 창 */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                transition={{ type: "spring", duration: 0.4 }}
-                className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-brand-gold/25 bg-white shadow-2xl dark:bg-[#4A3527] dark:shadow-black/60 flex flex-col max-h-[85vh] pointer-events-auto"
-              >
-                {/* 모달 헤더 */}
-                <div className="flex items-center justify-between border-b border-brand-gold/10 bg-brand-beige/25 px-6 py-4 dark:bg-[#38261B]/40 shrink-0">
-                  <div>
-                    <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey">
-                      믿음의 선조들 갤러리
-                    </h3>
-                    <p className="text-xs text-brand-navy-light/70 dark:text-brand-grey/65">
-                      개혁주의 정통 신학의 대를 이어간 선조들의 역사적 생애를 한눈에 탐색합니다.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <button 
-                      onClick={handleCopyImage}
-                      disabled={copyStatus === "loading"}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold bg-brand-gold/10 px-4 py-1.5 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white cursor-pointer disabled:opacity-50"
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-6xl"
+          >
+            <div 
+              ref={galleryCaptureRef} 
+              className="bg-brand-beige dark:bg-[#38261B] p-6 sm:p-8 rounded-3xl transition-colors duration-300"
+            >
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+                {THEOLOGICAL_LINEAGE.map((person, index) => {
+                  const portraitTone = index % 5;
+                  return (
+                    <div
+                      key={person.name}
+                      className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md"
                     >
-                      {copyStatus === "loading" ? (
-                        <>
-                          <span className="w-3 h-3 rounded-full border-2 border-brand-gold border-t-transparent animate-spin" />
-                          복사 중...
-                        </>
-                      ) : copyStatus === "success" ? (
-                        <>
-                          <svg className="w-3.5 h-3.5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
-                          </svg>
-                          복사 완료!
-                        </>
-                      ) : copyStatus === "error" ? (
-                        <>
-                          <svg className="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
-                          </svg>
-                          실패
-                        </>
-                      ) : (
-                        <>
-                          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                          </svg>
-                          이미지 복사
-                        </>
-                      )}
-                    </button>
-                    <button 
-                      onClick={() => setIsGalleryOpen(false)}
-                      className="rounded-full p-1.5 text-brand-navy-light/60 hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey/60 transition-colors cursor-pointer"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                {/* 모달 내용 (그리드 카드, 스크롤 영역) */}
-                <div className="overflow-y-auto p-6 md:p-8 custom-scrollbar">
-                  <div ref={galleryCaptureRef} className="bg-white dark:bg-[#4A3527] p-4 rounded-2xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
-                    {THEOLOGICAL_LINEAGE.map((person, index) => {
-                      const portraitTone = index % 5;
-                      return (
-                        <div
-                          key={person.name}
-                          className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-brand-beige/5 shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md"
-                        >
-                          {/* 이미지 */}
-                          <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
-                            <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
-                              {person.portrait && (
-                                <Image
-                                  src={person.portrait}
-                                  alt={`${person.name} 초상`}
-                                  fill
-                                  sizes="(max-width: 640px) 30vw, (max-width: 1024px) 20vw, 150px"
-                                  className="object-cover object-top"
-                                />
-                              )}
-                            </div>
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#0c0502]/60 via-transparent to-transparent opacity-80" />
-                            <span className="absolute left-2.5 top-2.5 rounded-full bg-brand-gold/90 px-2 py-0.5 text-[8px] font-bold text-white tracking-wider dark:bg-[#E5D5C5] dark:text-[#2C1D13]">
-                              {person.stream}
-                            </span>
-                          </div>
-
-                          {/* 정보 */}
-                          <div className="p-3.5 flex flex-col justify-between flex-grow">
-                            <div className="flex flex-col gap-0.5">
-                              <span className="text-[9px] font-mono tracking-wider text-brand-gold font-bold">
-                                A.D. {person.period}
-                              </span>
-                              <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200">
-                                {person.name}
-                              </h4>
-                              <p className="text-[9px] text-brand-navy-light/60 dark:text-[#DBCAB9] font-medium truncate">
-                                {person.eng}
-                              </p>
-                            </div>
-                          </div>
+                      {/* 이미지 */}
+                      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
+                        <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
+                          {person.portrait && (
+                            <Image
+                              src={person.portrait}
+                              alt={`${person.name} 초상`}
+                              fill
+                              sizes="(max-width: 640px) 30vw, (max-width: 1024px) 20vw, 150px"
+                              className="object-cover object-top"
+                            />
+                          )}
                         </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </motion.div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0502]/60 via-transparent to-transparent opacity-80" />
+                        <span className="absolute left-2.5 top-2.5 rounded-full bg-brand-gold/90 px-2 py-0.5 text-[8px] font-bold text-white tracking-wider dark:bg-[#E5D5C5] dark:text-[#2C1D13]">
+                          {person.stream}
+                        </span>
+                      </div>
+
+                      {/* 정보 */}
+                      <div className="p-3.5 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl">
+                        <div className="flex flex-col gap-0.5">
+                          <span className="text-[9px] font-mono tracking-wider text-brand-gold font-bold">
+                            A.D. {person.period}
+                          </span>
+                          <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200">
+                            {person.name}
+                          </h4>
+                          <p className="text-[9px] text-brand-navy-light/60 dark:text-[#DBCAB9] font-medium truncate">
+                            {person.eng}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          )}
-        </AnimatePresence>
+          </motion.div>
+        )}
       </div>
     </section>
   );
