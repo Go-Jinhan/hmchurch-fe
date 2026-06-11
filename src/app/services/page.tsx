@@ -75,7 +75,7 @@ export default function ServicesPage() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-4xl md:text-5xl font-bold tracking-tight text-brand-navy dark:text-[#2C1D13]"
           >
-            예배 및 훈련 안내
+            예배 및 교리 문답 공부
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
