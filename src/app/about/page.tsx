@@ -667,6 +667,8 @@ function TheologicalLineageSection() {
         scrollTargetY += 230; // 약간만 더 아래쪽으로 포커싱 (기존 200)
       } else if (person.name === "박형룡 박사") {
         scrollTargetY -= 80; // 조금 위쪽으로 포커싱
+      } else if (person.name === "조석만 박사") {
+        scrollTargetY -= 80; // 살짝 위쪽으로 포커싱
       }
       
       isAutoScrolling.current = true;
