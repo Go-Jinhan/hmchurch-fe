@@ -60,7 +60,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "어거스틴의 은혜론 계승",
     birthPlace: "프랑스 누아용",
     activityPlace: "스위스 제네바",
-    portrait: "/images/forefather/칼빈.png",
+    portrait: "/images/forefather/존칼빈.png",
   },
   {
     name: "낙스",
@@ -74,7 +74,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "칼빈의 제자, 장로교 창시",
     birthPlace: "스코틀랜드 해딩턴",
     activityPlace: "스코틀랜드 에든버러",
-    portrait: "/images/forefather/낙스.png",
+    portrait: "/images/forefather/존낙스.png",
   },
   {
     name: "베자",
@@ -259,6 +259,7 @@ const TIMELINE_SEGMENTS = [
   { year: 500, ratio: 0.132 },
   { year: 1000, ratio: 0.138 },
   { year: 1500, ratio: 0.180 },
+  { year: 1509, ratio: 0.200 },
   { year: 1520, ratio: 0.296 },
   { year: 1600, ratio: 0.368 },
   { year: 1700, ratio: 0.470 },
@@ -1065,10 +1066,7 @@ function TheologicalLineageSection() {
                         transition={{ duration: 4.8, repeat: Infinity, delay: index * 0.23, ease: "easeInOut" }}
                         className="absolute inset-y-0 w-12 rotate-12 bg-white/20 blur-md"
                       />
-                      <div className="absolute inset-x-2 bottom-2 rounded-lg border border-brand-gold/20 bg-[#071326]/80 px-2 py-1.5 text-center shadow">
-                        <span className="block text-[9px] font-semibold tracking-widest text-brand-gold">{person.birthYear}</span>
-                        <span className="block text-xs font-bold text-white whitespace-nowrap overflow-hidden text-ellipsis">{person.name}</span>
-                      </div>
+
                     </div>
 
                     <div className="relative flex flex-col justify-between gap-4 p-4 sm:p-5">
@@ -1077,7 +1075,7 @@ function TheologicalLineageSection() {
                           <span className="rounded-full bg-brand-gold/10 px-2.5 py-0.5 text-[9px] font-bold text-brand-gold">
                             {person.stream}
                           </span>
-                          <span className="text-[9px] font-mono tracking-wider text-brand-navy-light/60 dark:text-brand-grey/55">
+                          <span className="text-[11px] font-mono font-bold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80">
                             {person.period}
                           </span>
                         </div>
@@ -1085,6 +1083,10 @@ function TheologicalLineageSection() {
                           {person.name}
                         </h3>
                         <p className="text-[10px] leading-tight text-brand-navy-light/75 dark:text-brand-grey/60 font-medium">{person.eng}</p>
+                        <div className="mt-1.5 flex flex-col gap-0.5 text-[9px] text-brand-navy-light/60 dark:text-brand-grey/50">
+                          <span className="truncate">출생: {person.birthPlace}</span>
+                          <span className="truncate">활동: {person.activityPlace}</span>
+                        </div>
                       </div>
 
                       <div className="space-y-1.5 pt-1">
@@ -1188,7 +1190,7 @@ function TheologicalLineageSection() {
                       {/* 정보 */}
                       <div className="p-3.5 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl border-t border-brand-gold/10">
                         <div className="flex flex-col gap-0.5">
-                          <span className="text-[9px] font-mono tracking-wider text-brand-gold font-bold">
+                          <span className="text-[11px] font-mono tracking-wider text-brand-gold font-bold">
                             A.D. {person.period}
                           </span>
                           <div className="flex items-center justify-between gap-1.5 mt-0.5">
@@ -1202,6 +1204,10 @@ function TheologicalLineageSection() {
                           <p className="text-[9px] text-brand-navy-light/60 dark:text-[#DBCAB9] font-medium truncate mt-0.5">
                             {person.eng}
                           </p>
+                          <div className="mt-1.5 flex flex-col gap-0.5 text-[8px] text-brand-navy-light/60 dark:text-[#DBCAB9]/70">
+                            <span className="truncate">출생: {person.birthPlace}</span>
+                            <span className="truncate">활동: {person.activityPlace}</span>
+                          </div>
                         </div>
                       </div>
                     </div>
