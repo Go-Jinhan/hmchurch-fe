@@ -833,7 +833,7 @@ function TheologicalLineageSection() {
                 if (person.name === "박형룡 박사") {
                   cPercent = 0; // 박형룡 박사의 카드는 더 바깥(0%)으로 뺌
                 } else if (person.name === "조석만 박사") {
-                  cPercent = 8; // 조석만 박사의 카드는 약간 안쪽(8%)으로 들임
+                  cPercent = 2; // 조석만 박사의 카드를 더 왼쪽(2%)으로 이동
                 }
                 // 카드의 폭이 32%이지만, 선이 확실히 닿도록 약간 안쪽(30%)까지 그어줌
                 const cardEdgePercent = cPercent + 30; 
@@ -1212,8 +1212,8 @@ function TheologicalLineageSection() {
                   style={{
                     top: `${cardY}px`,
                     width: isDesktop ? "32%" : `calc(100% - ${24 + gap + 16}px)`,
-                    left: isDesktop ? (isLeft ? (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "8%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%")) : "auto") : `${24 + gap}px`,
-                    right: isDesktop ? (isLeft ? "auto" : (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "8%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%"))) : "auto",
+                    left: isDesktop ? (isLeft ? (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "2%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%")) : "auto") : `${24 + gap}px`,
+                    right: isDesktop ? (isLeft ? "auto" : (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "2%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%"))) : "auto",
                   }}
                 >
                   {isDesktop ? (
