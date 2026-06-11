@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring, useMotionValueEvent, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useMotionValueEvent, useTransform, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
 
@@ -358,6 +358,31 @@ function TheologicalLineageSection() {
   const [mounted, setMounted] = useState(false);
   const [containerWidth, setContainerWidth] = useState(1152);
   const [viewMode, setViewMode] = useState<"timeline" | "gallery">("timeline");
+
+  const [hoveredGalleryIndex, setHoveredGalleryIndex] = useState<number | null>(null);
+  const galleryTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleGalleryMouseEnter = (index: number) => {
+    if (galleryTimeoutRef.current) {
+      clearTimeout(galleryTimeoutRef.current);
+      galleryTimeoutRef.current = null;
+    }
+    setHoveredGalleryIndex(index);
+  };
+
+  const handleGalleryMouseLeave = () => {
+    galleryTimeoutRef.current = setTimeout(() => {
+      setHoveredGalleryIndex(null);
+    }, 150);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (galleryTimeoutRef.current) {
+        clearTimeout(galleryTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -965,7 +990,9 @@ function TheologicalLineageSection() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
                   whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                  className="group overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-md dark:bg-[#4A3527] dark:shadow-black/20 flex flex-col transition-all duration-300 hover:border-brand-gold/40 hover:shadow-xl dark:hover:shadow-black/40"
+                  onMouseEnter={() => handleGalleryMouseEnter(index)}
+                  onMouseLeave={handleGalleryMouseLeave}
+                  className="group overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-md dark:bg-[#4A3527] dark:shadow-black/20 flex flex-col transition-all duration-300 hover:border-brand-gold/40 hover:shadow-xl dark:hover:shadow-black/40 cursor-pointer"
                 >
                   {/* 이미지 영역 */}
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
@@ -1012,6 +1039,99 @@ function TheologicalLineageSection() {
             })}
           </motion.div>
         )}
+
+        {/* 갤러리 상세 모달 팝업 */}
+        <AnimatePresence>
+          {viewMode === "gallery" && hoveredGalleryIndex !== null && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+              {/* 뒷배경 오버레이 (클릭 시 닫기 용도이나, hover 상태 유지를 위해 pointer-events-none 처리) */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-[#0c0502]/60 backdrop-blur-sm"
+              />
+              
+              {/* 모달 박스 */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 15 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 15 }}
+                transition={{ type: "spring", duration: 0.4 }}
+                onMouseEnter={() => {
+                  if (galleryTimeoutRef.current) {
+                    clearTimeout(galleryTimeoutRef.current);
+                    galleryTimeoutRef.current = null;
+                  }
+                }}
+                onMouseLeave={handleGalleryMouseLeave}
+                className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-brand-gold/25 bg-white shadow-2xl dark:bg-[#4A3527] dark:shadow-black/60 pointer-events-auto"
+              >
+                {(() => {
+                  const person = THEOLOGICAL_LINEAGE[hoveredGalleryIndex];
+                  return (
+                    <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] min-h-[280px]">
+                      {/* 이미지 영역 */}
+                      <div className="relative h-48 sm:h-auto overflow-hidden bg-[#1F1712]">
+                        {person.portrait && (
+                          <Image
+                            src={person.portrait}
+                            alt={`${person.name} 초상`}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 160px"
+                            className="object-cover object-top"
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent sm:from-black/40" />
+                        <div className="absolute inset-x-2 bottom-3 rounded-lg border border-brand-gold/20 bg-[#071326]/85 px-2 py-1.5 text-center shadow">
+                          <span className="block text-[10px] font-semibold text-brand-gold font-mono">A.D. {person.birthYear}</span>
+                          <span className="block text-xs font-bold text-white truncate">{person.name}</span>
+                        </div>
+                      </div>
+
+                      {/* 정보 영역 */}
+                      <div className="p-6 flex flex-col justify-between bg-white dark:bg-[#4A3527]">
+                        <div className="flex flex-col gap-4">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+                              <span className="rounded-full bg-brand-gold/15 px-2.5 py-0.5 text-[9px] font-bold text-brand-gold tracking-wider">
+                                {person.stream}
+                              </span>
+                              <span className="text-[10px] font-mono tracking-wider text-brand-navy-light/60 dark:text-[#DBCAB9]">
+                                {person.period}
+                              </span>
+                            </div>
+                            <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
+                              {person.name}
+                            </h3>
+                            <p className="text-xs text-brand-navy-light/70 dark:text-brand-grey/65 font-medium tracking-wide">
+                              {person.eng}
+                            </p>
+                          </div>
+
+                          <div className="space-y-3 pt-3 border-t border-brand-gold/10">
+                            <div>
+                              <span className="text-[10px] font-bold text-brand-gold uppercase tracking-wider block">신학적 유산</span>
+                              <p className="text-sm font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-0.5">
+                                {person.influence}
+                              </p>
+                            </div>
+                            <div>
+                              <span className="text-[10px] font-bold text-brand-gold uppercase tracking-wider block">계보 및 연결</span>
+                              <p className="text-xs leading-relaxed text-brand-navy-light/90 dark:text-[#DBCAB9]/90 mt-0.5">
+                                {person.relation}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
