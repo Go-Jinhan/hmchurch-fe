@@ -265,7 +265,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
 const LINEAGE_START_YEAR = 0;
 const LINEAGE_END_YEAR = 2026;
 const LINEAGE_YEAR_RANGE = LINEAGE_END_YEAR - LINEAGE_START_YEAR;
-const LINEAGE_ERA_MARKS = [0, 200, 400, 1000, 1500, 1517, 1600, 1700, 1800, 1900, 2000, 2026];
+const LINEAGE_ERA_MARKS = [0, 200, 400, 1000, 1500, 1517, 1600, 1700, 1800, 1900, 1945, 1948, 2000, 2026];
 
 const TIMELINE_SEGMENTS = [
   { year: 0, ratio: 0.0 },
@@ -286,6 +286,8 @@ const TIMELINE_SEGMENTS = [
   { year: 1900, ratio: 0.750 },
   { year: 1905, ratio: 0.765 },
   { year: 1934, ratio: 0.820 },
+  { year: 1945, ratio: 0.842 },
+  { year: 1948, ratio: 0.848 },
   { year: 2000, ratio: 0.950 },
   { year: 2026, ratio: 1.000 },
 ];
@@ -491,6 +493,10 @@ function TheologicalLineageSection() {
   const [isBreakHovered, setIsBreakHovered] = useState(false);
   const [isReformationActive, setIsReformationActive] = useState(false);
   const [isReformationHovered, setIsReformationHovered] = useState(false);
+  const [isGwangbokActive, setIsGwangbokActive] = useState(false);
+  const [isGwangbokHovered, setIsGwangbokHovered] = useState(false);
+  const [isFoundationActive, setIsFoundationActive] = useState(false);
+  const [isFoundationHovered, setIsFoundationHovered] = useState(false);
   const [activeLineage, setActiveLineage] = useState<boolean[]>([]);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   
@@ -514,6 +520,12 @@ function TheologicalLineageSection() {
 
     const targetRatio1517 = getYearY(1517, th) / ch;
     setIsReformationActive(latest >= targetRatio1517 - triggerOffset);
+
+    const targetRatio1945 = getYearY(1945, th) / ch;
+    setIsGwangbokActive(latest >= targetRatio1945 - triggerOffset);
+
+    const targetRatio1948 = getYearY(1948, th) / ch;
+    setIsFoundationActive(latest >= targetRatio1948 - triggerOffset);
 
     const newActive = THEOLOGICAL_LINEAGE.map((person) => {
       const targetRatio = getYearY(person.birthYear, th) / ch;
@@ -651,7 +663,7 @@ function TheologicalLineageSection() {
       } else if (person.name === "벌콥") {
         scrollTargetY += 250; // 많이 아래쪽으로 포커싱
       } else if (person.name === "반 틸") {
-        scrollTargetY += 160; // 조금만 아래쪽으로 포커싱
+        scrollTargetY += 200; // 살짝 위쪽으로 타협 조정 (기존 280)
       } else if (person.name === "박형룡 박사") {
         scrollTargetY -= 80; // 조금 위쪽으로 포커싱
       }
@@ -995,6 +1007,60 @@ function TheologicalLineageSection() {
               );
             }
 
+            if (year === 1945) {
+              return (
+                <motion.div
+                  key={year}
+                  animate={isGwangbokActive || isGwangbokHovered ? "active" : "inactive"}
+                  className="absolute flex items-center justify-center z-20 -translate-y-1/2 w-full pointer-events-none"
+                  style={{ top: `${y}px` }}
+                >
+                  <div className="w-full max-w-lg flex items-center justify-center relative">
+                    <motion.div
+                      variants={breakLineVariants}
+                      className="absolute inset-x-0 border-t border-dashed border-brand-gold/40 origin-center"
+                    />
+                    <motion.span
+                      variants={breakVariants}
+                      onMouseEnter={() => setIsGwangbokHovered(true)}
+                      onMouseLeave={() => setIsGwangbokHovered(false)}
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
+                      A.D. 1945 광복
+                    </motion.span>
+                  </div>
+                </motion.div>
+              );
+            }
+
+            if (year === 1948) {
+              return (
+                <motion.div
+                  key={year}
+                  animate={isFoundationActive || isFoundationHovered ? "active" : "inactive"}
+                  className="absolute flex items-center justify-center z-20 -translate-y-1/2 w-full pointer-events-none"
+                  style={{ top: `${y}px` }}
+                >
+                  <div className="w-full max-w-lg flex items-center justify-center relative">
+                    <motion.div
+                      variants={breakLineVariants}
+                      className="absolute inset-x-0 border-t border-dashed border-brand-gold/40 origin-center"
+                    />
+                    <motion.span
+                      variants={breakVariants}
+                      onMouseEnter={() => setIsFoundationHovered(true)}
+                      onMouseLeave={() => setIsFoundationHovered(false)}
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
+                      A.D. 1948 대한민국 건국
+                    </motion.span>
+                  </div>
+                </motion.div>
+              );
+            }
+
             return (
               <div
                 key={year}
@@ -1137,12 +1203,13 @@ function TheologicalLineageSection() {
                   whileHover={{ 
                     y: -8, 
                     scale: 1.05,
+                    zIndex: 60,
                     boxShadow: "0 0 50px 10px rgba(158, 111, 72, 0.4)", 
                     borderColor: "rgba(158, 111, 72, 1)",
                     transition: { type: "spring", stiffness: 400, damping: 25 } 
                   }}
                   onClick={(e) => handleClick(index, e)}
-                  className={`absolute rounded-2xl pointer-events-auto cursor-pointer transition-all duration-150 ${
+                  className={`absolute rounded-2xl pointer-events-auto cursor-pointer transition-all duration-150 hover:z-[60] ${
                     hoveredIndex !== null
                       ? hoveredIndex === index
                         ? "z-[80] scale-[1.03]"
@@ -1314,7 +1381,7 @@ function TheologicalLineageSection() {
                       left: isLeft ? "66%" : "2%",
                     }}
                   >
-                    <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/95 dark:bg-[#4A3527]/95 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative pointer-events-auto">
+                    <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/95 dark:bg-[#4A3527]/95 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative">
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
