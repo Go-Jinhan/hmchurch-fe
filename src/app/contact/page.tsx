@@ -266,7 +266,7 @@ export default function ContactPage() {
                   Directions Guide
                 </span>
                 <h3 className="text-2xl font-extrabold text-brand-navy dark:text-brand-grey">
-                  교회 오시는 길 상세 안내
+                  교회 오시는 길 <span className="inline-block">상세 안내</span>
                 </h3>
                 <p className="mx-auto max-w-sm text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
                   네이버 카페에 정리된 상세 안내글에서 교회 위치와 방문 안내를 확인하실 수 있습니다.

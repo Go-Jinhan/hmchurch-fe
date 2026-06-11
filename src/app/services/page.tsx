@@ -12,7 +12,7 @@ const MAIN_SERVICES = [
 const WORSHIP_FEATURES = [
   {
     title: "성경봉독",
-    desc: "예배 가운데 하나님의 말씀을 함께 읽습니다.",
+    desc: "예배 가운데 하나님의 말씀인 신구약 성경을 함께 읽습니다.",
   },
   {
     title: "강해설교",
@@ -20,7 +20,7 @@ const WORSHIP_FEATURES = [
   },
   {
     title: "시편찬송",
-    desc: "성경에 기록된 시편을 함께 찬송하며 하나님께 예배합니다.",
+    desc: "2000년 동안 정통 기독교와 장로교회가 불러온 시편을 함께 찬송하며 하나님께 예배합니다.",
   },
   {
     title: "공적 기도",
@@ -32,14 +32,14 @@ const WORSHIP_FEATURES = [
   },
   {
     title: "공예배의 질서",
-    desc: "모든 예배는 성경의 원리와 교회의 질서 안에서 드려집니다.",
+    desc: "모든 예배는 성경의 원리와 장로교회의 질서 안에서 드려집니다.",
   },
 ];
 
 const NEWCOMER_MESSAGES = [
   { title: "편안하게 예배하십시오", desc: "별도의 사전 등록이나 어색한 강요 없이, 누구나 오셔서 예배의 은혜에 동참하실 수 있습니다." },
   { title: "천천히 알아가셔도 됩니다", desc: "예배를 드려보시면서 성경과 교리에 따라 교회가 건강한지 충분히 지켜보시고 신중히 판단해 주세요." },
-  { title: "궁금한 것은 언제든 물어보세요", desc: "교리와 예배 순서, 혹은 신앙생활에 대해 궁금하신 점은 목회자 및 직분자에게 편하게 질문하실 수 있습니다." },
+  { title: "궁금한 것은 언제든 물어보세요", desc: "교리와 예배 순서, 혹은 신앙생활에 대해 궁금하신 점은 목회자 및 직분자(새가족)에게 편하게 질문하실 수 있습니다." },
   { title: "함께 배우며 자라갑니다", desc: "역사적 신앙고백을 근간으로 하여 모든 성도가 말씀 중심의 삶으로 함께 자라가는 교육 공동체입니다." },
   { title: "처음부터 모든 것을 알 필요는 없습니다", desc: "말씀을 배우고 예배하는 일상 속에서 주님의 가르침을 하나씩 자연스레 알아가시면 됩니다." },
   { title: "바른 말씀 중심의 교회를 찾는다면", desc: "오직 성경과 바른 교회를 찾아 방황하시던 발걸음이 정착될 수 있도록 기도로 동역하겠습니다." },
@@ -48,7 +48,7 @@ const NEWCOMER_MESSAGES = [
 const CURRICULUM_ITEMS = [
   { num: "01", name: "웨스트민스터 소요리문답", desc: "성경의 핵심 교리를 쉽고 체계적으로 학습" },
   { num: "02", name: "웨스트민스터 신앙고백서", desc: "장로교 정통 신앙의 표준 교리 공부" },
-  { num: "03", name: "성경개관", desc: "구약과 신약 성경 전체의 거대한 구속사적 흐름 이해" },
+  { num: "03", name: "성경개관", desc: "구약과 신약 성경 전체의 거대한 창조주와 구속주 하나님의 계시 흐름 이해" },
   { num: "04", name: "교회사", desc: "초대교회부터 종교개혁과 현대교회까지의 역사 학습" },
   { num: "05", name: "조직신학", desc: "하나님, 인간, 구원, 교회 등 신학적 기틀 확립" },
   { num: "06", name: "장로교 정치", desc: "성경적 교회 정치 질서와 성경적 치리의 원리" },
@@ -153,13 +153,13 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-brand-grey/40 dark:bg-[#4A3527] p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex flex-col gap-3 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300"
+                className="bg-brand-grey/40 dark:bg-[#4A3527] p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex flex-col gap-3 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300 text-left"
               >
-                <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey flex items-center gap-2">
-                  <span className="w-1.5 h-4 bg-brand-gold rounded" />
+                <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey flex items-start gap-2 text-left">
+                  <span className="w-1.5 h-4 bg-brand-gold rounded mt-1.5 shrink-0" />
                   {item.title}
                 </h3>
-                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal">
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal text-left">
                   {item.desc}
                 </p>
               </motion.div>
@@ -232,8 +232,8 @@ export default function ServicesPage() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="bg-brand-grey/40 dark:bg-[#4A3527] p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex flex-col gap-4 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300"
               >
-                <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey text-left flex items-center gap-2">
-                  <span className="w-1.5 h-4 bg-brand-gold rounded" />
+                <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey text-left flex items-start gap-2">
+                  <span className="w-1.5 h-4 bg-brand-gold rounded mt-1.5 shrink-0" />
                   {msg.title}
                 </h3>
                 <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed text-left font-normal flex-grow">
