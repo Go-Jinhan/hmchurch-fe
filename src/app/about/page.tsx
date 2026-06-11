@@ -286,8 +286,8 @@ const TIMELINE_SEGMENTS = [
   { year: 1900, ratio: 0.750 },
   { year: 1905, ratio: 0.765 },
   { year: 1934, ratio: 0.820 },
-  { year: 1945, ratio: 0.842 },
-  { year: 1948, ratio: 0.848 },
+  { year: 1945, ratio: 0.885 },
+  { year: 1948, ratio: 0.920 },
   { year: 2000, ratio: 0.950 },
   { year: 2026, ratio: 1.000 },
 ];
@@ -1016,15 +1016,11 @@ function TheologicalLineageSection() {
                   style={{ top: `${y}px` }}
                 >
                   <div className="w-full max-w-lg flex items-center justify-center relative">
-                    <motion.div
-                      variants={breakLineVariants}
-                      className="absolute inset-x-0 border-t border-dashed border-brand-gold/40 origin-center"
-                    />
                     <motion.span
                       variants={breakVariants}
                       onMouseEnter={() => setIsGwangbokHovered(true)}
                       onMouseLeave={() => setIsGwangbokHovered(false)}
-                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] w-[180px] py-1 text-[9px] md:text-[10px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                       A.D. 1945 광복
@@ -1043,15 +1039,11 @@ function TheologicalLineageSection() {
                   style={{ top: `${y}px` }}
                 >
                   <div className="w-full max-w-lg flex items-center justify-center relative">
-                    <motion.div
-                      variants={breakLineVariants}
-                      className="absolute inset-x-0 border-t border-dashed border-brand-gold/40 origin-center"
-                    />
                     <motion.span
                       variants={breakVariants}
                       onMouseEnter={() => setIsFoundationHovered(true)}
                       onMouseLeave={() => setIsFoundationHovered(false)}
-                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] w-[180px] py-1 text-[9px] md:text-[10px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                       A.D. 1948 대한민국 건국
