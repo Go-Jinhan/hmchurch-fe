@@ -365,6 +365,7 @@ function TheologicalLineageSection() {
   const [viewMode, setViewMode] = useState<"timeline" | "gallery">("timeline");
   const galleryCaptureRef = useRef<HTMLDivElement>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [selectedPersonIndex, setSelectedPersonIndex] = useState<number | null>(null);
 
   const handleCopyImage = async () => {
     if (!galleryCaptureRef.current) return;
@@ -1064,7 +1065,8 @@ function TheologicalLineageSection() {
                   return (
                     <div
                       key={person.name}
-                      className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md"
+                      onClick={() => setSelectedPersonIndex(index)}
+                      className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md cursor-pointer"
                     >
                       {/* 이미지 */}
                       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
@@ -1106,6 +1108,110 @@ function TheologicalLineageSection() {
             </div>
           </motion.div>
         )}
+
+        {/* 신학자 상세 프로필 모달 */}
+        <AnimatePresence>
+          {selectedPersonIndex !== null && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10 pointer-events-auto">
+              {/* 백드롭 오버레이 (클릭 시 닫힘) */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setSelectedPersonIndex(null)}
+                className="absolute inset-0 bg-[#0c0502]/60 backdrop-blur-sm cursor-pointer"
+              />
+              
+              {/* 모달 창 */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                transition={{ type: "spring", duration: 0.4 }}
+                className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-brand-gold/25 bg-white shadow-2xl dark:bg-[#4A3527] dark:shadow-black/60 flex flex-col max-h-[90vh] pointer-events-auto"
+              >
+                {/* 닫기 버튼 */}
+                <button 
+                  onClick={() => setSelectedPersonIndex(null)}
+                  className="absolute right-4 top-4 z-20 rounded-full bg-black/40 p-1.5 text-white hover:bg-brand-gold transition-colors cursor-pointer border-0"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+
+                {/* 모달 내용 */}
+                {(() => {
+                  const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
+                  return (
+                    <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
+                      {/* 이미지 영역 */}
+                      <div className="relative h-64 md:h-auto min-h-[300px] overflow-hidden bg-[#1F1712] shrink-0">
+                        {person.portrait && (
+                          <Image
+                            src={person.portrait}
+                            alt={`${person.name} 초상`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 240px"
+                            className="object-cover object-top"
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent md:from-black/40" />
+                        <div className="absolute inset-x-4 bottom-4 rounded-xl border border-brand-gold/20 bg-[#071326]/90 px-3 py-2.5 text-center shadow">
+                          <span className="block text-xs font-bold text-brand-gold font-mono">A.D. {person.birthYear} - A.D. {person.deathYear}</span>
+                          <span className="block text-lg font-bold text-white mt-0.5">{person.name}</span>
+                        </div>
+                      </div>
+
+                      {/* 정보 영역 */}
+                      <div className="p-6 md:p-8 flex flex-col justify-between dark:text-brand-grey text-brand-navy">
+                        <div className="flex flex-col gap-5">
+                          <div>
+                            <span className="rounded-full bg-brand-gold/15 px-3 py-1 text-[10px] font-bold text-brand-gold tracking-wider">
+                              {person.stream}
+                            </span>
+                            <h3 className="text-2xl font-extrabold mt-3 text-brand-navy dark:text-brand-grey">
+                              {person.name}
+                            </h3>
+                            <p className="text-xs text-brand-navy-light/70 dark:text-brand-grey/65 font-medium tracking-wide mt-1">
+                              {person.eng}
+                            </p>
+                          </div>
+
+                          <div className="space-y-4 pt-4 border-t border-brand-gold/15">
+                            {/* 신학적 영향과 유산 */}
+                            <div>
+                              <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">신학적 유산 (Influence)</span>
+                              <p className="text-sm font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1">
+                                {person.influence}
+                              </p>
+                            </div>
+                            
+                            {/* 계보 및 계승 관계 */}
+                            <div>
+                              <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">계보 및 연결 (Relation)</span>
+                              <p className="text-xs leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/80 mt-1">
+                                {person.relation}
+                              </p>
+                            </div>
+
+                            {/* Theological Focus (연표 호버 상세 문구) */}
+                            <div className="bg-brand-beige/30 dark:bg-black/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-4">
+                              <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">신학적 조명 (Theological Focus)</span>
+                              <p className="text-xs leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-medium mt-1.5">
+                                {person.name}은(는) 개혁주의 정통 신학적 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
