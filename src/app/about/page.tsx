@@ -224,7 +224,7 @@ const TIMELINE_SEGMENTS = [
   { year: 200, ratio: 0.02 },
   { year: 400, ratio: 0.04 },
   { year: 500, ratio: 0.043 },
-  { year: 1000, ratio: 0.09 },
+  { year: 1000, ratio: 0.06 },
   { year: 1500, ratio: 0.15 },
   { year: 1520, ratio: 0.23 },
   { year: 1600, ratio: 0.28 },
@@ -788,9 +788,9 @@ function TheologicalLineageSection() {
                       variants={breakVariants}
                       onMouseEnter={() => setIsBreakHovered(true)}
                       onMouseLeave={() => setIsBreakHovered(false)}
-                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-4 py-1.5 text-[9px] font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-5 py-2 text-xs md:text-sm font-bold tracking-widest border rounded-full flex items-center gap-2 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse" />
                       A.D. 500 - 1500 중세 침묵기
                     </motion.span>
                   </div>
@@ -1056,8 +1056,13 @@ function TheologicalLineageSection() {
           >
             <div 
               ref={galleryCaptureRef} 
-              className="bg-brand-beige dark:bg-[#38261B] p-6 sm:p-8 rounded-3xl transition-colors duration-300"
+              className="bg-[#F5F2EB] dark:bg-[#2A1B12] p-8 sm:p-12 rounded-[28px] border-[16px] border-[#38261B] dark:border-[#1F1712] shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-colors duration-300 relative outline outline-2 outline-brand-gold/45 -outline-offset-[16px]"
             >
+              <div className="mb-10 text-center select-none pointer-events-none">
+                <span className="font-serif text-[10px] font-bold tracking-[0.4em] text-brand-gold/90 uppercase block">THEOLOGICAL LINEAGE OF REFORMED TRADITION</span>
+                <h3 className="font-serif text-2xl font-black text-brand-navy dark:text-brand-grey mt-2 tracking-widest">믿음의 선조들 계보</h3>
+                <div className="mx-auto mt-3 h-[1.5px] w-24 bg-brand-gold/45" />
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
                 {THEOLOGICAL_LINEAGE.map((person, index) => {
                   const portraitTone = index % 5;
@@ -1078,22 +1083,24 @@ function TheologicalLineageSection() {
                             />
                           )}
                         </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0502]/60 via-transparent to-transparent opacity-80" />
-                        <span className="absolute left-2.5 top-2.5 rounded-full bg-brand-gold/90 px-2 py-0.5 text-[8px] font-bold text-white tracking-wider dark:bg-[#E5D5C5] dark:text-[#2C1D13]">
-                          {person.stream}
-                        </span>
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0502]/40 via-transparent to-transparent opacity-60" />
                       </div>
 
                       {/* 정보 */}
-                      <div className="p-3.5 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl">
+                      <div className="p-3.5 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl border-t border-brand-gold/10">
                         <div className="flex flex-col gap-0.5">
                           <span className="text-[9px] font-mono tracking-wider text-brand-gold font-bold">
                             A.D. {person.period}
                           </span>
-                          <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200">
-                            {person.name}
-                          </h4>
-                          <p className="text-[9px] text-brand-navy-light/60 dark:text-[#DBCAB9] font-medium truncate">
+                          <div className="flex items-center justify-between gap-1.5 mt-0.5">
+                            <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
+                              {person.name}
+                            </h4>
+                            <span className="shrink-0 rounded-full bg-brand-gold/10 border border-brand-gold/20 px-2 py-0.5 text-[8px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
+                              {person.stream}
+                            </span>
+                          </div>
+                          <p className="text-[9px] text-brand-navy-light/60 dark:text-[#DBCAB9] font-medium truncate mt-0.5">
                             {person.eng}
                           </p>
                         </div>
