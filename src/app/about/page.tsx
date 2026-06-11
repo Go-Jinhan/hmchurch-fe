@@ -28,6 +28,8 @@ type TheologicalLineagePerson = {
   depth: number;
   influence: string;
   relation: string;
+  birthPlace: string;
+  activityPlace: string;
   portrait?: string;
 };
 
@@ -42,6 +44,8 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     depth: 0,
     influence: "서방교회 신학의 기초",
     relation: "원류",
+    birthPlace: "북아프리카 타가스테",
+    activityPlace: "북아프리카 히포",
     portrait: "/images/forefather/어거스틴.png",
   },
   {
@@ -52,9 +56,11 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1564,
     stream: "종교개혁",
     depth: 1,
-    influence: "개혁주의 교리 체계",
-    relation: "아우구스티누스 전통 계승",
-    portrait: "/images/forefather/존칼빈.png",
+    influence: "개혁파 신학의 체계화",
+    relation: "어거스틴의 은혜론 계승",
+    birthPlace: "프랑스 누아용",
+    activityPlace: "스위스 제네바",
+    portrait: "/images/forefather/칼빈.png",
   },
   {
     name: "낙스",
@@ -64,9 +70,11 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1572,
     stream: "장로교",
     depth: 2,
-    influence: "스코틀랜드 장로교",
-    relation: "칼빈에게 배움",
-    portrait: "/images/forefather/존낙스.png",
+    influence: "스코틀랜드 장로교회 설립",
+    relation: "칼빈의 제자, 장로교 창시",
+    birthPlace: "스코틀랜드 해딩턴",
+    activityPlace: "스코틀랜드 에든버러",
+    portrait: "/images/forefather/낙스.png",
   },
   {
     name: "베자",
@@ -76,8 +84,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1605,
     stream: "제네바",
     depth: 2,
-    influence: "제네바 신학 계승",
-    relation: "칼빈의 후계자",
+    influence: "제네바 아카데미 발전",
+    relation: "칼빈의 신학적 후계자",
+    birthPlace: "프랑스 베즐레",
+    activityPlace: "스위스 제네바",
     portrait: "/images/forefather/베자.png",
   },
   {
@@ -88,8 +98,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1687,
     stream: "정통주의",
     depth: 3,
-    influence: "개혁파 정통주의",
-    relation: "제네바 정통주의",
+    influence: "개혁파 정통주의 확립",
+    relation: "도르트 신조 옹호자",
+    birthPlace: "스위스 제네바",
+    activityPlace: "스위스 제네바",
     portrait: "/images/forefather/튜레틴 (1).png",
   },
   {
@@ -102,6 +114,8 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     depth: 4,
     influence: "장로교 조직신학",
     relation: "프린스턴 전통",
+    birthPlace: "미국 필라델피아",
+    activityPlace: "미국 프린스턴",
     portrait: "/images/forefather/핫지 (1).png",
   },
   {
@@ -112,8 +126,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1921,
     stream: "프린스턴",
     depth: 5,
-    influence: "성경 영감과 변증",
-    relation: "프린스턴 계승",
+    influence: "성경 무오성 변증",
+    relation: "핫지의 후계자",
+    birthPlace: "미국 켄터키",
+    activityPlace: "미국 프린스턴",
     portrait: "/images/forefather/워필드.png",
   },
   {
@@ -124,8 +140,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1920,
     stream: "화란 개혁파",
     depth: 4,
-    influence: "개혁주의 세계관",
-    relation: "화란 개혁파",
+    influence: "영역 주권 및 신칼빈주의 주창",
+    relation: "네덜란드 개혁주의 부흥",
+    birthPlace: "네덜란드 마슬라위스",
+    activityPlace: "네덜란드 암스테르담",
     portrait: "/images/forefather/카이퍼.png",
   },
   {
@@ -136,8 +154,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1921,
     stream: "화란 개혁파",
     depth: 5,
-    influence: "개혁교의학",
-    relation: "카이퍼와 동시대",
+    influence: "개혁교의학 체계화",
+    relation: "카이퍼와 함께 네덜란드 신학 주도",
+    birthPlace: "네덜란드 호헤베인",
+    activityPlace: "네덜란드 캄펜 & 암스테르담",
     portrait: "/images/forefather/바빙크.png",
   },
   {
@@ -148,8 +168,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1957,
     stream: "조직신학",
     depth: 6,
-    influence: "조직신학 교재 전통",
-    relation: "화란 개혁파 계승",
+    influence: "조직신학 교과서 집필",
+    relation: "바빙크의 신학을 미국에 전달",
+    birthPlace: "네덜란드 에먼",
+    activityPlace: "미국 그랜드래피즈",
     portrait: "/images/forefather/벌콥 (1).png",
   },
   {
@@ -160,8 +182,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1937,
     stream: "프린스턴",
     depth: 6,
-    influence: "자유주의 신학 비판",
-    relation: "워필드의 제자",
+    influence: "자유주의에 대항, 정통주의 수호",
+    relation: "워필드의 제자, 웨스트민스터 신학교 설립",
+    birthPlace: "미국 메릴랜드",
+    activityPlace: "미국 웨스트민스터 신학교",
     portrait: "/images/forefather/메이첸.png",
   },
   {
@@ -172,8 +196,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1987,
     stream: "변증학",
     depth: 7,
-    influence: "전제주의 변증학",
-    relation: "메이첸과 웨스트민스터",
+    influence: "전제론적 변증학 정립",
+    relation: "메이첸과 함께 신학교 설립",
+    birthPlace: "네덜란드 흐로테하스트",
+    activityPlace: "미국 웨스트민스터 신학교",
     portrait: "/images/forefather/반틸(1).png",
   },
   {
@@ -184,8 +210,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1978,
     stream: "한국 장로교",
     depth: 7,
-    influence: "한국 보수신학",
-    relation: "정통 장로교 수용",
+    influence: "한국 보수신학 기틀 마련",
+    relation: "메이첸과 반틸의 제자",
+    birthPlace: "평안북도 벽동",
+    activityPlace: "대한민국 서울",
     portrait: "/images/forefather/박형룡박사.png",
   },
   {
@@ -196,8 +224,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 1988,
     stream: "한국 장로교",
     depth: 8,
-    influence: "성경주석과 개혁신학",
-    relation: "한국 개혁신학 계승",
+    influence: "성경 66권 주석 완간 및 개혁주의 전파",
+    relation: "메이첸과 반틸의 제자",
+    birthPlace: "평안북도 철산",
+    activityPlace: "대한민국 서울 & 부산",
     portrait: "/images/forefather/박윤선박사.png",
   },
   {
@@ -208,8 +238,10 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     deathYear: 2017,
     stream: "한국 조직신학",
     depth: 9,
-    influence: "조직신학 교육",
-    relation: "한국 장로교 신학 계보",
+    influence: "한국 개혁파 조직신학 발전 및 교육",
+    relation: "한국 성경신앙신학회 창립 및 계승",
+    birthPlace: "함경남도 함흥",
+    activityPlace: "대한민국 안양",
     portrait: "/images/forefather/조석만박사.png",
   },
 ].sort((a, b) => a.birthYear - b.birthYear);
@@ -233,8 +265,9 @@ const TIMELINE_SEGMENTS = [
   { year: 1800, ratio: 0.572 },
   { year: 1850, ratio: 0.630 },
   { year: 1900, ratio: 0.750 },
-  { year: 1934, ratio: 0.94 },
-  { year: 2026, ratio: 1.00 },
+  { year: 1905, ratio: 0.860 },
+  { year: 1934, ratio: 0.940 },
+  { year: 2026, ratio: 1.000 },
 ];
 
 function getYearY(year: number, height: number) {
@@ -1090,9 +1123,19 @@ function TheologicalLineageSection() {
                       <p className="mt-2 text-xs leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/85 font-medium">
                         {person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, 신학적 흐름상 <strong>{person.relation}</strong>의 밀접한 계보를 이루고 있습니다.
                       </p>
-                      <div className="mt-4 flex items-center gap-2">
-                        <span className="text-[10px] font-bold text-brand-gold">생애 연도</span>
-                        <span className="text-[10px] font-bold text-brand-navy-light/85 dark:text-brand-grey/70">A.D. {person.period}</span>
+                      <div className="mt-4 flex flex-col gap-1.5">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold text-brand-gold w-14 shrink-0">생애 연도</span>
+                          <span className="text-[10px] font-bold text-brand-navy-light/85 dark:text-brand-grey/70">A.D. {person.period}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold text-brand-gold w-14 shrink-0">출생 지역</span>
+                          <span className="text-[10px] font-bold text-brand-navy-light/85 dark:text-brand-grey/70">{person.birthPlace}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold text-brand-gold w-14 shrink-0">주 활동지</span>
+                          <span className="text-[10px] font-bold text-brand-navy-light/85 dark:text-brand-grey/70">{person.activityPlace}</span>
+                        </div>
                       </div>
                     </div>
                   </motion.div>
@@ -1239,6 +1282,22 @@ function TheologicalLineageSection() {
                           </div>
 
                           <div className="space-y-4 pt-4 border-t border-brand-gold/15">
+                            {/* 지역 정보 */}
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">출생 지역 (Birth)</span>
+                                <p className="text-xs font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1">
+                                  {person.birthPlace}
+                                </p>
+                              </div>
+                              <div>
+                                <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">주 활동지 (Activity)</span>
+                                <p className="text-xs font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1">
+                                  {person.activityPlace}
+                                </p>
+                              </div>
+                            </div>
+
                             {/* 신학적 영향과 유산 */}
                             <div>
                               <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">신학적 유산 (Influence)</span>
