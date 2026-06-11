@@ -407,11 +407,7 @@ function TheologicalLineageSection() {
     offset: ["start center", "end 72%"],
   });
 
-  const timelineScaleY = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 25,
-    restDelta: 0.001,
-  });
+  const timelineScaleY = scrollYProgress;
 
   const [isBreakActive, setIsBreakActive] = useState(false);
   const [isBreakHovered, setIsBreakHovered] = useState(false);
