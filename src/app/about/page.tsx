@@ -221,17 +221,17 @@ const LINEAGE_ERA_MARKS = [0, 200, 400, 1000, 1500, 1600, 1700, 1800, 1900, 2000
 
 const TIMELINE_SEGMENTS = [
   { year: 0, ratio: 0.0 },
-  { year: 200, ratio: 0.02 },
-  { year: 400, ratio: 0.04 },
-  { year: 500, ratio: 0.043 },
-  { year: 1000, ratio: 0.06 },
-  { year: 1500, ratio: 0.15 },
-  { year: 1520, ratio: 0.23 },
-  { year: 1600, ratio: 0.28 },
-  { year: 1700, ratio: 0.35 },
-  { year: 1800, ratio: 0.42 },
-  { year: 1850, ratio: 0.46 },
-  { year: 1900, ratio: 0.65 },
+  { year: 200, ratio: 0.024 },
+  { year: 400, ratio: 0.048 },
+  { year: 500, ratio: 0.052 },
+  { year: 1000, ratio: 0.073 },
+  { year: 1500, ratio: 0.181 },
+  { year: 1520, ratio: 0.278 },
+  { year: 1600, ratio: 0.338 },
+  { year: 1700, ratio: 0.423 },
+  { year: 1800, ratio: 0.508 },
+  { year: 1850, ratio: 0.556 },
+  { year: 1900, ratio: 0.70 },
   { year: 2026, ratio: 1.00 },
 ];
 
@@ -458,7 +458,7 @@ function TheologicalLineageSection() {
 
   const isDesktop = containerWidth >= 768;
   const cardHeight = isDesktop ? 340 : 280;
-  const totalHeight = isDesktop ? 5800 : 4500;
+  const totalHeight = isDesktop ? 4800 : 3800;
   const gap = isDesktop ? 60 : 30;
 
   const handleMouseEnter = (index: number, e: React.MouseEvent) => {
@@ -472,7 +472,13 @@ function TheologicalLineageSection() {
     const deathY = getYearY(person.deathYear, totalHeight);
     if (containerRef.current) {
       const absoluteTop = containerRef.current.getBoundingClientRect().top + window.scrollY;
-      const centerY = absoluteTop + (birthY + deathY) / 2;
+      
+      // 생애 중간 지점(midY)을 기준으로 하되, 카드가 화면 밖으로 벗어나지 않도록(birthY 근처) 상한선을 둡니다.
+      let centerY = absoluteTop + (birthY + deathY) / 2;
+      const maxCenterY = absoluteTop + birthY + 250; 
+      if (centerY > maxCenterY) {
+        centerY = maxCenterY;
+      }
       
       isAutoScrolling.current = true;
       window.scrollTo({ top: centerY - window.innerHeight / 2, behavior: "smooth" });
@@ -789,9 +795,9 @@ function TheologicalLineageSection() {
                       variants={breakVariants}
                       onMouseEnter={() => setIsBreakHovered(true)}
                       onMouseLeave={() => setIsBreakHovered(false)}
-                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-5 py-2 text-xs md:text-sm font-bold tracking-widest border rounded-full flex items-center gap-2 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
                     >
-                      <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                       A.D. 500 - 1500 중세 암흑기
                     </motion.span>
                   </div>
