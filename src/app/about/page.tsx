@@ -522,6 +522,9 @@ function TheologicalLineageSection() {
     if (person.name === "프란시스 튜레틴") {
       idealY += 80; // 카드를 아래로 내려서 곡선이 아래쪽으로 부드럽게 향하게 함
     }
+    if (person.name === "베자") {
+      idealY += 75; // 베자 카드를 조금더 밑으로 내려서 ㄱ, ㄴ 형태의 꺾임선이 자연스럽게 연출되도록 합니다.
+    }
     if (person.name === "핫지") {
       idealY -= 120; // 핫지의 카드를 위쪽으로 올려서 곡선이 위쪽으로 꺾이게 함
     }
@@ -765,14 +768,43 @@ function TheologicalLineageSection() {
                 : 0;
               const midX = baseMidX + verticalOffset;
               const r = isDesktop ? 24 : 8;
-              if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
-                absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
-              } else {
-                const minSafeDist = isDesktop ? 140 : 12;
-                const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
-                const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
+              const isUp = absoluteCardCenterY > nodeY;
+
+              if (Math.abs(absoluteCardCenterY - nodeY) > r * 2) {
+                const toMidDir = midX > startX ? 1 : -1;
+                const toEndDir = endX > midX ? 1 : -1;
                 
-                absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
+                // Ensure the bending point is safely past the text (at least 140px away on desktop)
+                const minSafeDist = isDesktop ? 140 : 12;
+                let safeMidX = midX;
+                if (isLeft && startX - safeMidX < minSafeDist) {
+                  safeMidX = startX - minSafeDist;
+                } else if (!isLeft && safeMidX - startX < minSafeDist) {
+                  safeMidX = startX + minSafeDist;
+                }
+
+                const turnY1 = nodeY + (isUp ? r : -r);
+                const turnY2 = absoluteCardCenterY - (isUp ? r : -r);
+
+                absolutePath = `
+                  M ${startX} ${nodeY}
+                  H ${safeMidX - toMidDir * r}
+                  Q ${safeMidX} ${nodeY}, ${safeMidX} ${turnY1}
+                  V ${turnY2}
+                  Q ${safeMidX} ${absoluteCardCenterY}, ${safeMidX + toEndDir * r} ${absoluteCardCenterY}
+                  H ${endX}
+                `.trim().replace(/\s+/g, " ");
+              } else {
+                if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
+                  absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
+                } else {
+                  // Add a safe straight horizontal line before starting the C curve
+                  const minSafeDist = isDesktop ? 140 : 12;
+                  const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
+                  const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
+                  
+                  absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
+                }
               }
 
               const isActive = activeLineage[index] || false;
