@@ -100,7 +100,7 @@ export default function Hero() {
             className="text-[#583F2F] dark:text-[#583F2F] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2"
           >
             우리 교회는 신구약 성경 66권을 신앙과 생활의 최종 권위로 믿으며,<br />
-            웨스트민스터 신앙고백서와 대소요리문답을 따르는 개혁주의 장로교회입니다.
+            웨스트민스터 신앙고백서와 대소요리문답을 따르는 <strong className="font-bold">개혁주의 장로교회</strong>입니다.
           </motion.p>
 
           <motion.div
