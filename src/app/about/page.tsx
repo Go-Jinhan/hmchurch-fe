@@ -1059,7 +1059,7 @@ function TheologicalLineageSection() {
                       return (
                         <div
                           key={person.name}
-                          className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-brand-beige/5 shadow-sm dark:bg-black/10 dark:border-brand-gold/5 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md"
+                          className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-brand-beige/5 shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md"
                         >
                           {/* 이미지 */}
                           <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
