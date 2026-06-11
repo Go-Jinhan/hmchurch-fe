@@ -1021,7 +1021,7 @@ function TheologicalLineageSection() {
                       variants={breakVariants}
                       onMouseEnter={() => setIsGwangbokHovered(true)}
                       onMouseLeave={() => setIsGwangbokHovered(false)}
-                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] w-[130px] py-1 text-[9px] md:text-[10px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] w-[140px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                       A.D. 1945 광복
@@ -1044,7 +1044,7 @@ function TheologicalLineageSection() {
                       variants={breakVariants}
                       onMouseEnter={() => setIsFoundationHovered(true)}
                       onMouseLeave={() => setIsFoundationHovered(false)}
-                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] w-[180px] py-1 text-[9px] md:text-[10px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
+                      className="relative z-10 bg-brand-beige dark:bg-[#38261B] w-[180px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                       A.D. 1948 대한민국 건국
