@@ -434,6 +434,7 @@ function TheologicalLineageSection() {
 주 활동지: ${person.activityPlace}
 신학적 유산: ${person.influence}
 계보 및 연결: ${person.relation}
+신학적 조명: ${person.name}은(는) 개혁주의 정통 신학적 흐름 위에서 ${person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, ${person.relation}의 밀접한 신학적 계보를 잇고 있습니다.
 주요 저서: ${person.keyWorks}`;
 
     try {
@@ -1223,7 +1224,7 @@ function TheologicalLineageSection() {
                       scale: hoveredIndex === index ? 1.02 : 0.95,
                     }}
                     transition={{ duration: 0.35, ease: "easeOut" }}
-                    className={`absolute pointer-events-none flex flex-col justify-center transition-all duration-300 ${
+                    className={`absolute pointer-events-auto flex flex-col justify-center transition-all duration-300 ${
                       hoveredIndex === index ? "z-[70]" : "z-10"
                     }`}
                     style={{
@@ -1232,9 +1233,33 @@ function TheologicalLineageSection() {
                       left: isLeft ? "66%" : "2%",
                     }}
                   >
-                    <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/95 dark:bg-[#4A3527]/95 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md">
+                    <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/95 dark:bg-[#4A3527]/95 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative pointer-events-auto">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleCopyProfileText(person);
+                        }}
+                        className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-brand-gold/15 px-2.5 py-1 text-[10px] font-bold text-brand-gold transition-colors hover:bg-brand-gold/30 hover:text-brand-navy dark:hover:text-white cursor-pointer border border-brand-gold/30 shadow-sm"
+                        title="프로필 복사"
+                      >
+                        {copiedProfile ? (
+                          <>
+                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            복사됨
+                          </>
+                        ) : (
+                          <>
+                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            복사
+                          </>
+                        )}
+                      </button>
                       <span className="text-[10px] font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
-                      <h4 className="mt-1 text-base font-extrabold text-brand-navy dark:text-brand-grey break-keep">{person.name}의 영향과 유산</h4>
+                      <h4 className="mt-1 text-base font-extrabold text-brand-navy dark:text-brand-grey break-keep pr-14">{person.name}의 영향과 유산</h4>
                       <p className="mt-2 text-xs leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/85 font-medium break-keep">
                         {person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, 신학적 흐름상 <strong>{person.relation}</strong>의 밀접한 계보를 이루고 있습니다.
                       </p>
