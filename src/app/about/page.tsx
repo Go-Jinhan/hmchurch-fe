@@ -221,17 +221,18 @@ const LINEAGE_ERA_MARKS = [0, 200, 400, 1000, 1500, 1600, 1700, 1800, 1900, 2000
 
 const TIMELINE_SEGMENTS = [
   { year: 0, ratio: 0.0 },
-  { year: 200, ratio: 0.024 },
-  { year: 400, ratio: 0.048 },
-  { year: 500, ratio: 0.052 },
-  { year: 1000, ratio: 0.073 },
-  { year: 1500, ratio: 0.181 },
-  { year: 1520, ratio: 0.278 },
-  { year: 1600, ratio: 0.338 },
-  { year: 1700, ratio: 0.423 },
-  { year: 1800, ratio: 0.508 },
-  { year: 1850, ratio: 0.556 },
-  { year: 1900, ratio: 0.70 },
+  { year: 200, ratio: 0.042 },
+  { year: 354, ratio: 0.080 },
+  { year: 400, ratio: 0.102 },
+  { year: 500, ratio: 0.132 },
+  { year: 1000, ratio: 0.138 },
+  { year: 1500, ratio: 0.180 },
+  { year: 1520, ratio: 0.296 },
+  { year: 1600, ratio: 0.368 },
+  { year: 1700, ratio: 0.470 },
+  { year: 1800, ratio: 0.572 },
+  { year: 1850, ratio: 0.630 },
+  { year: 1900, ratio: 0.750 },
   { year: 2026, ratio: 1.00 },
 ];
 
@@ -417,6 +418,8 @@ function TheologicalLineageSection() {
   const originalScrollY = useRef<number | null>(null);
   const hoverMousePos = useRef<{ x: number; y: number } | null>(null);
   const isAutoScrolling = useRef(false);
+  const containerHeightRef = useRef<number>(4000);
+  const totalHeightRef = useRef<number>(4000);
 
   useEffect(() => {
     setActiveLineage(new Array(THEOLOGICAL_LINEAGE.length).fill(false));
@@ -424,11 +427,13 @@ function TheologicalLineageSection() {
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const triggerOffset = 0.005;
-    const targetRatio = getYearY(1000, totalHeight) / totalHeight;
+    const th = totalHeightRef.current;
+    const ch = containerHeightRef.current;
+    const targetRatio = getYearY(1000, th) / ch;
     setIsBreakActive(latest >= targetRatio - triggerOffset);
 
     const newActive = THEOLOGICAL_LINEAGE.map((person) => {
-      const targetRatio = getYearY(person.birthYear, totalHeight) / totalHeight;
+      const targetRatio = getYearY(person.birthYear, th) / ch;
       return latest >= targetRatio - triggerOffset;
     });
 
@@ -458,7 +463,7 @@ function TheologicalLineageSection() {
 
   const isDesktop = containerWidth >= 768;
   const cardHeight = isDesktop ? 340 : 280;
-  const totalHeight = isDesktop ? 4800 : 3800;
+  const totalHeight = isDesktop ? 4000 : 3400;
   const gap = isDesktop ? 60 : 30;
 
   const handleMouseEnter = (index: number, e: React.MouseEvent) => {
@@ -538,8 +543,13 @@ function TheologicalLineageSection() {
   });
 
   const maxLastY = isDesktop ? Math.max(lastLeftY, lastRightY) : lastMobileY;
+  const containerHeight = Math.max(totalHeight, maxLastY + cardHeight);
+  
+  containerHeightRef.current = containerHeight;
+  totalHeightRef.current = totalHeight;
 
-  const timelineMaxHeight = getYearY(2026, totalHeight);
+  // 컨테이너 전체 높이를 기준으로 선이 채워지도록 하여 스크롤과 완벽하게 동기화합니다.
+  const timelineMaxHeight = containerHeight;
   const timelineHeight = useTransform(timelineScaleY, [0, 1], [0, timelineMaxHeight]);
 
   if (!mounted) {
@@ -636,7 +646,7 @@ function TheologicalLineageSection() {
           <div
             ref={containerRef}
             className="relative mx-auto max-w-6xl"
-            style={{ height: `${maxLastY + 400}px` }}
+            style={{ height: `${containerHeight}px` }}
           >
           <motion.div
             initial={{ opacity: 0 }}
@@ -656,7 +666,7 @@ function TheologicalLineageSection() {
             className={`absolute z-0 w-1.5 rounded-full bg-brand-gold/10 shadow-[0_0_0_8px_rgba(158,111,72,0.05)] ${
               isDesktop ? "left-1/2 -translate-x-1/2" : "left-6 -translate-x-1/2"
             }`}
-            style={{ top: "0px", height: `${getYearY(2026, totalHeight)}px` }}
+            style={{ top: "0px", height: `${timelineMaxHeight}px` }}
           />
           <motion.div
             aria-hidden="true"
@@ -698,28 +708,43 @@ function TheologicalLineageSection() {
                 ? (isLeft ? -12 - (index * 2) : 12 + (index * 2))
                 : 0;
               const midX = baseMidX + verticalOffset;
-              const r = 24;
+              const r = isDesktop ? 24 : 8;
               const isUp = absoluteCardCenterY > nodeY;
 
               if (Math.abs(absoluteCardCenterY - nodeY) > r * 2) {
                 const toMidDir = midX > startX ? 1 : -1;
                 const toEndDir = endX > midX ? 1 : -1;
+                
+                // Ensure the bending point is safely past the text (at least 105px away on desktop)
+                const minSafeDist = isDesktop ? 105 : 12;
+                let safeMidX = midX;
+                if (isLeft && startX - safeMidX < minSafeDist) {
+                  safeMidX = startX - minSafeDist;
+                } else if (!isLeft && safeMidX - startX < minSafeDist) {
+                  safeMidX = startX + minSafeDist;
+                }
+
                 const turnY1 = nodeY + (isUp ? r : -r);
                 const turnY2 = absoluteCardCenterY - (isUp ? r : -r);
 
                 absolutePath = `
                   M ${startX} ${nodeY}
-                  H ${midX - toMidDir * r}
-                  Q ${midX} ${nodeY}, ${midX} ${turnY1}
+                  H ${safeMidX - toMidDir * r}
+                  Q ${safeMidX} ${nodeY}, ${safeMidX} ${turnY1}
                   V ${turnY2}
-                  Q ${midX} ${absoluteCardCenterY}, ${midX + toEndDir * r} ${absoluteCardCenterY}
+                  Q ${safeMidX} ${absoluteCardCenterY}, ${safeMidX + toEndDir * r} ${absoluteCardCenterY}
                   H ${endX}
                 `.trim().replace(/\s+/g, " ");
               } else {
                 if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
                   absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
                 } else {
-                  absolutePath = `M ${startX} ${nodeY} C ${midX} ${nodeY}, ${midX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
+                  // Add a safe straight horizontal line before starting the C curve
+                  const minSafeDist = isDesktop ? 105 : 12;
+                  const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
+                  const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
+                  
+                  absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
                 }
               }
 
