@@ -53,7 +53,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/90 py-10 px-6 md:px-12 border-t border-brand-gold/10">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-start lg:justify-between lg:gap-20 md:gap-14 gap-8">
         {/* Left Column: Brand and Slogan */}
         <div className="flex items-start gap-3 max-w-md">
           <Link href="/" className="shrink-0 mt-0.5">
@@ -64,10 +64,10 @@ export default function Footer() {
             />
           </Link>
           <div className="flex flex-col gap-1">
-            <Link href="/" className="text-brand-navy dark:text-brand-grey font-extrabold text-base tracking-wider hover:opacity-80 transition-opacity">
+            <Link href="/" className="text-brand-navy dark:text-brand-grey font-extrabold text-base tracking-wider hover:opacity-80 transition-opacity sm:whitespace-nowrap">
               HANMAUM REFORMED CHURCH
             </Link>
-            <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
+            <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 leading-relaxed sm:whitespace-nowrap">
               대한예수교장로회(대신) 분당한마음개혁교회
             </p>
           </div>

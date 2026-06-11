@@ -139,17 +139,17 @@ export default function Header() {
             alt="분당한마음개혁교회 로고"
             className="h-7 md:h-8 w-auto object-contain dark:brightness-95"
           />
-          <span className="text-base md:text-lg lg:text-xl font-extrabold tracking-wider text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold">
+          <span className="text-base max-[600px]:text-sm max-[450px]:text-[13px] md:text-lg lg:text-xl font-extrabold tracking-wider text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap">
             HANMAUM REFORMED CHURCH
           </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden lg:inline-block"></span>
-          <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden lg:inline-block">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden xl:inline-block"></span>
+          <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden xl:inline-block">
             대한예수교장로회(대신)
           </span>
         </Link>
 
         {/* Desktop Navigation & Theme Switcher */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           <nav className="flex items-center gap-8">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
@@ -190,7 +190,7 @@ export default function Header() {
         </div>
 
         {/* Mobile Buttons */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             onClick={toggleTheme}
             className="p-2 rounded-full hover:bg-brand-grey dark:hover:bg-brand-navy-light text-brand-navy dark:text-brand-grey transition-colors focus:outline-none"
@@ -244,7 +244,7 @@ export default function Header() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/45 backdrop-blur-xs z-30 md:hidden"
+              className="fixed inset-0 bg-black/45 backdrop-blur-xs z-30 lg:hidden"
             />
 
             {/* 실제 메뉴 패널 (오른쪽 배치, 왼쪽 여백) */}
@@ -253,7 +253,7 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 md:hidden flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5"
+              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5"
             >
               {/* 메뉴 목록 */}
               <div className="flex flex-col gap-5 my-auto">
