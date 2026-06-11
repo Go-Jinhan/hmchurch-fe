@@ -372,28 +372,27 @@ function TheologicalLineageSection() {
     setCopyStatus("loading");
     
     try {
-      await new Promise((resolve) => setTimeout(resolve, 150));
-      
-      const blob = await toBlob(galleryCaptureRef.current, {
-        backgroundColor: document.documentElement.classList.contains("dark") ? "#38261B" : "#fbf9f4",
-        style: {
-          borderRadius: "0px",
-        },
-        quality: 0.98
-      });
+      const copyPromise = (async () => {
+        const blob = await toBlob(galleryCaptureRef.current!, {
+          backgroundColor: document.documentElement.classList.contains("dark") ? "#38261B" : "#fbf9f4",
+          style: {
+            borderRadius: "0px",
+          },
+          quality: 0.98,
+          cacheBust: true,
+        });
+        if (!blob) throw new Error("Blob generation failed");
+        return blob;
+      })();
 
-      if (blob) {
-        await navigator.clipboard.write([
-          new ClipboardItem({
-            [blob.type]: blob
-          })
-        ]);
-        setCopyStatus("success");
-        setTimeout(() => setCopyStatus("idle"), 2500);
-      } else {
-        setCopyStatus("error");
-        setTimeout(() => setCopyStatus("idle"), 2000);
-      }
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "image/png": copyPromise
+        })
+      ]);
+
+      setCopyStatus("success");
+      setTimeout(() => setCopyStatus("idle"), 2500);
     } catch (error) {
       console.error("이미지 복사 중 에러 발생:", error);
       setCopyStatus("error");
@@ -1072,12 +1071,10 @@ function TheologicalLineageSection() {
                       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
                         <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
                           {person.portrait && (
-                            <Image
-                              src={person.portrait}
+                            <img
+                              src={typeof window !== "undefined" ? `${window.location.origin}${person.portrait}` : person.portrait}
                               alt={`${person.name} 초상`}
-                              fill
-                              sizes="(max-width: 640px) 30vw, (max-width: 1024px) 20vw, 150px"
-                              className="object-cover object-top"
+                              className="w-full h-full object-cover object-top"
                             />
                           )}
                         </div>
