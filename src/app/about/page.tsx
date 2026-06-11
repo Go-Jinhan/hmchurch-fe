@@ -501,7 +501,7 @@ function TheologicalLineageSection() {
             <div className="md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 z-10">
               <button
                 onClick={() => setIsGalleryOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-brand-gold bg-brand-gold/10 px-5 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white dark:bg-black/20"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-gold bg-brand-gold/10 px-5 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white dark:bg-black/20 cursor-pointer"
               >
                 <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -971,7 +971,7 @@ function TheologicalLineageSection() {
                   </div>
                   <button 
                     onClick={() => setIsGalleryOpen(false)}
-                    className="rounded-full p-1.5 text-brand-navy-light/60 hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey/60 transition-colors"
+                    className="rounded-full p-1.5 text-brand-navy-light/60 hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey/60 transition-colors cursor-pointer"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
