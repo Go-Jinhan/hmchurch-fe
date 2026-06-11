@@ -423,6 +423,27 @@ function TheologicalLineageSection() {
   const galleryCaptureRef = useRef<HTMLDivElement>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [selectedPersonIndex, setSelectedPersonIndex] = useState<number | null>(null);
+  const [copiedProfile, setCopiedProfile] = useState<boolean>(false);
+
+  const handleCopyProfileText = async (person: TheologicalLineagePerson) => {
+    const textToCopy = `[신학자 프로필]
+이름: ${person.name} (${person.eng})
+생애: A.D. ${person.birthYear} - A.D. ${person.deathYear}
+분류: ${person.stream}
+출생 지역: ${person.birthPlace}
+주 활동지: ${person.activityPlace}
+신학적 유산: ${person.influence}
+계보 및 연결: ${person.relation}
+주요 저서: ${person.keyWorks}`;
+
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      setCopiedProfile(true);
+      setTimeout(() => setCopiedProfile(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy text: ", err);
+    }
+  };
 
   const handleCopyImage = async () => {
     if (!galleryCaptureRef.current) return;
@@ -1218,7 +1239,7 @@ function TheologicalLineageSection() {
                         {person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, 신학적 흐름상 <strong>{person.relation}</strong>의 밀접한 계보를 이루고 있습니다.
                       </p>
                       <div className="mt-3.5 pt-3.5 border-t border-brand-gold/20">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-brand-gold">Books</span>
+                        <span className="text-[10px] font-black uppercase tracking-wider text-brand-gold">주요 저서 (BOOKS)</span>
                         <div className="mt-1 flex items-start gap-1.5">
                           <span className="mt-0.5 text-[10px] text-brand-gold">📖</span>
                           <span className="text-xs font-bold text-brand-navy-light/95 dark:text-brand-grey/90 leading-snug break-keep">
@@ -1326,15 +1347,41 @@ function TheologicalLineageSection() {
                 transition={{ type: "spring", duration: 0.4 }}
                 className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl border border-brand-gold/25 bg-white shadow-2xl dark:bg-[#4A3527] dark:shadow-black/60 flex flex-col max-h-[90vh] pointer-events-auto"
               >
-                {/* 닫기 버튼 */}
-                <button 
-                  onClick={() => setSelectedPersonIndex(null)}
-                  className="absolute right-4 top-4 z-20 rounded-full bg-black/40 p-1.5 text-white hover:bg-brand-gold transition-colors cursor-pointer border-0"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+                {/* 모달 우측 상단 액션 버튼 */}
+                <div className="absolute right-4 top-4 z-20 flex gap-2">
+                  <button
+                    onClick={() => {
+                      if (selectedPersonIndex !== null) {
+                        handleCopyProfileText(THEOLOGICAL_LINEAGE[selectedPersonIndex]);
+                      }
+                    }}
+                    className="flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-brand-gold border-0 cursor-pointer shadow-sm backdrop-blur-md"
+                  >
+                    {copiedProfile ? (
+                      <>
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        복사됨
+                      </>
+                    ) : (
+                      <>
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                        </svg>
+                        프로필 복사
+                      </>
+                    )}
+                  </button>
+                  <button 
+                    onClick={() => setSelectedPersonIndex(null)}
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-brand-gold border-0 cursor-pointer shadow-sm backdrop-blur-md"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
 
                 {/* 모달 내용 */}
                 {(() => {
@@ -1490,7 +1537,7 @@ export default function AboutPage() {
             </h2>
             <div className="h-1 w-12 bg-brand-gold"></div>
             <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
-              분당한마음개혁교회는 삼위일체 하나님을 온전히 예배하며, 성경의 권위에 절대 복종하는 정통 장로교회입니다.
+              <strong className="font-bold">분당한마음개혁교회는 삼위일체 하나님을 온전히 예배하며, 성경의 권위에 절대 복종하는 정통 장로교회입니다.</strong>{" "}
               사람의 생각과 유행이 아닌, 오직 하나님의 말씀인 성경 66권이 가르치는 바를 성경적 질서와 원리 그대로 순종하기 위해 몸부림치는 공동체입니다.
             </p>
             <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
