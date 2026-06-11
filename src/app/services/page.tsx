@@ -127,7 +127,7 @@ export default function ServicesPage() {
             </div>
             <div className="flex flex-col gap-1 mt-2 text-sm italic text-brand-navy-light/80 dark:text-brand-grey/80">
               <p>※ 모든 예배는 성경적인 예배의 원리에 따라 드립니다.</p>
-              <p>※ 예배 시작 10~20분 전쯤 도착하시면 좋습니다.</p>
+              <p>※ 예배 시작 10~20분 전쯤 도착하시어 기도와 찬양으로 준비하시기 바랍니다.</p>
             </div>
           </motion.div>
         </div>
