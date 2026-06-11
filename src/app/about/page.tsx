@@ -3,6 +3,7 @@
 import { motion, useScroll, useSpring, useMotionValueEvent, useTransform, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
+import { toBlob } from "html-to-image";
 
 const CONFESSION_DOCUMENTS = [
   { name: "성경", desc: "하나님의 말씀, 신앙과 생활의 유일한 최종 권위" },
@@ -359,6 +360,42 @@ function TheologicalLineageSection() {
   const [containerWidth, setContainerWidth] = useState(1152);
 
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const galleryCaptureRef = useRef<HTMLDivElement>(null);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleCopyImage = async () => {
+    if (!galleryCaptureRef.current) return;
+    setCopyStatus("loading");
+    
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      
+      const blob = await toBlob(galleryCaptureRef.current, {
+        backgroundColor: document.documentElement.classList.contains("dark") ? "#4A3527" : "#ffffff",
+        style: {
+          borderRadius: "0px",
+        },
+        quality: 0.98
+      });
+
+      if (blob) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            [blob.type]: blob
+          })
+        ]);
+        setCopyStatus("success");
+        setTimeout(() => setCopyStatus("idle"), 2500);
+      } else {
+        setCopyStatus("error");
+        setTimeout(() => setCopyStatus("idle"), 2000);
+      }
+    } catch (error) {
+      console.error("이미지 복사 중 에러 발생:", error);
+      setCopyStatus("error");
+      setTimeout(() => setCopyStatus("idle"), 2000);
+    }
+  };
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -969,19 +1006,54 @@ function TheologicalLineageSection() {
                       개혁주의 정통 신학의 대를 이어간 선조들의 역사적 생애를 한눈에 탐색합니다.
                     </p>
                   </div>
-                  <button 
-                    onClick={() => setIsGalleryOpen(false)}
-                    className="rounded-full p-1.5 text-brand-navy-light/60 hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey/60 transition-colors cursor-pointer"
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <button 
+                      onClick={handleCopyImage}
+                      disabled={copyStatus === "loading"}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold bg-brand-gold/10 px-4 py-1.5 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white cursor-pointer disabled:opacity-50"
+                    >
+                      {copyStatus === "loading" ? (
+                        <>
+                          <span className="w-3 h-3 rounded-full border-2 border-brand-gold border-t-transparent animate-spin" />
+                          복사 중...
+                        </>
+                      ) : copyStatus === "success" ? (
+                        <>
+                          <svg className="w-3.5 h-3.5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+                          </svg>
+                          복사 완료!
+                        </>
+                      ) : copyStatus === "error" ? (
+                        <>
+                          <svg className="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
+                          </svg>
+                          실패
+                        </>
+                      ) : (
+                        <>
+                          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                          </svg>
+                          이미지 복사
+                        </>
+                      )}
+                    </button>
+                    <button 
+                      onClick={() => setIsGalleryOpen(false)}
+                      className="rounded-full p-1.5 text-brand-navy-light/60 hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey/60 transition-colors cursor-pointer"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 모달 내용 (그리드 카드, 스크롤 영역) */}
                 <div className="overflow-y-auto p-6 md:p-8 custom-scrollbar">
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+                  <div ref={galleryCaptureRef} className="bg-white dark:bg-[#4A3527] p-4 rounded-2xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
                     {THEOLOGICAL_LINEAGE.map((person, index) => {
                       const portraitTone = index % 5;
                       return (
