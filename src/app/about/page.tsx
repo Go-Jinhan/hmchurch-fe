@@ -426,6 +426,7 @@ function TheologicalLineageSection() {
   }, []);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (isAutoScrolling.current) return;
     const triggerOffset = 0.005;
     const th = totalHeightRef.current;
     const ch = containerHeightRef.current;
