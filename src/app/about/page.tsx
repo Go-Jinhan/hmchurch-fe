@@ -30,6 +30,7 @@ type TheologicalLineagePerson = {
   relation: string;
   birthPlace: string;
   activityPlace: string;
+  keyWorks: string;
   portrait?: string;
 };
 
@@ -46,6 +47,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "원류",
     birthPlace: "북아프리카 타가스테",
     activityPlace: "북아프리카 히포",
+    keyWorks: "고백록 (참회록), 신국론",
     portrait: "/images/forefather/어거스틴.png",
   },
   {
@@ -60,6 +62,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "어거스틴의 은혜론 계승",
     birthPlace: "프랑스 누아용",
     activityPlace: "스위스 제네바",
+    keyWorks: "기독교 강요 (Institutes of the Christian Religion)",
     portrait: "/images/forefather/존칼빈.png",
   },
   {
@@ -74,6 +77,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "칼빈의 제자, 장로교 창시",
     birthPlace: "스코틀랜드 해딩턴",
     activityPlace: "스코틀랜드 에든버러",
+    keyWorks: "스코틀랜드 종교개혁사",
     portrait: "/images/forefather/존낙스.png",
   },
   {
@@ -88,6 +92,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "칼빈의 신학적 후계자",
     birthPlace: "프랑스 베즐레",
     activityPlace: "스위스 제네바",
+    keyWorks: "신약성경 라틴어 번역 및 주석",
     portrait: "/images/forefather/베자.png",
   },
   {
@@ -102,6 +107,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "도르트 신조 옹호자",
     birthPlace: "스위스 제네바",
     activityPlace: "스위스 제네바",
+    keyWorks: "변증신학 강요 (Institutes of Elenctic Theology)",
     portrait: "/images/forefather/튜레틴 (1).png",
   },
   {
@@ -116,6 +122,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "프린스턴 전통",
     birthPlace: "미국 필라델피아",
     activityPlace: "미국 프린스턴",
+    keyWorks: "조직신학 (Systematic Theology)",
     portrait: "/images/forefather/핫지 (1).png",
   },
   {
@@ -130,6 +137,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "핫지의 후계자",
     birthPlace: "미국 켄터키",
     activityPlace: "미국 프린스턴",
+    keyWorks: "성경의 영감과 권위",
     portrait: "/images/forefather/워필드.png",
   },
   {
@@ -144,6 +152,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "네덜란드 개혁주의 부흥",
     birthPlace: "네덜란드 마슬라위스",
     activityPlace: "네덜란드 암스테르담",
+    keyWorks: "칼빈주의 강연, 일반은혜론",
     portrait: "/images/forefather/카이퍼.png",
   },
   {
@@ -158,6 +167,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "카이퍼와 함께 네덜란드 신학 주도",
     birthPlace: "네덜란드 호헤베인",
     activityPlace: "네덜란드 캄펜 & 암스테르담",
+    keyWorks: "개혁교의학 (Reformed Dogmatics)",
     portrait: "/images/forefather/바빙크.png",
   },
   {
@@ -172,6 +182,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "바빙크의 신학을 미국에 전달",
     birthPlace: "네덜란드 에먼",
     activityPlace: "미국 그랜드래피즈",
+    keyWorks: "조직신학 (Systematic Theology)",
     portrait: "/images/forefather/벌콥 (1).png",
   },
   {
@@ -186,6 +197,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "워필드의 제자, 웨스트민스터 신학교 설립",
     birthPlace: "미국 메릴랜드",
     activityPlace: "미국 웨스트민스터 신학교",
+    keyWorks: "기독교와 자유주의, 바울 종교의 기원",
     portrait: "/images/forefather/메이첸.png",
   },
   {
@@ -200,6 +212,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "메이첸과 함께 신학교 설립",
     birthPlace: "네덜란드 흐로테하스트",
     activityPlace: "미국 웨스트민스터 신학교",
+    keyWorks: "변증학 (The Defense of the Faith)",
     portrait: "/images/forefather/반틸(1).png",
   },
   {
@@ -214,6 +227,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "메이첸과 반 틸의 제자",
     birthPlace: "평안북도 벽동",
     activityPlace: "대한민국 서울",
+    keyWorks: "교의신학 (전 7권)",
     portrait: "/images/forefather/박형룡박사.png",
   },
   {
@@ -228,6 +242,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "메이첸과 반 틸의 제자",
     birthPlace: "평안북도 철산",
     activityPlace: "대한민국 서울 & 부산",
+    keyWorks: "성경 주석 (신구약 66권 전권)",
     portrait: "/images/forefather/박윤선박사.png",
   },
   {
@@ -242,6 +257,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     relation: "한국 성경신앙신학회 창립 및 계승",
     birthPlace: "함경남도 함흥",
     activityPlace: "대한민국 안양",
+    keyWorks: "조직신학 (개혁파 관점의 교의학)",
     portrait: "/images/forefather/조석만박사.png",
   },
 ].sort((a, b) => a.birthYear - b.birthYear);
@@ -540,7 +556,12 @@ function TheologicalLineageSection() {
     if (isDesktop) {
       const isLeft = index % 2 === 0;
       // 1800년대 이전은 예전 코드로 복구하여 넉넉하게, 이후는 260으로 타이트하게 설정
-      const gapLimit = person.birthYear >= 1800 ? 260 : cardHeight + 40; 
+      let gapLimit = person.birthYear >= 1800 ? 260 : cardHeight + 40; 
+      
+      if (person.name === "박형룡 박사") {
+        gapLimit = 300; // 메이첸과 간격을 약간만 더 넓힘
+      }
+
       if (isLeft) {
         y = Math.max(idealY, lastLeftY === 60 ? 60 : lastLeftY + gapLimit);
         lastLeftY = y;
@@ -550,7 +571,12 @@ function TheologicalLineageSection() {
       }
     } else {
       // 모바일도 마찬가지로 분기 적용
-      const gapLimit = person.birthYear >= 1800 ? 240 : cardHeight + 20; 
+      let gapLimit = person.birthYear >= 1800 ? 240 : cardHeight + 20; 
+      
+      if (person.name === "박형룡 박사") {
+        gapLimit = 280; // 모바일에서도 이전 카드와 여유를 살짝만 둠
+      }
+
       y = Math.max(idealY, lastMobileY === 60 ? 60 : lastMobileY + gapLimit);
       lastMobileY = y;
     }
@@ -590,6 +616,10 @@ function TheologicalLineageSection() {
       if (person.name === "핫지" || person.name === "워필드") {
         // 핫지, 워필드를 클릭했을 때는 화면을 더 아래로 스크롤하여 연표 끝이 잘 보이도록 조정 (카드는 위로 올라감)
         scrollTargetY += 200;
+      } else if (person.name === "칼빈") {
+        scrollTargetY += 150; // 아래쪽으로 포커싱
+      } else if (person.name === "낙스") {
+        scrollTargetY += 80; // 살짝 아래쪽으로 포커싱
       } else if (person.name === "카이퍼") {
         scrollTargetY += 200; // 화면을 더 넉넉히 아래로 내려서 포커싱
       } else if (person.name === "바빙크") {
@@ -598,6 +628,8 @@ function TheologicalLineageSection() {
         scrollTargetY += 250; // 많이 아래쪽으로 포커싱
       } else if (person.name === "반 틸") {
         scrollTargetY += 160; // 조금만 아래쪽으로 포커싱
+      } else if (person.name === "박형룡 박사") {
+        scrollTargetY -= 80; // 조금 위쪽으로 포커싱
       }
       
       isAutoScrolling.current = true;
@@ -691,7 +723,7 @@ function TheologicalLineageSection() {
                 ) : (
                   <>
                     <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M7 4v16M7 8h9M7 12h11M7 16h7" />
                     </svg>
                     연표 보기
                   </>
@@ -762,6 +794,11 @@ function TheologicalLineageSection() {
                 if (person.birthYear >= 1800) {
                   cPercent = Math.floor(index / 2) % 2 === 0 ? 5 : 1;
                 }
+                if (person.name === "박형룡 박사") {
+                  cPercent = 0; // 박형룡 박사의 카드는 더 바깥(0%)으로 뺌
+                } else if (person.name === "조석만 박사") {
+                  cPercent = 8; // 조석만 박사의 카드는 약간 안쪽(8%)으로 들임
+                }
                 // 카드의 폭이 32%이지만, 선이 확실히 닿도록 약간 안쪽(30%)까지 그어줌
                 const cardEdgePercent = cPercent + 30; 
                 endX = isLeft ? containerWidth * (cardEdgePercent / 100) : containerWidth * ((100 - cardEdgePercent) / 100);
@@ -771,7 +808,17 @@ function TheologicalLineageSection() {
               }
 
               let absolutePath = "";
-              const baseMidX = (startX + endX) / 2;
+              
+              // 기본적으로 중앙 부근에서 꺾이도록 함
+              let baseMidX = (startX + endX) / 2;
+              let minSafeDist = isDesktop ? 140 : 12;
+
+              if (person.name === "조석만 박사") {
+                // 조석만 박사님 선만 유독 가로로 너무 길게 나가는 것을 방지하기 위해 일찍 세로로 꺾이도록(20% 지점) 예외 처리
+                baseMidX = startX + (endX - startX) * 0.2;
+                minSafeDist = isDesktop ? 90 : 12;
+              }
+
               const verticalOffset = isDesktop
                 ? (isLeft ? -12 - (index * 2) : 12 + (index * 2))
                 : 0;
@@ -783,8 +830,7 @@ function TheologicalLineageSection() {
                 const toMidDir = midX > startX ? 1 : -1;
                 const toEndDir = endX > midX ? 1 : -1;
                 
-                // Ensure the bending point is safely past the text (at least 140px away on desktop)
-                const minSafeDist = isDesktop ? 140 : 12;
+                // Ensure the bending point is safely past the text
                 let safeMidX = midX;
                 if (isLeft && startX - safeMidX < minSafeDist) {
                   safeMidX = startX - minSafeDist;
@@ -1082,8 +1128,8 @@ function TheologicalLineageSection() {
                   style={{
                     top: `${cardY}px`,
                     width: isDesktop ? "32%" : `calc(100% - ${24 + gap + 16}px)`,
-                    left: isDesktop ? (isLeft ? (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%") : "auto") : `${24 + gap}px`,
-                    right: isDesktop ? (isLeft ? "auto" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%")) : "auto",
+                    left: isDesktop ? (isLeft ? (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "8%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%")) : "auto") : `${24 + gap}px`,
+                    right: isDesktop ? (isLeft ? "auto" : (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "8%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%"))) : "auto",
                   }}
                 >
                   <div className="group grid min-h-[220px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]">
@@ -1118,10 +1164,10 @@ function TheologicalLineageSection() {
                     <div className="relative flex flex-col justify-between gap-4 p-4 sm:p-5">
                       <div>
                         <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full bg-brand-gold/10 px-2.5 py-0.5 text-[9px] font-bold text-brand-gold">
+                          <span className="rounded-full bg-brand-gold/10 px-2.5 py-0.5 text-[11px] font-bold text-brand-gold">
                             {person.stream}
                           </span>
-                          <span className="text-[11px] font-mono font-bold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80">
+                          <span className="text-xs font-mono font-extrabold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80">
                             {person.period}
                           </span>
                         </div>
@@ -1129,17 +1175,17 @@ function TheologicalLineageSection() {
                           {person.name}
                         </h3>
                         <p className="text-[11px] leading-tight text-brand-navy-light/75 dark:text-brand-grey/60 font-bold tracking-wide mt-0.5">{person.eng}</p>
-                        <div className="mt-2 flex flex-col gap-1 text-[10px] text-brand-navy-light/70 dark:text-brand-grey/70">
-                          <span className="truncate">출생: {person.birthPlace}</span>
-                          <span className="truncate">활동: {person.activityPlace}</span>
-                        </div>
+                        <ul className="mt-2 flex flex-col gap-1 text-[10px] text-brand-navy-light/70 dark:text-brand-grey/70 pl-0.5">
+                          <li className="truncate flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-brand-gold/60 shrink-0"></span><span>출생: {person.birthPlace}</span></li>
+                          <li className="truncate flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-brand-gold/60 shrink-0"></span><span>활동: {person.activityPlace}</span></li>
+                        </ul>
                       </div>
 
-                      <div className="space-y-2 pt-1.5">
-                        <p className="text-sm font-bold leading-snug text-brand-navy dark:text-brand-grey">
+                      <div className="space-y-1.5 pt-1">
+                        <p className="text-sm font-bold leading-snug text-brand-navy dark:text-brand-grey break-keep">
                           {person.influence}
                         </p>
-                        <p className="border-l-2 border-brand-gold/40 pl-2.5 text-xs leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/90 font-medium">
+                        <p className="border-l-2 border-brand-gold/40 pl-2 text-xs leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/90 font-medium break-keep">
                           {person.relation}
                         </p>
                       </div>
@@ -1167,22 +1213,17 @@ function TheologicalLineageSection() {
                   >
                     <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/95 dark:bg-[#4A3527]/95 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md">
                       <span className="text-[10px] font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
-                      <h4 className="mt-1 text-base font-extrabold text-brand-navy dark:text-brand-grey">{person.name}의 영향과 유산</h4>
-                      <p className="mt-2 text-xs leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/85 font-medium">
+                      <h4 className="mt-1 text-base font-extrabold text-brand-navy dark:text-brand-grey break-keep">{person.name}의 영향과 유산</h4>
+                      <p className="mt-2 text-xs leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/85 font-medium break-keep">
                         {person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, 신학적 흐름상 <strong>{person.relation}</strong>의 밀접한 계보를 이루고 있습니다.
                       </p>
-                      <div className="mt-4 flex flex-col gap-1.5">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold text-brand-gold w-14 shrink-0">생애 연도</span>
-                          <span className="text-[10px] font-bold text-brand-navy-light/85 dark:text-brand-grey/70">A.D. {person.period}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold text-brand-gold w-14 shrink-0">출생 지역</span>
-                          <span className="text-[10px] font-bold text-brand-navy-light/85 dark:text-brand-grey/70">{person.birthPlace}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold text-brand-gold w-14 shrink-0">주 활동지</span>
-                          <span className="text-[10px] font-bold text-brand-navy-light/85 dark:text-brand-grey/70">{person.activityPlace}</span>
+                      <div className="mt-3.5 pt-3.5 border-t border-brand-gold/20">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-brand-gold">Books</span>
+                        <div className="mt-1 flex items-start gap-1.5">
+                          <span className="mt-0.5 text-[10px] text-brand-gold">📖</span>
+                          <span className="text-xs font-bold text-brand-navy-light/95 dark:text-brand-grey/90 leading-snug break-keep">
+                            {person.keyWorks}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -1236,24 +1277,24 @@ function TheologicalLineageSection() {
                       {/* 정보 */}
                       <div className="p-3.5 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl border-t border-brand-gold/10">
                         <div className="flex flex-col gap-0.5">
-                          <span className="text-[11px] font-mono tracking-wider text-brand-gold font-bold">
+                          <span className="text-xs font-mono tracking-wider text-brand-gold font-extrabold">
                             A.D. {person.period}
                           </span>
-                          <div className="flex items-center justify-between gap-1.5 mt-0.5">
+                          <div className="flex items-center justify-between gap-1.5 mt-1">
                             <h4 className="text-base font-extrabold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
                               {person.name}
                             </h4>
-                            <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-2 py-0.5 text-[8px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-2.5 py-1 text-[10px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
                               {person.stream}
                             </span>
                           </div>
                           <p className="text-[10px] text-brand-navy-light/75 dark:text-[#DBCAB9] font-bold truncate mt-0.5 tracking-wide">
                             {person.eng}
                           </p>
-                          <div className="mt-2 flex flex-col gap-1 text-[9px] font-medium text-brand-navy-light/70 dark:text-[#DBCAB9]/80">
-                            <span className="truncate">출생: {person.birthPlace}</span>
-                            <span className="truncate">활동: {person.activityPlace}</span>
-                          </div>
+                          <ul className="mt-2 flex flex-col gap-1 text-[9px] font-medium text-brand-navy-light/70 dark:text-[#DBCAB9]/80 pl-0.5">
+                            <li className="truncate flex items-center gap-1.5"><span className="w-0.5 h-0.5 rounded-full bg-brand-gold/60 shrink-0"></span><span>출생: {person.birthPlace}</span></li>
+                            <li className="truncate flex items-center gap-1.5"><span className="w-0.5 h-0.5 rounded-full bg-brand-gold/60 shrink-0"></span><span>활동: {person.activityPlace}</span></li>
+                          </ul>
                         </div>
                       </div>
                     </div>
