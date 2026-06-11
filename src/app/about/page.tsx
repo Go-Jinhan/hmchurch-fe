@@ -723,7 +723,7 @@ function TheologicalLineageSection() {
                 ) : (
                   <>
                     <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16M12 8H6m6 4h6m-6 4H8m4 4h5" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16M7 7h10M7 12h10M7 17h10" />
                     </svg>
                     연표 보기
                   </>
