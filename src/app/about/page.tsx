@@ -765,43 +765,14 @@ function TheologicalLineageSection() {
                 : 0;
               const midX = baseMidX + verticalOffset;
               const r = isDesktop ? 24 : 8;
-              const isUp = absoluteCardCenterY > nodeY;
-
-              if (Math.abs(absoluteCardCenterY - nodeY) > r * 2) {
-                const toMidDir = midX > startX ? 1 : -1;
-                const toEndDir = endX > midX ? 1 : -1;
-                
-                // Ensure the bending point is safely past the text (at least 140px away on desktop)
-                const minSafeDist = isDesktop ? 140 : 12;
-                let safeMidX = midX;
-                if (isLeft && startX - safeMidX < minSafeDist) {
-                  safeMidX = startX - minSafeDist;
-                } else if (!isLeft && safeMidX - startX < minSafeDist) {
-                  safeMidX = startX + minSafeDist;
-                }
-
-                const turnY1 = nodeY + (isUp ? r : -r);
-                const turnY2 = absoluteCardCenterY - (isUp ? r : -r);
-
-                absolutePath = `
-                  M ${startX} ${nodeY}
-                  H ${safeMidX - toMidDir * r}
-                  Q ${safeMidX} ${nodeY}, ${safeMidX} ${turnY1}
-                  V ${turnY2}
-                  Q ${safeMidX} ${absoluteCardCenterY}, ${safeMidX + toEndDir * r} ${absoluteCardCenterY}
-                  H ${endX}
-                `.trim().replace(/\s+/g, " ");
+              if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
+                absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
               } else {
-                if (Math.abs(absoluteCardCenterY - nodeY) < 1) {
-                  absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
-                } else {
-                  // Add a safe straight horizontal line before starting the C curve
-                  const minSafeDist = isDesktop ? 140 : 12;
-                  const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
-                  const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
-                  
-                  absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
-                }
+                const minSafeDist = isDesktop ? 140 : 12;
+                const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
+                const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
+                
+                absolutePath = `M ${startX} ${nodeY} H ${curveStartX} C ${curveMidX} ${nodeY}, ${curveMidX} ${absoluteCardCenterY}, ${endX} ${absoluteCardCenterY}`;
               }
 
               const isActive = activeLineage[index] || false;
