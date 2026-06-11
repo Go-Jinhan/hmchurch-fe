@@ -6,6 +6,7 @@ import type { ChannelIconName } from "@/components/ChannelIcon";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { CAFE_GUIDE_LINKS, CHURCH_LINKS } from "@/data/churchLinks";
+import FellowshipGallery from "@/components/FellowshipGallery";
 
 const VISION_ITEMS = [
   {
@@ -354,6 +355,9 @@ export default function Home() {
           </motion.a>
         </div>
       </section>
+
+      {/* 6. Fellowship Gallery Section */}
+      <FellowshipGallery />
     </div>
   );
 }
