@@ -265,8 +265,8 @@ const TIMELINE_SEGMENTS = [
   { year: 1800, ratio: 0.572 },
   { year: 1850, ratio: 0.630 },
   { year: 1900, ratio: 0.750 },
-  { year: 1905, ratio: 0.860 },
-  { year: 1934, ratio: 0.940 },
+  { year: 1905, ratio: 0.765 },
+  { year: 1934, ratio: 0.820 },
   { year: 2026, ratio: 1.000 },
 ];
 
