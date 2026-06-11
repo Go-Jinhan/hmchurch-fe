@@ -211,7 +211,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     stream: "한국 장로교",
     depth: 7,
     influence: "한국 보수신학 기틀 마련",
-    relation: "메이첸과 반틸의 제자",
+    relation: "메이첸과 반 틸의 제자",
     birthPlace: "평안북도 벽동",
     activityPlace: "대한민국 서울",
     portrait: "/images/forefather/박형룡박사.png",
@@ -225,7 +225,7 @@ const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     stream: "한국 장로교",
     depth: 8,
     influence: "성경 66권 주석 완간 및 개혁주의 전파",
-    relation: "메이첸과 반틸의 제자",
+    relation: "메이첸과 반 틸의 제자",
     birthPlace: "평안북도 철산",
     activityPlace: "대한민국 서울 & 부산",
     portrait: "/images/forefather/박윤선박사.png",
@@ -597,7 +597,7 @@ function TheologicalLineageSection() {
       } else if (person.name === "벌콥") {
         scrollTargetY += 250; // 많이 아래쪽으로 포커싱
       } else if (person.name === "반 틸") {
-        scrollTargetY += 250; // 많이 아래쪽으로 포커싱
+        scrollTargetY += 160; // 조금만 아래쪽으로 포커싱
       }
       
       isAutoScrolling.current = true;
@@ -758,7 +758,13 @@ function TheologicalLineageSection() {
 
               if (isDesktop) {
                 startX = containerWidth / 2;
-                endX = isLeft ? containerWidth * 0.34 : containerWidth * 0.66;
+                let cPercent = 2;
+                if (person.birthYear >= 1800) {
+                  cPercent = Math.floor(index / 2) % 2 === 0 ? 5 : 1;
+                }
+                // 카드의 폭이 32%이지만, 선이 확실히 닿도록 약간 안쪽(30%)까지 그어줌
+                const cardEdgePercent = cPercent + 30; 
+                endX = isLeft ? containerWidth * (cardEdgePercent / 100) : containerWidth * ((100 - cardEdgePercent) / 100);
               } else {
                 startX = 24;
                 endX = 24 + gap;
@@ -1119,21 +1125,21 @@ function TheologicalLineageSection() {
                             {person.period}
                           </span>
                         </div>
-                        <h3 className="text-lg font-bold text-brand-navy transition-colors group-hover:text-brand-gold dark:text-brand-grey">
+                        <h3 className="text-xl font-extrabold text-brand-navy transition-colors group-hover:text-brand-gold dark:text-brand-grey">
                           {person.name}
                         </h3>
-                        <p className="text-[10px] leading-tight text-brand-navy-light/75 dark:text-brand-grey/60 font-medium">{person.eng}</p>
-                        <div className="mt-1.5 flex flex-col gap-0.5 text-[9px] text-brand-navy-light/60 dark:text-brand-grey/50">
+                        <p className="text-[11px] leading-tight text-brand-navy-light/75 dark:text-brand-grey/60 font-bold tracking-wide mt-0.5">{person.eng}</p>
+                        <div className="mt-2 flex flex-col gap-1 text-[10px] text-brand-navy-light/70 dark:text-brand-grey/70">
                           <span className="truncate">출생: {person.birthPlace}</span>
                           <span className="truncate">활동: {person.activityPlace}</span>
                         </div>
                       </div>
 
-                      <div className="space-y-1.5 pt-1">
-                        <p className="text-xs font-semibold leading-normal text-brand-navy dark:text-brand-grey">
+                      <div className="space-y-2 pt-1.5">
+                        <p className="text-sm font-bold leading-snug text-brand-navy dark:text-brand-grey">
                           {person.influence}
                         </p>
-                        <p className="border-l-2 border-brand-gold/30 pl-2 text-[10px] leading-relaxed text-brand-navy-light dark:text-brand-grey/70">
+                        <p className="border-l-2 border-brand-gold/40 pl-2.5 text-xs leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/90 font-medium">
                           {person.relation}
                         </p>
                       </div>
@@ -1234,17 +1240,17 @@ function TheologicalLineageSection() {
                             A.D. {person.period}
                           </span>
                           <div className="flex items-center justify-between gap-1.5 mt-0.5">
-                            <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
+                            <h4 className="text-base font-extrabold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
                               {person.name}
                             </h4>
                             <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-2 py-0.5 text-[8px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
                               {person.stream}
                             </span>
                           </div>
-                          <p className="text-[9px] text-brand-navy-light/60 dark:text-[#DBCAB9] font-medium truncate mt-0.5">
+                          <p className="text-[10px] text-brand-navy-light/75 dark:text-[#DBCAB9] font-bold truncate mt-0.5 tracking-wide">
                             {person.eng}
                           </p>
-                          <div className="mt-1.5 flex flex-col gap-0.5 text-[8px] text-brand-navy-light/60 dark:text-[#DBCAB9]/70">
+                          <div className="mt-2 flex flex-col gap-1 text-[9px] font-medium text-brand-navy-light/70 dark:text-[#DBCAB9]/80">
                             <span className="truncate">출생: {person.birthPlace}</span>
                             <span className="truncate">활동: {person.activityPlace}</span>
                           </div>
