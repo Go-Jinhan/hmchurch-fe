@@ -847,19 +847,16 @@ function TheologicalLineageSection() {
               const r = isDesktop ? 24 : 8;
 
               if (person.name === "조석만 박사") {
-                // 조석만 박사의 선은 카드의 오른쪽 윗면 모서리를 타고 들어가 윗면과 연결되도록 드로잉
-                const endXPosition = isDesktop ? containerWidth * 0.40 : 24 + gap;
+                // 조석만 박사의 선은 카드의 윗면(cardY)에 ㄱ자 형태로 꽂히도록 드로잉
+                const endXPosition = isDesktop ? containerWidth * 0.32 : 24 + gap;
                 const safeMidX = endXPosition;
                 const turnY1 = nodeY - r;
-                const turnY2 = cardY + r;
                 
                 absolutePath = isDesktop ? `
                   M ${startX} ${nodeY}
                   H ${safeMidX + r}
                   Q ${safeMidX} ${nodeY}, ${safeMidX} ${turnY1}
-                  V ${turnY2}
-                  Q ${safeMidX} ${cardY}, ${safeMidX - r} ${cardY}
-                  H ${safeMidX - 30}
+                  V ${cardY}
                 `.trim().replace(/\s+/g, " ") : `
                   M ${startX} ${nodeY}
                   H ${safeMidX}
@@ -1213,10 +1210,10 @@ function TheologicalLineageSection() {
                     zIndex: 60,
                     boxShadow: "0 0 50px 10px rgba(158, 111, 72, 0.4)", 
                     borderColor: "rgba(158, 111, 72, 1)",
-                    transition: { type: "spring", stiffness: 700, damping: 20 } 
+                    transition: { type: "tween", duration: 0.15, ease: "easeOut" } 
                   }}
                   onClick={(e) => handleClick(index, e)}
-                  className={`absolute rounded-2xl pointer-events-auto cursor-pointer transition-all duration-150 hover:z-[60] ${
+                  className={`absolute rounded-2xl pointer-events-auto cursor-pointer transition-opacity duration-300 ease-out hover:z-[60] ${
                     hoveredIndex !== null
                       ? hoveredIndex === index
                         ? "z-[80] scale-[1.03]"
@@ -1379,7 +1376,7 @@ function TheologicalLineageSection() {
                       scale: hoveredIndex === index ? 1.02 : 0.95,
                     }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className={`absolute flex flex-col justify-center transition-all duration-150 ${
+                    className={`absolute flex flex-col justify-center ${
                       hoveredIndex === index ? "z-[70] pointer-events-auto" : "z-10 pointer-events-none"
                     }`}
                     style={{
