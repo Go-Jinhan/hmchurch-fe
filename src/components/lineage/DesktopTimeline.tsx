@@ -141,6 +141,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
   const [isFoundationHovered, setIsFoundationHovered] = useState(false);
   const [activeLineage, setActiveLineage] = useState<boolean[]>([]);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [mouseOverIndex, setMouseOverIndex] = useState<number | null>(null);
 
   const originalScrollY = useRef<number | null>(null);
   const hoverMousePos = useRef<{ x: number; y: number } | null>(null);
@@ -402,15 +403,16 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
 
           let absolutePath = "";
           const r = isDesktop ? 24 : 8;
-          const targetY = person.name === "조석만 박사" ? cardY : absoluteCardCenterY;
+          const targetY = absoluteCardCenterY;
 
           // 기본적으로 중앙 부근에서 꺾이도록 함
           let baseMidX = (startX + endX) / 2;
           let minSafeDist = isDesktop ? 140 : 12;
 
           if (person.name === "조석만 박사") {
-            // 조석만 박사님 선만 유독 가로로 너무 길게 나가는 것을 방지하기 위해 일찍 세로로 꺾이도록(20% 지점) 예외 처리
-            baseMidX = startX + (endX - startX) * 0.2;
+            // 조석만 박사님 선만 유독 가로로 너무 길게 나가는 것을 방지하기 위해 일찍 세로로 꺾이도록 예외 처리
+            // (기존 0.35에서 0.45로 조금 더 연장)
+            baseMidX = startX + (endX - startX) * 0.45;
             minSafeDist = isDesktop ? 90 : 12;
           }
 
@@ -498,6 +500,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                     ? hoveredIndex === index
                       ? "hovered"
                       : "dimmed"
+                    : mouseOverIndex === index
+                    ? "hovered"
                     : isActive
                     ? "active"
                     : "inactive"
@@ -655,16 +659,24 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
           >
             <motion.div
               variants={nodeVariants}
-              animate={isActive ? "active" : "inactive"}
+              animate={
+                hoveredIndex !== null
+                  ? hoveredIndex === index
+                    ? "active"
+                    : "inactive"
+                  : mouseOverIndex === index || isActive
+                  ? "active"
+                  : "inactive"
+              }
               onClick={(e) => handleClick(index, e)}
-              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border bg-[#071326] pointer-events-auto flex items-center justify-center cursor-pointer"
+              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border bg-[#071326] pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300"
               style={{
                 left: `${startX}px`,
                 top: `${nodeY}px`,
                 width: isDesktop ? "22px" : "16px",
                 height: isDesktop ? "22px" : "16px",
                 opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : 1,
-                zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 40 : 10) : 30,
+                zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 40 : 10) : (mouseOverIndex === index ? 40 : 30),
               }}
               title={`${person.name} 탄생 (${person.birthYear}년)`}
             >
@@ -759,6 +771,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 transition: { type: "tween", duration: 0.15, ease: "easeOut" }
               }}
               onClick={(e) => handleClick(index, e)}
+              onMouseEnter={() => setMouseOverIndex(index)}
+              onMouseLeave={() => setMouseOverIndex(null)}
               className={`absolute rounded-2xl pointer-events-auto cursor-pointer transition-opacity duration-300 ease-out hover:z-[60] ${
                 hoveredIndex !== null
                   ? hoveredIndex === index
