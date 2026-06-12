@@ -1,0 +1,420 @@
+"use client";
+
+// 믿음의 선조들 섹션 (부모 컨테이너).
+//  - 헤더 / 연표·갤러리 토글 / 갤러리 뷰 / 상세 모달 등 데스크탑·모바일 공용 UI를 담당
+//  - 연표 본문은 화면 폭(1250px)을 기준으로 DesktopTimeline / MobileTimeline 으로 분기
+//  - 두 연표는 물리적으로 분리된 파일이라 한쪽 수정이 다른 쪽에 영향을 주지 않는다.
+
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { useRef, useState, useEffect } from "react";
+import { toBlob } from "html-to-image";
+import { THEOLOGICAL_LINEAGE, type TheologicalLineagePerson } from "./lineageData";
+import DesktopTimeline from "./DesktopTimeline";
+import MobileTimeline from "./MobileTimeline";
+
+export default function TheologicalLineageSection() {
+  const [mounted, setMounted] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(1280);
+
+  const [viewMode, setViewMode] = useState<"timeline" | "gallery">("timeline");
+  const galleryCaptureRef = useRef<HTMLDivElement>(null);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [selectedPersonIndex, setSelectedPersonIndex] = useState<number | null>(null);
+  const [copiedProfile, setCopiedProfile] = useState<boolean>(false);
+
+  const handleCopyProfileText = async (person: TheologicalLineagePerson) => {
+    const textToCopy = `[신학자 프로필]
+이름: ${person.name} (${person.eng})
+생애: A.D. ${person.birthYear} - A.D. ${person.deathYear}
+분류: ${person.stream}
+출생 지역: ${person.birthPlace}
+주 활동지: ${person.activityPlace}
+신학적 유산: ${person.influence}
+계보 및 연결: ${person.relation}
+신학적 조명: ${person.name}은(는) 개혁주의 정통 신학적 흐름 위에서 ${person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, ${person.relation}의 밀접한 신학적 계보를 잇고 있습니다.
+주요 저서: ${person.keyWorks}`;
+
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      setCopiedProfile(true);
+      setTimeout(() => setCopiedProfile(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy text: ", err);
+    }
+  };
+
+  const handleCopyImage = async () => {
+    if (!galleryCaptureRef.current) return;
+    setCopyStatus("loading");
+
+    try {
+      const copyPromise = (async () => {
+        const blob = await toBlob(galleryCaptureRef.current!, {
+          backgroundColor: document.documentElement.classList.contains("dark") ? "#38261B" : "#fbf9f4",
+          style: {
+            borderRadius: "0px",
+          },
+          quality: 0.98,
+          cacheBust: true,
+        });
+        if (!blob) throw new Error("Blob generation failed");
+        return blob;
+      })();
+
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "image/png": copyPromise
+        })
+      ]);
+
+      setCopyStatus("success");
+      setTimeout(() => setCopyStatus("idle"), 2500);
+    } catch (error) {
+      console.error("이미지 복사 중 에러 발생:", error);
+      setCopyStatus("error");
+      setTimeout(() => setCopyStatus("idle"), 2000);
+    }
+  };
+
+  useEffect(() => {
+    // 하이드레이션 가드: 서버에서는 로딩 플레이스홀더, 클라이언트 마운트 후 실제 연표 렌더
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+    const updateWidth = () => {
+      setWindowWidth(window.innerWidth);
+    };
+    updateWidth();
+    window.addEventListener("resize", updateWidth);
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
+
+  const isDesktop = windowWidth >= 1250;
+
+  if (!mounted) {
+    return (
+      <section className="overflow-hidden bg-brand-beige px-6 py-24 dark:bg-[#38261B] md:px-12 min-h-screen">
+        <div className="mx-auto max-w-7xl text-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">Theological Lineage</span>
+          <h2 className="mt-2 text-3xl font-bold text-brand-navy dark:text-brand-grey">믿음의 선조들</h2>
+          <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
+          <p className="mt-8 text-sm text-brand-navy-light/60 dark:text-brand-grey/55">역사적 연대기 타임라인을 불러오는 중...</p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="overflow-hidden bg-brand-beige px-6 pt-24 pb-48 dark:bg-[#38261B] md:px-12">
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mb-20 text-center relative"
+        >
+          <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">Theological Lineage</span>
+          <div className="relative mt-2 flex flex-col items-center justify-center gap-4 md:flex-row md:justify-center">
+            <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey">믿음의 선조들</h2>
+            <div className="md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 flex items-center gap-3 z-10">
+              {viewMode === "gallery" && (
+                <button
+                  onClick={handleCopyImage}
+                  disabled={copyStatus === "loading"}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold bg-brand-gold/10 px-4 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white cursor-pointer disabled:opacity-50"
+                >
+                  {copyStatus === "loading" ? (
+                    <>
+                      <span className="w-3.5 h-3.5 rounded-full border-2 border-brand-gold border-t-transparent animate-spin" />
+                      복사 중...
+                    </>
+                  ) : copyStatus === "success" ? (
+                    <>
+                      <svg className="w-3.5 h-3.5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+                      </svg>
+                      복사 완료!
+                    </>
+                  ) : copyStatus === "error" ? (
+                    <>
+                      <svg className="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                      실패
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                      </svg>
+                      이미지 복사
+                    </>
+                  )}
+                </button>
+              )}
+              <button
+                onClick={() => setViewMode(viewMode === "timeline" ? "gallery" : "timeline")}
+                className="inline-flex items-center gap-2 rounded-full border border-brand-gold bg-brand-gold/10 px-5 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white dark:bg-black/20 cursor-pointer"
+              >
+                {viewMode === "timeline" ? (
+                  <>
+                    <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    갤러리 보기
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16M12 7H6M12 12h6M12 17H6" />
+                    </svg>
+                    연표 보기
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+          <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-sm">
+            A.D. 0년부터 현재까지 개혁주의 전통과 신학의 대를 이어간 선조들의 역사적 생애를 타임라인으로 탐색합니다.
+          </p>
+          <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
+        </motion.div>
+
+        <div style={{ display: viewMode === "timeline" ? "block" : "none" }}>
+          {isDesktop ? (
+            <DesktopTimeline copiedProfile={copiedProfile} handleCopyProfileText={handleCopyProfileText} />
+          ) : (
+            <MobileTimeline copiedProfile={copiedProfile} handleCopyProfileText={handleCopyProfileText} />
+          )}
+        </div>
+      </div>
+
+      <div style={{ display: viewMode === "gallery" ? "block" : "none" }}>
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto max-w-6xl"
+        >
+          <div
+            ref={galleryCaptureRef}
+            className="bg-[#F5F2EB] dark:bg-[#2A1B12] p-8 sm:p-12 rounded-[28px] border-[16px] border-[#38261B] dark:border-[#1F1712] shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-colors duration-300 relative outline outline-2 outline-brand-gold/45 -outline-offset-[16px]"
+          >
+            <div className="mb-10 text-center select-none pointer-events-none">
+              <span className="font-serif text-[10px] font-bold tracking-[0.4em] text-brand-gold/90 uppercase block">THEOLOGICAL LINEAGE OF REFORMED TRADITION</span>
+              <h3 className="font-serif text-2xl font-black text-brand-navy dark:text-brand-grey mt-2 tracking-widest">믿음의 선조들 계보</h3>
+              <div className="mx-auto mt-3 h-[1.5px] w-24 bg-brand-gold/45" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+              {THEOLOGICAL_LINEAGE.map((person, index) => {
+                return (
+                  <div
+                    key={person.name}
+                    onClick={() => setSelectedPersonIndex(index)}
+                    className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md cursor-pointer"
+                  >
+                    {/* 이미지 */}
+                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
+                      <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
+                        {person.portrait && (
+                          <img
+                            src={typeof window !== "undefined" ? `${window.location.origin}${person.portrait}` : person.portrait}
+                            alt={`${person.name} 초상`}
+                            className="w-full h-full object-cover object-top"
+                          />
+                        )}
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c0502]/40 via-transparent to-transparent opacity-60" />
+                    </div>
+
+                    {/* 정보 */}
+                    <div className="p-5 sm:p-3.5 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl border-t border-brand-gold/10">
+                      <div className="flex flex-col gap-1 sm:gap-0.5">
+                        <span className="text-sm sm:text-xs font-mono tracking-wider text-brand-gold font-extrabold">
+                          A.D. {person.period}
+                        </span>
+                        <div className="flex items-center justify-between gap-1.5 mt-1 sm:mt-0.5">
+                          <h4 className="text-xl sm:text-base font-extrabold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
+                            {person.name}
+                          </h4>
+                          <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-3 py-1 sm:px-2.5 sm:py-1 text-xs sm:text-[10px] font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
+                            {person.stream}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-[10px] text-brand-navy-light/75 dark:text-[#DBCAB9] font-bold truncate mt-0.5 tracking-wide">
+                          {person.eng}
+                        </p>
+                        <ul className="mt-3 sm:mt-2 flex flex-col gap-1.5 sm:gap-1 text-xs sm:text-[9px] font-medium text-brand-navy-light/70 dark:text-[#DBCAB9]/80 pl-0.5">
+                          <li className="truncate flex items-center gap-2 sm:gap-1.5"><span className="w-1 h-1 sm:w-0.5 sm:h-0.5 rounded-full bg-brand-gold/60 shrink-0"></span><span>출생: {person.birthPlace}</span></li>
+                          <li className="truncate flex items-center gap-2 sm:gap-1.5"><span className="w-1 h-1 sm:w-0.5 sm:h-0.5 rounded-full bg-brand-gold/60 shrink-0"></span><span>활동: {person.activityPlace}</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* 신학자 상세 프로필 모달 */}
+      <AnimatePresence>
+        {selectedPersonIndex !== null && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10 pointer-events-auto">
+            {/* 백드롭 오버레이 (클릭 시 닫힘) */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedPersonIndex(null)}
+              className="absolute inset-0 bg-[#0c0502]/60 backdrop-blur-sm cursor-pointer"
+            />
+
+            {/* 모달 창 */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: "spring", duration: 0.4 }}
+              className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl border border-brand-gold/25 bg-white shadow-2xl dark:bg-[#4A3527] dark:shadow-black/60 flex flex-col max-h-[90vh] pointer-events-auto"
+            >
+              {/* 모달 우측 상단 액션 버튼 */}
+              <div className="absolute right-4 top-4 z-20 flex gap-2">
+                <button
+                  onClick={() => {
+                    if (selectedPersonIndex !== null) {
+                      handleCopyProfileText(THEOLOGICAL_LINEAGE[selectedPersonIndex]);
+                    }
+                  }}
+                  className="flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-brand-gold border-0 cursor-pointer shadow-sm backdrop-blur-md"
+                >
+                  {copiedProfile ? (
+                    <>
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                      </svg>
+                      복사됨
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                      </svg>
+                      프로필 복사
+                    </>
+                  )}
+                </button>
+                <button
+                  onClick={() => setSelectedPersonIndex(null)}
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-brand-gold border-0 cursor-pointer shadow-sm backdrop-blur-md"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* 모달 내용 */}
+              {(() => {
+                const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
+                return (
+                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
+                    {/* 이미지 영역 */}
+                    <div className="relative h-64 md:h-auto min-h-[300px] overflow-hidden bg-[#1F1712] shrink-0">
+                      {person.portrait && (
+                        <Image
+                          src={person.portrait}
+                          alt={`${person.name} 초상`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 320px"
+                          className="object-cover object-top"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent md:from-black/40" />
+                      <div className="absolute inset-x-4 bottom-4 rounded-xl border border-brand-gold/20 bg-[#071326]/90 px-3 py-2.5 text-center shadow">
+                        <span className="block text-xs font-bold text-brand-gold font-mono">A.D. {person.birthYear} - A.D. {person.deathYear}</span>
+                        <span className="block text-lg font-bold text-white mt-0.5">{person.name}</span>
+                      </div>
+                    </div>
+
+                    {/* 정보 영역 */}
+                    <div className="p-6 md:p-8 flex flex-col justify-between dark:text-brand-grey text-brand-navy">
+                      <div className="flex flex-col gap-5">
+                        <div>
+                          <span className="rounded-full bg-brand-gold/15 px-3.5 py-1.5 text-[11px] font-bold text-brand-gold tracking-wider">
+                            {person.stream}
+                          </span>
+                          <h3 className="text-3xl font-extrabold mt-3.5 text-brand-navy dark:text-brand-grey">
+                            {person.name}
+                          </h3>
+                          <p className="text-sm text-brand-navy-light/70 dark:text-brand-grey/65 font-medium tracking-wide mt-1.5">
+                            {person.eng}
+                          </p>
+                        </div>
+
+                        <div className="space-y-4 pt-4 border-t border-brand-gold/15">
+                          {/* 지역 정보 */}
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">출생 지역 (Birth)</span>
+                              <p className="text-sm font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1">
+                                {person.birthPlace}
+                              </p>
+                            </div>
+                            <div>
+                              <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">주 활동지 (Activity)</span>
+                              <p className="text-sm font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1">
+                                {person.activityPlace}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* 신학적 영향과 유산 */}
+                          <div>
+                            <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">신학적 유산 (Influence)</span>
+                            <p className="text-base font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1 break-keep">
+                              {person.influence}
+                            </p>
+                          </div>
+
+                          {/* 계보 및 계승 관계 */}
+                          <div>
+                            <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">계보 및 연결 (Relation)</span>
+                            <p className="text-sm leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/80 mt-1 break-keep">
+                              {person.relation}
+                            </p>
+                          </div>
+
+                          {/* Theological Focus (연표 호버 상세 문구) */}
+                          <div className="bg-brand-beige/30 dark:bg-black/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-4">
+                            <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">신학적 조명 (Theological Focus)</span>
+                            <p className="text-sm leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-medium mt-1.5 break-keep">
+                              {person.name}은(는) 개혁주의 정통 신학적 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
+                            </p>
+                          </div>
+
+                          {/* Books (주요 저서) */}
+                          <div className="bg-brand-beige/30 dark:bg-black/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-3">
+                            <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">주요 저서 (Books)</span>
+                            <div className="mt-2 flex items-start gap-1.5">
+                              <span className="mt-0.5 text-xs text-brand-gold">📖</span>
+                              <p className="text-sm leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-bold break-keep">
+                                {person.keyWorks}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
