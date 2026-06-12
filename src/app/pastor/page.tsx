@@ -17,10 +17,10 @@ const PROFILE_TABS: { id: ProfileTab; label: string }[] = [
 
 const BIO_ITEMS = {
   education: [
-    "1989년 안양대학교 관광경영학과 (학사)",
-    "1998년 안양대학교 신학대학원 조직신학 (석사 / 지도교수: 김영규, 김성봉)",
-    "2005년 대한신학대학원 신학과 조직신학 (Th.M. / 지도교수: 조석만, 김향주, 이종전)",
-    "2010년 칼빈대학교 대학원 조직신학 (Ph.D. / 지도교수: 박일민, 김의환, 김석환, 박혜근)",
+    { main: "1989년 안양대학교 관광경영학과 (학사)", sub: "" },
+    { main: "1998년 안양대학교 신학대학원 조직신학", sub: "(석사 / 지도교수: 김영규, 김성봉)" },
+    { main: "2005년 대한신학대학원 신학과 조직신학", sub: "(Th.M. / 지도교수: 조석만, 김향주, 이종전)" },
+    { main: "2010년 칼빈대학교 대학원 조직신학", sub: "(Ph.D. / 지도교수: 박일민, 김의환, 김석환, 박혜근)" },
   ],
   career: [
     "분당한마음개혁교회 담임목사",
@@ -159,7 +159,7 @@ export default function PastorPage() {
 
       {/* 2. Message and Photo */}
       <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-16 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-16 items-start">
           
           {/* Photo Placeholder card with profile info */}
           <motion.div
@@ -167,7 +167,7 @@ export default function PastorPage() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-1 bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md sticky top-32"
+            className="w-full bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md sticky top-32"
           >
             <div className="aspect-square w-full relative overflow-hidden border-b border-brand-gold/10 bg-white dark:bg-[#32221A]">
               {/* 은은한 웜톤 보정을 위한 백그라운드 효과 */}
@@ -249,8 +249,17 @@ export default function PastorPage() {
               <div className="flex flex-col gap-6 text-sm text-brand-navy dark:text-brand-beige leading-relaxed">
                 <div>
                   <h4 className="text-brand-gold font-bold mb-2 tracking-wider text-sm md:text-base">학력</h4>
-                  <ul className="list-disc list-inside space-y-2 pl-1 font-normal">
-                    {BIO_ITEMS.education.map((edu) => <li key={edu}>{edu}</li>)}
+                  <ul className="list-disc list-inside space-y-3.5 pl-1 font-normal">
+                    {BIO_ITEMS.education.map((edu, idx) => (
+                      <li key={idx} className="leading-relaxed">
+                        <span>{edu.main}</span>
+                        {edu.sub && (
+                          <span className="block text-[11px] text-brand-navy-light/60 dark:text-brand-grey/50 pl-5 mt-1 font-medium leading-normal">
+                            {edu.sub}
+                          </span>
+                        )}
+                      </li>
+                    ))}
                   </ul>
                 </div>
                 <div>
@@ -269,7 +278,7 @@ export default function PastorPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-2 flex flex-col gap-6"
+            className="w-full flex flex-col gap-6"
           >
             <span className="text-brand-gold text-sm font-semibold tracking-wider">Greeting</span>
             <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
