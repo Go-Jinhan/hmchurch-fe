@@ -473,7 +473,7 @@ export default function PastorPage() {
           {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
           <div className="w-full rounded-3xl bg-white/40 dark:bg-black/30 border border-brand-gold/20 shadow-[inset_0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden">
             {/* Inner Scrollable Container */}
-            <div className="w-full max-h-[980px] overflow-y-auto px-6 md:px-8 custom-scrollbar">
+            <div className="w-full max-h-[840px] overflow-y-auto px-6 md:px-8 custom-scrollbar">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 w-full pt-10 pb-16">
                 {PLAYLISTS.filter(p => sermonCategory === "전체" || p.cat === sermonCategory).map((item, idx) => (
                   <motion.div 
@@ -507,7 +507,7 @@ export default function PastorPage() {
                       <div className="flex flex-col flex-grow justify-between px-0.5">
                         <div>
                           <h4 className="text-base md:text-[17px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors leading-snug line-clamp-2">
-                            <span className="inline-block align-middle mr-2 px-2 py-0.5 bg-brand-gold/15 dark:bg-brand-gold/30 text-brand-gold dark:text-white text-[10px] font-bold rounded tracking-wider">
+                            <span className="inline-block align-middle mr-2 px-2 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[10px] font-bold rounded tracking-wider">
                               {item.cat}
                             </span>
                             <span className="align-middle">{item.title}</span>
