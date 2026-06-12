@@ -167,7 +167,7 @@ export default function PastorPage() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="w-full bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md sticky top-32"
+            className="w-full bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md lg:sticky lg:top-32"
           >
             <div className="aspect-square w-full relative overflow-hidden border-b border-brand-gold/10 bg-white dark:bg-[#32221A]">
               {/* 은은한 웜톤 보정을 위한 백그라운드 효과 */}
@@ -387,7 +387,7 @@ export default function PastorPage() {
             className="text-center mb-16"
           >
             <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Sermons</span>
-            <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">목사님 추천 설교</h2>
+            <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">목사님 추천 설교 시리즈</h2>
             <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
             <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm md:text-base mt-4 font-light">
               바른 개혁 신학과 성경 중심의 핵심 메시지를 만나보세요.
@@ -395,58 +395,76 @@ export default function PastorPage() {
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Highlighted Video */}
+            {/* Highlighted Video (Main Playlist) */}
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="lg:col-span-2 group cursor-pointer"
+              className="lg:col-span-2 group"
             >
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#32221A] shadow-md group-hover:shadow-lg transition-all border border-brand-gold/10">
-                {/* 추후 실제 이미지 추가 시 사용 */}
-                {/* <Image src="..." alt="설교 대표 영상" fill className="object-cover transition-transform duration-700 group-hover:scale-105" /> */}
-                <div className="absolute inset-0 bg-brand-navy/60 dark:bg-black/60 flex flex-col items-center justify-center transition-colors group-hover:bg-brand-navy/50 dark:group-hover:bg-black/50">
-                  <PlayCircle className="w-16 h-16 text-brand-gold opacity-90 group-hover:scale-110 transition-transform duration-300" />
+              <a href="https://www.youtube.com/playlist?list=PLF06YeqU21uiNlujh7f3ItA37w2v93rS7" target="_blank" rel="noopener noreferrer" className="block cursor-pointer">
+                <div className="relative aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#32221A] shadow-md group-hover:shadow-lg transition-all border border-brand-gold/10">
+                  <Image 
+                    src="https://img.youtube.com/vi/wrLz5_eSr14/maxresdefault.jpg" 
+                    alt="주일 오전설교 말씀" 
+                    fill 
+                    className="object-cover transition-transform duration-700 group-hover:scale-105" 
+                  />
+                  <div className="absolute inset-0 bg-brand-navy/30 dark:bg-black/40 flex flex-col items-center justify-center transition-colors group-hover:bg-brand-navy/10 dark:group-hover:bg-black/20">
+                    <PlayCircle className="w-16 h-16 text-brand-gold opacity-90 group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
+                  </div>
                 </div>
-              </div>
-              <div className="mt-6 px-2">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="px-3 py-1 bg-brand-gold/10 text-brand-gold text-xs font-bold rounded-full">주일강해</span>
-                  <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 font-mono">2026.06.07</span>
+                <div className="mt-6 px-2">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="px-3 py-1 bg-brand-gold/10 text-brand-gold text-xs font-bold rounded-full">주일설교</span>
+                    <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 font-mono">시리즈보기</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-brand-navy dark:text-white group-hover:text-brand-gold transition-colors">
+                    주일 오전설교 말씀 (최신)
+                  </h3>
+                  <p className="mt-2 text-brand-navy-light/80 dark:text-brand-grey/80 text-sm line-clamp-2">
+                    오직 성경으로 돌아가 하나님이 기뻐하시는 참된 예배의 본질을 회복하는 주일 오전 설교 영상 모음입니다.
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold text-brand-navy dark:text-white group-hover:text-brand-gold transition-colors">
-                  웨스트민스터 신앙고백 중심의 참된 예배
-                </h3>
-                <p className="mt-2 text-brand-navy-light/80 dark:text-brand-grey/80 text-sm line-clamp-2">
-                  오직 성경으로 돌아가 하나님이 기뻐하시는 참된 예배의 본질을 회복하는 시간에 대해 나눕니다. 개혁주의 신앙의 핵심을 짚어봅니다.
-                </p>
-              </div>
+              </a>
             </motion.div>
 
-            {/* List of other videos */}
+            {/* List of other Playlists */}
             <div className="flex flex-col gap-6">
-              {[1, 2, 3].map((item, idx) => (
+              {[
+                { title: "웨스트민스터 신앙고백서", id: "PLF06YeqU21ugkBktPybqP8gGjIncwpyYS", vid: "fJaFHQ0agqw", cat: "교리강해" },
+                { title: "하이델베르크 교리문답", id: "PLF06YeqU21uikZabs_4q8gSJHeYc7VC0I", vid: "-yc8oIoRRk8", cat: "교리강해" },
+                { title: "기독교 강요", id: "PLF06YeqU21ujKoX2e_Wpfre_QnLlDwCfo", vid: "mhLicePCL18", cat: "특별강좌" }
+              ].map((item, idx) => (
                 <motion.div 
                   key={idx}
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="flex gap-4 group cursor-pointer"
+                  className="group"
                 >
-                  <div className="relative w-36 aspect-video rounded-lg overflow-hidden bg-brand-grey dark:bg-[#32221A] flex-shrink-0 border border-brand-gold/10">
-                    <div className="absolute inset-0 bg-brand-navy/60 dark:bg-black/60 flex items-center justify-center group-hover:bg-brand-navy/40 transition-colors z-10">
-                      <PlayCircle className="w-8 h-8 text-white/80 group-hover:text-brand-gold group-hover:scale-110 transition-all" />
+                  <a href={`https://www.youtube.com/playlist?list=${item.id}`} target="_blank" rel="noopener noreferrer" className="flex gap-4 cursor-pointer">
+                    <div className="relative w-36 aspect-video rounded-lg overflow-hidden bg-brand-grey dark:bg-[#32221A] flex-shrink-0 border border-brand-gold/10">
+                      <Image 
+                        src={`https://img.youtube.com/vi/${item.vid}/hqdefault.jpg`} 
+                        alt={item.title} 
+                        fill 
+                        className="object-cover transition-transform duration-500 group-hover:scale-110" 
+                      />
+                      <div className="absolute inset-0 bg-brand-navy/40 dark:bg-black/50 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-black/30 transition-colors z-10">
+                        <PlayCircle className="w-8 h-8 text-white/80 group-hover:text-brand-gold group-hover:scale-110 transition-all drop-shadow-md" />
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <span className="text-[10px] text-brand-gold font-bold mb-1">특별 세미나</span>
-                    <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors line-clamp-2 leading-tight">
-                      개혁교회가 고백하는 사도신조의 가치 {item}
-                    </h4>
-                    <span className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/50 mt-1 font-mono">2026.05.2{item}</span>
-                  </div>
+                    <div className="flex flex-col justify-center">
+                      <span className="text-[10px] text-brand-gold font-bold mb-1">{item.cat}</span>
+                      <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors line-clamp-2 leading-tight">
+                        {item.title}
+                      </h4>
+                      <span className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/50 mt-1 font-mono">재생목록으로 이동</span>
+                    </div>
+                  </a>
                 </motion.div>
               ))}
             </div>
