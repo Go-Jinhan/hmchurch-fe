@@ -1,0 +1,53 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+export default function VisionDetailSection() {
+  return (
+    <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col gap-6"
+        >
+          <span className="text-brand-gold text-sm font-semibold tracking-wider">Vision & Identity</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
+            역사적 개혁주의 전통을<br />묵묵히 계승하는 교회
+          </h2>
+          <div className="h-1 w-12 bg-brand-gold"></div>
+          <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
+            <strong className="font-bold">분당한마음개혁교회는 삼위일체 하나님을 온전히 예배하며, 성경의 권위에 절대 복종하는 정통 장로교회입니다.</strong>{" "}
+            사람의 생각과 유행이 아닌, 오직 하나님의 말씀인 성경 66권이 가르치는 바를 성경적 질서와 원리 그대로 순종하기 위해 몸부림치는 공동체입니다.
+          </p>
+          <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
+            성도 한 명 한 명이 교리적으로 확고히 세워져 흔들리지 않는 신앙의 기준을 가지도록 체계적인 교리 교육을 가르치고 있습니다.
+            신앙의 선조들이 걸었던 정통 신앙의 유산을 배우고자 하시는 모든 분들을 따뜻하게 맞이합니다.
+          </p>
+          <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed font-bold">
+            저희 분당한마음개혁교회는 대한예수교장로회(대신)총회 소속이며 장로교 개혁주의와 우파정치를 추구하고 WCC, WEA, NCCK를 반대합니다.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white"
+        >
+          <div className="absolute inset-0 bg-gradient-to-tr from-brand-navy via-brand-navy-light to-brand-gold/10 dark:from-black dark:via-[#1a110b] dark:to-transparent" />
+          <div className="relative z-10">
+            <span className="text-brand-gold text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>
+            <h3 className="text-xl md:text-2xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
+            <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed">
+              오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는 역사적 개혁교회의 핵심 강령을 목회와 삶 속에서 실천합니다.
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
