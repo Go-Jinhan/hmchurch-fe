@@ -12,6 +12,7 @@ type ProfileTab = "career" | "books" | "theses";
 const PLAYLISTS = [
   { title: "주일 오전설교 말씀", id: "PLF06YeqU21uiNlujh7f3ItA37w2v93rS7", vid: "wrLz5_eSr14", cat: "주일예배" },
   { title: "주일 오후설교 풀영상", id: "PLF06YeqU21uiGNRdk2mOPgdml8PsdZpWz", vid: "7_1-09KwBTY", cat: "주일예배" },
+  { title: "주일 오전예배 풀영상", id: "PLF06YeqU21ujKLsYYL93AzEb9WTXXWGI5", vid: "KGILo52KUSE", cat: "주일예배" },
   { title: "웨스트민스터 신앙고백서", id: "PLF06YeqU21ugkBktPybqP8gGjIncwpyYS", vid: "fJaFHQ0agqw", cat: "교리강해" },
   { title: "하이델베르크 교리문답", id: "PLF06YeqU21uikZabs_4q8gSJHeYc7VC0I", vid: "-yc8oIoRRk8", cat: "교리강해" },
   { title: "제네바 교리문답", id: "PLF06YeqU21uhGWi5y9ZC2nba5nCSUUB32", vid: "oQ3KyobKAbs", cat: "교리강해" },
@@ -21,7 +22,8 @@ const PLAYLISTS = [
   { title: "기독교강요 상권", id: "PLF06YeqU21ujKoX2e_Wpfre_QnLlDwCfo", vid: "mhLicePCL18", cat: "특별강좌" },
   { title: "기독교 강요 (중)권", id: "PLF06YeqU21ujdThG2aq3RzCTxinek5Fti", vid: "RgXIhVH81KA", cat: "특별강좌" },
   { title: "기독교 강요 (하)권", id: "PLF06YeqU21ug8sAeLlAZqCDoO4I7qGM0G", vid: "xGyPXvyt8xE", cat: "특별강좌" },
-  { title: "구약성경 강해", id: "PLF06YeqU21ugaxWUVkeaHBhsl62jh9xUt", vid: "NwdWAHGM3kk", cat: "성경강해" },
+  { title: "기독교강요 하권", id: "PLF06YeqU21ugln-cDpGh0yvpvioruj98E", vid: "iszfRLUqUG8", cat: "특별강좌" },
+  { title: "구약성경 강해", id: "PLF06YeqU21ugaxWUVkeaHBhsl62jh9xUt", vid: "uQ2CO24vWGM", cat: "성경강해" },
   { title: "수요성경 구약강해", id: "PLF06YeqU21ugAAfZlXvGUQMwF693gx7M9", vid: "K21Dzw8Ayfo", cat: "성경강해" },
   { title: "신약성경 읽기", id: "PLF06YeqU21uhlHLVNKnlDciFgsnWx_mAR", vid: "ewhMN85MQT4", cat: "성경강해" },
   { title: "개혁신앙특강", id: "PLF06YeqU21uh9zRbD23AGX4T6OF2wiEif", vid: "FAQwfSXfkD8", cat: "특별세미나" },
@@ -29,6 +31,8 @@ const PLAYLISTS = [
   { title: "웨스트민스터 신학회", id: "PLF06YeqU21ugkBNM5HTz2ntDwpOOUTM7v", vid: "ItDzPPCeHG4", cat: "학술세미나" },
   { title: "새신자 성경공부", id: "PLF06YeqU21uirvvsv9k0eG-yJJEOC8fGf", vid: "UGXeA6NyUVA", cat: "기초양육" },
 ];
+
+const SERMON_CATEGORIES = ["전체", "주일예배", "교리강해", "성경강해", "특별강좌", "특별세미나", "학술세미나", "기초양육"];
 
 const PROFILE_TABS: { id: ProfileTab; label: string }[] = [
   { id: "career", label: "상세 이력 및 경력" },
@@ -38,7 +42,7 @@ const PROFILE_TABS: { id: ProfileTab; label: string }[] = [
 
 const BIO_ITEMS = {
   education: [
-    { main: "1989년 안양대학교 관광경영학과 (학사)", sub: "" },
+    { main: "1989년 안양대학교 관광경영학과", sub: "(학사)", isInline: true },
     { main: "1998년 안양대학교 신학대학원 조직신학", sub: "(석사 / 지도교수: 김영규, 김성봉)" },
     { main: "2005년 대한신학대학원 신학과 조직신학", sub: "(Th.M. / 지도교수: 조석만, 김향주, 이종전)" },
     { main: "2010년 칼빈대학교 대학원 조직신학", sub: "(Ph.D. / 지도교수: 박일민, 김의환, 김석환, 박혜근)" },
@@ -113,6 +117,7 @@ export default function PastorPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [sermonCategory, setSermonCategory] = useState("전체");
 
   // 모달 오픈 시 배경 스크롤 방지
   useEffect(() => {
@@ -275,7 +280,11 @@ export default function PastorPage() {
                       <li key={idx} className="leading-relaxed">
                         <span>{edu.main}</span>
                         {edu.sub && (
-                          <span className="block md:inline lg:block text-[13px] md:text-[15px] lg:text-xs text-brand-navy-light/90 dark:text-white pl-5 md:pl-0 lg:pl-5 mt-0.5 md:mt-0 lg:mt-0.5 md:ml-2 leading-normal">
+                          <span className={
+                            edu.isInline
+                              ? "inline text-[13px] md:text-[15px] lg:text-xs text-brand-navy-light/90 dark:text-white ml-2 leading-normal"
+                              : "block md:inline lg:block text-[13px] md:text-[15px] lg:text-xs text-brand-navy-light/90 dark:text-white pl-5 md:pl-0 lg:pl-5 mt-0.5 md:mt-0 lg:mt-0.5 md:ml-2 leading-normal"
+                          }>
                             {edu.sub}
                           </span>
                         )}
@@ -415,43 +424,75 @@ export default function PastorPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-            {PLAYLISTS.map((item, idx) => (
-              <motion.div 
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: (idx % 3) * 0.1 }}
-                className="group"
+          {/* Category Filters */}
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-10"
+          >
+            {SERMON_CATEGORIES.map((category) => (
+              <button
+                key={category}
+                onClick={() => setSermonCategory(category)}
+                className={`cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
+                  sermonCategory === category
+                    ? "bg-brand-gold text-white shadow-sm"
+                    : "bg-white/60 text-brand-navy-light hover:bg-white dark:bg-[#32221A] dark:text-brand-grey dark:hover:bg-[#4A3527]"
+                }`}
               >
-                <a href={`https://www.youtube.com/playlist?list=${item.id}`} target="_blank" rel="noopener noreferrer" className="flex flex-col gap-4 cursor-pointer">
-                  {/* Thumbnail Image */}
-                  <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#32221A] flex-shrink-0 border border-brand-gold/10 shadow-sm group-hover:shadow-md transition-all">
-                    <Image 
-                      src={`https://img.youtube.com/vi/${item.vid}/hqdefault.jpg`} 
-                      alt={item.title} 
-                      fill 
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105" 
-                    />
-                    <div className="absolute inset-0 bg-brand-navy/30 dark:bg-black/50 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-black/30 transition-colors z-10">
-                      <PlayCircle className="w-14 h-14 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
-                    </div>
-                  </div>
-                  {/* Details */}
-                  <div className="flex flex-col px-1">
-                    <span className="text-xs text-brand-gold font-bold mb-1 tracking-wider">{item.cat}</span>
-                    <h4 className="text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors line-clamp-2 leading-snug">
-                      {item.title}
-                    </h4>
-                    <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-2 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
-                      재생목록 보기 <span className="text-brand-gold">→</span>
-                    </span>
-                  </div>
-                </a>
-              </motion.div>
+                {category}
+              </button>
             ))}
+          </motion.div>
+
+          {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
+          <div className="w-full rounded-3xl bg-white/40 dark:bg-black/30 border border-brand-gold/20 shadow-[inset_0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden">
+            {/* Inner Scrollable Container */}
+            <div className="w-full max-h-[770px] overflow-y-auto px-6 md:px-8 custom-scrollbar">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 w-full pt-10 pb-16">
+                {PLAYLISTS.filter(p => sermonCategory === "전체" || p.cat === sermonCategory).map((item, idx) => (
+                  <motion.div 
+                    key={item.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: (idx % 3) * 0.1 }}
+                    className="group"
+                  >
+                    <a href={`https://www.youtube.com/playlist?list=${item.id}`} target="_blank" rel="noopener noreferrer" className="flex flex-col gap-4 cursor-pointer">
+                      {/* Thumbnail Image */}
+                      <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#32221A] flex-shrink-0 border border-brand-gold/10 shadow-sm group-hover:shadow-md transition-all">
+                        <Image 
+                          src={`https://img.youtube.com/vi/${item.vid}/hqdefault.jpg`} 
+                          alt={item.title} 
+                          fill 
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105" 
+                        />
+                        <div className="absolute inset-0 bg-brand-navy/30 dark:bg-black/50 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-black/30 transition-colors z-10">
+                          <PlayCircle className="w-14 h-14 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
+                        </div>
+                        {/* Category badge integrated into thumbnail */}
+                        <span className="absolute bottom-3 left-3 px-2.5 py-1 bg-brand-gold/90 backdrop-blur-sm text-[10px] font-semibold text-white rounded-md tracking-wider shadow-sm">
+                          {item.cat}
+                        </span>
+                      </div>
+                      {/* Details */}
+                      <div className="flex flex-col px-1">
+                        <h4 className="text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors line-clamp-2 leading-snug">
+                          {item.title}
+                        </h4>
+                        <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-2 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
+                          재생목록 보기 <span className="text-brand-gold">→</span>
+                        </span>
+                      </div>
+                    </a>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
