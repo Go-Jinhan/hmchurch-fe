@@ -155,7 +155,7 @@ export default function TheologicalLineageSection() {
               )}
               <button
                 onClick={() => setViewMode(viewMode === "timeline" ? "gallery" : "timeline")}
-                className="inline-flex items-center gap-2 rounded-full border border-brand-gold bg-brand-gold/10 px-5 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white dark:bg-black/20 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-gold bg-brand-gold/10 px-5 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white dark:bg-brand-navy-light/20 cursor-pointer"
               >
                 {viewMode === "timeline" ? (
                   <>
@@ -176,7 +176,7 @@ export default function TheologicalLineageSection() {
             </div>
           </div>
           <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-sm">
-            A.D. 0년부터 현재까지 개혁주의 전통과 신학의 대를 이어간 선조들의 역사적 생애를 타임라인으로 탐색합니다.
+            초대교회 교부 어거스틴부터 현대에 이르기까지, 바른 진리를 사수하며 개혁주의 신학의 뼈대를 세워온 믿음의 거장들의 발자취를 따라갑니다.
           </p>
           <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
         </motion.div>
@@ -388,7 +388,7 @@ export default function TheologicalLineageSection() {
                           </div>
 
                           {/* Theological Focus (연표 호버 상세 문구) */}
-                          <div className="bg-brand-beige/30 dark:bg-black/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-4">
+                          <div className="bg-brand-beige/30 dark:bg-brand-navy-light/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-4">
                             <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">신학적 조명 (Theological Focus)</span>
                             <p className="text-sm leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-medium mt-1.5 break-keep">
                               {person.name}은(는) 개혁주의 정통 신학적 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
@@ -396,7 +396,7 @@ export default function TheologicalLineageSection() {
                           </div>
 
                           {/* Books (주요 저서) */}
-                          <div className="bg-brand-beige/30 dark:bg-black/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-3">
+                          <div className="bg-brand-beige/30 dark:bg-brand-navy-light/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-3">
                             <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">주요 저서 (Books)</span>
                             <div className="mt-2 flex items-start gap-1.5">
                               <span className="mt-0.5 text-xs text-brand-gold">📖</span>

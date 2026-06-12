@@ -131,11 +131,11 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
                               damping: 12
                             }
                       }
-                      className="absolute left-1/2 bottom-full mb-2 px-2.5 py-1.5 bg-brand-navy dark:bg-black/90 text-white text-[11px] rounded shadow-lg whitespace-nowrap pointer-events-none z-10 font-medium tracking-wide"
+                      className="absolute left-1/2 bottom-full mb-2 px-2.5 py-1.5 bg-brand-navy dark:bg-brand-navy-light/95 text-white text-[11px] rounded shadow-lg whitespace-nowrap pointer-events-none z-10 font-medium tracking-wide"
                     >
                       상세 이력 보기
                       {/* 툴팁 꼬리 */}
-                      <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-brand-navy dark:border-t-black/90" />
+                      <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-brand-navy dark:border-t-brand-navy-light/95" />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -215,7 +215,7 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-12 p-8 md:p-10 bg-white/60 dark:bg-black/20 rounded-2xl border border-brand-gold/20 relative shadow-sm"
+            className="mt-12 p-8 md:p-10 bg-white/60 dark:bg-brand-navy-light/20 rounded-2xl border border-brand-gold/20 relative shadow-sm"
           >
             <div className="absolute top-0 left-0 w-1.5 h-full bg-brand-gold rounded-l-2xl"></div>
             <h3 className="text-lg md:text-xl font-bold text-brand-navy dark:text-brand-gold mb-5 flex items-center gap-2">

@@ -97,7 +97,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
             className="relative w-full max-w-4xl max-h-[90vh] bg-brand-beige dark:bg-[#20140D] rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-brand-gold/20"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-black/20">
+            <div className="flex items-center justify-between p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-brand-navy-light/20">
               <h2 className="text-xl font-bold text-brand-navy dark:text-white flex items-center gap-2">
                 <Info className="text-brand-gold" size={20} />
                 상세 이력 및 학술 활동

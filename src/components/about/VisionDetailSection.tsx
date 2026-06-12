@@ -48,7 +48,7 @@ export default function VisionDetailSection() {
             className="object-cover object-center filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
           />
           {/* Gradient Overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-black/95 dark:via-black/45 dark:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-brand-navy/95 dark:via-brand-navy/45 dark:to-transparent" />
           
           <div className="relative z-10">
             <span className="text-brand-gold text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>

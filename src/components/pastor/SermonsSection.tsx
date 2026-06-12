@@ -75,7 +75,7 @@ export default function SermonsSection() {
         </motion.div>
 
         {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
-        <div className="w-full rounded-3xl bg-white/40 dark:bg-black/30 border border-brand-gold/20 shadow-[inset_0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden">
+        <div className="w-full rounded-3xl bg-white/40 dark:bg-brand-navy/30 border border-brand-gold/20 shadow-[inset_0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden">
           {/* Inner Scrollable Container */}
           <div className="w-full max-h-[840px] overflow-y-auto px-6 md:px-8 custom-scrollbar">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 w-full pt-10 pb-16">
@@ -103,7 +103,7 @@ export default function SermonsSection() {
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-102"
                       />
-                      <div className="absolute inset-0 bg-brand-navy/30 dark:bg-black/50 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-black/30 transition-colors z-10">
+                      <div className="absolute inset-0 bg-brand-navy/30 dark:bg-brand-navy/55 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-brand-navy/35 transition-colors z-10">
                         <PlayCircle className="w-12 h-12 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
                       </div>
                     </div>

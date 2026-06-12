@@ -338,7 +338,7 @@ export default function FellowshipGallery() {
         </div>
 
         {/* Albums Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
-        <div className="w-full rounded-3xl bg-[#decfa6]/70 dark:bg-black/45 border-2 border-brand-gold/50 dark:border-brand-gold/30 shadow-[inset_0_6px_16px_rgba(0,0,0,0.12)] dark:shadow-[inset_0_8px_24px_rgba(0,0,0,0.5)] overflow-hidden">
+        <div className="w-full rounded-3xl bg-[#decfa6]/70 dark:bg-brand-navy/45 border-2 border-brand-gold/50 dark:border-brand-gold/30 shadow-[inset_0_6px_16px_rgba(0,0,0,0.12)] dark:shadow-[inset_0_8px_24px_rgba(0,0,0,0.5)] overflow-hidden">
           {/* Inner Scrollable Container (No layout animations during filtering) */}
           <div className="w-full max-h-[770px] overflow-y-auto px-6 md:px-8 scrollbar-thin scrollbar-thumb-brand-gold scrollbar-track-transparent">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full pt-8 pb-12 md:pt-10 md:pb-16">
@@ -357,7 +357,7 @@ export default function FellowshipGallery() {
                       loading="lazy"
                     />
                     {/* Overlay on hover */}
-                    <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-brand-navy/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <div className="p-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20 text-white shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                         <svg
                           className="w-6 h-6"
@@ -375,7 +375,7 @@ export default function FellowshipGallery() {
                       </div>
                     </div>
                     {/* Photo Count badge */}
-                    <span className="absolute top-4 right-4 px-2.5 py-1 bg-black/60 backdrop-blur-sm text-[10px] font-bold text-white rounded-full tracking-wider border border-white/10">
+                    <span className="absolute top-4 right-4 px-2.5 py-1 bg-brand-navy/60 backdrop-blur-sm text-[10px] font-bold text-white rounded-full tracking-wider border border-white/10">
                       {album.images.length} PHOTOS
                     </span>
                     {/* Category badge */}
