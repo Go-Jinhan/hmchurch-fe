@@ -1,0 +1,156 @@
+"use client";
+
+import { motion } from "framer-motion";
+import ChannelIcon from "@/components/ChannelIcon";
+import type { ChannelIconName } from "@/components/ChannelIcon";
+import { CAFE_GUIDE_LINKS, CHURCH_LINKS } from "@/data/churchLinks";
+
+type OnlineChannel = {
+  name: string;
+  detail: string;
+  value: string;
+  href: string;
+  icon: ChannelIconName;
+  accent: string;
+  textHover: string;
+};
+
+const ONLINE_CHANNELS: OnlineChannel[] = [
+  {
+    name: "유튜브",
+    detail: "주일예배와 신앙 강좌 설교를 언제든 시청할 수 있습니다.",
+    value: CHURCH_LINKS.youtube.value,
+    href: CHURCH_LINKS.youtube.href,
+    icon: "youtube",
+    accent: "hover:border-brand-burgundy/30",
+    textHover: "group-hover:text-brand-burgundy",
+  },
+  {
+    name: "네이버 카페",
+    detail: "교회 소식, 주보 및 공지사항을 확인할 수 있는 커뮤니티입니다.",
+    value: CHURCH_LINKS.naverCafe.value,
+    href: CHURCH_LINKS.naverCafe.href,
+    icon: "naverCafe",
+    accent: "hover:border-brand-green/30",
+    textHover: "group-hover:text-brand-green",
+  },
+  {
+    name: "네이버 밴드",
+    detail: "웨스트민스터 신학회 네이버 밴드입니다.",
+    value: CHURCH_LINKS.naverBand.value,
+    href: CHURCH_LINKS.naverBand.href,
+    icon: "naverBand",
+    accent: "hover:border-brand-green/30",
+    textHover: "group-hover:text-brand-green",
+  },
+  {
+    name: "페이스북",
+    detail: "분당한마음개혁교회의 외부 소식과 안내를 페이스북에서도 만날 수 있습니다.",
+    value: CHURCH_LINKS.facebook.value,
+    href: CHURCH_LINKS.facebook.href,
+    icon: "facebook",
+    accent: "hover:border-brand-navy/30",
+    textHover: "group-hover:text-[#1877F2] dark:group-hover:text-[#1877F2]",
+  },
+  {
+    name: "인스타그램",
+    detail: "교회 소식과 현장 사진을 인스타그램에서 확인할 수 있습니다.",
+    value: CHURCH_LINKS.instagram.value,
+    href: CHURCH_LINKS.instagram.href,
+    icon: "instagram",
+    accent: "hover:border-brand-burgundy/30",
+    textHover: "group-hover:text-brand-burgundy",
+  },
+  {
+    name: "편하게 질문해주세요",
+    detail: "신앙고백이나 예배에 대해 궁금하신 점을 언제든 편하게 질문해주세요.",
+    value: "질문 게시판 바로가기",
+    href: "https://cafe.naver.com/f-e/cafes/20136214/menus/145?viewType=L",
+    icon: "message",
+    accent: "hover:border-brand-gold/40",
+    textHover: "group-hover:text-[#D4A017] dark:group-hover:text-[#FFD54F]",
+  },
+];
+
+export default function OnlineChannelsSection() {
+  return (
+    <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] border-t border-black/[0.02] dark:border-white/[0.04]">
+      <div className="max-w-7xl mx-auto flex flex-col items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center max-w-2xl mb-16"
+        >
+          <span className="text-xs text-brand-gold font-semibold uppercase tracking-widest">Online Community</span>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-brand-navy dark:text-brand-grey mt-2">
+            온라인 안내
+          </h2>
+          <div className="h-1 w-12 bg-brand-gold mx-auto mt-4"></div>
+          <p className="text-brand-navy-light dark:text-brand-grey text-sm mt-4">
+            해외와 지방에 계셔도 언제든 온라인 채널을 통해 설교 영상 및 교제, 문의를 이어가실 수 있습니다.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+          {ONLINE_CHANNELS.map((item, index) => (
+            <motion.a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              key={item.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.15 }}
+              className={`bg-brand-beige/45 dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${item.accent} shadow-sm hover:bg-brand-beige/70 dark:hover:bg-[#4A3527] hover:shadow-md transition-all duration-300 flex flex-col gap-4 text-left group`}
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-brand-gold/15 bg-brand-grey/30 dark:border-white/5 dark:bg-white/5 transition-transform duration-300 group-hover:scale-110">
+                <ChannelIcon
+                  name={item.icon}
+                  className="h-8 w-8"
+                />
+              </div>
+              <h3 className={`text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+                {item.name}
+              </h3>
+              <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed flex-grow">
+                {item.detail}
+              </p>
+              <span className="text-xs text-brand-gold font-mono tracking-wider mt-4 block">
+                {item.value}
+              </span>
+            </motion.a>
+          ))}
+        </div>
+
+        <motion.a
+          href={CAFE_GUIDE_LINKS.onlineRegistration.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-8 flex w-full flex-col gap-3 rounded-2xl border border-brand-gold/25 bg-brand-beige/60 p-8 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:bg-brand-beige/80 hover:shadow-md dark:bg-[#4A3527] dark:hover:bg-[#4A3527] sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+              Online Registration
+            </span>
+            <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
+              주변에 개혁교회가 없는 분들을 위한 {CAFE_GUIDE_LINKS.onlineRegistration.label}
+            </h3>
+            <p className="text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+              원거리나 해외에서 함께 예배와 교제를 이어가고 싶은 분들은 네이버 카페의 등록 안내글을 확인해 주세요.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#03C75A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00A84E]">
+            안내글 보기
+          </span>
+        </motion.a>
+      </div>
+    </section>
+  );
+}
