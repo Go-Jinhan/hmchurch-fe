@@ -254,7 +254,7 @@ export default function PastorPage() {
                       <li key={idx} className="leading-relaxed">
                         <span>{edu.main}</span>
                         {edu.sub && (
-                          <span className="block text-[11px] text-brand-navy-light/60 dark:text-brand-grey/50 pl-5 mt-1 font-medium leading-normal">
+                          <span className="block text-xs md:text-sm text-brand-navy-light/75 dark:text-brand-grey/65 pl-5 mt-0.5 leading-normal">
                             {edu.sub}
                           </span>
                         )}
