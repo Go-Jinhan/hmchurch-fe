@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function VisionDetailSection() {
   return (
@@ -36,9 +37,19 @@ export default function VisionDetailSection() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white"
+          className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white group"
         >
-          <div className="absolute inset-0 bg-gradient-to-tr from-brand-navy via-brand-navy-light to-brand-gold/10 dark:from-black dark:via-[#1a110b] dark:to-transparent" />
+          {/* Background Image: 교회벽면5대솔라.png */}
+          <Image
+            src="/images/교회벽면5대솔라.png"
+            alt="교회 벽면 5대 솔라"
+            fill
+            sizes="(max-width: 1024px) 100vw, 600px"
+            className="object-cover object-center filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
+          />
+          {/* Gradient Overlay for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-black/95 dark:via-black/45 dark:to-transparent" />
+          
           <div className="relative z-10">
             <span className="text-brand-gold text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>
             <h3 className="text-xl md:text-2xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
