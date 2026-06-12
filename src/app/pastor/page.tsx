@@ -222,12 +222,18 @@ export default function PastorPage() {
                               }
                         }
                         exit={{ opacity: 0, y: 5, x: "-50%" }}
-                        transition={{ 
-                          type: "spring",
-                          stiffness: 100,
-                          damping: 10,
-                          duration: showHint ? 1.8 : 0.2
-                        }}
+                        transition={
+                          showHint
+                            ? {
+                                duration: 2.2,
+                                ease: "easeInOut"
+                              }
+                            : {
+                                type: "spring",
+                                stiffness: 100,
+                                damping: 12
+                              }
+                        }
                         className="absolute left-1/2 bottom-full mb-2 px-2.5 py-1.5 bg-brand-navy dark:bg-black/90 text-white text-[11px] rounded shadow-lg whitespace-nowrap pointer-events-none z-10 font-medium tracking-wide"
                       >
                         상세 이력 보기
