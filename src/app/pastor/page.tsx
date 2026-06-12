@@ -190,7 +190,7 @@ export default function PastorPage() {
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">신원균 담임목사</h3>
                 <div 
-                  className="relative flex items-center"
+                  className="relative flex items-center cursor-pointer"
                   onMouseEnter={() => setIsHovered(true)}
                   onMouseLeave={() => setIsHovered(false)}
                 >
@@ -199,7 +199,7 @@ export default function PastorPage() {
                       setIsModalOpen(true);
                       setShowHint(false);
                     }}
-                    className="text-brand-navy-light/50 hover:text-brand-gold dark:text-brand-grey/50 dark:hover:text-brand-gold transition-colors p-1"
+                    className="cursor-pointer text-brand-navy-light/50 hover:text-brand-gold dark:text-brand-grey/50 dark:hover:text-brand-gold transition-colors p-1"
                     aria-label="상세 이력 보기"
                   >
                     <Info size={18} />
