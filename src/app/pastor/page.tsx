@@ -188,7 +188,7 @@ export default function PastorPage() {
             
             <div className="p-8">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">신원균 담임목사</h3>
+                <h3 className="text-xl md:text-2xl lg:text-xl font-bold text-brand-navy dark:text-brand-grey">신원균 담임목사</h3>
                 <div 
                   className="relative flex items-center cursor-pointer"
                   onMouseEnter={() => setIsHovered(true)}
@@ -246,15 +246,15 @@ export default function PastorPage() {
                 </div>
               </div>
               
-              <div className="flex flex-col gap-6 text-sm text-brand-navy dark:text-brand-beige leading-relaxed">
+              <div className="flex flex-col gap-6 text-sm md:text-base lg:text-sm text-brand-navy dark:text-brand-beige leading-relaxed">
                 <div>
-                  <h4 className="text-brand-gold font-bold mb-2 tracking-wider text-sm md:text-base">학력</h4>
+                  <h4 className="text-brand-gold font-bold mb-2 tracking-wider text-sm md:text-lg lg:text-base">학력</h4>
                   <ul className="list-disc list-inside space-y-3.5 pl-1 font-normal">
                     {BIO_ITEMS.education.map((edu, idx) => (
                       <li key={idx} className="leading-relaxed">
                         <span>{edu.main}</span>
                         {edu.sub && (
-                          <span className="block text-xs md:text-sm text-brand-navy-light/90 dark:text-white pl-5 mt-0.5 leading-normal">
+                          <span className="block text-xs md:text-[15px] lg:text-xs text-brand-navy-light/90 dark:text-white pl-5 mt-0.5 leading-normal">
                             {edu.sub}
                           </span>
                         )}
@@ -263,7 +263,7 @@ export default function PastorPage() {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="text-brand-gold font-bold mb-2 tracking-wider text-sm md:text-base">주요 경력</h4>
+                  <h4 className="text-brand-gold font-bold mb-2 tracking-wider text-sm md:text-lg lg:text-base">주요 경력</h4>
                   <ul className="list-disc list-inside space-y-2 pl-1 font-normal">
                     {BIO_ITEMS.career.map((car) => <li key={car}>{car}</li>)}
                   </ul>
