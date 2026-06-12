@@ -225,10 +225,11 @@ export default function PastorPage() {
                       setIsModalOpen(true);
                       setShowHint(false);
                     }}
-                    className="cursor-pointer text-brand-navy-light/50 hover:text-brand-gold dark:text-brand-grey/50 dark:hover:text-brand-gold transition-colors p-1"
+                    className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-gold/25 hover:border-brand-gold dark:border-brand-gold/15 dark:hover:border-brand-gold bg-brand-gold/5 dark:bg-brand-gold/5 hover:bg-brand-gold/10 dark:hover:bg-brand-gold/10 text-brand-gold dark:text-[#EAD0B9] dark:hover:text-white transition-all duration-300 text-xs font-bold tracking-wider shadow-sm hover:shadow"
                     aria-label="상세 이력 보기"
                   >
-                    <Info size={18} />
+                    <Info size={13} className="shrink-0" />
+                    <span>상세 이력 보기</span>
                   </button>
                   <AnimatePresence>
                     {(isHovered || showHint) && (
@@ -461,7 +462,7 @@ export default function PastorPage() {
                 onClick={() => setSermonCategory(category)}
                 className={`cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
                   sermonCategory === category
-                    ? "bg-brand-gold text-white shadow-sm"
+                    ? "bg-brand-gold text-white dark:text-[#38261B] shadow-sm"
                     : "bg-white/60 text-brand-navy-light hover:bg-white dark:bg-[#32221A] dark:text-brand-grey dark:hover:bg-[#4A3527]"
                 }`}
               >
