@@ -129,8 +129,8 @@ export default function ServicesPage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mt-2">
               <div className="flex flex-col gap-1 text-sm italic text-brand-navy-light/80 dark:text-brand-grey/80">
                 <p>※ 모든 예배는 성경적인 예배의 원리에 따라 드립니다.</p>
+                <p>※ 처음 방문하시는 분은 건물 위치와 예배 시간을 미리 확인하여 주시기 바랍니다.</p>
                 <p>※ 예배 시작 10~20분 전쯤 도착하시어 기도와 찬양으로 준비하시기 바랍니다.</p>
-                <p>※ 처음 방문하시는 분은 건물 위치와 예배 시간을 미리 확인하시면 좋습니다.</p>
               </div>
               <Link
                 href="/contact"
