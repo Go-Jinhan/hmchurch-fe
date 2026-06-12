@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const MAIN_SERVICES = [
   { name: "주일 오전 예배", time: "오전 11:00", place: "본당", target: "전교인 및 방문자" },
@@ -125,9 +126,18 @@ export default function ServicesPage() {
                 </tbody>
               </table>
             </div>
-            <div className="flex flex-col gap-1 mt-2 text-sm italic text-brand-navy-light/80 dark:text-brand-grey/80">
-              <p>※ 모든 예배는 성경적인 예배의 원리에 따라 드립니다.</p>
-              <p>※ 예배 시작 10~20분 전쯤 도착하시어 기도와 찬양으로 준비하시기 바랍니다.</p>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mt-3">
+              <div className="flex flex-col gap-1 text-sm italic text-brand-navy-light/80 dark:text-brand-grey/80">
+                <p>※ 모든 예배는 성경적인 예배의 원리에 따라 드립니다.</p>
+                <p>※ 예배 시작 10~20분 전쯤 도착하시어 기도와 찬양으로 준비하시기 바랍니다.</p>
+              </div>
+              <Link
+                href="/contact"
+                className="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 bg-brand-gold hover:bg-brand-gold/90 dark:bg-[#7A5333] dark:hover:bg-[#8B6241] text-white font-semibold rounded-xl text-xs tracking-wider shadow-sm hover:shadow transition-all duration-300 shrink-0 self-end sm:self-auto"
+              >
+                교회 위치 확인하기
+                <span className="text-sm font-bold">→</span>
+              </Link>
             </div>
           </motion.div>
         </div>
