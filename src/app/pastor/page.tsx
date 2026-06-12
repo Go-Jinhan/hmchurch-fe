@@ -459,32 +459,36 @@ export default function PastorPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: (idx % 3) * 0.1 }}
-                    className="group"
+                    className="group h-full"
                   >
-                    <a href={`https://www.youtube.com/playlist?list=${item.id}`} target="_blank" rel="noopener noreferrer" className="flex flex-col gap-4 cursor-pointer">
+                    <a 
+                      href={`https://www.youtube.com/playlist?list=${item.id}`} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="flex flex-col gap-4 bg-white dark:bg-[#32221A] p-4 rounded-3xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full"
+                    >
                       {/* Thumbnail Image */}
-                      <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#32221A] flex-shrink-0 border border-brand-gold/10 shadow-sm group-hover:shadow-md transition-all">
+                      <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#20140D] flex-shrink-0 border border-brand-gold/5 shadow-sm">
                         <Image 
                           src={`https://img.youtube.com/vi/${item.vid}/hqdefault.jpg`} 
                           alt={item.title} 
                           fill 
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105" 
+                          className="object-cover transition-transform duration-700 group-hover:scale-102" 
                         />
                         <div className="absolute inset-0 bg-brand-navy/30 dark:bg-black/50 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-black/30 transition-colors z-10">
-                          <PlayCircle className="w-14 h-14 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
+                          <PlayCircle className="w-12 h-12 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
                         </div>
-                        {/* Category badge integrated into thumbnail */}
-                        <span className="absolute bottom-3 left-3 px-2.5 py-1 bg-brand-gold/90 backdrop-blur-sm text-[10px] font-semibold text-white rounded-md tracking-wider shadow-sm">
-                          {item.cat}
-                        </span>
                       </div>
                       {/* Details */}
-                      <div className="flex flex-col px-1">
-                        <h4 className="text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors line-clamp-2 leading-snug">
-                          {item.title}
+                      <div className="flex flex-col flex-grow justify-between px-0.5">
+                        <h4 className="text-base md:text-[17px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors leading-snug line-clamp-2">
+                          <span className="inline-block align-middle mr-2 px-2 py-0.5 bg-brand-gold/15 dark:bg-brand-gold/25 text-brand-gold dark:text-[#EAD0B9] text-[10px] font-bold rounded tracking-wider">
+                            {item.cat}
+                          </span>
+                          <span className="align-middle">{item.title}</span>
                         </h4>
-                        <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-2 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
+                        <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-3.5 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
                           재생목록 보기 <span className="text-brand-gold">→</span>
                         </span>
                       </div>
