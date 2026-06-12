@@ -225,6 +225,7 @@ export default function PastorPage() {
                         transition={
                           showHint
                             ? {
+                                type: "tween",
                                 duration: 2.2,
                                 ease: "easeInOut"
                               }
