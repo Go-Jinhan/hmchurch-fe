@@ -90,6 +90,8 @@ const THESES = [
 export default function PastorPage() {
   const [activeTab, setActiveTab] = useState<ProfileTab>("career");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   // 모달 오픈 시 배경 스크롤 방지
   useEffect(() => {
@@ -102,6 +104,25 @@ export default function PastorPage() {
       document.body.style.overflow = "unset";
     };
   }, [isModalOpen]);
+
+  // 상세 이력 보기 힌트 툴팁 자동 노출 (10초 대기 + 2.5초 노출 = 12.5초 주기)
+  useEffect(() => {
+    // 최초 진입 후 3초 뒤에 한 번 작동
+    const initialTimer = setTimeout(() => {
+      setShowHint(true);
+      setTimeout(() => setShowHint(false), 2500);
+    }, 3000);
+
+    const interval = setInterval(() => {
+      setShowHint(true);
+      setTimeout(() => setShowHint(false), 2500);
+    }, 12500);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <div className="w-full min-h-screen bg-brand-beige dark:bg-[#2A1B12] pt-28 relative">
@@ -168,19 +189,53 @@ export default function PastorPage() {
             <div className="p-8">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">신원균 담임목사</h3>
-                <div className="relative group flex items-center">
+                <div 
+                  className="relative flex items-center"
+                  onMouseEnter={() => setIsHovered(true)}
+                  onMouseLeave={() => setIsHovered(false)}
+                >
                   <button 
-                    onClick={() => setIsModalOpen(true)}
+                    onClick={() => {
+                      setIsModalOpen(true);
+                      setShowHint(false);
+                    }}
                     className="text-brand-navy-light/50 hover:text-brand-gold dark:text-brand-grey/50 dark:hover:text-brand-gold transition-colors p-1"
                     aria-label="상세 이력 보기"
                   >
                     <Info size={18} />
                   </button>
-                  <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2.5 py-1.5 bg-brand-navy dark:bg-black/90 text-white text-[11px] rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10 font-medium tracking-wide">
-                    상세 이력 보기
-                    {/* 툴팁 꼬리 */}
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-brand-navy dark:border-t-black/90" />
-                  </div>
+                  <AnimatePresence>
+                    {(isHovered || showHint) && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, x: "-50%" }}
+                        animate={
+                          showHint 
+                            ? { 
+                                opacity: 1, 
+                                y: [10, -6, 2, -4, 0], // 통통 튀는 애니메이션
+                                x: "-50%"
+                              }
+                            : { 
+                                opacity: 1, 
+                                y: 0, 
+                                x: "-50%" 
+                              }
+                        }
+                        exit={{ opacity: 0, y: 5, x: "-50%" }}
+                        transition={{ 
+                          type: "spring",
+                          stiffness: 100,
+                          damping: 10,
+                          duration: showHint ? 1.8 : 0.2
+                        }}
+                        className="absolute left-1/2 bottom-full mb-2 px-2.5 py-1.5 bg-brand-navy dark:bg-black/90 text-white text-[11px] rounded shadow-lg whitespace-nowrap pointer-events-none z-10 font-medium tracking-wide"
+                      >
+                        상세 이력 보기
+                        {/* 툴팁 꼬리 */}
+                        <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-brand-navy dark:border-t-black/90" />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
               
