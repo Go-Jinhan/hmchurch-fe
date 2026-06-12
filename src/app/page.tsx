@@ -212,7 +212,7 @@ export default function Home() {
             className="text-center max-w-2xl mx-auto mb-16"
           >
             <span className="text-xs text-brand-gold font-semibold uppercase tracking-widest">Navigation</span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-brand-navy dark:text-white mt-2">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-brand-navy dark:text-brand-grey mt-2">
               교회 안내 및 주요 링크
             </h2>
           </motion.div>
