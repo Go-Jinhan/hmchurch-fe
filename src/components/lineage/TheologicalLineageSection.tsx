@@ -206,13 +206,13 @@ export default function TheologicalLineageSection() {
               <h3 className="font-serif text-2xl font-black text-brand-navy dark:text-brand-grey mt-2 tracking-widest">믿음의 선조들 계보</h3>
               <div className="mx-auto mt-3 h-[1.5px] w-24 bg-brand-gold/45" />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="flex flex-wrap justify-center gap-5">
               {THEOLOGICAL_LINEAGE.map((person, index) => {
                 return (
                   <div
                     key={person.name}
                     onClick={() => setSelectedPersonIndex(index)}
-                    className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md cursor-pointer"
+                    className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
                   >
                     {/* 이미지 */}
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
