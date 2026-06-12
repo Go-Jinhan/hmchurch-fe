@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { Info, X, PlayCircle } from "lucide-react";
 import { ALL_BOOKS, BOOK_ITEMS } from "@/data/pastorBooks";
 
 type ProfileTab = "career" | "books" | "theses";
@@ -88,9 +89,22 @@ const THESES = [
 
 export default function PastorPage() {
   const [activeTab, setActiveTab] = useState<ProfileTab>("career");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // 모달 오픈 시 배경 스크롤 방지
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isModalOpen]);
 
   return (
-    <div className="w-full min-h-screen bg-brand-beige dark:bg-[#2A1B12] pt-28">
+    <div className="w-full min-h-screen bg-brand-beige dark:bg-[#2A1B12] pt-28 relative">
       {/* 1. Header Banner */}
       <section className="py-20 px-6 md:px-12 bg-brand-grey dark:bg-[#DBCAB9] border-b border-brand-gold/15 dark:border-[#7A5333]/20 text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-15 dark:opacity-20 bg-[radial-gradient(var(--brand-gold)_1px,transparent_1px)] dark:bg-[radial-gradient(#7A5333_1px,transparent_1px)] [background-size:20px_20px]" />
@@ -152,7 +166,23 @@ export default function PastorPage() {
             </div>
             
             <div className="p-8">
-              <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey mb-6">신원균 담임목사</h3>
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">신원균 담임목사</h3>
+                <div className="relative group flex items-center">
+                  <button 
+                    onClick={() => setIsModalOpen(true)}
+                    className="text-brand-navy-light/50 hover:text-brand-gold dark:text-brand-grey/50 dark:hover:text-brand-gold transition-colors p-1"
+                    aria-label="상세 이력 보기"
+                  >
+                    <Info size={18} />
+                  </button>
+                  <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2.5 py-1.5 bg-brand-navy dark:bg-black/90 text-white text-[11px] rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10 font-medium tracking-wide">
+                    상세 이력 보기
+                    {/* 툴팁 꼬리 */}
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-brand-navy dark:border-t-black/90" />
+                  </div>
+                </div>
+              </div>
               
               <div className="flex flex-col gap-6 text-sm text-brand-navy dark:text-brand-beige leading-relaxed">
                 <div>
@@ -275,91 +305,195 @@ export default function PastorPage() {
         </div>
       </section>
 
-      {/* 2.5 Detailed Profile & Research Activity */}
-      <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#20140D] border-t border-brand-gold/10">
+      {/* 4. Sermons Section (주요 저서 다음) */}
+      <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#20140D] border-t border-brand-gold/10">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-12"
+            className="text-center mb-16"
           >
-            <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Academic & Ministry</span>
-            <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">상세 이력 및 학술 활동</h2>
+            <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Sermons</span>
+            <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">목사님 추천 설교</h2>
             <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
+            <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm md:text-base mt-4 font-light">
+              바른 개혁 신학과 성경 중심의 핵심 메시지를 만나보세요.
+            </p>
           </motion.div>
 
-          {/* Tab Headers */}
-          <div className="flex justify-center border-b border-brand-gold/20 dark:border-brand-gold/10 mb-12 max-w-2xl mx-auto gap-2">
-            {PROFILE_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-6 py-3 text-xs md:text-sm font-bold tracking-wide transition-all relative ${
-                  activeTab === tab.id
-                    ? "text-brand-gold dark:text-brand-gold"
-                    : "text-brand-navy-light/60 dark:text-brand-grey/50 hover:text-brand-navy dark:hover:text-brand-grey"
-                }`}
-              >
-                {tab.label}
-                {activeTab === tab.id && (
-                  <motion.div
-                    layoutId="activeTabUnderline"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-gold"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-              </button>
-            ))}
-          </div>
-
-          {/* Tab Content */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.4 }}
-              className="bg-brand-grey/10 dark:bg-[#32221A] p-8 md:p-10 rounded-3xl border border-brand-gold/10 shadow-sm"
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Highlighted Video */}
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-2 group cursor-pointer"
             >
-              {activeTab === "career" && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
-                  {DETAILED_CAREER.map((item, idx) => (
-                    <div key={idx} className="flex gap-3 items-start py-2.5 border-b border-brand-gold/10 dark:border-brand-gold/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-gold mt-2.5 flex-shrink-0" />
-                      <span className="text-sm md:text-base text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
-                    </div>
-                  ))}
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#32221A] shadow-md group-hover:shadow-lg transition-all border border-brand-gold/10">
+                {/* 추후 실제 이미지 추가 시 사용 */}
+                {/* <Image src="..." alt="설교 대표 영상" fill className="object-cover transition-transform duration-700 group-hover:scale-105" /> */}
+                <div className="absolute inset-0 bg-brand-navy/60 dark:bg-black/60 flex flex-col items-center justify-center transition-colors group-hover:bg-brand-navy/50 dark:group-hover:bg-black/50">
+                  <PlayCircle className="w-16 h-16 text-brand-gold opacity-90 group-hover:scale-110 transition-transform duration-300" />
                 </div>
-              )}
-
-              {activeTab === "books" && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
-                  {ALL_BOOKS.map((item, idx) => (
-                    <div key={idx} className="flex gap-3 items-start py-2.5 border-b border-brand-gold/10 dark:border-brand-gold/10">
-                      <span className="text-sm text-brand-gold font-bold flex-shrink-0 mt-0.5 font-mono">[{idx + 1}]</span>
-                      <span className="text-sm md:text-base text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
-                    </div>
-                  ))}
+              </div>
+              <div className="mt-6 px-2">
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="px-3 py-1 bg-brand-gold/10 text-brand-gold text-xs font-bold rounded-full">주일강해</span>
+                  <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 font-mono">2026.06.07</span>
                 </div>
-              )}
-
-              {activeTab === "theses" && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
-                  {THESES.map((item, idx) => (
-                    <div key={idx} className="flex gap-3 items-start py-2.5 border-b border-brand-gold/10 dark:border-brand-gold/10">
-                      <span className="text-sm text-brand-gold font-bold flex-shrink-0 mt-0.5 font-mono">[{idx + 1}]</span>
-                      <span className="text-sm md:text-base text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
+                <h3 className="text-2xl font-bold text-brand-navy dark:text-white group-hover:text-brand-gold transition-colors">
+                  웨스트민스터 신앙고백 중심의 참된 예배
+                </h3>
+                <p className="mt-2 text-brand-navy-light/80 dark:text-brand-grey/80 text-sm line-clamp-2">
+                  오직 성경으로 돌아가 하나님이 기뻐하시는 참된 예배의 본질을 회복하는 시간에 대해 나눕니다. 개혁주의 신앙의 핵심을 짚어봅니다.
+                </p>
+              </div>
             </motion.div>
-          </AnimatePresence>
+
+            {/* List of other videos */}
+            <div className="flex flex-col gap-6">
+              {[1, 2, 3].map((item, idx) => (
+                <motion.div 
+                  key={idx}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  className="flex gap-4 group cursor-pointer"
+                >
+                  <div className="relative w-36 aspect-video rounded-lg overflow-hidden bg-brand-grey dark:bg-[#32221A] flex-shrink-0 border border-brand-gold/10">
+                    <div className="absolute inset-0 bg-brand-navy/60 dark:bg-black/60 flex items-center justify-center group-hover:bg-brand-navy/40 transition-colors z-10">
+                      <PlayCircle className="w-8 h-8 text-white/80 group-hover:text-brand-gold group-hover:scale-110 transition-all" />
+                    </div>
+                  </div>
+                  <div className="flex flex-col justify-center">
+                    <span className="text-[10px] text-brand-gold font-bold mb-1">특별 세미나</span>
+                    <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors line-clamp-2 leading-tight">
+                      개혁교회가 고백하는 사도신조의 가치 {item}
+                    </h4>
+                    <span className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/50 mt-1 font-mono">2026.05.2{item}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* Detailed Profile Modal */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6"
+          >
+            {/* Backdrop */}
+            <div 
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setIsModalOpen(false)}
+            />
+            
+            {/* Modal Content */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-4xl max-h-[90vh] bg-brand-beige dark:bg-[#20140D] rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-brand-gold/20"
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-black/20">
+                <h2 className="text-xl font-bold text-brand-navy dark:text-white flex items-center gap-2">
+                  <Info className="text-brand-gold" size={20} />
+                  상세 이력 및 학술 활동
+                </h2>
+                <button
+                  onClick={() => setIsModalOpen(false)}
+                  className="p-2 text-brand-navy-light/60 hover:text-brand-navy dark:text-brand-grey/60 dark:hover:text-white transition-colors rounded-full hover:bg-black/5 dark:hover:bg-white/5"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="overflow-y-auto p-6 md:p-10 custom-scrollbar">
+                {/* Tab Headers */}
+                <div className="flex flex-wrap justify-center border-b border-brand-gold/20 dark:border-brand-gold/10 mb-10 max-w-2xl mx-auto gap-2">
+                  {PROFILE_TABS.map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`px-4 md:px-6 py-3 text-xs md:text-sm font-bold tracking-wide transition-all relative ${
+                        activeTab === tab.id
+                          ? "text-brand-gold dark:text-brand-gold"
+                          : "text-brand-navy-light/60 dark:text-brand-grey/50 hover:text-brand-navy dark:hover:text-brand-grey"
+                      }`}
+                    >
+                      {tab.label}
+                      {activeTab === tab.id && (
+                        <motion.div
+                          layoutId="modalTabUnderline"
+                          className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-gold"
+                          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                        />
+                      )}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Tab Content */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeTab}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                    className="bg-white/50 dark:bg-[#32221A]/50 p-6 md:p-8 rounded-2xl border border-brand-gold/5"
+                  >
+                    {activeTab === "career" && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
+                        {DETAILED_CAREER.map((item, idx) => (
+                          <div key={idx} className="flex gap-3 items-start py-2 border-b border-brand-gold/5 dark:border-brand-gold/5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-gold mt-2 flex-shrink-0" />
+                            <span className="text-sm text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {activeTab === "books" && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
+                        {ALL_BOOKS.map((item, idx) => (
+                          <div key={idx} className="flex gap-3 items-start py-2 border-b border-brand-gold/5 dark:border-brand-gold/5">
+                            <span className="text-xs text-brand-gold font-bold flex-shrink-0 mt-0.5 font-mono">[{idx + 1}]</span>
+                            <span className="text-sm text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {activeTab === "theses" && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
+                        {THESES.map((item, idx) => (
+                          <div key={idx} className="flex gap-3 items-start py-2 border-b border-brand-gold/5 dark:border-brand-gold/5">
+                            <span className="text-xs text-brand-gold font-bold flex-shrink-0 mt-0.5 font-mono">[{idx + 1}]</span>
+                            <span className="text-sm text-brand-navy dark:text-brand-beige leading-relaxed font-normal">{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
