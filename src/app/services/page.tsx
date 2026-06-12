@@ -5,9 +5,9 @@ import Link from "next/link";
 
 const MAIN_SERVICES = [
   { name: "주일 오전 예배", time: "오전 11:00", place: "본당", target: "전교인 및 방문자" },
-  { name: "교리 문답 공부", time: "오후 01:50", place: "본당", target: "전교인" },
-  { name: "주일 오후 예배", time: "오후 02:30", place: "본당", target: "전교인" },
-  { name: "수요 예배", time: "오후 08:00", place: "본당", target: "전교인" },
+  { name: "교리 문답 공부", time: "오후 01:50", place: "본당", target: "전교인 및 방문자" },
+  { name: "주일 오후 예배", time: "오후 02:30", place: "본당", target: "전교인 및 방문자" },
+  { name: "수요 예배", time: "오후 08:00", place: "본당", target: "전교인 및 방문자" },
 ];
 
 const WORSHIP_FEATURES = [
