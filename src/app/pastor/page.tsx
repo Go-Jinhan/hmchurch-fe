@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { Info, X, PlayCircle } from "lucide-react";
+import { Info, X, PlayCircle, Compass } from "lucide-react";
 import { ALL_BOOKS, BOOK_ITEMS } from "@/data/pastorBooks";
 
 type ProfileTab = "career" | "books" | "theses";
@@ -338,6 +338,29 @@ export default function PastorPage() {
               <p className="text-brand-navy-light/60 dark:text-brand-grey/60 text-xs">분당한마음개혁교회 담임목사</p>
               <p className="text-xl font-bold text-brand-navy dark:text-brand-grey mt-1">신원균 목사 드림</p>
             </div>
+
+            {/* Pastoral Direction (목회 방향) */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mt-12 p-8 md:p-10 bg-white/60 dark:bg-black/20 rounded-2xl border border-brand-gold/20 relative shadow-sm"
+            >
+              <div className="absolute top-0 left-0 w-1.5 h-full bg-brand-gold rounded-l-2xl"></div>
+              <h3 className="text-lg md:text-xl font-bold text-brand-navy dark:text-brand-gold mb-5 flex items-center gap-2">
+                <Compass className="w-5 h-5 text-brand-gold" />
+                목회 방향
+              </h3>
+              <div className="text-brand-navy-light/90 dark:text-brand-grey/90 text-[15px] md:text-base leading-relaxed md:leading-loose font-light space-y-4">
+                <p>
+                  분당한마음개혁교회는 하나님의 말씀을 바르게 가르치고, 성도들이 성경의 진리 위에서 신앙과 삶을 세워가도록 돕는 목회를 지향합니다.
+                </p>
+                <p>
+                  목회자의 역할은 성도들이 말씀 앞에 서도록 섬기고 치리하고 권면하는 데 있습니다. 분당한마음개혁교회는 설교와 교리 교육과 공예배의 질서를 통해 성도들이 하나님을 바르게 알고, 바르게 예배하며, 바르게 살아가도록 힘쓰고 있습니다.
+                </p>
+              </div>
+            </motion.div>
           </motion.div>
 
         </div>
