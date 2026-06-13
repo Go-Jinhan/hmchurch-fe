@@ -788,7 +788,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               }}
             >
               {/* 데스크탑용 작은 카드 */}
-              <div className="group grid min-h-[220px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]">
+              <div className="group grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]">
                 <div className="relative overflow-hidden bg-[#1F1712]">
                   <motion.div
                     initial={{ scale: 1.15, y: 10 }}
@@ -840,7 +840,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                     <p className="text-sm font-bold leading-snug text-brand-navy dark:text-brand-grey break-keep">
                       {person.influence}
                     </p>
-                    <p className="border-l-2 border-brand-gold/40 pl-2 text-xs leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/90 font-medium break-keep">
+                    <p className="border-l-2 border-brand-gold/40 pl-2 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey font-medium break-keep">
                       {person.relation}
                     </p>
                   </div>
@@ -862,11 +862,11 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 }`}
                 style={{
                   top: `${cardY}px`,
-                  width: "36%",
-                  left: isLeft ? "62%" : "2%",
+                  width: "40%",
+                  left: isLeft ? "58%" : "2%",
                 }}
               >
-                <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/95 dark:bg-[#4A3527]/95 p-6 md:p-7 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative">
+                <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/97 dark:bg-[#4A3527]/97 p-7 md:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -891,16 +891,16 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       </>
                     )}
                   </button>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
-                  <h4 className="mt-1 text-base font-extrabold text-brand-navy dark:text-brand-grey break-keep pr-14">{person.name}의 영향과 유산</h4>
-                  <p className="mt-2 text-xs leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/85 font-medium break-keep">
+                  <span className="text-xs font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
+                  <h4 className="mt-1.5 text-lg font-extrabold text-brand-navy dark:text-brand-grey break-keep pr-14">{person.name}의 영향과 유산</h4>
+                  <p className="mt-2.5 text-sm leading-relaxed text-brand-navy dark:text-brand-grey font-medium break-keep">
                     {person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, 신학적 흐름상 <strong>{person.relation}</strong>의 밀접한 계보를 이루고 있습니다.
                   </p>
-                  <div className="mt-3.5 pt-3.5 border-t border-brand-gold/20">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-brand-gold">주요 저서 (BOOKS)</span>
-                    <div className="mt-1 flex items-start gap-1.5">
-                      <span className="mt-0.5 text-[10px] text-brand-gold">📖</span>
-                      <span className="text-xs font-bold text-brand-navy-light/95 dark:text-brand-grey/90 leading-snug break-keep">
+                  <div className="mt-4 pt-4 border-t border-brand-gold/20">
+                    <span className="text-xs font-black uppercase tracking-wider text-brand-gold">주요 저서 (BOOKS)</span>
+                    <div className="mt-1.5 flex items-start gap-2">
+                      <span className="mt-0.5 text-xs text-brand-gold">📖</span>
+                      <span className="text-sm font-bold text-brand-navy dark:text-brand-grey leading-snug break-keep">
                         {person.keyWorks}
                       </span>
                     </div>

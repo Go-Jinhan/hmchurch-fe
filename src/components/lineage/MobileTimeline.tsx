@@ -157,12 +157,12 @@ function PersonRow({
 
             <div>
               <p className="text-base font-extrabold text-brand-navy dark:text-brand-grey break-keep">{person.influence}</p>
-              <p className="mt-2 border-l-2 border-brand-gold/40 pl-2 text-sm font-medium text-brand-navy-light/80 dark:text-brand-grey/70 break-keep">{person.relation}</p>
+              <p className="mt-2 border-l-2 border-brand-gold/40 pl-2 text-sm font-medium text-brand-navy-light dark:text-brand-grey/90 break-keep">{person.relation}</p>
             </div>
 
             <div className="rounded-xl border-l-2 border-brand-gold/50 bg-brand-beige/50 p-3.5 dark:bg-brand-navy-light/20">
-              <span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
-              <p className="text-sm font-medium leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 break-keep">
+              <span className="mb-1 block text-xs font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
+              <p className="text-[15px] font-medium leading-relaxed text-brand-navy dark:text-brand-grey break-keep">
                 {person.name}은(는) 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
               </p>
             </div>
