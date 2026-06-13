@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { Info, Compass } from "lucide-react";
 
@@ -30,27 +30,6 @@ type ProfileSectionProps = {
 };
 
 export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
-  const [showHint, setShowHint] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-
-  // 상세 이력 보기 힌트 툴팁 자동 노출 (10초 대기 + 2.5초 노출 = 12.5초 주기)
-  useEffect(() => {
-    // 최초 진입 후 3초 뒤에 한 번 작동
-    const initialTimer = setTimeout(() => {
-      setShowHint(true);
-      setTimeout(() => setShowHint(false), 2500);
-    }, 3000);
-
-    const interval = setInterval(() => {
-      setShowHint(true);
-      setTimeout(() => setShowHint(false), 2500);
-    }, 12500);
-
-    return () => {
-      clearTimeout(initialTimer);
-      clearInterval(interval);
-    };
-  }, []);
 
   return (
     <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
@@ -84,62 +63,14 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
           <div className="p-8">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-[21px] md:text-[25px] lg:text-xl font-bold text-brand-navy dark:text-brand-grey">신원균 담임목사</h3>
-              <div
-                className="relative flex items-center cursor-pointer"
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
+              <button
+                onClick={onOpenModal}
+                className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-gold/25 hover:border-brand-gold dark:border-brand-gold/15 dark:hover:border-brand-gold bg-brand-gold/5 dark:bg-brand-gold/5 hover:bg-brand-gold/10 dark:hover:bg-brand-gold/10 text-brand-gold dark:text-[#EAD0B9] dark:hover:text-white transition-all duration-300 text-xs font-bold tracking-wider shadow-sm hover:shadow"
+                aria-label="상세 이력 보기"
               >
-                <button
-                  onClick={() => {
-                    onOpenModal();
-                    setShowHint(false);
-                  }}
-                  className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-gold/25 hover:border-brand-gold dark:border-brand-gold/15 dark:hover:border-brand-gold bg-brand-gold/5 dark:bg-brand-gold/5 hover:bg-brand-gold/10 dark:hover:bg-brand-gold/10 text-brand-gold dark:text-[#EAD0B9] dark:hover:text-white transition-all duration-300 text-xs font-bold tracking-wider shadow-sm hover:shadow"
-                  aria-label="상세 이력 보기"
-                >
-                  <Info size={13} className="shrink-0" />
-                  <span>상세 이력 보기</span>
-                </button>
-                <AnimatePresence>
-                  {(isHovered || showHint) && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, x: "-50%" }}
-                      animate={
-                        showHint
-                          ? {
-                              opacity: 1,
-                              y: [10, -6, 2, -4, 0], // 통통 튀는 애니메이션
-                              x: "-50%"
-                            }
-                          : {
-                              opacity: 1,
-                              y: 0,
-                              x: "-50%"
-                            }
-                      }
-                      exit={{ opacity: 0, y: 5, x: "-50%" }}
-                      transition={
-                        showHint
-                          ? {
-                              type: "tween",
-                              duration: 2.2,
-                              ease: "easeInOut"
-                            }
-                          : {
-                              type: "spring",
-                              stiffness: 100,
-                              damping: 12
-                            }
-                      }
-                      className="absolute left-1/2 bottom-full mb-2 px-2.5 py-1.5 bg-brand-navy dark:bg-brand-navy-light/95 text-white text-[11px] rounded shadow-lg whitespace-nowrap pointer-events-none z-10 font-medium tracking-wide"
-                    >
-                      상세 이력 보기
-                      {/* 툴팁 꼬리 */}
-                      <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-brand-navy dark:border-t-brand-navy-light/95" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                <Info size={13} className="shrink-0" />
+                <span>상세 이력 보기</span>
+              </button>
             </div>
 
             <div className="flex flex-col gap-6 text-[15px] md:text-base lg:text-sm text-brand-navy dark:text-brand-beige leading-relaxed">
@@ -215,7 +146,7 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-12 p-8 md:p-10 bg-white/60 dark:bg-brand-navy-light/20 rounded-2xl border border-brand-gold/20 relative shadow-sm"
+            className="mt-12 p-8 md:p-10 bg-white/60 dark:bg-black/30 rounded-2xl border border-brand-gold/20 relative shadow-sm"
           >
             <div className="absolute top-0 left-0 w-1.5 h-full bg-brand-gold rounded-l-2xl"></div>
             <h3 className="text-lg md:text-xl font-bold text-brand-navy dark:text-brand-gold mb-5 flex items-center gap-2">
