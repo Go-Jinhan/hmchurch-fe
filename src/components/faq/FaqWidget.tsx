@@ -2,8 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { HelpCircle, X, ChevronDown, MessageCircleQuestion } from "lucide-react";
+import { X, ChevronDown, MessageCircleQuestion } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/faqItems";
+
+// 버튼의 입체감을 만드는 다층 그림자 (안쪽 하이라이트 + 음영 + 바닥 그림자)
+const REST_SHADOW =
+  "inset 0 2px 3px rgba(255,255,255,0.5), inset 0 -4px 7px rgba(0,0,0,0.28), 0 10px 20px -6px rgba(0,0,0,0.45), 0 4px 8px -3px rgba(0,0,0,0.3)";
+const HOVER_SHADOW =
+  "inset 0 2px 5px rgba(255,255,255,0.6), inset 0 -6px 11px rgba(0,0,0,0.32), 0 26px 40px -8px rgba(0,0,0,0.55), 0 12px 18px -5px rgba(0,0,0,0.42)";
 
 export default function FaqWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -35,14 +41,16 @@ export default function FaqWidget() {
         onClick={() => setIsOpen(true)}
         aria-label="처음 오신 분들을 위한 자주 묻는 질문 열기"
         aria-expanded={isOpen}
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4, delay: 0.6 }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-gold text-white shadow-lg shadow-brand-gold/30 transition-colors hover:bg-brand-gold/90 dark:bg-[#EAD0B9] dark:text-[#2C1D13] dark:shadow-black/30 dark:hover:bg-[#DBCAB9] md:h-16 md:w-16"
+        initial={{ opacity: 0, scale: 0.8, boxShadow: REST_SHADOW }}
+        animate={{ opacity: 1, scale: 1, boxShadow: REST_SHADOW }}
+        whileHover={{ y: -6, scale: 1.07, boxShadow: HOVER_SHADOW }}
+        whileTap={{ y: -2, scale: 0.96 }}
+        transition={{ type: "spring", stiffness: 380, damping: 20 }}
+        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-[#C08C5C] via-[#9E6F48] to-[#6E4A2D] dark:from-[#F7E4D2] dark:via-[#EAD0B9] dark:to-[#C9AE94] md:h-20 md:w-20"
       >
-        <HelpCircle size={28} strokeWidth={2.2} />
+        <span className="select-none text-4xl font-black leading-none text-white [text-shadow:0_2px_3px_rgba(0,0,0,0.4),0_-1px_1px_rgba(255,255,255,0.35)] dark:text-[#2C1D13] dark:[text-shadow:0_1px_1px_rgba(255,255,255,0.6),0_-1px_2px_rgba(0,0,0,0.2)] md:text-5xl">
+          ?
+        </span>
       </motion.button>
 
       <AnimatePresence>
