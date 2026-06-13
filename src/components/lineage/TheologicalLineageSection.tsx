@@ -176,7 +176,8 @@ export default function TheologicalLineageSection() {
             </div>
           </div>
           <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-sm">
-            초대교회 교부 어거스틴부터 현대에 이르기까지, 바른 진리를 사수하며 장로교 개혁주의 신학의 뼈대를 세워온 믿음의 거장들의 발자취를 따라갑니다.
+            초대교회 교부 어거스틴부터 현대에 이르기까지, 바른 진리를 사수하며 장로교 개혁주의 신학의 뼈대를 세워온 <br className="hidden md:inline" />
+            믿음의 거장들의 발자취를 따라갑니다.
           </p>
           <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
         </motion.div>
