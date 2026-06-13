@@ -21,7 +21,9 @@ export default function Home() {
       <WeeklyScriptureSection />
 
       {/* 5. Online Channel Section */}
-      <OnlineChannelsSection />
+      <div id="online-channels" className="scroll-mt-28">
+        <OnlineChannelsSection />
+      </div>
 
       {/* 6. Fellowship Gallery Section */}
       <FellowshipGallery />
