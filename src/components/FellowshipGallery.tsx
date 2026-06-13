@@ -379,7 +379,7 @@ export default function FellowshipGallery() {
                       {album.images.length} PHOTOS
                     </span>
                     {/* Category badge */}
-                    <span className="absolute bottom-4 left-4 px-2.5 py-1 bg-brand-gold/90 backdrop-blur-sm text-[10px] font-semibold text-white rounded-md tracking-wider">
+                    <span className="absolute bottom-4 left-4 px-2.5 py-1 bg-brand-gold/90 backdrop-blur-sm text-[10px] font-semibold text-white dark:text-brand-navy rounded-md tracking-wider">
                       {album.category}
                     </span>
                   </div>
