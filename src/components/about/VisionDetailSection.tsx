@@ -39,9 +39,9 @@ export default function VisionDetailSection() {
           transition={{ duration: 0.8 }}
           className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white group"
         >
-          {/* Background Image: 교회벽면5대솔라.png */}
+          {/* Background Image: 5-solas.png */}
           <Image
-            src="/images/교회벽면5대솔라.png"
+            src="/images/5-solas.png"
             alt="교회 벽면 5대 솔라"
             fill
             sizes="(max-width: 1024px) 100vw, 600px"
