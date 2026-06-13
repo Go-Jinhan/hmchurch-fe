@@ -1,13 +1,19 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  // 문을 document.body로 포털 렌더하기 위한 마운트 플래그 (SSR 안전)
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // 포털 렌더를 위한 1회성 클라이언트 마운트 플래그
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
     const timer = setTimeout(() => {
       setIsLoaded(true);
     }, 600);
@@ -49,23 +55,30 @@ export default function Hero() {
 
         {/* ========================================================
             분당한마음개혁교회 문 (이미지 슬라이딩 효과)
+            document.body로 포털 렌더하여 sticky 컨테이너의 stacking
+            context를 탈출 → 로딩 시 모든 fixed 요소(헤더/FAQ 버튼) 위에 표시
            ======================================================== */}
-        {/* 왼쪽 문 */}
-        <motion.div
-          initial={{ x: "0%" }}
-          animate={isLoaded ? { x: "-100%" } : { x: "0%" }}
-          transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="fixed left-[-2.5vw] top-0 w-[53%] h-screen bg-[url('/images/left-door-cropped.png')] bg-[size:100%_100%] md:bg-cover bg-left bg-no-repeat z-[60] pointer-events-none drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
-        />
+        {mounted &&
+          createPortal(
+            <>
+              {/* 왼쪽 문 */}
+              <motion.div
+                initial={{ x: "0%" }}
+                animate={isLoaded ? { x: "-100%" } : { x: "0%" }}
+                transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
+                className="fixed left-[-2.5vw] top-0 w-[53%] h-screen bg-[url('/images/left-door-cropped.png')] bg-[size:100%_100%] md:bg-cover bg-left bg-no-repeat z-[60] pointer-events-none drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
+              />
 
-        {/* 오른쪽 문 */}
-        <motion.div
-          initial={{ x: "0%" }}
-          animate={isLoaded ? { x: "100%" } : { x: "0%" }}
-          transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-          className="fixed right-[-2.5vw] top-0 w-[53%] h-screen bg-[url('/images/right-door-cropped.png')] bg-[size:100%_100%] md:bg-cover bg-right bg-no-repeat z-[60] pointer-events-none drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
-        />
-        {/* ======================================================== */}
+              {/* 오른쪽 문 */}
+              <motion.div
+                initial={{ x: "0%" }}
+                animate={isLoaded ? { x: "100%" } : { x: "0%" }}
+                transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
+                className="fixed right-[-2.5vw] top-0 w-[53%] h-screen bg-[url('/images/right-door-cropped.png')] bg-[size:100%_100%] md:bg-cover bg-right bg-no-repeat z-[60] pointer-events-none drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
+              />
+            </>,
+            document.body
+          )}
 
         {/* 히어로 콘텐츠 */}
         <motion.div
