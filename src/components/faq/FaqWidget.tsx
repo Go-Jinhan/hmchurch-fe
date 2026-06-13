@@ -60,8 +60,8 @@ export default function FaqWidget() {
         animate={{ opacity: 1, scale: 1 }}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.96 }}
-        transition={{ type: "spring", stiffness: 400, damping: 26 }}
-        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-brand-gold shadow-md transition-colors hover:bg-brand-gold/90 dark:bg-[#EAD0B9] dark:hover:bg-[#DBCAB9] md:h-[68px] md:w-[68px]"
+        transition={{ type: "tween", ease: "easeOut", duration: 0.1 }}
+        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-brand-gold shadow-md transition-all duration-75 hover:bg-[#8A6240] dark:bg-[#EAD0B9] dark:hover:bg-[#B58E6D] md:h-[68px] md:w-[68px]"
       >
         <span className="select-none text-3xl font-bold leading-none text-white dark:text-[#2C1D13] md:text-4xl">
           ?
@@ -93,9 +93,9 @@ export default function FaqWidget() {
             >
               {/* 드로어 헤더 */}
               <div className="flex items-center justify-between border-b border-brand-gold/15 bg-white/50 px-6 py-5 dark:bg-brand-navy-light/20">
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-4">
                   <MessageCircleQuestion className="text-brand-gold" size={22} />
-                  <div className="flex flex-col">
+                  <div className="flex flex-col gap-1.5">
                     <h2 className="text-lg font-bold leading-tight text-brand-navy dark:text-white">
                       자주 묻는 질문
                     </h2>
