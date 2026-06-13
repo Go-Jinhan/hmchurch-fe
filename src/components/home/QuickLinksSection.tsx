@@ -3,14 +3,25 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-const CARD_LINKS = [
+type CardLink = {
+  title: string;
+  description: string;
+  href?: string;
+  // true이면 링크 대신 FAQ 드로어를 여는 버튼으로 렌더한다
+  faq?: boolean;
+  bg: string;
+  accent: string;
+  textHover: string;
+};
+
+const CARD_LINKS: CardLink[] = [
   {
-    title: "교회 소개",
-    description: "성경대로 예배하는 분당한마음개혁교회의 고백과 방향을 소개합니다.",
-    href: "/about",
+    title: "자주 묻는 질문",
+    description: "처음 오신 분들이 궁금해하시는 점들을 모아 친절하게 안내해 드립니다.",
+    faq: true,
     bg: "bg-brand-beige/45 hover:bg-brand-beige/70 dark:bg-[#4A3527] dark:hover:bg-[#4A3527]",
-    accent: "hover:border-brand-burgundy/30 dark:hover:border-brand-burgundy/40",
-    textHover: "group-hover:text-brand-burgundy",
+    accent: "hover:border-brand-gold/40 dark:hover:border-brand-gold/40",
+    textHover: "group-hover:text-brand-gold",
   },
   {
     title: "목사님 소개",
@@ -56,18 +67,10 @@ export default function QuickLinksSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CARD_LINKS.map((card, index) => (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-            >
-              <Link
-                href={card.href}
-                className={`block h-full p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${card.bg} ${card.accent} shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 group`}
-              >
+          {CARD_LINKS.map((card, index) => {
+            const cardClassName = `block h-full p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${card.bg} ${card.accent} shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 group`;
+            const cardContent = (
+              <>
                 <h3 className={`text-lg font-semibold text-brand-navy dark:text-brand-grey mb-2 transition-colors ${card.textHover}`}>
                   {card.title}
                 </h3>
@@ -75,14 +78,38 @@ export default function QuickLinksSection() {
                   {card.description}
                 </p>
                 <span className="text-xs text-brand-gold font-medium inline-flex items-center gap-1.5 group-hover:gap-3 transition-all duration-300">
-                  자세히 보기
+                  {card.faq ? "질문 보기" : "자세히 보기"}
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </span>
-              </Link>
-            </motion.div>
-          ))}
+              </>
+            );
+
+            return (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+              >
+                {card.faq ? (
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent("open-faq"))}
+                    className={`w-full text-left cursor-pointer ${cardClassName}`}
+                  >
+                    {cardContent}
+                  </button>
+                ) : (
+                  <Link href={card.href!} className={cardClassName}>
+                    {cardContent}
+                  </Link>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

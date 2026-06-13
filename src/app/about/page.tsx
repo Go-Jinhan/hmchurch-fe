@@ -1,7 +1,9 @@
 import PageHeader from "@/components/common/PageHeader";
 import VisionDetailSection from "@/components/about/VisionDetailSection";
-import ConfessionSection from "@/components/about/ConfessionSection";
-import TheologicalLineageSection from "@/components/lineage/TheologicalLineageSection";
+import QuickLinksSection from "@/components/home/QuickLinksSection";
+import WeeklyScriptureSection from "@/components/home/WeeklyScriptureSection";
+import OnlineChannelsSection from "@/components/home/OnlineChannelsSection";
+import FellowshipGallery from "@/components/FellowshipGallery";
 
 export default function AboutPage() {
   return (
@@ -18,15 +20,19 @@ export default function AboutPage() {
         <VisionDetailSection />
       </div>
 
-      {/* 3. Confession Documents Section */}
-      <div id="confession" className="scroll-mt-28">
-        <ConfessionSection />
+      {/* 3. 교회 안내 및 주요 링크 */}
+      <QuickLinksSection />
+
+      {/* 4. Weekly Scripture Section */}
+      <WeeklyScriptureSection />
+
+      {/* 5. Online Channel Section */}
+      <div id="online-channels" className="scroll-mt-28">
+        <OnlineChannelsSection />
       </div>
 
-      {/* 4. Theological Lineage (믿음의 선조들) */}
-      <div id="lineage" className="scroll-mt-28">
-        <TheologicalLineageSection />
-      </div>
+      {/* 6. Fellowship Gallery (성도의 교제) */}
+      <FellowshipGallery />
     </div>
   );
 }

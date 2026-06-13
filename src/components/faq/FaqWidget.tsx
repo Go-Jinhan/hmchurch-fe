@@ -23,6 +23,13 @@ export default function FaqWidget() {
       ? FAQ_ITEMS
       : FAQ_ITEMS.filter((item) => item.category === activeTab);
 
+  // 외부(예: 주요 링크 카드)에서 발행하는 open-faq 이벤트로 드로어 열기
+  useEffect(() => {
+    const openDrawer = () => setIsOpen(true);
+    window.addEventListener("open-faq", openDrawer);
+    return () => window.removeEventListener("open-faq", openDrawer);
+  }, []);
+
   // 드로어가 열렸을 때 ESC 키로 닫기 + 배경 스크롤 잠금
   useEffect(() => {
     if (!isOpen) return;

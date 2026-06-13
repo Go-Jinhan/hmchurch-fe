@@ -1,9 +1,7 @@
 import Hero from "@/components/Hero";
-import FellowshipGallery from "@/components/FellowshipGallery";
 import VisionSection from "@/components/home/VisionSection";
-import QuickLinksSection from "@/components/home/QuickLinksSection";
-import WeeklyScriptureSection from "@/components/home/WeeklyScriptureSection";
-import OnlineChannelsSection from "@/components/home/OnlineChannelsSection";
+import ConfessionSection from "@/components/about/ConfessionSection";
+import TheologicalLineageSection from "@/components/lineage/TheologicalLineageSection";
 
 export default function Home() {
   return (
@@ -14,19 +12,15 @@ export default function Home() {
       {/* 2. Vision Section */}
       <VisionSection />
 
-      {/* 3. Quick Links Grid Section */}
-      <QuickLinksSection />
-
-      {/* 4. Weekly Scripture Section */}
-      <WeeklyScriptureSection />
-
-      {/* 5. Online Channel Section */}
-      <div id="online-channels" className="scroll-mt-28">
-        <OnlineChannelsSection />
+      {/* 3. Confession Documents Section (교회가 사용하는 신앙고백 문서) */}
+      <div id="confession" className="scroll-mt-28">
+        <ConfessionSection />
       </div>
 
-      {/* 6. Fellowship Gallery Section */}
-      <FellowshipGallery />
+      {/* 4. Theological Lineage (믿음의 선조들) */}
+      <div id="lineage" className="scroll-mt-28">
+        <TheologicalLineageSection />
+      </div>
     </div>
   );
 }
