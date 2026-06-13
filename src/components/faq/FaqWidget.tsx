@@ -81,7 +81,7 @@ export default function FaqWidget() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-brand-beige shadow-2xl dark:bg-[#20140D]"
+              className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-brand-beige shadow-2xl md:max-w-lg lg:max-w-xl dark:bg-[#20140D]"
             >
               {/* 드로어 헤더 */}
               <div className="flex items-center justify-between border-b border-brand-gold/15 bg-white/50 px-6 py-5 dark:bg-brand-navy-light/20">
@@ -147,7 +147,7 @@ export default function FaqWidget() {
                           aria-expanded={isActive}
                           className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-brand-grey/20 dark:hover:bg-brand-navy/30"
                         >
-                          <span className="flex items-start gap-2.5 text-sm font-bold text-brand-navy dark:text-brand-grey">
+                          <span className="flex items-start gap-2.5 text-sm font-bold text-brand-navy lg:text-base dark:text-brand-grey">
                             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" />
                             {item.question}
                           </span>
@@ -170,7 +170,7 @@ export default function FaqWidget() {
                               transition={{ duration: 0.25, ease: "easeInOut" }}
                               className="overflow-hidden"
                             >
-                              <p className="border-t border-brand-gold/10 px-5 py-4 text-sm font-normal leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+                              <p className="border-t border-brand-gold/10 px-5 py-4 text-sm font-normal leading-relaxed text-brand-navy-light lg:text-base dark:text-brand-grey/90">
                                 {item.answer}
                               </p>
                             </motion.div>
