@@ -140,7 +140,7 @@ export default function Hero() {
             </a>
             <a
               href="/contact"
-              className="px-8 py-3.5 bg-[#2C1D13] hover:bg-[#453123] dark:bg-[#FCFAF7] dark:hover:bg-[#EADFC9] text-white dark:text-[#2C1D13] rounded-full font-semibold shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
+              className="px-8 py-3.5 bg-[#2C1D13] hover:bg-[#453123] dark:bg-[#2C1D13] dark:hover:bg-[#453123] text-white dark:text-white rounded-full font-semibold shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-sm border border-transparent dark:border-[#9E6F48]/25"
             >
               찾아오시는 길
             </a>
