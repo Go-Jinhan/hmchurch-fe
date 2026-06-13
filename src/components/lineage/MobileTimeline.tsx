@@ -17,6 +17,17 @@ import {
   type TheologicalLineagePerson,
 } from "./lineageData";
 
+const getJosa = (word: string, josa: '은/는' | '을/를') => {
+  if (!word) return '';
+  const lastChar = word.charCodeAt(word.length - 1);
+  if (lastChar < 0xac00 || lastChar > 0xd7a3) return josa.split('/')[0]; // 한글이 아니면 기본값 반환
+  const hasJongseong = (lastChar - 0xac00) % 28 > 0;
+  
+  if (josa === '은/는') return hasJongseong ? '은' : '는';
+  if (josa === '을/를') return hasJongseong ? '을' : '를';
+  return '';
+};
+
 // 노드의 행(row) 내부 세로 오프셋(px). CSS의 --node-top(72px) / 눈금 top-[18px]과 일치해야 한다.
 const PERSON_NODE_OFFSET_PX = 72;
 const MARK_NODE_OFFSET_PX = 18;
@@ -163,7 +174,7 @@ function PersonRow({
             <div className="rounded-xl border-l-2 border-brand-gold/50 bg-brand-beige/50 p-3.5 dark:bg-brand-navy-light/20">
               <span className="mb-1 block text-xs font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
               <p className="text-[15px] font-medium leading-relaxed text-brand-navy dark:text-brand-grey break-keep">
-                {person.name}은(는) 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
+                {person.name}{getJosa(person.name, '은/는')} 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>{getJosa(person.influence, '을/를')} 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
               </p>
             </div>
 

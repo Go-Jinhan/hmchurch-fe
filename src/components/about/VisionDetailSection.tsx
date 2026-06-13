@@ -2,10 +2,14 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import ContentTodoTooltip from "@/components/common/ContentTodoTooltip";
 
 export default function VisionDetailSection() {
   return (
-    <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+    <section className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+      <ContentTodoTooltip 
+        content="교회사명/비전 정리한 것 구현하기" 
+      />
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -54,7 +58,9 @@ export default function VisionDetailSection() {
             <span className="text-brand-gold text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>
             <h3 className="text-xl md:text-2xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
             <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed">
-              오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는 역사적 개혁교회의 핵심 강령을 목회와 삶 속에서 실천합니다.
+              오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는
+              <br />
+              역사적 개혁교회의 핵심 강령을 목회와 삶 속에서 실천합니다.
             </p>
           </div>
         </motion.div>

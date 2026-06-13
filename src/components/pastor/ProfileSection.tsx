@@ -32,7 +32,7 @@ type ProfileSectionProps = {
 export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+    <section id="profile" className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20] scroll-mt-28">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-16 items-start">
 
         {/* Photo Placeholder card with profile info */}

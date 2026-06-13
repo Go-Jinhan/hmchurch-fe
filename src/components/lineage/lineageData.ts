@@ -80,6 +80,21 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     portrait: "/images/forefather/베자.png",
   },
   {
+    name: "폴라누스",
+    eng: "Amandus Polanus",
+    period: "1561-1610",
+    birthYear: 1561,
+    deathYear: 1610,
+    stream: "정통주의",
+    depth: 3,
+    influence: "초기 개혁파 정통주의 신학의 체계화",
+    relation: "베자의 신학적 유산 계승",
+    birthPlace: "독일 트로파우",
+    activityPlace: "스위스 바젤",
+    keyWorks: "기독교 신학 체계 (Syntagma Theologiae Christianae)",
+    portrait: "/images/forefather/폴라누스.png",
+  },
+  {
     name: "튜레틴",
     eng: "Francis Turretin",
     period: "1623-1687",
@@ -92,7 +107,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "스위스 제네바",
     activityPlace: "스위스 제네바",
     keyWorks: "변증신학 강요 (전 3권), 그리스도의 만족에 관하여",
-    portrait: "/images/forefather/튜레틴 (1).png",
+    portrait: "/images/forefather/튜레틴.png",
   },
   {
     name: "핫지",
@@ -107,7 +122,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "미국 필라델피아",
     activityPlace: "미국 프린스턴",
     keyWorks: "조직신학 (전 3권), 로마서 주석, 고린도전서 주석",
-    portrait: "/images/forefather/핫지 (1).png",
+    portrait: "/images/forefather/핫지.png",
   },
   {
     name: "워필드",
@@ -167,7 +182,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "네덜란드 에먼",
     activityPlace: "미국 그랜드래피즈",
     keyWorks: "조직신학 (Systematic Theology), 기독교 교리사",
-    portrait: "/images/forefather/벌콥 (1).png",
+    portrait: "/images/forefather/벌콥.png",
   },
   {
     name: "메이첸",
@@ -197,7 +212,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "네덜란드 흐로테하스트",
     activityPlace: "미국 웨스트민스터 신학교",
     keyWorks: "변증학, 기독교 지식론, 칼빈주의 변증학",
-    portrait: "/images/forefather/반틸(1).png",
+    portrait: "/images/forefather/반틸.png",
   },
   {
     name: "박형룡 박사",

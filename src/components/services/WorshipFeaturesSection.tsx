@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const PSALTER_PURCHASE_LINKS = [
   {
@@ -62,7 +63,103 @@ const CHURCH_GUIDE = [
     id: 9,
     title: "등록식은 3개월 교회출석 후 가능합니다.",
   },
+  {
+    id: 10,
+    title: "개혁교회 후원금 및 한마음교회 헌금 안내",
+    desc: "우리은행 1005-002-316262 (예금주: 대한예수교장로회(대신)한마음교회)",
+  },
 ];
+
+function AccountCopyBlock() {
+  const [copied, setCopied] = useState(false);
+  const copyAccount = async () => {
+    const accountStr = "우리은행 1005-002-316262";
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(accountStr);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = accountStr;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  return (
+    <div className="flex flex-col gap-5 bg-brand-beige/50 dark:bg-[#3F2C20]/40 p-4 md:p-5 rounded-xl border border-brand-gold/10 mt-1 text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed font-normal w-full">
+      <p className="font-semibold text-brand-navy dark:text-brand-grey text-base">
+        개혁교회와 신학자를 섬기고, 개혁주의 증진을 위한 사업에 사용되는 후원금입니다.
+      </p>
+
+      <div className="border-t border-brand-gold/10 pt-4 flex flex-col gap-3">
+        <h4 className="font-bold text-brand-gold">후원금 사용처</h4>
+        <ul className="space-y-4 pl-1">
+          <li className="flex flex-col gap-0.5">
+            <strong className="text-brand-navy dark:text-brand-grey font-semibold">1. 개혁교회 미자립 교회를 섬깁니다.</strong>
+            <span className="text-xs md:text-sm text-brand-navy-light/85 dark:text-brand-grey/70 pl-3 leading-relaxed">
+              개혁교회를 세우기 위해서 목숨을 걸고 개척을 시작하는 미자립 교회들이 계속 서 갈 수 있도록 함께 섬기기를 원합니다.
+            </span>
+          </li>
+          <li className="flex flex-col gap-0.5">
+            <strong className="text-brand-navy dark:text-brand-grey font-semibold">2. 개혁주의를 표방하는 신학회와 신학자들을 섬깁니다.</strong>
+            <span className="text-xs md:text-sm text-brand-navy-light/85 dark:text-brand-grey/70 pl-3 leading-relaxed">
+              개혁신학을 연구하고 가르치는 교수님들이 교회의 후원을 받지 못해 많은 어려움을 겪고 있습니다.
+              <br />
+              연구 활동 및 생활의 어려움을 딛고 연구를 계속하실 수 있도록 작은 섬김을 나눕니다.
+            </span>
+          </li>
+          <li className="flex flex-col gap-0.5">
+            <strong className="text-brand-navy dark:text-brand-grey font-semibold">3. 개혁주의 도서 출판을 위한 출판비를 지원합니다.</strong>
+            <span className="text-xs md:text-sm text-brand-navy-light/85 dark:text-brand-grey/70 pl-3 leading-relaxed">
+              성도들과 목회자들에게 꼭 필요한 종교개혁의 고전들과 연구서들이 인쇄비가 없어서 출판하지 못하는 안타까움이 있습니다.
+              <br />
+              기독교강요가 한국교회에 번역되어 출판됨으로 개혁신앙을 사랑하는 성도들과 교회에 좋은 영향을 끼쳤듯이 좋은 고전들과 신학연구서들이 출판되면 교회를 더욱 좋은 양식으로 채울 것입니다.
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div className="border-t border-brand-gold/10 pt-4 flex flex-col gap-2">
+        <h4 className="font-bold text-brand-gold">후원금 사용 원칙</h4>
+        <p className="text-xs md:text-sm pl-1 leading-relaxed">
+          개혁교회와 신학자, 그리고 개혁주의 증진을 위한 목적 사업에만 정직하게 사용됩니다.
+        </p>
+      </div>
+
+      <div className="border-t border-brand-gold/10 pt-4 flex flex-col gap-3">
+        <h4 className="font-bold text-brand-gold">개혁교회 후원금 참여하기</h4>
+        <p className="text-xs md:text-sm pl-1 leading-relaxed">
+          원하는 금액을 자유롭게 후원해 주시면 됩니다.<br />
+          개혁신앙을 사랑하며 개혁교회를 세우기 소망하는 많은 성도님들의 도움을 바랍니다.<br />
+          <br />
+          <span className="italic font-medium opacity-80 block">"우리는 그리스도의 몸이며, 하나의 공교회입니다."</span>
+        </p>
+        
+        {/* 실제 클릭하여 복사하는 버튼 */}
+        <button
+          type="button"
+          onClick={copyAccount}
+          className="cursor-pointer text-left mt-1.5 p-4 bg-white hover:bg-brand-grey/25 dark:bg-[#2A1B12]/80 dark:hover:bg-[#2A1B12]/50 border border-brand-gold/20 hover:border-brand-gold/45 rounded-xl flex items-center justify-between transition-all duration-200 group w-full"
+        >
+          <div className="flex flex-col gap-1.5">
+            <span className="text-sm md:text-base font-bold text-brand-navy dark:text-brand-grey">우리은행 1005-002-316262</span>
+            <span className="text-[11px] text-brand-navy-light/70 dark:text-brand-grey/50">
+              예금주: 대한예수교장로회(대신)한마음교회 (※ 예금주명이 길어서 일부 잘려 보일 수 있습니다)
+            </span>
+          </div>
+          <span className="text-xs text-brand-gold dark:text-[#EAD0B9] font-bold ml-2 shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">
+            {copied ? "✓ 계좌번호 복사됨" : "클릭하여 계좌번호 복사"}
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function PsalterPurchasePopover() {
   return (
@@ -100,6 +197,39 @@ function PsalterPurchasePopover() {
 }
 
 export default function WorshipFeaturesSection() {
+  const [isApostlesModalOpen, setIsApostlesModalOpen] = useState(false);
+  const [isCopiedText, setIsCopiedText] = useState(false);
+
+  const APOSTLES_CREED_TEXT = 
+    "전능하사 천지를 만드신 하나님 아버지를 내가 믿사오며,\n" +
+    "그 외아들 우리 주 예수 그리스도를 믿사오니,\n" +
+    "이는 성령으로 잉태하사 동정녀 마리아에게 나시고,\n" +
+    "본디오 빌라도에게 고난을 받으사, 십자가에 못 박혀 죽으시고,\n" +
+    "장사한 지 사흘 만에 죽은 자 가운데서 다시 살아나시며,\n" +
+    "지옥에 내려가신 지 사흘 만에 죽은 자 가운데서 다시 살아나시며,\n" +
+    "하늘에 오르사, 전능하신 하나님 우편에 앉아 계시다가,\n" +
+    "저리로서 산 자와 죽은 자를 심판하러 오시리라.\n" +
+    "성령을 믿사오며, 거룩한 공회와, 성도가 서로 교통하는 것과,\n" +
+    "죄를 사하여 주시는 것과, 몸이 다시 사는 것과,\n" +
+    "영원히 사는 것을 믿사옵나이다. 아멘.";
+
+  const copyApostlesCreed = async () => {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(APOSTLES_CREED_TEXT);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = APOSTLES_CREED_TEXT;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+    setIsCopiedText(true);
+    window.setTimeout(() => setIsCopiedText(false), 1800);
+  };
+
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] border-t border-brand-gold/10">
       <div className="max-w-4xl mx-auto">
@@ -123,12 +253,12 @@ export default function WorshipFeaturesSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="flex items-start gap-4 md:gap-6"
+              className={`flex items-start gap-4 md:gap-6 ${item.id === 3 ? '-mb-4 md:-mb-5' : ''}`}
             >
-              <span className="text-xl md:text-2xl font-extrabold text-brand-gold/80 dark:text-brand-gold pt-0.5 shrink-0 w-6 md:w-8 text-right">
-                {item.id}.
+              <span className="text-xl md:text-2xl font-extrabold text-brand-gold/80 dark:text-brand-gold pt-0.5 shrink-0 w-6 md:w-8 text-right whitespace-nowrap">
+                {item.id}
               </span>
-              <div className="flex flex-col gap-1.5 md:gap-2">
+              <div className="flex flex-col gap-1.5 md:gap-2 w-full">
                 <h3 className="text-base md:text-lg font-bold text-brand-navy dark:text-brand-grey leading-relaxed whitespace-pre-wrap">
                   {item.title}
                 </h3>
@@ -144,15 +274,98 @@ export default function WorshipFeaturesSection() {
                   </p>
                 )}
                 {item.desc && (
-                  <p className="text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed bg-brand-beige/50 dark:bg-[#3F2C20]/40 p-4 md:p-5 rounded-xl border border-brand-gold/10 mt-1">
-                    {item.desc}
-                  </p>
+                  item.id === 10 ? (
+                    <AccountCopyBlock />
+                  ) : (
+                    <div className="flex flex-col gap-2 mt-1">
+                      <p className="text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed bg-brand-beige/50 dark:bg-[#3F2C20]/40 p-4 md:p-5 rounded-xl border border-brand-gold/10">
+                        {item.desc}
+                      </p>
+                      {item.id === 3 && (
+                        <div className="flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => setIsApostlesModalOpen(true)}
+                            className="cursor-pointer px-3 py-1.5 bg-brand-gold/10 hover:bg-brand-gold/25 border border-brand-gold/20 hover:border-brand-gold/45 text-brand-gold dark:text-[#EAD0B9] text-xs font-bold rounded-lg transition-all"
+                          >
+                            원문 전체 보기
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )
                 )}
               </div>
             </motion.div>
           ))}
         </div>
       </div>
+
+      {/* 사도신경 원문 전체 보기 모달 */}
+      <AnimatePresence>
+        {isApostlesModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          >
+            {/* 배경 터치 시 닫기 */}
+            <div className="absolute inset-0" onClick={() => setIsApostlesModalOpen(false)} />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: "spring", duration: 0.5 }}
+              className="relative bg-white dark:bg-[#3F2C20] rounded-3xl border border-brand-gold/20 shadow-2xl p-6 md:p-8 w-full max-w-lg z-10 flex flex-col gap-5"
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between border-b border-brand-gold/15 pb-4">
+                <div>
+                  <span className="text-[10px] font-bold text-brand-gold tracking-widest uppercase">Apostles' Creed</span>
+                  <h3 className="text-lg md:text-xl font-extrabold text-brand-navy dark:text-brand-grey mt-0.5">사도신경 고백 (원문 및 옛 번역)</h3>
+                </div>
+                <button
+                  onClick={() => setIsApostlesModalOpen(false)}
+                  className="cursor-pointer p-1.5 hover:bg-brand-grey dark:hover:bg-[#2A1B12] text-brand-navy-light dark:text-brand-grey/50 hover:text-brand-navy dark:hover:text-white rounded-full transition-colors"
+                  aria-label="닫기"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Content Box */}
+              <div className="bg-brand-beige/45 dark:bg-[#2A1B12]/80 p-5 rounded-2xl border border-brand-gold/10 font-normal leading-relaxed text-sm md:text-base text-brand-navy/90 dark:text-brand-grey whitespace-pre-wrap select-all">
+                {APOSTLES_CREED_TEXT}
+              </div>
+
+              {/* Footer Buttons */}
+              <div className="flex items-center gap-3 mt-1.5">
+                <button
+                  type="button"
+                  onClick={copyApostlesCreed}
+                  className="cursor-pointer flex-1 py-3.5 bg-brand-gold hover:bg-brand-gold-dark text-white font-bold rounded-xl shadow-[0_4px_12px_rgba(202,138,4,0.2)] transition-all flex items-center justify-center gap-2 text-sm"
+                >
+                  <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                  </svg>
+                  {isCopiedText ? "신앙고백 복사 완료!" : "원문 전체 복사하기"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsApostlesModalOpen(false)}
+                  className="cursor-pointer px-5 py-3.5 bg-brand-grey dark:bg-[#2A1B12] hover:bg-brand-grey-dark dark:hover:bg-[#2A1B12]/60 text-brand-navy-light dark:text-brand-grey/80 font-bold rounded-xl border border-brand-gold/10 transition-colors text-sm"
+                >
+                  닫기
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

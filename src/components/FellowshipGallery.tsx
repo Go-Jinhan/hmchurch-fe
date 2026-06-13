@@ -262,7 +262,7 @@ export default function FellowshipGallery() {
   }, [activeAlbum]);
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] border-t border-black/[0.02] dark:border-white/[0.04]">
+    <section id="fellowship" className="py-24 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] border-t border-black/[0.02] dark:border-white/[0.04]">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         {/* Section Header */}
         <motion.div

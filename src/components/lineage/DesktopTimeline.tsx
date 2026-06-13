@@ -15,6 +15,17 @@ import {
   type TheologicalLineagePerson,
 } from "./lineageData";
 
+const getJosa = (word: string, josa: '은/는' | '을/를') => {
+  if (!word) return '';
+  const lastChar = word.charCodeAt(word.length - 1);
+  if (lastChar < 0xac00 || lastChar > 0xd7a3) return josa.split('/')[0]; // 한글이 아니면 기본값 반환
+  const hasJongseong = (lastChar - 0xac00) % 28 > 0;
+  
+  if (josa === '은/는') return hasJongseong ? '은' : '는';
+  if (josa === '을/를') return hasJongseong ? '을' : '를';
+  return '';
+};
+
 const nodeVariants = {
   inactive: {
     scale: 0.8,
@@ -221,6 +232,9 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
     if (person.name === "베자") {
       idealY += 75; // 베자 카드를 조금더 밑으로 내려서 ㄱ, ㄴ 형태의 꺾임선이 자연스럽게 연출되도록 합니다.
     }
+    if (person.name === "폴라누스") {
+      idealY += 75; // 폴라누스도 베자 밑으로 꺾이는 곡선 연출
+    }
     if (person.name === "핫지") {
       idealY -= 120; // 핫지의 카드를 위쪽으로 올려서 곡선이 위쪽으로 꺾이게 함
     }
@@ -233,7 +247,10 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
 
     let y = idealY;
     if (isDesktop) {
-      const isLeft = index % 2 === 0;
+      let effectiveIndex = index;
+      if (person.birthYear >= 1561 && person.name !== "폴라누스") effectiveIndex = index - 1;
+      let isLeft = effectiveIndex % 2 === 0;
+      if (person.name === "폴라누스") isLeft = false;
       // 1800년대 이전은 예전 코드로 복구하여 넉넉하게, 이후는 260으로 타이트하게 설정
       let gapLimit = person.birthYear >= 1800 ? 260 : cardHeight + 40;
 
@@ -373,7 +390,11 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
         style={{ zIndex: hoveredIndex !== null ? 75 : 10 }}
       >
         {THEOLOGICAL_LINEAGE.map((person, index) => {
-          const isLeft = index % 2 === 0;
+          let effectiveIndex = index;
+          if (person.birthYear >= 1561 && person.name !== "폴라누스") effectiveIndex = index - 1;
+          let isLeft = effectiveIndex % 2 === 0;
+          if (person.name === "폴라누스") isLeft = false;
+
           const nodeY = getYearY(person.birthYear, totalHeight);
           const cardY = cardPositions[index];
           const cardCenterY = isDesktop ? 130 : 115;
@@ -384,14 +405,14 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
 
           if (isDesktop) {
             startX = containerWidth / 2;
-            let cPercent = 2;
+            let cPercent = 0;
             if (person.birthYear >= 1800) {
-              cPercent = Math.floor(index / 2) % 2 === 0 ? 5 : 1;
+              cPercent = Math.floor(effectiveIndex / 2) % 2 === 0 ? 3 : -1;
             }
             if (person.name === "박형룡 박사") {
-              cPercent = 0; // 박형룡 박사의 카드는 더 바깥(0%)으로 뺌
+              cPercent = -2; // 박형룡 박사의 카드는 더 바깥으로 뺌
             } else if (person.name === "조석만 박사") {
-              cPercent = 2; // 조석만 박사의 카드를 더 왼쪽(2%)으로 이동
+              cPercent = 0; // 조석만 박사의 카드도 바깥으로 이동
             }
             // 카드의 폭이 32%이지만, 선이 확실히 닿도록 약간 안쪽(30%)까지 그어줌
             const cardEdgePercent = cPercent + 30;
@@ -634,7 +655,11 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
       })}
 
       {THEOLOGICAL_LINEAGE.map((person, index) => {
-        const isLeft = index % 2 === 0;
+        let effectiveIndex = index;
+        if (person.birthYear >= 1561 && person.name !== "폴라누스") effectiveIndex = index - 1;
+        let isLeft = effectiveIndex % 2 === 0;
+        if (person.name === "폴라누스") isLeft = false;
+
         const nodeY = getYearY(person.birthYear, totalHeight);
         const cardY = cardPositions[index];
         const portraitTone = index % 5;
@@ -783,8 +808,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               style={{
                 top: `${cardY}px`,
                 width: isDesktop ? "32%" : `calc(100% - ${24 + gap + 16}px)`,
-                left: isDesktop ? (isLeft ? (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "2%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%")) : "auto") : `${24 + gap}px`,
-                right: isDesktop ? (isLeft ? "auto" : (person.name === "박형룡 박사" ? "0%" : person.name === "조석만 박사" ? "2%" : (person.birthYear >= 1800 ? (Math.floor(index / 2) % 2 === 0 ? "5%" : "1%") : "2%"))) : "auto",
+                left: isDesktop ? (isLeft ? (person.name === "박형룡 박사" ? "-2%" : person.name === "조석만 박사" ? "0%" : (person.birthYear >= 1800 ? (Math.floor(effectiveIndex / 2) % 2 === 0 ? "3%" : "-1%") : "0%")) : "auto") : `${24 + gap}px`,
+                right: isDesktop ? (isLeft ? "auto" : (person.name === "박형룡 박사" ? "-2%" : person.name === "조석만 박사" ? "0%" : (person.birthYear >= 1800 ? (Math.floor(effectiveIndex / 2) % 2 === 0 ? "3%" : "-1%") : "0%"))) : "auto",
               }}
             >
               {/* 데스크탑용 작은 카드 */}
@@ -862,8 +887,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 }`}
                 style={{
                   top: `${cardY}px`,
-                  width: "40%",
-                  left: isLeft ? "58%" : "2%",
+                  width: "36%",
+                  left: isLeft ? "64%" : "0%",
                 }}
               >
                 <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/97 dark:bg-[#4A3527]/97 p-7 md:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative">
@@ -894,7 +919,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   <span className="text-xs font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
                   <h4 className="mt-1.5 text-lg font-extrabold text-brand-navy dark:text-brand-grey break-keep pr-14">{person.name}의 영향과 유산</h4>
                   <p className="mt-2.5 text-sm leading-relaxed text-brand-navy dark:text-brand-grey font-medium break-keep">
-                    {person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, 신학적 흐름상 <strong>{person.relation}</strong>의 밀접한 계보를 이루고 있습니다.
+                    <strong>{person.name}</strong>{getJosa(person.name, '은/는')} {person.influence}{getJosa(person.influence, '을/를')} 정초하여 후대에 지대한 공헌을 하였으며, 신학적 흐름상 <strong>{person.relation}</strong>의 밀접한 계보를 이루고 있습니다.
                   </p>
                   <div className="mt-4 pt-4 border-t border-brand-gold/20">
                     <span className="text-xs font-black uppercase tracking-wider text-brand-gold">주요 저서 (BOOKS)</span>

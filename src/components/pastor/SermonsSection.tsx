@@ -34,7 +34,7 @@ export default function SermonsSection() {
   const [sermonCategory, setSermonCategory] = useState("전체");
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#20140D] border-t border-brand-gold/10">
+    <section id="sermons" className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#20140D] border-t border-brand-gold/10 scroll-mt-28">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

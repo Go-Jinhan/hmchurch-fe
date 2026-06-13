@@ -26,15 +26,16 @@ const FOOTER_SITEMAP = [
       { name: "인사말", href: "/about" },
       { name: "교회 비전", href: "/about#vision" },
       { name: "온라인 채널", href: "/about#online-channels" },
+      { name: "성도의 교제", href: "/about#fellowship" },
     ]
   },
   {
     title: "목사님 소개",
     href: "/pastor",
     links: [
-      { name: "프로필", href: "/pastor" },
-      { name: "주요 저서", href: "/pastor" },
-      { name: "설교 및 강의", href: "/pastor" },
+      { name: "프로필", href: "/pastor#profile" },
+      { name: "주요 저서", href: "/pastor#books" },
+      { name: "설교 및 강의", href: "/pastor#sermons" },
     ]
   },
   {
@@ -51,7 +52,7 @@ const FOOTER_SITEMAP = [
     title: "오시는 길",
     href: "/contact",
     links: [
-      { name: "오시는 길", href: "/contact#location" },
+      { name: "연락처 및 주소", href: "/contact#location" },
       { name: "교통 안내", href: "/contact#transport" },
     ]
   }
@@ -61,6 +62,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [isNameCopied, setIsNameCopied] = useState(false);
+  const [isAccountCopied, setIsAccountCopied] = useState(false);
 
   const copyAddress = async () => {
     if (navigator.clipboard) {
@@ -98,27 +100,46 @@ export default function Footer() {
     window.setTimeout(() => setIsNameCopied(false), 1800);
   };
 
+  const copyAccount = async () => {
+    const accountStr = "우리은행 1005-002-316262";
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(accountStr);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = accountStr;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    setIsAccountCopied(true);
+    window.setTimeout(() => setIsAccountCopied(false), 1800);
+  };
+
   return (
     <footer className="bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/90 py-10 px-6 md:px-12 border-t border-brand-gold/10">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-8 justify-between">
         {/* Left Column: Brand and Slogan */}
-        <div className="flex items-start gap-3 lg:max-w-xs xl:max-w-sm shrink-0">
-          <Link href="/" className="shrink-0 mt-0.5">
+        <Link href="/" className="flex items-start gap-3 lg:max-w-xs xl:max-w-sm shrink-0 group">
+          <div className="shrink-0 mt-0.5">
             <img
               src="/images/church-logo-img.png"
               alt="분당한마음개혁교회 로고"
               className="h-8 w-auto object-contain dark:brightness-95"
             />
-          </Link>
+          </div>
           <div className="flex flex-col gap-1">
-            <Link href="/" className="text-brand-navy dark:text-brand-grey font-extrabold text-base tracking-wider hover:opacity-80 transition-opacity sm:whitespace-nowrap">
+            <span className="text-brand-navy dark:text-brand-grey font-extrabold text-base tracking-wider group-hover:opacity-80 transition-opacity sm:whitespace-nowrap">
               HANMAUM REFORMED CHURCH
-            </Link>
-            <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 leading-relaxed sm:whitespace-nowrap">
+            </span>
+            <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 leading-relaxed sm:whitespace-nowrap group-hover:opacity-80 transition-opacity">
               대한예수교장로회(대신) 분당한마음개혁교회
             </p>
           </div>
-        </div>
+        </Link>
 
         {/* Right Column: Sitemap (5 columns) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10 w-full lg:ml-auto">
@@ -144,46 +165,72 @@ export default function Footer() {
 
         {/* Address, Contact & Online Channels */}
         <div className="flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-6 order-first xl:order-last">
-          {/* 주소 및 연락처 가로 정렬 */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-brand-navy-light dark:text-brand-grey">
-            <div className="flex items-center gap-1.5 flex-wrap md:flex-nowrap">
-              <span className="font-bold text-brand-navy dark:text-brand-grey whitespace-nowrap">주소:</span>
-              <button
-                type="button"
-                onClick={copyAddress}
-                className="cursor-pointer text-left text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-black dark:hover:text-white transition-colors"
-                aria-label="교회 주소 복사"
-              >
-                <span>{CHURCH_ADDRESS}</span>
-                <span className="inline-block text-xs opacity-75 ml-1 font-light">
-                  <span className="hidden sm:inline">({CHURCH_LOT_ADDRESS})</span> · {isAddressCopied ? "복사됨" : "복사"}
-                </span>
-              </button>
-            </div>
-            
-            <span className="hidden lg:inline text-brand-gold/30">|</span>
+          {/* 주소, 연락처 및 계좌 정보 */}
+          <div className="flex flex-col gap-2.5">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-brand-navy-light dark:text-brand-grey">
+              <div className="flex items-center gap-1.5 flex-wrap md:flex-nowrap">
+                <span className="font-bold text-brand-navy dark:text-brand-grey whitespace-nowrap">주소:</span>
+                <button
+                  type="button"
+                  onClick={copyAddress}
+                  className="cursor-pointer text-left text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-black dark:hover:text-white transition-colors"
+                  aria-label="교회 주소 복사"
+                >
+                  <span>{CHURCH_ADDRESS}</span>
+                  <span className="inline-block text-xs opacity-75 ml-1 font-light">
+                    <span className="hidden sm:inline">({CHURCH_LOT_ADDRESS})</span> · {isAddressCopied ? "복사됨" : "복사"}
+                  </span>
+                </button>
+              </div>
 
-            <div className="flex items-center gap-1.5">
-              <span className="font-bold text-brand-navy dark:text-brand-grey">연락처:</span>
-              <a
-                href={PASTOR_PHONE.href}
-                className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-black dark:hover:text-white transition-colors"
-              >
-                {PASTOR_PHONE.label}
-              </a>
-              <button
-                type="button"
-                onClick={copyPastorName}
-                className="cursor-pointer text-xs font-semibold text-brand-navy-light/70 hover:text-white dark:text-brand-grey/45 transition-colors"
-                aria-label="목사님 성함 복사"
-              >
-                (신원균 목사님)
-              </button>
-              {isNameCopied && (
-                <span className="text-xs font-semibold text-brand-gold ml-1">
-                  복사됨
+              <div className="flex items-center gap-1.5">
+                <span className="font-bold text-brand-navy dark:text-brand-grey">연락처:</span>
+                <a
+                  href={PASTOR_PHONE.href}
+                  className="text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-black dark:hover:text-white transition-colors"
+                >
+                  {PASTOR_PHONE.label}
+                </a>
+                <button
+                  type="button"
+                  onClick={copyPastorName}
+                  className="cursor-pointer text-xs font-semibold text-brand-navy-light/70 hover:text-white dark:text-brand-grey/45 transition-colors"
+                  aria-label="목사님 성함 복사"
+                >
+                  (신원균 목사님)
+                </button>
+                {isNameCopied && (
+                  <span className="text-xs font-semibold text-brand-gold ml-1">
+                    복사됨
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* 계좌 정보 */}
+            <div className="flex items-center gap-1.5 flex-wrap md:flex-nowrap text-brand-navy-light dark:text-brand-grey">
+              <span className="font-bold text-brand-navy dark:text-brand-grey whitespace-nowrap">헌금 및 후원 계좌:</span>
+              <div className="relative group/ac-tooltip">
+                {/* 툴팁 뱃지 */}
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-[10px] font-bold text-white dark:text-[#2A1B12] bg-[#583F2F] dark:bg-brand-gold rounded-md opacity-0 translate-y-1 group-hover/ac-tooltip:opacity-100 group-hover/ac-tooltip:translate-y-0 transition-all duration-300 pointer-events-none whitespace-nowrap z-30 shadow-md">
+                  ※ 예금주명이 길어서 일부 잘려 보일 수 있습니다
+                  {/* 말꼬리 화살표 */}
+                  <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#583F2F] dark:border-t-brand-gold" />
                 </span>
-              )}
+
+                <button
+                  type="button"
+                  onClick={copyAccount}
+                  className="cursor-pointer text-left text-brand-navy-light/85 dark:text-brand-grey/65 hover:text-black dark:hover:text-white transition-colors"
+                  aria-label="교회 계좌번호 복사"
+                >
+                  <span>우리은행 1005-002-316262</span>
+                  <span className="text-[11px] text-brand-navy-light/70 dark:text-brand-grey/50 ml-1.5">(예금주: 대한예수교장로회(대신)한마음교회)</span>
+                  <span className="inline-block text-[11px] opacity-75 ml-1.5 font-light">
+                    · {isAccountCopied ? "복사됨" : "복사"}
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -193,51 +240,32 @@ export default function Footer() {
           <div className="flex items-center gap-x-3 text-xs">
             <span className="font-bold text-brand-navy dark:text-brand-grey mr-1 whitespace-nowrap">온라인 채널:</span>
             <div className="flex items-center gap-2.5">
-              <a
-                href={CHURCH_LINKS.naverCafe.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="네이버 카페 바로가기"
-              >
-                <ChannelIcon name="naverCafe" className="h-6 w-6 rounded-[6px]" />
-              </a>
-              <a
-                href={CHURCH_LINKS.youtube.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="공식 유튜브 바로가기"
-              >
-                <ChannelIcon name="youtube" className="h-6 w-6 rounded-[6px]" />
-              </a>
-              <a
-                href={CHURCH_LINKS.naverBand.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="네이버 밴드 바로가기"
-              >
-                <ChannelIcon name="naverBand" className="h-6 w-6 rounded-[6px]" />
-              </a>
-              <a
-                href={CHURCH_LINKS.instagram.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="인스타그램 바로가기"
-              >
-                <ChannelIcon name="instagram" className="h-6 w-6 rounded-[6px]" />
-              </a>
-              <a
-                href={CHURCH_LINKS.facebook.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-                title="페이스북 바로가기"
-              >
-                <ChannelIcon name="facebook" className="h-6 w-6 rounded-[6px]" />
-              </a>
+              {[
+                { name: "naverCafe", label: "네이버 카페", href: CHURCH_LINKS.naverCafe.href },
+                { name: "youtube", label: "유튜브", href: CHURCH_LINKS.youtube.href },
+                { name: "naverBand", label: "네이버 밴드", href: CHURCH_LINKS.naverBand.href },
+                { name: "instagram", label: "인스타그램", href: CHURCH_LINKS.instagram.href },
+                { name: "facebook", label: "페이스북", href: CHURCH_LINKS.facebook.href },
+              ].map((channel) => (
+                <div key={channel.name} className="relative group/tooltip">
+                  {/* 툴팁 뱃지 */}
+                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-[10px] font-bold text-white dark:text-[#2A1B12] bg-[#583F2F] dark:bg-brand-gold rounded-md opacity-0 translate-y-1 group-hover/tooltip:opacity-100 group-hover/tooltip:translate-y-0 transition-all duration-300 pointer-events-none whitespace-nowrap z-30 shadow-md">
+                    {channel.label}
+                    {/* 말꼬리 화살표 */}
+                    <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#583F2F] dark:border-t-brand-gold" />
+                  </span>
+                  
+                  <a
+                    href={channel.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                    title={`${channel.label} 바로가기`}
+                  >
+                    <ChannelIcon name={channel.name as any} className="h-6 w-6 rounded-[6px]" />
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
         </div>

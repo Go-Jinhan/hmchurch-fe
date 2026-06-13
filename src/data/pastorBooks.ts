@@ -72,7 +72,7 @@ export const BOOK_ITEMS = [
     purchaseLinks: [
       {
         label: "교보문고",
-        href: "https://search.kyobobook.co.kr/search?keyword=9788924094381",
+        href: "https://product.kyobobook.co.kr/detail/S000060620387",
       },
       {
         label: "부크크 전자책",
@@ -100,7 +100,7 @@ export const BOOK_ITEMS = [
     purchaseLinks: [
       {
         label: "교보문고",
-        href: "https://search.kyobobook.co.kr/search?keyword=9788924108026",
+        href: "https://product.kyobobook.co.kr/detail/S000201423318",
       },
       {
         label: "부크크 전자책",

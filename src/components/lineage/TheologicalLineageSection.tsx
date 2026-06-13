@@ -13,6 +13,17 @@ import { THEOLOGICAL_LINEAGE, type TheologicalLineagePerson } from "./lineageDat
 import DesktopTimeline from "./DesktopTimeline";
 import MobileTimeline from "./MobileTimeline";
 
+const getJosa = (word: string, josa: '은/는' | '을/를') => {
+  if (!word) return '';
+  const lastChar = word.charCodeAt(word.length - 1);
+  if (lastChar < 0xac00 || lastChar > 0xd7a3) return josa.split('/')[0];
+  const hasJongseong = (lastChar - 0xac00) % 28 > 0;
+  
+  if (josa === '은/는') return hasJongseong ? '은' : '는';
+  if (josa === '을/를') return hasJongseong ? '을' : '를';
+  return '';
+};
+
 export default function TheologicalLineageSection() {
   const [mounted, setMounted] = useState(false);
   const [windowWidth, setWindowWidth] = useState(1280);
@@ -32,7 +43,7 @@ export default function TheologicalLineageSection() {
 주 활동지: ${person.activityPlace}
 신학적 유산: ${person.influence}
 계보 및 연결: ${person.relation}
-신학적 조명: ${person.name}은(는) 장로교 개혁주의 신학의 흐름 위에서 ${person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, ${person.relation}의 밀접한 신학적 계보를 잇고 있습니다.
+신학적 조명: ${person.name}${getJosa(person.name, '은/는')} 장로교 개혁주의 신학의 흐름 위에서 ${person.influence}${getJosa(person.influence, '을/를')} 정초하여 후대에 지대한 공헌을 하였으며, ${person.relation}의 밀접한 신학적 계보를 잇고 있습니다.
 주요 저서: ${person.keyWorks}`;
 
     try {
@@ -359,13 +370,13 @@ export default function TheologicalLineageSection() {
                           {/* 지역 정보 */}
                           <div className="grid grid-cols-2 gap-4">
                             <div>
-                              <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">출생 지역 (Birth)</span>
+                              <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">출생 지역 | BIRTH</span>
                               <p className="text-base font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1">
                                 {person.birthPlace}
                               </p>
                             </div>
                             <div>
-                              <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">주 활동지 (Activity)</span>
+                              <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">주 활동지 | ACTIVITY</span>
                               <p className="text-base font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1">
                                 {person.activityPlace}
                               </p>
@@ -374,7 +385,7 @@ export default function TheologicalLineageSection() {
 
                           {/* 신학적 영향과 유산 */}
                           <div>
-                            <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">신학적 유산 (Influence)</span>
+                            <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">신학적 유산 | INFLUENCE</span>
                             <p className="text-lg font-bold leading-relaxed text-brand-navy dark:text-brand-grey mt-1 break-keep">
                               {person.influence}
                             </p>
@@ -382,7 +393,7 @@ export default function TheologicalLineageSection() {
 
                           {/* 계보 및 계승 관계 */}
                           <div>
-                            <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">계보 및 연결 (Relation)</span>
+                            <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">계보 및 연결 | RELATION</span>
                             <p className="text-base leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/80 mt-1 break-keep">
                               {person.relation}
                             </p>
@@ -390,15 +401,15 @@ export default function TheologicalLineageSection() {
 
                           {/* Theological Focus (연표 호버 상세 문구) */}
                           <div className="bg-brand-beige/30 dark:bg-brand-navy-light/20 border-l-4 border-brand-gold/60 p-5 rounded-r-xl mt-5">
-                            <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">신학적 조명 (Theological Focus)</span>
+                            <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">신학적 조명 | THEOLOGICAL FOCUS</span>
                             <p className="text-base leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-medium mt-2 break-keep">
-                              {person.name}은(는) 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
+                              {person.name}{getJosa(person.name, '은/는')} 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>{getJosa(person.influence, '을/를')} 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
                             </p>
                           </div>
 
                           {/* Books (주요 저서) */}
                           <div className="bg-brand-beige/30 dark:bg-brand-navy-light/20 border-l-4 border-brand-gold/60 p-5 rounded-r-xl mt-4">
-                            <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">주요 저서 (Books)</span>
+                            <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">주요 저서 | BOOKS</span>
                             <div className="mt-2.5 flex items-start gap-1.5">
                               <span className="mt-0.5 text-sm text-brand-gold">📖</span>
                               <p className="text-base leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-bold break-keep">
