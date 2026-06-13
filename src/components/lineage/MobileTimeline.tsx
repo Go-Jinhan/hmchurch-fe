@@ -110,7 +110,7 @@ function PersonRow({
               e.stopPropagation();
               handleCopyProfileText(person);
             }}
-            className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full border-0 bg-black/40 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-brand-gold"
+            className="absolute right-3.5 top-3.5 z-10 flex items-center gap-1.5 rounded-full border-0 bg-black/40 px-3 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-brand-gold"
           >
             {copiedProfile ? (
               <>
@@ -119,7 +119,7 @@ function PersonRow({
               </>
             ) : (
               <>
-                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                 복사
               </>
             )}
@@ -127,51 +127,51 @@ function PersonRow({
 
           {/* 상단 이미지 및 기본 정보 */}
           <div className="flex flex-row gap-4 border-b border-brand-gold/10 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
-            <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl border border-brand-gold/20 bg-[#1F1712] shadow-sm">
+            <div className="relative h-32 w-28 shrink-0 overflow-hidden rounded-xl border border-brand-gold/20 bg-[#1F1712] shadow-sm">
               {person.portrait && (
-                <Image src={person.portrait} alt={`${person.name} 초상`} fill sizes="96px" className="object-cover object-top" />
+                <Image src={person.portrait} alt={`${person.name} 초상`} fill sizes="112px" className="object-cover object-top" />
               )}
             </div>
             <div className="flex flex-col justify-center">
               <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[10px] font-bold text-brand-gold">{person.stream}</span>
-                <span className="font-mono text-[10px] font-extrabold text-brand-navy-light/80 dark:text-brand-grey/80">{person.period}</span>
+                <span className="rounded-full bg-brand-gold/15 px-2.5 py-0.5 text-xs font-bold text-brand-gold">{person.stream}</span>
+                <span className="font-mono text-xs font-extrabold text-brand-navy-light/80 dark:text-brand-grey/80">{person.period}</span>
               </div>
-              <h3 className="pr-6 text-xl font-extrabold leading-tight text-brand-navy dark:text-brand-grey">{person.name}</h3>
-              <p className="mt-1 text-[11px] font-bold text-brand-navy-light/70 dark:text-brand-grey/60">{person.eng}</p>
+              <h3 className="pr-6 text-2xl font-extrabold leading-tight text-brand-navy dark:text-brand-grey">{person.name}</h3>
+              <p className="mt-1 text-xs font-bold text-brand-navy-light/70 dark:text-brand-grey/60">{person.eng}</p>
             </div>
           </div>
 
           {/* 상세 정보 영역 */}
-          <div className="flex flex-col gap-4 p-4">
-            <div className="grid grid-cols-2 gap-2 border-b border-brand-gold/10 pb-3">
+          <div className="flex flex-col gap-4.5 p-4.5">
+            <div className="grid grid-cols-2 gap-3 border-b border-brand-gold/10 pb-3">
               <div>
-                <span className="block text-[9px] font-black uppercase tracking-widest text-brand-gold">출생 지역</span>
-                <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey">{person.birthPlace}</span>
+                <span className="block text-[10px] font-black uppercase tracking-widest text-brand-gold">출생 지역</span>
+                <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey">{person.birthPlace}</span>
               </div>
               <div>
-                <span className="block text-[9px] font-black uppercase tracking-widest text-brand-gold">주 활동지</span>
-                <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey">{person.activityPlace}</span>
+                <span className="block text-[10px] font-black uppercase tracking-widest text-brand-gold">주 활동지</span>
+                <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey">{person.activityPlace}</span>
               </div>
             </div>
 
             <div>
-              <p className="text-sm font-bold text-brand-navy dark:text-brand-grey break-keep">{person.influence}</p>
-              <p className="mt-1.5 border-l-2 border-brand-gold/40 pl-2 text-xs font-medium text-brand-navy-light/80 dark:text-brand-grey/70 break-keep">{person.relation}</p>
+              <p className="text-base font-extrabold text-brand-navy dark:text-brand-grey break-keep">{person.influence}</p>
+              <p className="mt-2 border-l-2 border-brand-gold/40 pl-2 text-sm font-medium text-brand-navy-light/80 dark:text-brand-grey/70 break-keep">{person.relation}</p>
             </div>
 
-            <div className="rounded-xl border-l-2 border-brand-gold/50 bg-brand-beige/50 p-3 dark:bg-brand-navy-light/20">
-              <span className="mb-1 block text-[9px] font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
-              <p className="text-xs font-medium leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 break-keep">
+            <div className="rounded-xl border-l-2 border-brand-gold/50 bg-brand-beige/50 p-3.5 dark:bg-brand-navy-light/20">
+              <span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
+              <p className="text-sm font-medium leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 break-keep">
                 {person.name}은(는) 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
               </p>
             </div>
 
             <div>
-              <span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-brand-gold">주요 저서 (Books)</span>
+              <span className="mb-1 block text-xs font-black uppercase tracking-wider text-brand-gold">주요 저서 (Books)</span>
               <div className="flex items-start gap-1.5 rounded-lg bg-brand-beige/20 p-2.5 dark:bg-brand-navy-light/10">
-                <span className="mt-0.5 text-[10px] text-brand-gold">📖</span>
-                <p className="text-xs font-bold leading-snug text-brand-navy-light/95 dark:text-brand-grey/90 break-keep">
+                <span className="mt-0.5 text-xs text-brand-gold">📖</span>
+                <p className="text-sm font-bold leading-snug text-brand-navy-light/95 dark:text-brand-grey/90 break-keep">
                   {person.keyWorks}
                 </p>
               </div>
