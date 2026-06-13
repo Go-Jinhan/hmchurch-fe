@@ -147,7 +147,7 @@ export default function FaqWidget() {
                           aria-expanded={isActive}
                           className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-brand-grey/20 dark:hover:bg-brand-navy/30"
                         >
-                          <span className="flex items-start gap-2.5 text-sm font-bold text-brand-navy lg:text-base dark:text-brand-grey">
+                          <span className="flex items-start gap-2.5 text-[13px] font-bold text-brand-navy sm:text-sm lg:text-base dark:text-brand-grey">
                             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" />
                             {item.question}
                           </span>
@@ -170,7 +170,7 @@ export default function FaqWidget() {
                               transition={{ duration: 0.25, ease: "easeInOut" }}
                               className="overflow-hidden"
                             >
-                              <p className="border-t border-brand-gold/10 px-5 py-4 text-sm font-normal leading-relaxed text-brand-navy-light lg:text-base dark:text-brand-grey/90">
+                              <p className="border-t border-brand-gold/10 px-5 py-4 text-[13px] font-normal leading-relaxed text-brand-navy-light sm:text-sm lg:text-base dark:text-brand-grey/90">
                                 {item.answer}
                               </p>
                             </motion.div>
