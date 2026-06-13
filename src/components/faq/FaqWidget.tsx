@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronDown, MessageCircleQuestion } from "lucide-react";
+import { X, ChevronDown, MessageCircleQuestion, ArrowRight } from "lucide-react";
 import { FAQ_ITEMS, FAQ_CATEGORIES, type FaqCategory } from "@/data/faqItems";
 
 // "전체"를 포함한 인덱스 탭 목록
@@ -63,13 +64,13 @@ export default function FaqWidget() {
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* 배경 오버레이 */}
+            {/* 배경 오버레이 — 헤더(z-50)까지 덮어 함께 블러 처리 */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+              className="fixed inset-0 z-[55] bg-black/50 backdrop-blur-sm"
             />
 
             {/* 우측에서 좌측으로 슬라이드되는 드로어 */}
@@ -81,7 +82,7 @@ export default function FaqWidget() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-brand-beige shadow-2xl md:max-w-lg lg:max-w-xl dark:bg-[#20140D]"
+              className="fixed right-0 top-0 z-[56] flex h-full w-full max-w-md flex-col bg-brand-beige shadow-2xl md:max-w-lg lg:max-w-xl dark:bg-[#20140D]"
             >
               {/* 드로어 헤더 */}
               <div className="flex items-center justify-between border-b border-brand-gold/15 bg-white/50 px-6 py-5 dark:bg-brand-navy-light/20">
@@ -170,9 +171,21 @@ export default function FaqWidget() {
                               transition={{ duration: 0.25, ease: "easeInOut" }}
                               className="overflow-hidden"
                             >
-                              <p className="border-t border-brand-gold/10 px-5 py-4 text-[13px] font-normal leading-relaxed text-brand-navy-light sm:text-sm lg:text-base dark:text-brand-grey/90">
-                                {item.answer}
-                              </p>
+                              <div className="border-t border-brand-gold/10 px-5 py-4">
+                                <p className="text-[13px] font-normal leading-relaxed text-brand-navy-light sm:text-sm lg:text-base dark:text-brand-grey/90">
+                                  {item.answer}
+                                </p>
+                                {item.link && (
+                                  <Link
+                                    href={item.link.href}
+                                    onClick={() => setIsOpen(false)}
+                                    className="mt-3 inline-flex items-center gap-1 rounded-full bg-brand-gold/10 px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/20 dark:bg-[#EAD0B9]/10 dark:text-[#EAD0B9] dark:hover:bg-[#EAD0B9]/20"
+                                  >
+                                    {item.link.label}
+                                    <ArrowRight size={13} />
+                                  </Link>
+                                )}
+                              </div>
                             </motion.div>
                           )}
                         </AnimatePresence>
