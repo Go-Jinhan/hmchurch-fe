@@ -5,12 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronDown, MessageCircleQuestion } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/faqItems";
 
-// 버튼의 은은한 입체감을 위한 그림자 (안쪽 하이라이트 + 바닥 그림자)
-const REST_SHADOW =
-  "inset 0 1px 1px rgba(255,255,255,0.35), 0 6px 14px -4px rgba(0,0,0,0.3)";
-const HOVER_SHADOW =
-  "inset 0 1px 1px rgba(255,255,255,0.4), 0 12px 22px -6px rgba(0,0,0,0.38)";
-
 export default function FaqWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -41,14 +35,14 @@ export default function FaqWidget() {
         onClick={() => setIsOpen(true)}
         aria-label="처음 오신 분들을 위한 자주 묻는 질문 열기"
         aria-expanded={isOpen}
-        initial={{ opacity: 0, scale: 0.8, boxShadow: REST_SHADOW }}
-        animate={{ opacity: 1, scale: 1, boxShadow: REST_SHADOW }}
-        whileHover={{ y: -3, scale: 1.05, boxShadow: HOVER_SHADOW }}
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.96 }}
         transition={{ type: "spring", stiffness: 400, damping: 26 }}
-        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-brand-gold to-brand-gold-dark dark:from-[#F2D9C2] dark:to-[#DBCAB9] md:h-[68px] md:w-[68px]"
+        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-brand-gold shadow-md transition-colors hover:bg-brand-gold/90 dark:bg-[#EAD0B9] dark:hover:bg-[#DBCAB9] md:h-[68px] md:w-[68px]"
       >
-        <span className="select-none text-3xl font-bold leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.25)] dark:text-[#2C1D13] dark:[text-shadow:none] md:text-4xl">
+        <span className="select-none text-3xl font-bold leading-none text-white dark:text-[#2C1D13] md:text-4xl">
           ?
         </span>
       </motion.button>
