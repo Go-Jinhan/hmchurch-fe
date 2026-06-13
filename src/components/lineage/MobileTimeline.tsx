@@ -56,10 +56,10 @@ function PersonRow({
     <div ref={setRef} className="relative pb-12 pl-[calc(var(--rail)+var(--gap))] sm:pb-16">
       {/* 좌측 거터: 출생연도 */}
       <div className="absolute left-0 top-[var(--node-top)] flex w-[calc(var(--rail)-22px)] -translate-y-1/2 flex-col items-end pr-1 text-right leading-none">
-        <span className={`text-[11px] font-bold tracking-wider transition-colors duration-500 sm:text-xs ${active ? "text-brand-gold/90" : "text-brand-navy-light/45 dark:text-brand-grey/45"}`}>
+        <span className={`text-xs font-bold tracking-wider transition-colors duration-500 sm:text-sm ${active ? "text-brand-gold/90" : "text-brand-navy-light/45 dark:text-brand-grey/45"}`}>
           A.D.
         </span>
-        <span className={`mt-1 text-base font-extrabold tabular-nums transition-colors duration-500 sm:text-xl ${active ? "text-brand-gold" : "text-brand-navy-light/55 dark:text-brand-grey/55"}`}>
+        <span className={`mt-1.5 text-lg font-extrabold tabular-nums transition-colors duration-500 sm:text-2xl ${active ? "text-brand-gold" : "text-brand-navy-light/55 dark:text-brand-grey/55"}`}>
           {person.birthYear}
         </span>
       </div>

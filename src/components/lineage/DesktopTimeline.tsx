@@ -862,17 +862,17 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 }`}
                 style={{
                   top: `${cardY}px`,
-                  width: "32%",
-                  left: isLeft ? "66%" : "2%",
+                  width: "36%",
+                  left: isLeft ? "62%" : "2%",
                 }}
               >
-                <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/95 dark:bg-[#4A3527]/95 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative">
+                <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/95 dark:bg-[#4A3527]/95 p-6 md:p-7 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       handleCopyProfileText(person);
                     }}
-                    className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-brand-gold/15 px-2.5 py-1 text-[10px] font-bold text-brand-gold transition-colors hover:bg-brand-gold/30 hover:text-brand-navy dark:hover:text-white cursor-pointer border border-brand-gold/30 shadow-sm"
+                    className="absolute right-3.5 top-3.5 flex items-center gap-1.5 rounded-full bg-brand-gold/15 px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/30 hover:text-brand-navy dark:hover:text-white cursor-pointer border border-brand-gold/30 shadow-sm"
                     title="프로필 복사"
                   >
                     {copiedProfile ? (
