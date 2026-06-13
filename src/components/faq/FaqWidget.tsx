@@ -3,11 +3,24 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronDown, MessageCircleQuestion } from "lucide-react";
-import { FAQ_ITEMS } from "@/data/faqItems";
+import { FAQ_ITEMS, FAQ_CATEGORIES, type FaqCategory } from "@/data/faqItems";
+
+// "전체"를 포함한 인덱스 탭 목록
+const TABS: { id: "all" | FaqCategory; label: string }[] = [
+  { id: "all", label: "전체" },
+  ...FAQ_CATEGORIES,
+];
 
 export default function FaqWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState<"all" | FaqCategory>("all");
+  // 펼쳐진 질문을 질문 문자열로 추적 (탭 전환 시 인덱스 꼬임 방지)
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
+
+  const visibleItems =
+    activeTab === "all"
+      ? FAQ_ITEMS
+      : FAQ_ITEMS.filter((item) => item.category === activeTab);
 
   // 드로어가 열렸을 때 ESC 키로 닫기 + 배경 스크롤 잠금
   useEffect(() => {
@@ -93,11 +106,36 @@ export default function FaqWidget() {
                 </button>
               </div>
 
+              {/* 주제별 인덱스 탭 */}
+              <div className="custom-scrollbar flex shrink-0 gap-2 overflow-x-auto border-b border-brand-gold/15 px-4 py-3">
+                {TABS.map((tab) => {
+                  const isSelected = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(tab.id);
+                        setOpenQuestion(null);
+                      }}
+                      aria-pressed={isSelected}
+                      className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold tracking-wide transition-colors ${
+                        isSelected
+                          ? "bg-brand-gold text-white dark:bg-[#EAD0B9] dark:text-[#2C1D13]"
+                          : "bg-white text-brand-navy-light/70 hover:bg-brand-grey/30 dark:bg-[#32221A] dark:text-brand-grey/70 dark:hover:bg-brand-navy/40"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
               {/* 질문 목록 */}
               <div className="custom-scrollbar flex-1 overflow-y-auto px-4 py-5">
                 <ul className="flex flex-col gap-3">
-                  {FAQ_ITEMS.map((item, index) => {
-                    const isActive = openIndex === index;
+                  {visibleItems.map((item) => {
+                    const isActive = openQuestion === item.question;
                     return (
                       <li
                         key={item.question}
@@ -105,14 +143,12 @@ export default function FaqWidget() {
                       >
                         <button
                           type="button"
-                          onClick={() => setOpenIndex(isActive ? null : index)}
+                          onClick={() => setOpenQuestion(isActive ? null : item.question)}
                           aria-expanded={isActive}
                           className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-brand-grey/20 dark:hover:bg-brand-navy/30"
                         >
                           <span className="flex items-start gap-2.5 text-sm font-bold text-brand-navy dark:text-brand-grey">
-                            <span className="mt-0.5 font-mono text-xs font-bold text-brand-gold">
-                              Q{index + 1}
-                            </span>
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" />
                             {item.question}
                           </span>
                           <motion.span
