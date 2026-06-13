@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
+import HeroCursorGlow from "@/components/hero/HeroCursorGlow";
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,6 +47,9 @@ export default function Hero() {
         <div
           className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-contain bg-no-repeat bg-center opacity-90 dark:opacity-90"
         />
+
+        {/* 커서를 따라다니는 은은한 흰 빛 */}
+        <HeroCursorGlow className="absolute inset-0 z-[5] overflow-hidden pointer-events-none" />
 
         {/* 아이보리/어두운 갈색 동적 오버레이 -> 다크모드에서도 흰색(bg-white)으로 통일 */}
         <motion.div
@@ -130,9 +134,15 @@ export default function Hero() {
             </a>
             <a
               href="/services"
-              className="px-8 py-3.5 border border-[#9E6F48]/30 dark:border-[#9E6F48]/30 hover:border-[#2C1D13] dark:hover:border-[#2C1D13] text-[#2C1D13] dark:text-[#2C1D13] bg-[#EADFC9]/80 hover:bg-[#EADFC9] dark:bg-[#EADFC9]/80 dark:hover:bg-[#EADFC9] rounded-full font-semibold transition-all duration-300 text-sm shadow-sm"
+              className="px-8 py-3.5 border border-[#9E6F48]/30 dark:border-[#9E6F48]/30 hover:border-[#2C1D13] dark:hover:border-[#2C1D13] text-[#2C1D13] dark:text-[#2C1D13] bg-[#EADFC9]/80 hover:bg-[#EADFC9] dark:bg-[#EADFC9]/80 dark:hover:bg-[#EADFC9] rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
             >
               예배 안내
+            </a>
+            <a
+              href="/contact"
+              className="px-8 py-3.5 bg-[#2C1D13] hover:bg-[#453123] dark:bg-[#FCFAF7] dark:hover:bg-[#EADFC9] text-white dark:text-[#2C1D13] rounded-full font-semibold shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
+            >
+              찾아오시는 길
             </a>
           </motion.div>
         </motion.div>
