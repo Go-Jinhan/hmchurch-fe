@@ -2,6 +2,25 @@
 
 import { motion } from "framer-motion";
 
+const PSALTER_PURCHASE_LINKS = [
+  {
+    label: "교보문고",
+    href: "https://product.kyobobook.co.kr/detail/S000001571591",
+  },
+  {
+    label: "YES24",
+    href: "https://www.yes24.com/product/goods/30484531",
+  },
+  {
+    label: "알라딘",
+    href: "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=88304720",
+  },
+  {
+    label: "갓피플몰",
+    href: "https://mall.godpeople.com/?G=9788995416372",
+  },
+];
+
 const CHURCH_GUIDE = [
   {
     id: 1,
@@ -45,6 +64,41 @@ const CHURCH_GUIDE = [
   },
 ];
 
+function PsalterPurchasePopover() {
+  return (
+    <span className="relative inline-flex align-baseline group/psalter">
+      <button
+        type="button"
+        className="cursor-pointer rounded-md border-b border-dashed border-brand-gold/70 px-1 text-brand-gold-dark underline-offset-4 transition-colors hover:text-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:text-brand-gold"
+        aria-describedby="psalter-purchase-links"
+      >
+        스코틀랜드 시편찬송 고려서원출판사
+      </button>
+      <span
+        id="psalter-purchase-links"
+        className="invisible absolute left-1/2 top-full z-30 mt-3 w-64 -translate-x-1/2 rounded-xl border border-brand-gold/20 bg-white p-3 text-left opacity-0 shadow-[0_18px_60px_rgba(44,29,19,0.18)] transition-all duration-200 group-hover/psalter:visible group-hover/psalter:opacity-100 group-focus-within/psalter:visible group-focus-within/psalter:opacity-100 dark:bg-[#3F2C20]"
+      >
+        <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-brand-gold/20 bg-white dark:bg-[#3F2C20]" />
+        <span className="relative block text-[11px] font-bold uppercase tracking-widest text-brand-gold">구매처 바로가기</span>
+        <span className="relative mt-2 grid gap-2">
+          {PSALTER_PURCHASE_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex cursor-pointer items-center justify-between rounded-lg bg-brand-beige/70 px-3 py-2 text-xs font-bold text-brand-navy transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-[#2A1B12] dark:text-brand-grey dark:hover:bg-brand-gold dark:hover:text-[#2A1B12]"
+            >
+              {link.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </span>
+      </span>
+    </span>
+  );
+}
+
 export default function WorshipFeaturesSection() {
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] border-t border-brand-gold/10">
@@ -80,7 +134,13 @@ export default function WorshipFeaturesSection() {
                 </h3>
                 {item.subTitle && (
                   <p className="text-sm text-brand-navy-light/90 dark:text-brand-grey/80 font-medium">
-                    {item.subTitle}
+                    {item.id === 2 ? (
+                      <>
+                        (주일 오전 · 오후 · 수요예배 —<PsalterPurchasePopover />)
+                      </>
+                    ) : (
+                      item.subTitle
+                    )}
                   </p>
                 )}
                 {item.desc && (

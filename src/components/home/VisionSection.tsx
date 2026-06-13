@@ -50,7 +50,8 @@ export default function VisionSection() {
           "- 개혁주의\n" +
           "- 장로정치\n" +
           "- 자주묻는 질문들 (갤러리 형태로 호버 시 카드가 뒤집혀 보여주기)\n" +
-          "- 신앙고백"
+          "- 신앙고백\n" +
+          "- 정치적 보수/우파를 추구해야 하는 이유"
         } 
       />
       <div className="max-w-7xl mx-auto flex flex-col items-center">

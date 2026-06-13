@@ -30,7 +30,7 @@ export default function ContentTodoTooltip({
           <div className="absolute top-14 right-0 w-64 md:w-80 bg-white dark:bg-[#3F2C20] border border-brand-gold/30 shadow-xl rounded-xl p-4 md:p-5 text-sm md:text-base text-brand-navy dark:text-brand-grey text-left z-50 animate-in fade-in slide-in-from-top-2 duration-200">
             <div className="font-bold mb-2 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-brand-gold" />
-              추가 예정 콘텐츠
+              추가 예정 내용
             </div>
             <p className="whitespace-pre-wrap leading-relaxed opacity-90 text-sm">{content}</p>
           </div>
