@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import ContentTodoTooltip from "@/components/common/ContentTodoTooltip";
 
 const VISION_ITEMS = [
   {
@@ -40,7 +41,18 @@ const VISION_ITEMS = [
 
 export default function VisionSection() {
   return (
-    <section id="vision-section" className="py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-[#3F2C20]">
+    <section id="vision-section" className="relative py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-[#3F2C20]">
+      <ContentTodoTooltip 
+        content={
+          "- 믿음의 선조들의 계보를 따르는 것의 중요성\n" +
+          "- 십계명, 교리의 중요성\n" +
+          "- 7대교리\n" +
+          "- 개혁주의\n" +
+          "- 장로정치\n" +
+          "- 자주묻는 질문들 (갤러리 형태로 호버 시 카드가 뒤집혀 보여주기)\n" +
+          "- 신앙고백"
+        } 
+      />
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
