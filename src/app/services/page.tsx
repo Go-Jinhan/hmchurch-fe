@@ -15,16 +15,24 @@ export default function ServicesPage() {
       />
 
       {/* 2. Schedule Tables */}
-      <ScheduleSection />
+      <div id="schedule" className="scroll-mt-28">
+        <ScheduleSection />
+      </div>
 
       {/* 3. Worship Features (예배의 다름) */}
-      <WorshipFeaturesSection />
+      <div id="worship-features" className="scroll-mt-28">
+        <WorshipFeaturesSection />
+      </div>
 
       {/* 4. Core Education Curriculum (교리 교육 안내) */}
-      <CurriculumSection />
+      <div id="curriculum" className="scroll-mt-28">
+        <CurriculumSection />
+      </div>
 
       {/* 5. Welcome Messages for Newcomers (처음 오신 분들) */}
-      <NewcomerSection />
+      <div id="newcomer" className="scroll-mt-28">
+        <NewcomerSection />
+      </div>
     </div>
   );
 }

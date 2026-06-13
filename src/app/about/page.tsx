@@ -14,13 +14,19 @@ export default function AboutPage() {
       />
 
       {/* 2. Core Vision Detail */}
-      <VisionDetailSection />
+      <div id="vision" className="scroll-mt-28">
+        <VisionDetailSection />
+      </div>
 
       {/* 3. Confession Documents Section */}
-      <ConfessionSection />
+      <div id="confession" className="scroll-mt-28">
+        <ConfessionSection />
+      </div>
 
       {/* 4. Theological Lineage (믿음의 선조들) */}
-      <TheologicalLineageSection />
+      <div id="lineage" className="scroll-mt-28">
+        <TheologicalLineageSection />
+      </div>
     </div>
   );
 }

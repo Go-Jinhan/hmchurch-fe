@@ -14,10 +14,14 @@ export default function ContactPage() {
       />
 
       {/* 2. Map Link and Contact Info */}
-      <LocationSection />
+      <div id="location" className="scroll-mt-28">
+        <LocationSection />
+      </div>
 
       {/* 3. Transport Details */}
-      <TransportSection />
+      <div id="transport" className="scroll-mt-28">
+        <TransportSection />
+      </div>
     </div>
   );
 }
