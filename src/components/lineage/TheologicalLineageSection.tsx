@@ -32,7 +32,7 @@ export default function TheologicalLineageSection() {
 주 활동지: ${person.activityPlace}
 신학적 유산: ${person.influence}
 계보 및 연결: ${person.relation}
-신학적 조명: ${person.name}은(는) 개혁주의 정통 신학적 흐름 위에서 ${person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, ${person.relation}의 밀접한 신학적 계보를 잇고 있습니다.
+신학적 조명: ${person.name}은(는) 장로교 개혁주의 신학의 흐름 위에서 ${person.influence}을(를) 정초하여 후대에 지대한 공헌을 하였으며, ${person.relation}의 밀접한 신학적 계보를 잇고 있습니다.
 주요 저서: ${person.keyWorks}`;
 
     try {
@@ -391,7 +391,7 @@ export default function TheologicalLineageSection() {
                           <div className="bg-brand-beige/30 dark:bg-brand-navy-light/20 border-l-3 border-brand-gold/60 p-4 rounded-r-xl mt-4">
                             <span className="text-[11px] font-black text-brand-gold uppercase tracking-widest block">신학적 조명 (Theological Focus)</span>
                             <p className="text-sm leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-medium mt-1.5 break-keep">
-                              {person.name}은(는) 개혁주의 정통 신학적 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
+                              {person.name}은(는) 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>을(를) 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
                             </p>
                           </div>
 
