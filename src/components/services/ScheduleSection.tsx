@@ -19,8 +19,32 @@ export default function ScheduleSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="flex flex-col gap-6"
+          className="flex flex-col gap-10"
         >
+          {/* 예배 철학 및 안내 카드 */}
+          <div className="p-8 md:p-10 rounded-2xl border border-brand-gold/20 bg-white dark:bg-[#4A3527] shadow-sm flex flex-col gap-4 relative overflow-hidden">
+            {/* 배경 은은한 데코레이션 */}
+            <div className="absolute right-0 bottom-0 translate-x-1/4 translate-y-1/4 w-60 h-60 bg-brand-gold/5 dark:bg-[#EAD0B9]/5 rounded-full blur-3xl pointer-events-none" />
+            
+            <div className="flex flex-col gap-4 z-10">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold tracking-widest text-brand-gold uppercase dark:text-[#EAD0B9]">Worship & Welcome</span>
+              </div>
+              <h3 className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey leading-snug">
+                "하나님께서 말씀하신 방식에 따라 나아가는 예배"
+              </h3>
+              <div className="flex flex-col gap-3 text-base text-brand-navy-light/90 dark:text-brand-grey/90 leading-relaxed font-normal">
+                <p>
+                  분당한마음개혁교회는 하나님의 말씀에 따라 예배하기를 힘씁니다.<br />
+                  예배는 사람의 감정이나 분위기를 중심으로 드려지는 시간이 아니라, 하나님께서 말씀하신 방식에 따라 하나님께 나아가는 시간입니다.
+                </p>
+                <p className="text-brand-navy-light/80 dark:text-brand-grey/80 text-sm md:text-base border-t border-brand-gold/10 pt-3 mt-1">
+                  처음 오시는 분도 함께 예배에 참석하실 수 있으며, 예배 전후 안내가 필요하신 경우 편하게 문의하실 수 있습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div className="flex items-center gap-3">
             <span className="w-1.5 h-6 bg-brand-gold rounded-full" />
             <h2 className="text-2xl font-bold text-brand-navy dark:text-brand-grey">예배 시간표</h2>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CAFE_GUIDE_LINKS } from "@/data/churchLinks";
 
 const NEWCOMER_MESSAGES = [
   { title: "편안하게 예배하십시오", desc: "별도의 사전 등록이나 어색한 강요 없이, 누구나 오셔서 예배의 은혜에 동참하실 수 있습니다." },
@@ -47,6 +48,32 @@ export default function NewcomerSection() {
             </motion.div>
           ))}
         </div>
+
+        <motion.a
+          href={CAFE_GUIDE_LINKS.onlineRegistration.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-12 flex w-full flex-col gap-3 rounded-2xl border border-brand-gold/25 bg-brand-beige/60 p-8 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:bg-brand-beige/80 hover:shadow-md dark:bg-[#4A3527] dark:hover:bg-[#4A3527] sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+              Online Registration
+            </span>
+            <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
+              주변에 개혁교회가 없는 분들을 위한 {CAFE_GUIDE_LINKS.onlineRegistration.label}
+            </h3>
+            <p className="text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+              원거리나 해외에서 함께 예배와 교제를 이어가고 싶은 분들은 네이버 카페의 등록 안내글을 확인해 주세요.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#03C75A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00A84E]">
+            안내글 보기
+          </span>
+        </motion.a>
       </div>
     </section>
   );
