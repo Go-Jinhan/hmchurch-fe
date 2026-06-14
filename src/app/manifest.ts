@@ -5,7 +5,7 @@ export const dynamic = 'force-static';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: '분당한마음개혁교회',
-    short_name: '한마음교회',
+    short_name: '한마음개혁교회',
     description: '분당한마음개혁교회 홈페이지',
     start_url: '/',
     display: 'standalone',
