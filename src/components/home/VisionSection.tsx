@@ -37,6 +37,17 @@ const VISION_ITEMS = [
       </svg>
     ),
   },
+  {
+    title: "세례와 성찬의 중요성",
+    description: "그리스도께서 친히 제정하신 은혜의 방편인 성례(세례와 성찬)의 신학적 의미와 집행을 귀하게 여깁니다.",
+    color: "brand-navy",
+    hoverColor: "group-hover:text-brand-gold",
+    icon: (
+      <svg className="w-8 h-8 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+      </svg>
+    ),
+  },
 ];
 
 export default function VisionSection() {
@@ -72,7 +83,7 @@ export default function VisionSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
           {VISION_ITEMS.map((item, index) => (
             <motion.div
               key={item.title}
@@ -86,6 +97,7 @@ export default function VisionSection() {
                 ${item.color === 'brand-burgundy' ? 'bg-brand-burgundy/10 dark:bg-brand-burgundy/20' : ''}
                 ${item.color === 'brand-gold' ? 'bg-brand-gold/10 dark:bg-brand-gold/20' : ''}
                 ${item.color === 'brand-green' ? 'bg-brand-green/10 dark:bg-brand-green/20' : ''}
+                ${item.color === 'brand-navy' ? 'bg-brand-navy/10 dark:bg-brand-navy/20' : ''}
               `}>
                 {item.icon}
               </div>
