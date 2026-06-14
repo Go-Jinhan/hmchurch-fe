@@ -214,18 +214,18 @@ export default function Header() {
             aria-label="Toggle Menu"
           >
           <span
-            className={`w-6 h-0.5 bg-brand-navy dark:bg-brand-grey transition-all duration-300 ${
-              isMobileMenuOpen ? "transform rotate-45 translate-y-2" : ""
+            className={`w-6 h-0.5 bg-brand-navy dark:bg-brand-grey transition-all duration-300 origin-center ${
+              isMobileMenuOpen ? "transform rotate-45 translate-y-2" : "transform rotate-0 translate-y-0"
             }`}
           />
           <span
-            className={`w-6 h-0.5 bg-brand-navy dark:bg-brand-grey transition-all duration-300 ${
-              isMobileMenuOpen ? "opacity-0" : ""
+            className={`w-6 h-0.5 bg-brand-navy dark:bg-brand-grey transition-all duration-300 origin-center ${
+              isMobileMenuOpen ? "opacity-0 scale-x-0" : "opacity-100 scale-x-100"
             }`}
           />
           <span
-            className={`w-6 h-0.5 bg-brand-navy dark:bg-brand-grey transition-all duration-300 ${
-              isMobileMenuOpen ? "transform -rotate-45 -translate-y-2" : ""
+            className={`w-6 h-0.5 bg-brand-navy dark:bg-brand-grey transition-all duration-300 origin-center ${
+              isMobileMenuOpen ? "transform -rotate-45 -translate-y-2" : "transform rotate-0 translate-y-0"
             }`}
           />
         </button>
@@ -249,11 +249,20 @@ export default function Header() {
 
             {/* 실제 메뉴 패널 (오른쪽 배치, 왼쪽 여백) */}
             <motion.div
+              drag="x"
+              dragConstraints={{ left: 0, right: 300 }}
+              dragElastic={{ left: 0.05, right: 0.85 }}
+              onDragEnd={(event, info) => {
+                // 오른쪽으로 100px 이상 밀었거나 밀어내는 속도가 빠를 때 드로어 닫기
+                if (info.offset.x > 100 || info.velocity.x > 400) {
+                  setIsMobileMenuOpen(false);
+                }
+              }}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5"
+              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5 touch-pan-y"
             >
               {/* 메뉴 목록 */}
               <div className="flex flex-col gap-5 my-auto">

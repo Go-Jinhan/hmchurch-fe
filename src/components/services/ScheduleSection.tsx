@@ -12,7 +12,28 @@ const MAIN_SERVICES = [
 
 export default function ScheduleSection() {
   return (
-    <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+    <section className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+      {/* 전체 섹터 박스의 우측 상단 동그라미 플러스 아이콘 버튼 (호버 가이드) */}
+      <div className="absolute top-4 right-4 md:top-8 md:right-8 z-20 group shrink-0">
+        <button
+          type="button"
+          className="w-10 h-10 rounded-full bg-brand-gold/90 text-white flex items-center justify-center shadow-lg hover:bg-brand-gold hover:scale-105 transition-all duration-300"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </button>
+        
+        {/* 호버 시 나타나는 팝오버 박스 */}
+        <div className="absolute top-full mt-3 right-0 w-64 bg-white dark:bg-[#3F2C20] border border-brand-gold/30 shadow-2xl rounded-2xl p-4 text-left z-50 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 transform -translate-y-2 group-hover:translate-y-0">
+          <p className="text-sm font-medium text-brand-navy dark:text-brand-grey whitespace-pre-wrap leading-relaxed">
+            초신자 필독서, 필수 영상 추가하기
+          </p>
+          {/* 말꼬리 데코레이션 */}
+          <div className="absolute bottom-full right-4 translate-y-1 w-3 h-3 bg-white dark:bg-[#3F2C20] border-l border-t border-brand-gold/30 rotate-45" />
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -27,11 +27,13 @@ export default function ConfessionSection() {
           className="text-center mb-16"
         >
           <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Creeds & Confessions</span>
-          <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey mt-2">교회가 사용하는 신앙고백 문서</h2>
+          <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey mt-2">
+            교회가 사용하는<br className="sm:hidden" /> 신앙고백 문서
+          </h2>
           <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-4 md:gap-6">
           {CONFESSION_DOCUMENTS.map((doc, index) => (
             <motion.div
               key={doc.name}
@@ -39,13 +41,13 @@ export default function ConfessionSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="bg-brand-grey/40 dark:bg-[#4A3527] p-6 rounded-2xl border border-brand-gold/10 shadow-sm flex flex-col gap-2 hover:border-brand-gold/30 transition-all duration-300"
+              className="bg-brand-grey/40 dark:bg-[#4A3527] p-4 md:p-6 rounded-2xl border border-brand-gold/10 shadow-sm flex flex-col gap-1.5 md:gap-2 hover:border-brand-gold/30 transition-all duration-300"
             >
-              <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey flex items-start gap-2">
-                <span className="w-1.5 h-4 bg-brand-gold rounded mt-1.5 shrink-0" />
+              <h3 className="text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey flex items-start gap-1.5 md:gap-2">
+                <span className="w-1.5 h-3.5 md:h-4 bg-brand-gold rounded mt-1 md:mt-1.5 shrink-0" />
                 {doc.name}
               </h3>
-              <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed">
+              <p className="text-brand-navy-light dark:text-brand-grey/90 text-xs md:text-sm leading-relaxed">
                 {doc.desc}
               </p>
             </motion.div>

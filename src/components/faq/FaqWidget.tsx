@@ -61,9 +61,9 @@ export default function FaqWidget() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.96 }}
         transition={{ type: "tween", ease: "easeOut", duration: 0.1 }}
-        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-brand-gold shadow-md transition-all duration-75 hover:bg-[#8A6240] dark:bg-[#EAD0B9] dark:hover:bg-[#B58E6D] md:h-[68px] md:w-[68px]"
+        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold shadow-md transition-all duration-75 hover:bg-[#8A6240] dark:bg-[#EAD0B9] dark:hover:bg-[#B58E6D] md:h-16 md:w-16"
       >
-        <span className="select-none text-3xl font-bold leading-none text-white dark:text-[#2C1D13] md:text-4xl">
+        <span className="select-none text-xl font-bold leading-none text-white dark:text-[#2C1D13] md:text-3xl">
           ?
         </span>
       </motion.button>
@@ -85,11 +85,20 @@ export default function FaqWidget() {
               role="dialog"
               aria-modal="true"
               aria-label="자주 묻는 질문"
+              drag="x"
+              dragConstraints={{ left: 0, right: 300 }}
+              dragElastic={{ left: 0.05, right: 0.85 }}
+              onDragEnd={(event, info) => {
+                // 오른쪽으로 100px 이상 밀었거나 밀어내는 속도가 빠를 때 드로어 닫기
+                if (info.offset.x > 100 || info.velocity.x > 400) {
+                  setIsOpen(false);
+                }
+              }}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="fixed right-0 top-0 z-[56] flex h-full w-full max-w-md flex-col bg-brand-beige shadow-2xl md:max-w-lg lg:max-w-xl dark:bg-[#20140D]"
+              className="fixed right-0 top-0 z-[56] flex h-full w-full max-w-md flex-col bg-brand-beige shadow-2xl md:max-w-lg lg:max-w-xl dark:bg-[#20140D] touch-pan-y"
             >
               {/* 드로어 헤더 */}
               <div className="flex items-center justify-between border-b border-brand-gold/15 bg-white/50 px-6 py-5 dark:bg-brand-navy-light/20">

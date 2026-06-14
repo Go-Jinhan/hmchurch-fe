@@ -124,23 +124,23 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isLoaded ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.6, delay: 1.4 }}
-            className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="mt-8 flex flex-row gap-2 sm:gap-4 justify-center items-center w-full"
           >
             <a
               href="/about"
-              className="px-8 py-3.5 bg-[#9E6F48] dark:bg-[#9E6F48] hover:bg-[#7A5333] dark:hover:bg-[#7A5333] text-white rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
+              className="px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#9E6F48] dark:bg-[#9E6F48] hover:bg-[#7A5333] dark:hover:bg-[#7A5333] text-white rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap"
             >
               교회 소개
             </a>
             <a
               href="/services"
-              className="px-8 py-3.5 border border-[#9E6F48]/30 dark:border-[#9E6F48]/30 hover:border-[#2C1D13] dark:hover:border-[#2C1D13] text-[#2C1D13] dark:text-[#2C1D13] bg-[#EADFC9]/80 hover:bg-[#EADFC9] dark:bg-[#EADFC9]/80 dark:hover:bg-[#EADFC9] rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
+              className="px-3.5 py-2.5 sm:px-8 sm:py-3.5 border border-[#9E6F48]/30 dark:border-[#9E6F48]/30 hover:border-[#2C1D13] dark:hover:border-[#2C1D13] text-[#2C1D13] dark:text-[#2C1D13] bg-[#EADFC9]/80 hover:bg-[#EADFC9] dark:bg-[#EADFC9]/80 dark:hover:bg-[#EADFC9] rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap"
             >
               예배 안내
             </a>
             <a
               href="/contact"
-              className="px-8 py-3.5 bg-[#2C1D13] hover:bg-[#453123] dark:bg-[#2C1D13] dark:hover:bg-[#453123] text-white dark:text-white rounded-full font-semibold shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-sm border border-transparent dark:border-[#9E6F48]/25"
+              className="px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#2C1D13] hover:bg-[#453123] dark:bg-[#2C1D13] dark:hover:bg-[#453123] text-white dark:text-white rounded-full font-semibold shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm border border-transparent dark:border-[#9E6F48]/25 whitespace-nowrap"
             >
               찾아오시는 길
             </a>
