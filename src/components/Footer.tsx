@@ -228,9 +228,12 @@ export default function Footer() {
                   aria-label="교회 계좌번호 복사"
                 >
                   <span>우리은행 1005-002-316262</span>
-                  <span className="text-[11px] text-brand-navy-light/70 dark:text-brand-grey/50 ml-1.5">(예금주: 대한예수교장로회(대신)한마음교회)</span>
-                  <span className="inline-block text-[11px] opacity-75 ml-1.5 font-light">
-                    · {isAccountCopied ? "복사됨" : "복사"}
+                  <br className="inline sm:hidden" />
+                  <span className="inline-block sm:inline whitespace-nowrap">
+                    <span className="text-[11px] text-brand-navy-light/70 dark:text-brand-grey/50 ml-0 sm:ml-1.5">(예금주: 대한예수교장로회(대신)한마음교회)</span>
+                    <span className="inline-block text-[11px] opacity-75 ml-1.5 font-light">
+                      · {isAccountCopied ? "복사됨" : "복사"}
+                    </span>
                   </span>
                 </button>
               </div>
