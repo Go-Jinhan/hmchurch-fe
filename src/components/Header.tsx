@@ -143,7 +143,7 @@ export default function Header() {
             <span className="text-[13px] max-[390px]:text-[11.5px] min-[400px]:text-sm md:text-base lg:text-lg font-bold tracking-[0.6em] max-lg:mr-[-0.6em] max-lg:pl-[15px] md:tracking-[0.27em] lg:tracking-[0.24em] text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap leading-tight">
               분당한마음개혁교회
             </span>
-            <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 max-lg:pl-[15px]">
+            <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 max-lg:pl-0 max-lg:w-full max-lg:text-center">
               HANMAUM REFORMED CHURCH
             </span>
           </div>
