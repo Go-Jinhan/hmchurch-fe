@@ -8,6 +8,7 @@ import { CAFE_GUIDE_LINKS, CHURCH_LINKS } from "@/data/churchLinks";
 type OnlineChannel = {
   name: string;
   detail: string;
+  mobileDetail: string;
   value: string;
   href: string;
   icon: ChannelIconName;
@@ -19,6 +20,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "유튜브",
     detail: "주일예배와 신앙 강좌 설교를 언제든 시청할 수 있습니다.",
+    mobileDetail: "주일예배 실황 및 신앙 강좌 설교 시청",
     value: CHURCH_LINKS.youtube.value,
     href: CHURCH_LINKS.youtube.href,
     icon: "youtube",
@@ -28,6 +30,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "네이버 카페",
     detail: "교회 소식, 주보 및 공지사항을 확인할 수 있는 커뮤니티입니다.",
+    mobileDetail: "교회 주보, 소식 및 공지사항 확인",
     value: CHURCH_LINKS.naverCafe.value,
     href: CHURCH_LINKS.naverCafe.href,
     icon: "naverCafe",
@@ -37,6 +40,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "네이버 밴드",
     detail: "웨스트민스터 신학회 네이버 밴드입니다.",
+    mobileDetail: "웨스트민스터 신학회 자료 공유 및 교제",
     value: CHURCH_LINKS.naverBand.value,
     href: CHURCH_LINKS.naverBand.href,
     icon: "naverBand",
@@ -46,6 +50,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "페이스북",
     detail: "분당한마음개혁교회의 외부 소식과 안내를 페이스북에서도 만날 수 있습니다.",
+    mobileDetail: "교회 외부 소식 및 안내 확인",
     value: CHURCH_LINKS.facebook.value,
     href: CHURCH_LINKS.facebook.href,
     icon: "facebook",
@@ -55,6 +60,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "인스타그램",
     detail: "교회 소식과 현장 사진을 인스타그램에서 확인할 수 있습니다.",
+    mobileDetail: "예배 현장 사진 및 소식 카드 확인",
     value: CHURCH_LINKS.instagram.value,
     href: CHURCH_LINKS.instagram.href,
     icon: "instagram",
@@ -64,6 +70,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "편하게 질문해주세요",
     detail: "신앙고백이나 예배에 대해 궁금하신 점을 언제든 편하게 질문해주세요.",
+    mobileDetail: "신앙고백, 예배 관련 질문 접수",
     value: "질문 게시판 바로가기",
     href: "https://cafe.naver.com/f-e/cafes/20136214/menus/145?viewType=L",
     icon: "message",
@@ -104,23 +111,28 @@ export default function OnlineChannelsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              className={`bg-brand-beige/45 dark:bg-[#4A3527] p-4 md:p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${item.accent} shadow-sm hover:bg-brand-beige/70 dark:hover:bg-[#4A3527] hover:shadow-md transition-all duration-300 flex flex-col gap-3 md:gap-4 text-left group`}
+              className={`bg-brand-beige/45 dark:bg-[#4A3527] p-4 md:p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${item.accent} shadow-sm hover:bg-brand-beige/70 dark:hover:bg-[#4A3527] hover:shadow-md transition-all duration-300 flex flex-row sm:flex-col gap-3 md:gap-4 text-left group items-center sm:items-start`}
             >
-              <div className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-lg md:rounded-xl border border-brand-gold/15 bg-brand-grey/30 dark:border-white/5 dark:bg-white/5 transition-transform duration-300 group-hover:scale-110">
+              <div className="flex h-10 w-10 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg md:rounded-xl border border-brand-gold/15 bg-brand-grey/30 dark:border-white/5 dark:bg-white/5 transition-transform duration-300 group-hover:scale-110">
                 <ChannelIcon
                   name={item.icon}
                   className="h-6 w-6 md:h-8 md:w-8"
                 />
               </div>
-              <h3 className={`text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
-                {item.name}
-              </h3>
-              <p className="hidden md:block text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed flex-grow break-keep">
-                {item.detail}
-              </p>
-              <span className="hidden md:block text-xs text-brand-gold font-mono tracking-wider mt-4">
-                {item.value}
-              </span>
+              <div className="flex flex-col flex-grow min-w-0">
+                <h3 className={`text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+                  {item.name}
+                </h3>
+                <p className="block sm:hidden text-brand-navy-light dark:text-brand-grey/90 text-[11px] leading-snug mt-0.5 break-keep line-clamp-2">
+                  {item.mobileDetail}
+                </p>
+                <p className="hidden sm:block text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed flex-grow break-keep mt-1">
+                  {item.detail}
+                </p>
+                <span className="hidden sm:block text-xs text-brand-gold font-mono tracking-wider mt-4">
+                  {item.value}
+                </span>
+              </div>
             </motion.a>
           ))}
         </div>
