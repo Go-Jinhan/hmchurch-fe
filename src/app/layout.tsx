@@ -11,7 +11,7 @@ const notoSansKr = Noto_Sans_KR({
   display: "swap",
 });
 
-const siteUrl = "https://reformedchurch.or.kr";
+const siteUrl = "https://www.reformedchurch.or.kr";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
