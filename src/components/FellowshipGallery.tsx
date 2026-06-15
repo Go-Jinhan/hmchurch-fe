@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import fallbackAlbums from "@/data/crawled_albums.json";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 interface AlbumImage {
   url: string;
@@ -51,7 +53,8 @@ export default function FellowshipGallery() {
         const data = await res.json();
         setAlbums(data);
       } catch (error) {
-        console.error("Error fetching albums:", error);
+        console.warn("API Server connection failed. Using fallback local albums data. Error:", error);
+        setAlbums(fallbackAlbums as Album[]);
       } finally {
         setIsLoading(false);
       }
@@ -252,11 +255,12 @@ export default function FellowshipGallery() {
                 >
                   {/* Thumbnail Area */}
                   <div className="relative aspect-video w-full overflow-hidden bg-brand-grey/20">
-                    <img
+                    <Image
                       src={album.thumbnail}
                       alt={album.title}
-                      className="object-cover w-full h-full transform transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transform transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* Overlay on hover */}
                     <div className="absolute inset-0 bg-brand-navy/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -389,10 +393,12 @@ export default function FellowshipGallery() {
                     transition={{ duration: 0.3 }}
                     className="relative flex items-center justify-center h-full w-full"
                   >
-                    <img
+                    <Image
                       src={activeAlbum.images[currentImageIndex].url}
                       alt={activeAlbum.images[currentImageIndex].caption || activeAlbum.title}
-                      className="object-contain w-full h-full max-h-[75vh] md:max-h-[85vh] rounded-lg shadow-2xl"
+                      fill
+                      sizes="100vw"
+                      className="object-contain"
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -449,10 +455,12 @@ export default function FellowshipGallery() {
                             : "border-white/15 opacity-55 hover:opacity-100"
                         }`}
                       >
-                        <img
+                        <Image
                           src={img.url}
                           alt=""
-                          className="object-cover w-full h-full"
+                          fill
+                          sizes="100px"
+                          className="object-cover"
                         />
                       </button>
                     );

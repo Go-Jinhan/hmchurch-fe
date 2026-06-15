@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Plus, Trash2, Edit, Image as ImageIcon } from "lucide-react";
 
 interface AlbumImage {
@@ -20,6 +21,7 @@ interface Album {
 }
 
 export default function AdminPage() {
+  const router = useRouter();
   const [albums, setAlbums] = useState<Album[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -32,6 +34,17 @@ export default function AdminPage() {
   const [thumbnail, setThumbnail] = useState("");
   
   const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8282";
+
+  useEffect(() => {
+    // 마운트 시 인증 토큰 확인
+    const token = localStorage.getItem("hm_admin_token");
+    if (!token) {
+      alert("로그인이 필요합니다.");
+      router.push("/");
+      return;
+    }
+    fetchAlbums();
+  }, []);
 
   const fetchAlbums = async () => {
     setIsLoading(true);
@@ -47,10 +60,6 @@ export default function AdminPage() {
       setIsLoading(false);
     }
   };
-
-  useEffect(() => {
-    fetchAlbums();
-  }, []);
 
   const openModal = (album?: Album) => {
     if (album) {
@@ -77,6 +86,7 @@ export default function AdminPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      const token = localStorage.getItem("hm_admin_token");
       const payload = { title, date, category };
       // 썸네일 추가 등은 백엔드 구현에 맞추어 보완 가능
       const method = editingAlbum ? "PATCH" : "POST";
@@ -86,7 +96,10 @@ export default function AdminPage() {
         
       const res = await fetch(url, {
         method,
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
         body: JSON.stringify(payload),
       });
 
@@ -94,6 +107,10 @@ export default function AdminPage() {
         alert(editingAlbum ? "수정되었습니다." : "추가되었습니다.");
         closeModal();
         fetchAlbums();
+      } else if (res.status === 401) {
+        alert("인증이 만료되었습니다. 다시 로그인해주세요.");
+        localStorage.removeItem("hm_admin_token");
+        router.push("/");
       } else {
         alert("작업에 실패했습니다.");
       }
@@ -106,12 +123,20 @@ export default function AdminPage() {
   const handleDelete = async (id: string) => {
     if (!confirm("정말 삭제하시겠습니까?")) return;
     try {
+      const token = localStorage.getItem("hm_admin_token");
       const res = await fetch(`${apiUrl}/admin/albums/${id}`, {
         method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
       });
       if (res.ok) {
         alert("삭제되었습니다.");
         fetchAlbums();
+      } else if (res.status === 401) {
+        alert("인증이 만료되었습니다. 다시 로그인해주세요.");
+        localStorage.removeItem("hm_admin_token");
+        router.push("/");
       }
     } catch (error) {
       console.error(error);
