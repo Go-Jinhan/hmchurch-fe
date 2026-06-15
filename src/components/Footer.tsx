@@ -131,14 +131,20 @@ export default function Footer() {
               className="h-8 md:h-9 w-auto object-contain dark:brightness-95"
             />
           </div>
-          <div className="flex flex-col text-left">
-            <span className="text-brand-navy dark:text-brand-grey font-bold text-sm md:text-base tracking-[0.45em] md:tracking-[0.40em] lg:tracking-[0.12em] group-hover:opacity-80 transition-opacity whitespace-nowrap leading-tight">
-              분당한마음개혁교회
-            </span>
-            <span className="text-[10px] md:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 group-hover:opacity-80 transition-opacity whitespace-nowrap leading-none mt-1">
-              HANMAUM REFORMED CHURCH
-            </span>
-            <p className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/40 leading-relaxed whitespace-nowrap mt-1 font-medium text-center w-full tracking-[0.16em]">
+          <div className="flex flex-col text-left w-[140px] md:w-[155px]">
+            <div className="flex w-full justify-between text-sm md:text-base font-bold text-brand-navy dark:text-brand-grey group-hover:opacity-80 transition-opacity leading-tight">
+              {"분당한마음개혁교회".split("").map((char, i) => (
+                <span key={i}>{char}</span>
+              ))}
+            </div>
+            <div className="flex w-full justify-between text-[8px] md:text-[9px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 group-hover:opacity-80 transition-opacity leading-none mt-1.5">
+              {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
+                <span key={i} className={char === " " ? "w-[2.5px] md:w-[3px]" : ""}>
+                  {char === " " ? "\u00A0" : char}
+                </span>
+              ))}
+            </div>
+            <p className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/40 leading-relaxed whitespace-nowrap mt-1.5 font-medium text-center w-full tracking-[0.16em]">
               대한예수교장로회(대신)
             </p>
           </div>
