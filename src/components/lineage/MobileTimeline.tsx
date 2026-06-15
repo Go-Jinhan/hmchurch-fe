@@ -56,12 +56,16 @@ function PersonRow({
   active,
   setRef,
   person,
+  personIndex,
   copiedProfile,
   handleCopyProfileText,
+  onPersonClick,
 }: RowSharedProps & {
   person: TheologicalLineagePerson;
+  personIndex: number;
   copiedProfile: boolean;
   handleCopyProfileText: (person: TheologicalLineagePerson) => void;
+  onPersonClick: (index: number) => void;
 }) {
   return (
     <div ref={setRef} className="relative pb-12 pl-[calc(var(--rail)+var(--gap))] sm:pb-16">
@@ -95,8 +99,14 @@ function PersonRow({
         <div className="h-1.5 w-1.5 rounded-full bg-white" />
       </motion.div>
 
-      {/* 신학자 카드 (풀 상세) */}
-      <motion.div variants={cardMotionVariants} initial="inactive" animate={active ? "active" : "inactive"} className="relative">
+      {/* 신학자 카드 (기본 정보 노출, 클릭 시 모달 열기) */}
+      <motion.div
+        variants={cardMotionVariants}
+        initial="inactive"
+        animate={active ? "active" : "inactive"}
+        className="relative cursor-pointer"
+        onClick={() => onPersonClick(personIndex)}
+      >
         {/* 카드 뒤 글로우 — 활성화 전에는 빛 없음(opacity 0), 활성화 시 점등 */}
         <motion.div
           aria-hidden="true"
@@ -113,7 +123,7 @@ function PersonRow({
               : { borderColor: "rgba(158,111,72,0.25)", boxShadow: "0 10px 30px rgba(0,0,0,0.12)" }
           }
           transition={{ duration: 0.5 }}
-          className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#4A3527]"
+          className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#4A3527] transition-all hover:border-brand-gold/45"
         >
           {/* 복사 버튼 */}
           <button
@@ -121,71 +131,33 @@ function PersonRow({
               e.stopPropagation();
               handleCopyProfileText(person);
             }}
-            className="absolute right-3.5 top-3.5 z-10 flex items-center gap-1.5 rounded-full border-0 bg-black/40 px-3 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-brand-gold"
+            className="absolute right-3.5 top-3.5 z-10 flex items-center justify-center rounded-full border-0 bg-black/40 p-2 text-xs font-bold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-brand-gold w-8 h-8"
+            title={copiedProfile ? "복사됨" : "복사"}
           >
             {copiedProfile ? (
-              <>
-                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                복사됨
-              </>
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
             ) : (
-              <>
-                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-                복사
-              </>
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
             )}
           </button>
 
           {/* 상단 이미지 및 기본 정보 */}
-          <div className="flex flex-row gap-4 border-b border-brand-gold/10 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
-            <div className="relative h-32 w-28 shrink-0 overflow-hidden rounded-xl border border-brand-gold/20 bg-[#1F1712] shadow-sm">
+          <div className="flex flex-row gap-4 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
+            <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-brand-gold/20 bg-[#1F1712] shadow-sm">
               {person.portrait && (
-                <Image src={person.portrait} alt={`${person.name} 초상`} fill sizes="112px" className="object-cover object-top" />
+                <Image src={person.portrait} alt={`${person.name} 초상`} fill sizes="80px" className="object-cover object-top" />
               )}
             </div>
-            <div className="flex flex-col justify-center">
-              <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                <span className="rounded-full bg-brand-gold/15 px-2.5 py-0.5 text-xs font-bold text-brand-gold">{person.stream}</span>
-                <span className="font-mono text-xs font-extrabold text-brand-navy-light/80 dark:text-brand-grey/80">{person.period}</span>
+            <div className="flex flex-col justify-center select-none">
+              <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[10px] font-bold text-brand-gold">{person.stream}</span>
+                <span className="font-mono text-[10px] font-extrabold text-brand-navy-light/80 dark:text-brand-grey/80">{person.period}</span>
               </div>
-              <h3 className="pr-6 text-2xl font-extrabold leading-tight text-brand-navy dark:text-brand-grey">{person.name}</h3>
-              <p className="mt-1 text-xs font-bold text-brand-navy-light/70 dark:text-brand-grey/60">{person.eng}</p>
-            </div>
-          </div>
-
-          {/* 상세 정보 영역 */}
-          <div className="flex flex-col gap-4.5 p-4.5">
-            <div className="grid grid-cols-2 gap-3 border-b border-brand-gold/10 pb-3">
-              <div>
-                <span className="block text-[10px] font-black uppercase tracking-widest text-brand-gold">출생 지역</span>
-                <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey">{person.birthPlace}</span>
-              </div>
-              <div>
-                <span className="block text-[10px] font-black uppercase tracking-widest text-brand-gold">주 활동지</span>
-                <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey">{person.activityPlace}</span>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-base font-extrabold text-brand-navy dark:text-brand-grey break-keep">{person.influence}</p>
-              <p className="mt-2 border-l-2 border-brand-gold/40 pl-2 text-sm font-medium text-brand-navy-light dark:text-brand-grey/90 break-keep">{person.relation}</p>
-            </div>
-
-            <div className="rounded-xl border-l-2 border-brand-gold/50 bg-brand-beige/50 p-3.5 dark:bg-brand-navy-light/20">
-              <span className="mb-1 block text-xs font-black uppercase tracking-wider text-brand-gold">Theological Focus</span>
-              <p className="text-[15px] font-medium leading-relaxed text-brand-navy dark:text-brand-grey break-keep">
-                {person.name}{getJosa(person.name, '은/는')} 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>{getJosa(person.influence, '을/를')} 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
-              </p>
-            </div>
-
-            <div>
-              <span className="mb-1 block text-xs font-black uppercase tracking-wider text-brand-gold">주요 저서 (Books)</span>
-              <div className="flex items-start gap-1.5 rounded-lg bg-brand-beige/20 p-2.5 dark:bg-brand-navy-light/10">
-                <span className="mt-0.5 text-xs text-brand-gold">📖</span>
-                <p className="text-sm font-bold leading-snug text-brand-navy-light/95 dark:text-brand-grey/90 break-keep">
-                  {person.keyWorks}
-                </p>
-              </div>
+              <h3 className="pr-6 text-xl font-extrabold leading-tight text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors">{person.name}</h3>
+              <p className="mt-0.5 text-[10px] font-bold text-brand-navy-light/70 dark:text-brand-grey/60">{person.eng}</p>
+              <span className="mt-2 text-[10px] font-black uppercase tracking-wider text-brand-gold inline-flex items-center gap-0.5">
+                자세히 보기 <span className="transform group-hover:translate-x-0.5 transition-transform">→</span>
+              </span>
             </div>
           </div>
         </motion.div>
@@ -270,9 +242,10 @@ function YearMarkRow({ active, setRef, label, note }: RowSharedProps & { label: 
 type MobileTimelineProps = {
   copiedProfile: boolean;
   handleCopyProfileText: (person: TheologicalLineagePerson) => void;
+  onPersonClick: (index: number) => void;
 };
 
-export default function MobileTimeline({ copiedProfile, handleCopyProfileText }: MobileTimelineProps) {
+export default function MobileTimeline({ copiedProfile, handleCopyProfileText, onPersonClick }: MobileTimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const metricsRef = useRef<{ trackHeight: number; nodeYs: number[] }>({ trackHeight: 1, nodeYs: [] });
@@ -368,8 +341,10 @@ export default function MobileTimeline({ copiedProfile, handleCopyProfileText }:
             active={active}
             setRef={setRef}
             person={item.person}
+            personIndex={item.personIndex}
             copiedProfile={copiedProfile}
             handleCopyProfileText={handleCopyProfileText}
+            onPersonClick={onPersonClick}
           />
         );
       })}

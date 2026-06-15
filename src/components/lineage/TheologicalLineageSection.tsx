@@ -197,7 +197,11 @@ export default function TheologicalLineageSection() {
           {isDesktop ? (
             <DesktopTimeline copiedProfile={copiedProfile} handleCopyProfileText={handleCopyProfileText} />
           ) : (
-            <MobileTimeline copiedProfile={copiedProfile} handleCopyProfileText={handleCopyProfileText} />
+            <MobileTimeline
+              copiedProfile={copiedProfile}
+              handleCopyProfileText={handleCopyProfileText}
+              onPersonClick={(index) => setSelectedPersonIndex(index)}
+            />
           )}
         </div>
       </div>
