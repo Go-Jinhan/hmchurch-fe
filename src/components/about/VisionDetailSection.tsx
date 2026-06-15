@@ -56,7 +56,17 @@ export default function VisionDetailSection() {
           
           <div className="relative z-10">
             <span className="text-[#EAD0B9] text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>
-            <h3 className="text-xl lg:text-lg min-[1100px]:text-4xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
+            <h3 className="desktop-wide-title text-xl lg:text-lg font-bold mb-2 text-white">
+              성경을 배우고, 성경대로 예배한다
+            </h3>
+            <style>{`
+              @media (min-width: 1100px) {
+                .desktop-wide-title {
+                  font-size: 2.25rem !important;
+                  line-height: 2.5rem !important;
+                }
+              }
+            `}</style>
             <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed break-all">
               오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는
               <br className="hidden xl:inline" />{" "}
