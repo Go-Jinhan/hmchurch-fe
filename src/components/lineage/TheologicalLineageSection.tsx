@@ -100,6 +100,17 @@ export default function TheologicalLineageSection() {
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
 
+  useEffect(() => {
+    if (selectedPersonIndex !== null) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selectedPersonIndex]);
+
   const isDesktop = windowWidth >= 1250;
 
   if (!mounted) {
@@ -299,30 +310,6 @@ export default function TheologicalLineageSection() {
               {/* 모달 우측 상단 액션 버튼 */}
               <div className="absolute right-4 top-4 z-20 flex gap-2">
                 <button
-                  onClick={() => {
-                    if (selectedPersonIndex !== null) {
-                      handleCopyProfileText(THEOLOGICAL_LINEAGE[selectedPersonIndex]);
-                    }
-                  }}
-                  className="flex items-center gap-1.5 rounded-full bg-black/40 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-gold border-0 cursor-pointer shadow-sm backdrop-blur-md"
-                >
-                  {copiedProfile ? (
-                    <>
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                      </svg>
-                      복사됨
-                    </>
-                  ) : (
-                    <>
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-                      </svg>
-                      프로필 복사
-                    </>
-                  )}
-                </button>
-                <button
                   onClick={() => setSelectedPersonIndex(null)}
                   className="flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-brand-gold border-0 cursor-pointer shadow-sm backdrop-blur-md"
                 >
@@ -336,36 +323,59 @@ export default function TheologicalLineageSection() {
               {(() => {
                 const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
                 return (
-                  <div className="grid grid-cols-1 md:grid-cols-[360px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
+                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
                     {/* 이미지 영역 */}
-                    <div className="relative h-64 md:h-auto min-h-[300px] overflow-hidden bg-[#1F1712] shrink-0">
+                    <div className="relative h-44 sm:h-56 md:h-auto min-h-[160px] md:min-h-[300px] overflow-hidden bg-[#1F1712] shrink-0">
                       {person.portrait && (
                         <Image
                           src={person.portrait}
                           alt={`${person.name} 초상`}
                           fill
-                          sizes="(max-width: 768px) 100vw, 360px"
-                          className="object-cover object-top"
+                          sizes="(max-width: 768px) 100vw, 320px"
+                          className="object-contain object-top"
                         />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent md:from-black/40" />
-                      <div className="absolute inset-x-4 bottom-4 rounded-xl border border-brand-gold/20 bg-[#071326]/90 px-4 py-3 text-center shadow">
-                        <span className="block text-sm font-bold text-brand-gold font-mono">A.D. {person.birthYear} - A.D. {person.deathYear}</span>
-                        <span className="block text-xl font-bold text-white mt-1">{person.name}</span>
+                      <div className="absolute inset-x-4 bottom-4 rounded-xl border border-brand-gold/20 bg-[#071326]/90 px-4 py-2.5 text-center shadow">
+                        <span className="block text-xs font-bold text-brand-gold font-mono">A.D. {person.birthYear} - A.D. {person.deathYear}</span>
+                        <span className="block text-lg font-bold text-white mt-0.5">{person.name}</span>
                       </div>
                     </div>
 
                     {/* 정보 영역 */}
-                    <div className="p-6 md:p-10 flex flex-col justify-between dark:text-brand-grey text-brand-navy">
+                    <div className="p-6 md:p-10 flex flex-col justify-between dark:text-brand-grey text-brand-navy relative">
                       <div className="flex flex-col gap-6">
-                        <div>
-                          <span className="rounded-full bg-brand-gold/15 px-4 py-2 text-xs font-bold text-brand-gold tracking-wider">
-                            {person.stream}
-                          </span>
-                          <h3 className="text-4xl font-extrabold mt-4 text-brand-navy dark:text-brand-grey">
+                        <div className="relative pr-24">
+                          {/* 태그 및 프로필 복사 버튼 배치 */}
+                          <div className="flex items-center gap-3 flex-wrap">
+                            <span className="rounded-full bg-brand-gold/15 px-4 py-2 text-xs font-bold text-brand-gold tracking-wider">
+                              {person.stream}
+                            </span>
+                            <button
+                              onClick={() => handleCopyProfileText(person)}
+                              className="flex items-center gap-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold hover:text-white cursor-pointer shadow-xs"
+                            >
+                              {copiedProfile ? (
+                                <>
+                                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                                  </svg>
+                                  <span>복사됨</span>
+                                </>
+                              ) : (
+                                <>
+                                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                                  </svg>
+                                  <span>프로필 복사</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                          <h3 className="text-3xl md:text-4xl font-extrabold mt-4 text-brand-navy dark:text-brand-grey">
                             {person.name}
                           </h3>
-                          <p className="text-base text-brand-navy-light/70 dark:text-brand-grey/65 font-medium tracking-wide mt-2">
+                          <p className="text-sm md:text-base text-brand-navy-light/70 dark:text-brand-grey/65 font-medium tracking-wide mt-2">
                             {person.eng}
                           </p>
                         </div>

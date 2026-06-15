@@ -125,22 +125,6 @@ function PersonRow({
           transition={{ duration: 0.5 }}
           className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#4A3527] transition-all hover:border-brand-gold/45"
         >
-          {/* 복사 버튼 */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              handleCopyProfileText(person);
-            }}
-            className="absolute right-3.5 top-3.5 z-10 flex items-center justify-center rounded-full border-0 bg-black/40 p-2 text-xs font-bold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-brand-gold w-8 h-8"
-            title={copiedProfile ? "복사됨" : "복사"}
-          >
-            {copiedProfile ? (
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-            ) : (
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-            )}
-          </button>
-
           {/* 상단 이미지 및 기본 정보 */}
           <div className="flex flex-row gap-4 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
             <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-brand-gold/20 bg-[#1F1712] shadow-sm">
