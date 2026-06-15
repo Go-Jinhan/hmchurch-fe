@@ -41,7 +41,7 @@ export default function VisionDetailSection() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative h-[300px] md:h-[400px] lg:h-[420px] xl:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white group"
+          className="relative h-[300px] md:h-[400px] lg:h-[420px] xl:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end px-6 py-8 xl:p-8 text-white group"
         >
           {/* Background Image: 5-solas.png */}
           <Image
@@ -67,7 +67,7 @@ export default function VisionDetailSection() {
                 }
               }
             `}</style>
-            <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed break-all">
+            <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed">
               오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는
               <br className="hidden xl:inline" />{" "}
               역사적 개혁교회의 핵심 강령을 목회와 삶 속에서 실천합니다.
