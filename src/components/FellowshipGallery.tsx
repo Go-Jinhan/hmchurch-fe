@@ -18,9 +18,7 @@ interface Album {
   images: AlbumImage[];
 }
 
-import crawledData from '../data/crawled_albums.json';
-
-const FELLOWSHIP_ALBUMS: Album[] = crawledData;
+// Data is now fetched dynamically from the backend API
 
 const CATEGORIES = ["전체", "음식나눔/친교", "수련회", "예배/교리공부", "등록식", "성찬식", "교회 소식"];
 
@@ -83,13 +81,32 @@ const formatAlbumDate = (dateStr: string) => {
 };
 
 export default function FellowshipGallery() {
+  const [albums, setAlbums] = useState<Album[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState("전체");
   const [activeAlbum, setActiveAlbum] = useState<Album | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [sortByDate, setSortByDate] = useState<"desc" | "asc">("desc");
 
+  useEffect(() => {
+    const fetchAlbums = async () => {
+      try {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+        const res = await fetch(`${apiUrl}/albums`);
+        if (!res.ok) throw new Error("Failed to fetch albums");
+        const data = await res.json();
+        setAlbums(data);
+      } catch (error) {
+        console.error("Error fetching albums:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchAlbums();
+  }, []);
+
   // Filter albums dynamically
-  const filteredAlbums = FELLOWSHIP_ALBUMS.filter((album) => {
+  const filteredAlbums = albums.filter((album) => {
     if (selectedCategory === "전체") return true;
     
     const koreanCategory = CATEGORY_MAP[album.category] || album.category;
