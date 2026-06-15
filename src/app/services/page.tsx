@@ -14,7 +14,7 @@ export default function ServicesPage() {
         subtitle={
           <>
             성경대로 예배하는 분당한마음개혁교회의 예배 일정과 예배 안내
-            <br />
+            <br className="hidden min-[421px]:inline" />{" "}
             체계적인 교리 교육 커리큘럼을 소개합니다.
           </>
         }

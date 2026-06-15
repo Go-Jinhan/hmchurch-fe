@@ -267,7 +267,7 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5 touch-pan-y"
+              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5 touch-pan-y"
             >
               {/* 메뉴 목록 */}
               <div className="flex flex-col gap-5 my-auto">
@@ -335,12 +335,12 @@ export default function Header() {
                       aria-label="교회 주소 복사"
                     >
                       주소: {CHURCH_ADDRESS}
+                      <br />
+                      ({CHURCH_LOT_ADDRESS})
                       <span className="text-[10px] ml-1 text-brand-gold font-bold">
                         {isAddressCopied ? " · 복사됨" : " · 복사"}
                       </span>
-                    </button>
-                    <br />
-                    ({CHURCH_LOT_ADDRESS})<br />
+                    </button><br />
                     연락처:{" "}
                     <a href={PASTOR_PHONE.href} className="hover:text-brand-gold transition-colors">
                       {PASTOR_PHONE.label}

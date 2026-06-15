@@ -61,9 +61,9 @@ export default function FaqWidget() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.96 }}
         transition={{ type: "tween", ease: "easeOut", duration: 0.1 }}
-        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold shadow-md transition-all duration-75 hover:bg-[#8A6240] dark:bg-[#EAD0B9] dark:hover:bg-[#B58E6D] md:h-16 md:w-16"
+        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold shadow-md transition-all duration-75 hover:bg-[#8A6240] dark:bg-[#EAD0B9] dark:hover:bg-[#B58E6D]"
       >
-        <span className="select-none text-xl font-bold leading-none text-white dark:text-[#2C1D13] md:text-3xl">
+        <span className="select-none text-xl font-bold leading-none text-white dark:text-[#2C1D13]">
           ?
         </span>
       </motion.button>
