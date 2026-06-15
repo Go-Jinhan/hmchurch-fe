@@ -19,7 +19,7 @@ export default function VisionDetailSection() {
           className="flex flex-col gap-6"
         >
           <span className="text-brand-gold text-sm font-semibold tracking-wider">Vision & Identity</span>
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
+          <h2 className="text-2xl md:text-[32px] min-[1100px]:text-4xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
             역사적 개혁주의 전통을<br />묵묵히 계승하는 교회
           </h2>
           <div className="h-1 w-12 bg-brand-gold"></div>
@@ -56,7 +56,7 @@ export default function VisionDetailSection() {
           
           <div className="relative z-10">
             <span className="text-[#EAD0B9] text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>
-            <h3 className="text-xl md:text-2xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
+            <h3 className="text-lg md:text-xl min-[1100px]:text-2xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
             <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed">
               오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는
               <br className="hidden xl:inline" />{" "}
