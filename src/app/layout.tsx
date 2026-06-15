@@ -18,10 +18,10 @@ const siteUrl = process.env.VERCEL_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "분당한마음개혁교회",
-  description: "장로교 개혁주의를 표방하는 분당 한마음개혁교회입니다.",
+  description: "장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
   openGraph: {
     title: "분당한마음개혁교회",
-    description: "장로교 개혁주의를 표방하는 분당 한마음개혁교회입니다.",
+    description: "장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
     images: [
       {
         url: "/images/hmchurch-img.jpg",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "분당한마음개혁교회",
-    description: "장로교 개혁주의를 표방하는 분당 한마음개혁교회입니다.",
+    description: "장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
     images: ["/images/hmchurch-img.jpg"],
   },
 };
