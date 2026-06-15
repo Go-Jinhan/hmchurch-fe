@@ -59,7 +59,7 @@ export default function VisionDetailSection() {
             <h3 className="text-xl md:text-2xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
             <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed">
               오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는
-              <br className="hidden md:inline" />{" "}
+              <br className="hidden xl:inline" />{" "}
               역사적 개혁교회의 핵심 강령을 목회와 삶 속에서 실천합니다.
             </p>
           </div>
