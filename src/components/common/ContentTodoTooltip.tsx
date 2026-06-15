@@ -20,7 +20,7 @@ export default function ContentTodoTooltip({
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="relative flex flex-col items-end">
-        <button className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-gold/90 text-white flex items-center justify-center shadow-lg hover:bg-brand-gold hover:scale-105 transition-all duration-300">
+        <button className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-gold/90 text-white dark:text-brand-navy flex items-center justify-center shadow-lg hover:bg-brand-gold hover:scale-105 transition-all duration-300">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
           </svg>

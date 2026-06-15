@@ -93,7 +93,11 @@ export default function TheologicalLineageSection() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     const updateWidth = () => {
-      setWindowWidth(window.innerWidth);
+      const width = window.innerWidth;
+      setWindowWidth(width);
+      if (width < 768) {
+        setViewMode("timeline");
+      }
     };
     updateWidth();
     window.addEventListener("resize", updateWidth);
@@ -139,7 +143,7 @@ export default function TheologicalLineageSection() {
           <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">Theological Lineage</span>
           <div className="relative mt-2 flex flex-col items-center justify-center gap-4 md:flex-row md:justify-center">
             <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey">믿음의 선조들</h2>
-            <div className="md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 flex items-center gap-3 z-10">
+            <div className="hidden md:flex md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 items-center gap-3 z-10">
               {viewMode === "gallery" && (
                 <button
                   onClick={handleCopyImage}
@@ -217,7 +221,7 @@ export default function TheologicalLineageSection() {
         </div>
       </div>
 
-      <div style={{ display: viewMode === "gallery" ? "block" : "none" }}>
+      <div className="hidden md:block" style={{ display: viewMode === "gallery" ? "block" : "none" }}>
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
