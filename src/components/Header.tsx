@@ -139,11 +139,18 @@ export default function Header() {
             alt="분당한마음개혁교회 로고"
             className="h-8 md:h-9 w-auto object-contain dark:brightness-95"
           />
-          <div className="flex flex-col text-left max-lg:items-center max-lg:text-center">
-            <span className="text-[13px] max-[390px]:text-[11.5px] min-[400px]:text-sm md:text-base lg:text-lg font-bold tracking-[0.28em] max-lg:mr-[-0.28em] max-lg:pl-0 md:tracking-[0.27em] lg:tracking-[0.24em] text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap leading-tight">
+          <div className="flex flex-col text-left max-lg:items-center max-lg:text-center w-[130px] min-[400px]:w-[140px] md:w-auto">
+            {/* 모바일에서는 글자를 쪼개서 w-full justify-between으로 꽉 채움, 데스크톱에서는 기존과 동일하게 tracking 적용 */}
+            <span className="hidden md:inline-block text-base lg:text-lg font-bold tracking-[0.27em] lg:tracking-[0.24em] text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap leading-tight">
               분당한마음개혁교회
             </span>
-            <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 max-lg:pl-0 max-lg:w-full">
+            <div className="flex md:hidden w-full justify-between text-[13px] max-[390px]:text-[11.5px] min-[400px]:text-sm font-bold text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold leading-tight">
+              {"분당한마음개혁교회".split("").map((char, i) => (
+                <span key={i}>{char}</span>
+              ))}
+            </div>
+            
+            <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:scale-[0.9] max-lg:origin-center">
               HANMAUM REFORMED CHURCH
             </span>
           </div>
