@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Info, Compass } from "lucide-react";
+import { Info, Compass, Lock, KeyRound } from "lucide-react";
 
 const BIO_ITEMS = {
   education: [
@@ -30,6 +31,48 @@ type ProfileSectionProps = {
 };
 
 export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
+  const router = useRouter();
+  const [compassClicks, setCompassClicks] = useState(0);
+  const lastClickTimeRef = useRef<number>(0);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [password, setPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+
+  // 나침반 아이콘 클릭 핸들러 (500ms 이내 연속 클릭 체크)
+  const handleCompassClick = () => {
+    const now = Date.now();
+    if (now - lastClickTimeRef.current > 500) {
+      setCompassClicks(1);
+    } else {
+      setCompassClicks((prev) => {
+        const newCount = prev + 1;
+        if (newCount === 3) {
+          setShowPasswordModal(true);
+          return 0; // 초기화
+        }
+        return newCount;
+      });
+    }
+    lastClickTimeRef.current = now;
+  };
+
+  // 모달 닫기 시 입력값 초기화
+  useEffect(() => {
+    if (!showPasswordModal) {
+      setPassword("");
+      setPasswordError("");
+    }
+  }, [showPasswordModal]);
+
+  const handlePasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === "1234") {
+      router.push("/admin");
+    } else {
+      setPasswordError("비밀번호가 일치하지 않습니다.");
+      setPassword("");
+    }
+  };
 
   return (
     <section id="profile" className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20] scroll-mt-28">
@@ -150,7 +193,13 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
           >
             <div className="absolute top-0 left-0 w-1.5 h-full bg-brand-gold rounded-l-2xl"></div>
             <h3 className="text-lg md:text-xl font-bold text-brand-navy dark:text-brand-gold mb-5 flex items-center gap-2">
-              <Compass className="w-5 h-5 text-brand-gold" />
+              <button
+                onClick={handleCompassClick}
+                className="focus:outline-none flex items-center cursor-default select-none transition-transform active:scale-90"
+                aria-label="목회 방향 아이콘"
+              >
+                <Compass className="w-5 h-5 text-brand-gold" />
+              </button>
               목회 방향
             </h3>
             <div className="text-brand-navy-light/90 dark:text-brand-grey/90 text-[15px] md:text-base leading-relaxed md:leading-loose font-light space-y-4">
@@ -165,6 +214,72 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
         </motion.div>
 
       </div>
+
+      {/* Secret Admin Access Modal */}
+      <AnimatePresence>
+        {showPasswordModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              className="bg-white dark:bg-[#32221A] rounded-2xl shadow-2xl p-8 max-w-sm w-full border border-brand-gold/20"
+            >
+              <div className="flex flex-col items-center mb-6">
+                <div className="w-12 h-12 bg-brand-gold/10 rounded-full flex items-center justify-center mb-4">
+                  <Lock className="w-6 h-6 text-brand-gold" />
+                </div>
+                <h3 className="text-xl font-bold text-brand-navy dark:text-brand-beige">Admin Access</h3>
+                <p className="text-sm text-brand-navy-light/70 dark:text-brand-grey/70 mt-1">
+                  관리자 페이지에 접속합니다.
+                </p>
+              </div>
+
+              <form onSubmit={handlePasswordSubmit}>
+                <div className="mb-4">
+                  <div className="relative">
+                    <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-gold/70" />
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="비밀번호 입력"
+                      className="w-full pl-10 pr-4 py-3 bg-brand-beige/30 dark:bg-black/20 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/50 transition-all text-brand-navy dark:text-white"
+                      autoFocus
+                    />
+                  </div>
+                  {passwordError && (
+                    <p className="text-red-500 text-xs mt-2 ml-1 animate-pulse">
+                      {passwordError}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowPasswordModal(false)}
+                    className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-navy/60 dark:text-brand-grey bg-brand-navy/5 dark:bg-white/5 hover:bg-brand-navy/10 dark:hover:bg-white/10 transition-colors"
+                  >
+                    취소
+                  </button>
+                  <button
+                    type="submit"
+                    className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-gold hover:bg-[#c2a348] transition-colors shadow-lg shadow-brand-gold/20"
+                  >
+                    확인
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
