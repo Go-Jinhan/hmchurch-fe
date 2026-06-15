@@ -323,15 +323,15 @@ export default function TheologicalLineageSection() {
               {(() => {
                 const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
                 return (
-                  <div className="grid grid-cols-1 md:grid-cols-[380px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
+                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
                     {/* 이미지 영역 */}
-                    <div className="relative h-64 sm:h-80 md:h-auto min-h-[220px] md:min-h-[300px] overflow-hidden bg-[#1F1712] shrink-0">
+                    <div className="relative h-80 sm:h-[400px] md:h-auto min-h-[300px] md:min-h-[350px] overflow-hidden bg-[#1F1712] shrink-0">
                       {person.portrait && (
                         <Image
                           src={person.portrait}
                           alt={`${person.name} 초상`}
                           fill
-                          sizes="(max-width: 768px) 100vw, 380px"
+                          sizes="(max-width: 768px) 100vw, 320px"
                           className="object-cover object-top"
                         />
                       )}
