@@ -325,29 +325,25 @@ export default function TheologicalLineageSection() {
                 return (
                   <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
                     {/* 이미지 영역 */}
-                    <div className="relative h-44 sm:h-56 md:h-auto min-h-[160px] md:min-h-[300px] overflow-hidden bg-[#1F1712] shrink-0">
+                    <div className="relative h-64 sm:h-80 md:h-auto min-h-[220px] md:min-h-[300px] overflow-hidden bg-[#1F1712] shrink-0">
                       {person.portrait && (
                         <Image
                           src={person.portrait}
                           alt={`${person.name} 초상`}
                           fill
                           sizes="(max-width: 768px) 100vw, 320px"
-                          className="object-contain object-top"
+                          className="object-cover object-top"
                         />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent md:from-black/40" />
-                      <div className="absolute inset-x-4 bottom-4 rounded-xl border border-brand-gold/20 bg-[#071326]/90 px-4 py-2.5 text-center shadow">
-                        <span className="block text-xs font-bold text-brand-gold font-mono">A.D. {person.birthYear} - A.D. {person.deathYear}</span>
-                        <span className="block text-lg font-bold text-white mt-0.5">{person.name}</span>
-                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent md:from-black/30" />
                     </div>
 
                     {/* 정보 영역 */}
                     <div className="p-6 md:p-10 flex flex-col justify-between dark:text-brand-grey text-brand-navy relative">
                       <div className="flex flex-col gap-6">
-                        <div className="relative pr-24">
-                          {/* 태그 및 프로필 복사 버튼 배치 */}
-                          <div className="flex items-center gap-3 flex-wrap">
+                        <div className="relative">
+                          {/* 태그 및 프로필 복사 버튼 배치 (양 끝 정렬) */}
+                          <div className="flex items-center justify-between w-full gap-3 flex-wrap">
                             <span className="rounded-full bg-brand-gold/15 px-4 py-2 text-xs font-bold text-brand-gold tracking-wider">
                               {person.stream}
                             </span>
@@ -372,11 +368,15 @@ export default function TheologicalLineageSection() {
                               )}
                             </button>
                           </div>
+                          
                           <h3 className="text-3xl md:text-4xl font-extrabold mt-4 text-brand-navy dark:text-brand-grey">
                             {person.name}
                           </h3>
-                          <p className="text-sm md:text-base text-brand-navy-light/70 dark:text-brand-grey/65 font-medium tracking-wide mt-2">
+                          <p className="text-sm md:text-base text-brand-navy-light/70 dark:text-brand-grey/65 font-medium tracking-wide mt-1">
                             {person.eng}
+                          </p>
+                          <p className="text-xs sm:text-sm font-bold text-brand-gold font-mono tracking-wide mt-2">
+                            생애: A.D. {person.birthYear} - A.D. {person.deathYear}
                           </p>
                         </div>
 
