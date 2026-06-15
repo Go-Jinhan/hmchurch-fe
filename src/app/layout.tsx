@@ -11,9 +11,7 @@ const notoSansKr = Noto_Sans_KR({
   display: "swap",
 });
 
-const siteUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : "http://localhost:3000";
+const siteUrl = "https://reformedchurch.or.kr";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
