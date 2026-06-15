@@ -1,0 +1,76 @@
+[
+  {
+    "id": "album_1",
+    "title": "새가족부가 생겼습니다,수고에 감사합니다 ~",
+    "description": "네이버 카페 '새가족부가 생겼습니다,수고에 감사합니다 ~' 앨범입니다.",
+    "date": "최근",
+    "category": "교회 앨범",
+    "thumbnail": "/images/albums/crawled/album_1_1.jpg",
+    "images": [
+      {
+        "url": "/images/albums/crawled/album_1_1.jpg",
+        "caption": "새가족부가 생겼습니다,수고에 감사합니다 ~ 사진 1"
+      },
+      {
+        "url": "/images/albums/crawled/album_1_2.png",
+        "caption": "새가족부가 생겼습니다,수고에 감사합니다 ~ 사진 2"
+      },
+      {
+        "url": "/images/albums/crawled/album_1_3.jpg",
+        "caption": "새가족부가 생겼습니다,수고에 감사합니다 ~ 사진 3"
+      },
+      {
+        "url": "/images/albums/crawled/album_1_4.jpg",
+        "caption": "새가족부가 생겼습니다,수고에 감사합니다 ~ 사진 4"
+      }
+    ]
+  },
+  {
+    "id": "album_2",
+    "title": "입교ㆍ등록식ㅡ신정희.김주혁.박상혁.윤예지",
+    "description": "네이버 카페 '입교ㆍ등록식ㅡ신정희.김주혁.박상혁.윤예지' 앨범입니다.",
+    "date": "최근",
+    "category": "교회 앨범",
+    "thumbnail": "/images/albums/crawled/album_2_1.jpg",
+    "images": [
+      {
+        "url": "/images/albums/crawled/album_2_1.jpg",
+        "caption": "입교ㆍ등록식ㅡ신정희.김주혁.박상혁.윤예지 사진 1"
+      },
+      {
+        "url": "/images/albums/crawled/album_2_2.jpg",
+        "caption": "입교ㆍ등록식ㅡ신정희.김주혁.박상혁.윤예지 사진 2"
+      },
+      {
+        "url": "/images/albums/crawled/album_2_3.jpg",
+        "caption": "입교ㆍ등록식ㅡ신정희.김주혁.박상혁.윤예지 사진 3"
+      },
+      {
+        "url": "/images/albums/crawled/album_2_4.jpg",
+        "caption": "입교ㆍ등록식ㅡ신정희.김주혁.박상혁.윤예지 사진 4"
+      },
+      {
+        "url": "/images/albums/crawled/album_2_5.jpg",
+        "caption": "입교ㆍ등록식ㅡ신정희.김주혁.박상혁.윤예지 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "album_3",
+    "title": "청년2부 저녁 교제",
+    "description": "네이버 카페 '청년2부 저녁 교제' 앨범입니다.",
+    "date": "최근",
+    "category": "교회 앨범",
+    "thumbnail": "/images/albums/crawled/album_3_1.jpeg",
+    "images": [
+      {
+        "url": "/images/albums/crawled/album_3_1.jpeg",
+        "caption": "청년2부 저녁 교제 사진 1"
+      },
+      {
+        "url": "/images/albums/crawled/album_3_2.jpeg",
+        "caption": "청년2부 저녁 교제 사진 2"
+      }
+    ]
+  }
+]

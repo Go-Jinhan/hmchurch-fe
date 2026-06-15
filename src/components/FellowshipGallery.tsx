@@ -34,52 +34,6 @@ const CATEGORY_MAP: Record<string, string> = {
   EVENT: "교회 소식", // Map any old EVENT data to CHURCH_NEWS
 };
 
-const extractDateForSort = (dateStr: string) => {
-  const match = dateStr.match(/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/);
-  if (!match) return dateStr;
-  return `${match[1]}${match[2].padStart(2, "0")}${match[3].padStart(2, "0")}`;
-};
-
-const formatAlbumDate = (dateStr: string) => {
-  let cleanStr = dateStr.replace(/작성일/g, "").trim();
-  const match = cleanStr.match(/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/);
-  if (!match) return cleanStr;
-
-  const year = parseInt(match[1], 10);
-  const month = parseInt(match[2], 10);
-  const day = parseInt(match[3], 10);
-
-  const formattedDate = `${year}.${String(month).padStart(2, "0")}.${String(day).padStart(2, "0")}`;
-
-  const now = new Date();
-  const formatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Seoul',
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric'
-  });
-  const parts = formatter.formatToParts(now);
-  const kstNowYear = parseInt(parts.find(p => p.type === 'year')?.value || '0', 10);
-  const kstNowMonth = parseInt(parts.find(p => p.type === 'month')?.value || '0', 10);
-  const kstNowDay = parseInt(parts.find(p => p.type === 'day')?.value || '0', 10);
-
-  if (year === kstNowYear && month === kstNowMonth && day === kstNowDay) {
-    return "오늘";
-  }
-
-  const kstNowDateObj = new Date(Date.UTC(kstNowYear, kstNowMonth - 1, kstNowDay));
-  kstNowDateObj.setUTCDate(kstNowDateObj.getUTCDate() - 1);
-  const kstYesterdayYear = kstNowDateObj.getUTCFullYear();
-  const kstYesterdayMonth = kstNowDateObj.getUTCMonth() + 1;
-  const kstYesterdayDay = kstNowDateObj.getUTCDate();
-
-  if (year === kstYesterdayYear && month === kstYesterdayMonth && day === kstYesterdayDay) {
-    return "어제";
-  }
-
-  return formattedDate;
-};
-
 export default function FellowshipGallery() {
   const [albums, setAlbums] = useState<Album[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -91,7 +45,7 @@ export default function FellowshipGallery() {
   useEffect(() => {
     const fetchAlbums = async () => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8282";
         const res = await fetch(`${apiUrl}/albums`);
         if (!res.ok) throw new Error("Failed to fetch albums");
         const data = await res.json();
@@ -122,8 +76,11 @@ export default function FellowshipGallery() {
 
   // Sort filtered albums by date
   const sortedAlbums = [...filteredAlbums].sort((a, b) => {
-    const dateA = extractDateForSort(a.date);
-    const dateB = extractDateForSort(b.date);
+    const dateA = a.date ? a.date.split(" ")[0] : "";
+    const dateB = b.date ? b.date.split(" ")[0] : "";
+    
+    if (!dateA || !dateB) return 0; // 날짜가 없으면 원래 순서 유지 (백엔드 정렬 순서)
+
     return sortByDate === "desc"
       ? dateB.localeCompare(dateA)
       : dateA.localeCompare(dateB);
@@ -333,7 +290,7 @@ export default function FellowshipGallery() {
                   <div className="p-5 flex-grow flex flex-col justify-between">
                     <div>
                       <span className="text-[11px] text-brand-gold font-mono tracking-widest block mb-2">
-                        {formatAlbumDate(album.date)}
+                        {album.date || '최근'}
                       </span>
                       <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-300 line-clamp-1">
                         {album.title}
