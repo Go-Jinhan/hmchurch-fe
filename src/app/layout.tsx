@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "분당한마음개혁교회",
     description: "장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
+    url: siteUrl,
     images: [
       {
         url: "/images/hmchurch-img.jpg",
