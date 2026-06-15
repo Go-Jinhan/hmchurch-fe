@@ -55,7 +55,7 @@ export default function VisionDetailSection() {
           <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-brand-navy/95 dark:via-brand-navy/45 dark:to-transparent" />
           
           <div className="relative z-10">
-            <span className="text-[#EAD0B9] text-xs font-semibold tracking-wider mb-1 md:mb-2 block">Core Slogan</span>
+            <span className="text-[#EAD0B9] text-[10px] md:text-xs font-semibold tracking-wider mb-1 md:mb-2 block">Core Slogan</span>
             <h3 className="desktop-wide-title text-lg md:text-xl lg:text-lg font-bold mb-1 md:mb-2 text-white">
               성경을 배우고, 성경대로 예배한다
             </h3>
