@@ -133,17 +133,22 @@ export default function Header() {
       } transition-all duration-500`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-2.5 md:gap-3 group">
           <img
             src="/images/church-logo-img.png"
             alt="분당한마음개혁교회 로고"
-            className="h-7 md:h-8 w-auto object-contain dark:brightness-95"
+            className="h-8 md:h-9 w-auto object-contain dark:brightness-95"
           />
-          <span className="text-base max-[600px]:text-sm max-[450px]:text-[13px] md:text-lg lg:text-xl font-extrabold tracking-wider text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap">
-            HANMAUM REFORMED CHURCH
-          </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden xl:inline-block"></span>
-          <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden xl:inline-block">
+          <div className="flex flex-col text-left">
+            <span className="text-[13px] max-[390px]:text-[11.5px] min-[400px]:text-sm md:text-base lg:text-lg font-bold tracking-[0.32em] md:tracking-[0.27em] lg:tracking-[0.24em] text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap leading-tight">
+              분당한마음개혁교회
+            </span>
+            <span className="text-[8px] max-[390px]:text-[7.5px] min-[400px]:text-[9px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1">
+              HANMAUM REFORMED CHURCH
+            </span>
+          </div>
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden md:inline-block"></span>
+          <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden md:inline-block">
             대한예수교장로회(대신)
           </span>
         </Link>

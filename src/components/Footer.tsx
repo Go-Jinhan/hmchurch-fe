@@ -128,15 +128,18 @@ export default function Footer() {
             <img
               src="/images/church-logo-img.png"
               alt="분당한마음개혁교회 로고"
-              className="h-8 w-auto object-contain dark:brightness-95"
+              className="h-8 md:h-9 w-auto object-contain dark:brightness-95"
             />
           </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-brand-navy dark:text-brand-grey font-extrabold text-base tracking-wider group-hover:opacity-80 transition-opacity sm:whitespace-nowrap">
+          <div className="flex flex-col text-left">
+            <span className="text-brand-navy dark:text-brand-grey font-bold text-sm md:text-base tracking-[0.45em] md:tracking-[0.40em] lg:tracking-[0.12em] group-hover:opacity-80 transition-opacity whitespace-nowrap leading-tight">
+              분당한마음개혁교회
+            </span>
+            <span className="text-[10px] md:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 group-hover:opacity-80 transition-opacity whitespace-nowrap leading-none mt-1">
               HANMAUM REFORMED CHURCH
             </span>
-            <p className="text-xs text-brand-navy-light dark:text-brand-grey/90 leading-relaxed sm:whitespace-nowrap group-hover:opacity-80 transition-opacity">
-              대한예수교장로회(대신) 분당한마음개혁교회
+            <p className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/40 leading-relaxed whitespace-nowrap mt-1 font-medium text-center w-full tracking-[0.16em]">
+              대한예수교장로회(대신)
             </p>
           </div>
         </Link>
