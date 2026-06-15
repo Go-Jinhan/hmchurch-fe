@@ -93,7 +93,7 @@ export default function OnlineChannelsSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 w-full">
           {ONLINE_CHANNELS.map((item, index) => (
             <motion.a
               href={item.href}
@@ -104,21 +104,21 @@ export default function OnlineChannelsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              className={`bg-brand-beige/45 dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${item.accent} shadow-sm hover:bg-brand-beige/70 dark:hover:bg-[#4A3527] hover:shadow-md transition-all duration-300 flex flex-col gap-4 text-left group`}
+              className={`bg-brand-beige/45 dark:bg-[#4A3527] p-4 md:p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${item.accent} shadow-sm hover:bg-brand-beige/70 dark:hover:bg-[#4A3527] hover:shadow-md transition-all duration-300 flex flex-col gap-3 md:gap-4 text-left group`}
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-brand-gold/15 bg-brand-grey/30 dark:border-white/5 dark:bg-white/5 transition-transform duration-300 group-hover:scale-110">
+              <div className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-lg md:rounded-xl border border-brand-gold/15 bg-brand-grey/30 dark:border-white/5 dark:bg-white/5 transition-transform duration-300 group-hover:scale-110">
                 <ChannelIcon
                   name={item.icon}
-                  className="h-8 w-8"
+                  className="h-6 w-6 md:h-8 md:w-8"
                 />
               </div>
-              <h3 className={`text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+              <h3 className={`text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
                 {item.name}
               </h3>
-              <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed flex-grow">
+              <p className="text-brand-navy-light dark:text-brand-grey/90 text-[11px] md:text-sm leading-relaxed flex-grow">
                 {item.detail}
               </p>
-              <span className="text-xs text-brand-gold font-mono tracking-wider mt-4 block">
+              <span className="text-[10px] md:text-xs text-brand-gold font-mono tracking-wider mt-2 md:mt-4 block">
                 {item.value}
               </span>
             </motion.a>
