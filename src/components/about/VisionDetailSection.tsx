@@ -41,7 +41,7 @@ export default function VisionDetailSection() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white group"
+          className="relative h-[300px] md:h-[400px] lg:h-[420px] xl:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end p-8 text-white group"
         >
           {/* Background Image: 5-solas.png */}
           <Image
@@ -49,7 +49,7 @@ export default function VisionDetailSection() {
             alt="교회 벽면 5대 솔라"
             fill
             sizes="(max-width: 1024px) 100vw, 600px"
-            className="object-cover object-[25%_center] md:object-center filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
+            className="object-cover object-[25%_15%] md:object-[center_15%] filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
           />
           {/* Gradient Overlay for text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-brand-navy/95 dark:via-brand-navy/45 dark:to-transparent" />
@@ -62,8 +62,8 @@ export default function VisionDetailSection() {
             <style>{`
               @media (min-width: 1100px) {
                 .desktop-wide-title {
-                  font-size: 2.25rem !important;
-                  line-height: 2.5rem !important;
+                  font-size: 1.5625rem !important;
+                  line-height: 1.8rem !important;
                 }
               }
             `}</style>
