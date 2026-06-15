@@ -49,7 +49,7 @@ export default function VisionDetailSection() {
             alt="교회 벽면 5대 솔라"
             fill
             sizes="(max-width: 1024px) 100vw, 600px"
-            className="object-cover object-center filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
+            className="object-cover object-[25%_center] md:object-center filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
           />
           {/* Gradient Overlay for text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-brand-navy/95 dark:via-brand-navy/45 dark:to-transparent" />
@@ -59,7 +59,7 @@ export default function VisionDetailSection() {
             <h3 className="text-xl md:text-2xl font-bold mb-2 text-white">성경을 배우고, 성경대로 예배한다</h3>
             <p className="text-white/80 text-xs md:text-sm font-normal leading-relaxed">
               오직 성경, 오직 은혜, 오직 믿음, 오직 그리스도, 오직 하나님께 영광을 드리는
-              <br />
+              <br className="hidden md:inline" />{" "}
               역사적 개혁교회의 핵심 강령을 목회와 삶 속에서 실천합니다.
             </p>
           </div>
