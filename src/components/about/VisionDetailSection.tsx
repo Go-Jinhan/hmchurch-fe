@@ -49,8 +49,13 @@ export default function VisionDetailSection() {
             alt="교회 벽면 5대 솔라"
             fill
             sizes="(max-width: 1024px) 100vw, 600px"
-            className="object-cover object-[25%_5%] md:object-[center_20%] lg:object-[center_5%] filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
+            className="object-cover object-[20%_5%] scale-[0.8] origin-top-right md:scale-100 md:origin-center md:object-[center_20%] lg:object-[center_5%] filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 md:group-hover:scale-103"
           />
+          
+          {/* Mobile Background Blend Overlays (to smoothly blend scale-[0.8] image with parent background) */}
+          <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-brand-grey to-transparent dark:from-[#4A3527] dark:to-transparent md:hidden pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-grey to-transparent dark:from-[#4A3527] dark:to-transparent md:hidden pointer-events-none" />
+
           {/* Gradient Overlay for text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-brand-navy/95 dark:via-brand-navy/45 dark:to-transparent" />
           
