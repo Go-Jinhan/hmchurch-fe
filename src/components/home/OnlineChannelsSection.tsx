@@ -7,6 +7,7 @@ import { CAFE_GUIDE_LINKS, CHURCH_LINKS } from "@/data/churchLinks";
 
 type OnlineChannel = {
   name: string;
+  mobileName?: string;
   detail: string;
   mobileDetail: string;
   value: string;
@@ -20,7 +21,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "유튜브",
     detail: "주일예배와 신앙 강좌 설교를 언제든 시청할 수 있습니다.",
-    mobileDetail: "주일예배 실황 및 신앙 강좌 설교 시청",
+    mobileDetail: "주일, 수요 예배 및 신앙 강좌 설교",
     value: CHURCH_LINKS.youtube.value,
     href: CHURCH_LINKS.youtube.href,
     icon: "youtube",
@@ -40,7 +41,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "네이버 밴드",
     detail: "웨스트민스터 신학회 네이버 밴드입니다.",
-    mobileDetail: "웨스트민스터 신학회 자료 공유 및 교제",
+    mobileDetail: "웨스트민스터 신학회",
     value: CHURCH_LINKS.naverBand.value,
     href: CHURCH_LINKS.naverBand.href,
     icon: "naverBand",
@@ -50,7 +51,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "페이스북",
     detail: "분당한마음개혁교회의 외부 소식과 안내를 페이스북에서도 만날 수 있습니다.",
-    mobileDetail: "교회 외부 소식 및 안내 확인",
+    mobileDetail: "교회 소식 및 예배 현장 사진 확인",
     value: CHURCH_LINKS.facebook.value,
     href: CHURCH_LINKS.facebook.href,
     icon: "facebook",
@@ -60,7 +61,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   {
     name: "인스타그램",
     detail: "교회 소식과 현장 사진을 인스타그램에서 확인할 수 있습니다.",
-    mobileDetail: "예배 현장 사진 및 소식 카드 확인",
+    mobileDetail: "교회 소식 및 예배 현장 사진 확인",
     value: CHURCH_LINKS.instagram.value,
     href: CHURCH_LINKS.instagram.href,
     icon: "instagram",
@@ -69,6 +70,7 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
   },
   {
     name: "편하게 질문해주세요",
+    mobileName: "질문해주세요",
     detail: "신앙고백이나 예배에 대해 궁금하신 점을 언제든 편하게 질문해주세요.",
     mobileDetail: "신앙고백, 예배 관련 질문 접수",
     value: "질문 게시판 바로가기",
@@ -120,8 +122,11 @@ export default function OnlineChannelsSection() {
                 />
               </div>
               <div className="flex flex-col flex-grow min-w-0">
-                <h3 className={`text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+                <h3 className={`hidden sm:block text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
                   {item.name}
+                </h3>
+                <h3 className={`block sm:hidden text-sm font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+                  {item.mobileName || item.name}
                 </h3>
                 <p className="block sm:hidden text-brand-navy-light dark:text-brand-grey/90 text-[11px] leading-snug mt-0.5 break-keep line-clamp-2">
                   {item.mobileDetail}
