@@ -211,7 +211,7 @@ export default function Footer() {
             </div>
 
             {/* 계좌 정보 */}
-            <div className="flex items-center gap-1.5 flex-wrap md:flex-nowrap text-brand-navy-light dark:text-brand-grey">
+            <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-1.5 text-brand-navy-light dark:text-brand-grey">
               <span className="font-bold text-brand-navy dark:text-brand-grey whitespace-nowrap">헌금 및 후원 계좌:</span>
               <div className="relative group/ac-tooltip">
                 {/* 툴팁 뱃지 */}
