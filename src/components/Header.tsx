@@ -150,9 +150,16 @@ export default function Header() {
               ))}
             </div>
             
-            <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:scale-[0.9] max-lg:origin-center">
+            <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:hidden">
               HANMAUM REFORMED CHURCH
             </span>
+            <div className="flex lg:hidden w-full justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none mt-1">
+              {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
+                <span key={i} className={char === " " ? "w-[3px]" : ""}>
+                  {char === " " ? "\u00A0" : char}
+                </span>
+              ))}
+            </div>
           </div>
           <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden md:inline-block"></span>
           <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden md:inline-block">
