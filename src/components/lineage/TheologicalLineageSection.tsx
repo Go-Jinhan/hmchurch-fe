@@ -323,7 +323,7 @@ export default function TheologicalLineageSection() {
               {(() => {
                 const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
                 return (
-                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
+                  <div className="grid grid-cols-1 md:grid-cols-[380px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
                     {/* 이미지 영역 */}
                     <div className="relative h-64 sm:h-80 md:h-auto min-h-[220px] md:min-h-[300px] overflow-hidden bg-[#1F1712] shrink-0">
                       {person.portrait && (
@@ -331,7 +331,7 @@ export default function TheologicalLineageSection() {
                           src={person.portrait}
                           alt={`${person.name} 초상`}
                           fill
-                          sizes="(max-width: 768px) 100vw, 320px"
+                          sizes="(max-width: 768px) 100vw, 380px"
                           className="object-cover object-top"
                         />
                       )}
@@ -376,7 +376,7 @@ export default function TheologicalLineageSection() {
                             {person.eng}
                           </p>
                           <p className="text-xs sm:text-sm font-bold text-brand-gold font-mono tracking-wide mt-2">
-                            생애: A.D. {person.birthYear} - A.D. {person.deathYear}
+                            A.D. {person.birthYear} - A.D. {person.deathYear}
                           </p>
                         </div>
 
