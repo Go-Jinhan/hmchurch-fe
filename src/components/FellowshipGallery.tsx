@@ -22,8 +22,65 @@ import crawledData from '../data/crawled_albums.json';
 
 const FELLOWSHIP_ALBUMS: Album[] = crawledData;
 
-// Reordered categories based on request
-const CATEGORIES = ["전체", "음식나눔/행사", "친교", "수련회", "예배/교리공부", "등록식", "성찬식"];
+const CATEGORIES = ["전체", "음식나눔/친교", "수련회", "예배/교리공부", "등록식", "성찬식", "교회 소식"];
+
+const CATEGORY_MAP: Record<string, string> = {
+  FOOD_SHARING: "음식나눔",
+  FELLOWSHIP: "친교",
+  RETREAT: "수련회",
+  WORSHIP: "예배",
+  REGISTRATION: "등록식",
+  COMMUNION: "성찬식",
+  DOCTRINE_STUDY: "교리공부",
+  CHURCH_NEWS: "교회 소식",
+  EVENT: "교회 소식", // Map any old EVENT data to CHURCH_NEWS
+};
+
+const extractDateForSort = (dateStr: string) => {
+  const match = dateStr.match(/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/);
+  if (!match) return dateStr;
+  return `${match[1]}${match[2].padStart(2, "0")}${match[3].padStart(2, "0")}`;
+};
+
+const formatAlbumDate = (dateStr: string) => {
+  let cleanStr = dateStr.replace(/작성일/g, "").trim();
+  const match = cleanStr.match(/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/);
+  if (!match) return cleanStr;
+
+  const year = parseInt(match[1], 10);
+  const month = parseInt(match[2], 10);
+  const day = parseInt(match[3], 10);
+
+  const formattedDate = `${year}.${String(month).padStart(2, "0")}.${String(day).padStart(2, "0")}`;
+
+  const now = new Date();
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric'
+  });
+  const parts = formatter.formatToParts(now);
+  const kstNowYear = parseInt(parts.find(p => p.type === 'year')?.value || '0', 10);
+  const kstNowMonth = parseInt(parts.find(p => p.type === 'month')?.value || '0', 10);
+  const kstNowDay = parseInt(parts.find(p => p.type === 'day')?.value || '0', 10);
+
+  if (year === kstNowYear && month === kstNowMonth && day === kstNowDay) {
+    return "오늘";
+  }
+
+  const kstNowDateObj = new Date(Date.UTC(kstNowYear, kstNowMonth - 1, kstNowDay));
+  kstNowDateObj.setUTCDate(kstNowDateObj.getUTCDate() - 1);
+  const kstYesterdayYear = kstNowDateObj.getUTCFullYear();
+  const kstYesterdayMonth = kstNowDateObj.getUTCMonth() + 1;
+  const kstYesterdayDay = kstNowDateObj.getUTCDate();
+
+  if (year === kstYesterdayYear && month === kstYesterdayMonth && day === kstYesterdayDay) {
+    return "어제";
+  }
+
+  return formattedDate;
+};
 
 export default function FellowshipGallery() {
   const [selectedCategory, setSelectedCategory] = useState("전체");
@@ -31,22 +88,25 @@ export default function FellowshipGallery() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [sortByDate, setSortByDate] = useState<"desc" | "asc">("desc");
 
-  // Filter albums dynamically: "음식나눔/행사" combines "음식나눔" and "행사"
+  // Filter albums dynamically
   const filteredAlbums = FELLOWSHIP_ALBUMS.filter((album) => {
     if (selectedCategory === "전체") return true;
-    if (selectedCategory === "음식나눔/행사") {
-      return album.category === "음식나눔" || album.category === "행사";
+    
+    const koreanCategory = CATEGORY_MAP[album.category] || album.category;
+
+    if (selectedCategory === "음식나눔/친교") {
+      return koreanCategory === "음식나눔" || koreanCategory === "친교";
     }
     if (selectedCategory === "예배/교리공부") {
-      return album.category === "예배" || album.category === "교리공부";
+      return koreanCategory === "예배" || koreanCategory === "교리공부";
     }
-    return album.category === selectedCategory;
+    return koreanCategory === selectedCategory;
   });
 
   // Sort filtered albums by date
   const sortedAlbums = [...filteredAlbums].sort((a, b) => {
-    const dateA = a.date.split(" ")[0];
-    const dateB = b.date.split(" ")[0];
+    const dateA = extractDateForSort(a.date);
+    const dateB = extractDateForSort(b.date);
     return sortByDate === "desc"
       ? dateB.localeCompare(dateA)
       : dateA.localeCompare(dateB);
@@ -64,15 +124,38 @@ export default function FellowshipGallery() {
 
   const showNextImage = useCallback(() => {
     if (!activeAlbum) return;
-    setCurrentImageIndex((prev) => (prev + 1) % activeAlbum.images.length);
-  }, [activeAlbum]);
+    
+    if (currentImageIndex + 1 >= activeAlbum.images.length) {
+      const currentAlbumIndex = sortedAlbums.findIndex((a) => a.id === activeAlbum.id);
+      if (currentAlbumIndex !== -1) {
+        const nextAlbumIndex = (currentAlbumIndex + 1) % sortedAlbums.length;
+        setActiveAlbum(sortedAlbums[nextAlbumIndex]);
+        setCurrentImageIndex(0);
+      } else {
+        setCurrentImageIndex(0);
+      }
+    } else {
+      setCurrentImageIndex((prev) => prev + 1);
+    }
+  }, [activeAlbum, currentImageIndex, sortedAlbums]);
 
   const showPrevImage = useCallback(() => {
     if (!activeAlbum) return;
-    setCurrentImageIndex(
-      (prev) => (prev - 1 + activeAlbum.images.length) % activeAlbum.images.length
-    );
-  }, [activeAlbum]);
+
+    if (currentImageIndex <= 0) {
+      const currentAlbumIndex = sortedAlbums.findIndex((a) => a.id === activeAlbum.id);
+      if (currentAlbumIndex !== -1) {
+        const prevAlbumIndex = (currentAlbumIndex - 1 + sortedAlbums.length) % sortedAlbums.length;
+        const prevAlbum = sortedAlbums[prevAlbumIndex];
+        setActiveAlbum(prevAlbum);
+        setCurrentImageIndex(prevAlbum.images.length - 1);
+      } else {
+        setCurrentImageIndex(activeAlbum.images.length - 1);
+      }
+    } else {
+      setCurrentImageIndex((prev) => prev - 1);
+    }
+  }, [activeAlbum, currentImageIndex, sortedAlbums]);
 
   // Handle keyboard events in lightbox
   useEffect(() => {
@@ -136,7 +219,7 @@ export default function FellowshipGallery() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex flex-wrap justify-center gap-2 mb-12 max-w-xl"
+          className="flex flex-wrap justify-center gap-2 mb-12 max-w-xl md:max-w-none"
         >
           {CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
@@ -225,7 +308,7 @@ export default function FellowshipGallery() {
                     </span>
                     {/* Category badge */}
                     <span className="absolute bottom-4 left-4 px-2.5 py-1 bg-brand-gold/90 backdrop-blur-sm text-[10px] font-semibold text-white dark:text-brand-navy rounded-md tracking-wider">
-                      {album.category}
+                      {CATEGORY_MAP[album.category] || album.category}
                     </span>
                   </div>
 
@@ -233,7 +316,7 @@ export default function FellowshipGallery() {
                   <div className="p-5 flex-grow flex flex-col justify-between">
                     <div>
                       <span className="text-[11px] text-brand-gold font-mono tracking-widest block mb-2">
-                        {album.date}
+                        {formatAlbumDate(album.date)}
                       </span>
                       <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-300 line-clamp-1">
                         {album.title}
@@ -264,12 +347,12 @@ export default function FellowshipGallery() {
             >
               {/* Top Bar */}
               <div
-                className="flex items-center justify-between w-full text-white z-10"
+                className="flex items-center justify-between w-full text-white z-10 flex-shrink-0"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex flex-col">
                   <span className="text-xs text-brand-gold font-semibold uppercase tracking-widest">
-                    {activeAlbum.category}
+                    {CATEGORY_MAP[activeAlbum.category] || activeAlbum.category}
                   </span>
                   <h4 className="text-base md:text-lg font-bold line-clamp-1">
                     {activeAlbum.title}
@@ -294,7 +377,7 @@ export default function FellowshipGallery() {
               </div>
 
               {/* Main Image Slider Area */}
-              <div className="relative flex-grow flex items-center justify-center my-4 select-none">
+              <div className="relative flex-grow flex items-center justify-center my-4 select-none min-h-0">
                 {/* Previous Button */}
                 <button
                   onClick={(e) => {
@@ -309,27 +392,36 @@ export default function FellowshipGallery() {
                   </svg>
                 </button>
 
-                {/* Main Image Container */}
-                <div
-                  className="relative max-w-full max-h-[70vh] md:max-h-[75vh] aspect-auto flex flex-col items-center justify-center"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentImageIndex}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -20 }}
-                      transition={{ duration: 0.3 }}
-                      className="relative flex items-center justify-center h-full w-full"
-                    >
-                      <img
-                        src={activeAlbum.images[currentImageIndex].url}
-                        alt={activeAlbum.images[currentImageIndex].caption || activeAlbum.title}
-                        className="object-contain max-w-full max-h-[60vh] md:max-h-[65vh] rounded-lg shadow-2xl"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
+              {/* Main Image Container */}
+              <div
+                className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const clickX = e.clientX - rect.left;
+                  if (clickX < rect.width / 2) {
+                    showPrevImage();
+                  } else {
+                    showNextImage();
+                  }
+                }}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`${activeAlbum.id}-${currentImageIndex}`}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.3 }}
+                    className="relative flex items-center justify-center h-full w-full"
+                  >
+                    <img
+                      src={activeAlbum.images[currentImageIndex].url}
+                      alt={activeAlbum.images[currentImageIndex].caption || activeAlbum.title}
+                      className="object-contain w-full h-full max-h-[75vh] md:max-h-[85vh] rounded-lg shadow-2xl"
+                    />
+                  </motion.div>
+                </AnimatePresence>
 
                   {/* Mobile Touch Navigation Hints & Swipeable area */}
                   <div className="flex sm:hidden justify-center gap-8 mt-4 w-full">
@@ -367,7 +459,7 @@ export default function FellowshipGallery() {
 
               {/* Bottom Thumbnail Selector */}
               <div
-                className="w-full flex justify-center py-2 overflow-x-auto z-10 select-none"
+                className="w-full flex justify-center py-2 overflow-x-auto z-10 select-none flex-shrink-0"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex gap-2.5 px-4 max-w-full">
