@@ -140,7 +140,7 @@ export default function Header() {
             className="h-8 md:h-9 w-auto object-contain dark:brightness-95"
           />
           <div className="flex flex-col text-left max-lg:items-center max-lg:text-center">
-            <span className="text-[13px] max-[390px]:text-[11.5px] min-[400px]:text-sm md:text-base lg:text-lg font-bold tracking-[0.6em] max-lg:mr-[-0.6em] max-lg:pl-0 md:tracking-[0.27em] lg:tracking-[0.24em] text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap leading-tight">
+            <span className="text-[13px] max-[390px]:text-[11.5px] min-[400px]:text-sm md:text-base lg:text-lg font-bold tracking-[0.35em] max-lg:mr-[-0.35em] max-lg:pl-0 md:tracking-[0.27em] lg:tracking-[0.24em] text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap leading-tight">
               분당한마음개혁교회
             </span>
             <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 max-lg:pl-0 max-lg:w-full">
