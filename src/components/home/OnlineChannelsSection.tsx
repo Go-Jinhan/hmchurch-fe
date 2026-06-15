@@ -115,7 +115,7 @@ export default function OnlineChannelsSection() {
               <h3 className={`text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
                 {item.name}
               </h3>
-              <p className="text-brand-navy-light dark:text-brand-grey/90 text-[11px] md:text-sm leading-relaxed flex-grow truncate md:whitespace-normal break-keep">
+              <p className="hidden md:block text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed flex-grow break-keep">
                 {item.detail}
               </p>
               <span className="text-[10px] md:text-xs text-brand-gold font-mono tracking-wider mt-2 md:mt-4 block">
