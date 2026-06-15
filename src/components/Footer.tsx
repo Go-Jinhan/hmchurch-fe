@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -60,9 +61,15 @@ const FOOTER_SITEMAP = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const pathname = usePathname();
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [isNameCopied, setIsNameCopied] = useState(false);
   const [isAccountCopied, setIsAccountCopied] = useState(false);
+
+  // 어드민 페이지에서는 Footer를 숨깁니다.
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   const copyAddress = async () => {
     if (navigator.clipboard) {
