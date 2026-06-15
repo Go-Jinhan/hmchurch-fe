@@ -41,7 +41,7 @@ export default function VisionDetailSection() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative h-[300px] md:h-[480px] lg:h-[420px] xl:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end px-6 py-8 xl:p-8 text-white group"
+          className="relative h-[300px] md:h-[480px] lg:h-[420px] xl:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end px-6 pb-4 pt-8 md:py-8 xl:p-8 text-white group"
         >
           {/* Background Image: 5-solas.png */}
           <Image
@@ -55,8 +55,8 @@ export default function VisionDetailSection() {
           <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-brand-navy/95 dark:via-brand-navy/45 dark:to-transparent" />
           
           <div className="relative z-10">
-            <span className="text-[#EAD0B9] text-xs font-semibold tracking-wider mb-2 block">Core Slogan</span>
-            <h3 className="desktop-wide-title text-lg md:text-xl lg:text-lg font-bold mb-2 text-white">
+            <span className="text-[#EAD0B9] text-xs font-semibold tracking-wider mb-1 md:mb-2 block">Core Slogan</span>
+            <h3 className="desktop-wide-title text-lg md:text-xl lg:text-lg font-bold mb-1 md:mb-2 text-white">
               성경을 배우고, 성경대로 예배한다
             </h3>
             <style>{`
