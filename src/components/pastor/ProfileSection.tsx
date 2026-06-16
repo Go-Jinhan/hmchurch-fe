@@ -1,8 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { Info, Compass } from "lucide-react";
 
@@ -112,7 +110,7 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
           className="w-full flex flex-col gap-6"
         >
           <span className="text-brand-gold text-sm font-semibold tracking-wider">Greeting</span>
-          <h2 className="text-3xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
+          <h2 className="text-[19px] min-[390px]:text-xl md:text-3xl font-bold text-brand-navy dark:text-brand-grey leading-snug md:leading-tight">
             &ldquo;성경 중심의 정통 신앙 위에<br />바른 예배 공동체를 일구어 갑니다.&rdquo;
           </h2>
           <div className="h-1 w-12 bg-brand-gold"></div>
