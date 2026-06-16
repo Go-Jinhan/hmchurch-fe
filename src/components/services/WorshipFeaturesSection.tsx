@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 const PSALTER_PURCHASE_LINKS = [
@@ -70,22 +71,31 @@ const CHURCH_GUIDE = [
   },
 ];
 
+async function copyTextToClipboard(text: string) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+  } catch {
+    // Some mobile browsers expose Clipboard API but reject it outside secure/user-gesture contexts.
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  textarea.remove();
+}
+
 function AccountCopyBlock() {
   const [copied, setCopied] = useState(false);
   const copyAccount = async () => {
     const accountStr = "우리은행 1005-002-316262";
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(accountStr);
-    } else {
-      const textarea = document.createElement("textarea");
-      textarea.value = accountStr;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      textarea.remove();
-    }
+    await copyTextToClipboard(accountStr);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
@@ -137,14 +147,36 @@ function AccountCopyBlock() {
           원하는 금액을 자유롭게 후원해 주시면 됩니다.<br />
           개혁신앙을 사랑하며 개혁교회를 세우기 소망하는 많은 성도님들의 도움을 바랍니다.<br />
           <br />
-          <span className="italic font-medium opacity-80 block">"우리는 그리스도의 몸이며, 하나의 공교회입니다."</span>
+          <span className="italic font-medium opacity-80 block">&quot;우리는 그리스도의 몸이며, 하나의 공교회입니다.&quot;</span>
         </p>
         
-        {/* 실제 클릭하여 복사하는 버튼 */}
+        <div className="mt-1.5 rounded-xl border border-brand-gold/20 bg-white p-4 transition-all duration-200 dark:bg-[#2A1B12]/80 md:hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-bold text-brand-gold dark:text-[#EAD0B9]">우리은행 계좌번호</span>
+            <button
+              type="button"
+              onClick={copyAccount}
+              className="cursor-pointer shrink-0 rounded-lg border border-brand-gold/25 bg-brand-gold/10 px-3 py-1.5 text-[11px] font-bold text-brand-gold transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:text-[#EAD0B9] dark:hover:text-[#2A1B12]"
+            >
+              {copied ? "계좌번호 복사됨" : "계좌번호 복사"}
+            </button>
+          </div>
+          <p className="mt-3 text-lg font-extrabold leading-tight text-brand-navy dark:text-brand-grey md:text-xl">
+            1005-002-316262
+          </p>
+          <div className="mt-3 flex items-center gap-1.5 rounded-lg bg-brand-beige/60 px-3 py-2 text-[11px] leading-none text-brand-navy-light/80 dark:bg-[#3F2C20]/70 dark:text-brand-grey/70">
+            <span className="shrink-0 font-semibold">예금주:</span>
+            <span className="min-w-0 whitespace-nowrap font-medium">대한예수교장로회(대신)한마음교회</span>
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-brand-navy-light/70 dark:text-brand-grey/50">
+            (※ 예금주명이 길어서 일부 잘려 보일 수 있습니다)
+          </p>
+        </div>
+
         <button
           type="button"
           onClick={copyAccount}
-          className="cursor-pointer text-left mt-1.5 p-4 bg-white hover:bg-brand-grey/25 dark:bg-[#2A1B12]/80 dark:hover:bg-[#2A1B12]/50 border border-brand-gold/20 hover:border-brand-gold/45 rounded-xl flex items-center justify-between transition-all duration-200 group w-full"
+          className="hidden cursor-pointer text-left mt-1.5 p-4 bg-white hover:bg-brand-grey/25 dark:bg-[#2A1B12]/80 dark:hover:bg-[#2A1B12]/50 border border-brand-gold/20 hover:border-brand-gold/45 rounded-xl md:flex items-center justify-between transition-all duration-200 group w-full"
         >
           <div className="flex flex-col gap-1.5">
             <span className="text-sm md:text-base font-bold text-brand-navy dark:text-brand-grey">우리은행 1005-002-316262</span>
@@ -162,37 +194,116 @@ function AccountCopyBlock() {
 }
 
 function PsalterPurchasePopover() {
+  const [isOpen, setIsOpen] = useState(false);
+  const modal = (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="psalter-purchase-title"
+        >
+          <button
+            type="button"
+            aria-label="구매처 모달 닫기"
+            className="absolute inset-0 cursor-default"
+            onClick={() => setIsOpen(false)}
+          />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 18 }}
+            transition={{ type: "spring", duration: 0.45 }}
+            className="relative z-10 flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-brand-gold/20 bg-white p-5 text-left shadow-2xl dark:bg-[#3F2C20]"
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-brand-gold/15 pb-4">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gold">구매처 바로가기</span>
+                <h3 id="psalter-purchase-title" className="mt-1 text-lg font-extrabold text-brand-navy dark:text-brand-grey">
+                  스코틀랜드 시편찬송
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="cursor-pointer rounded-full p-1.5 text-brand-navy-light transition-colors hover:bg-brand-grey hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:text-brand-grey/60 dark:hover:bg-[#2A1B12] dark:hover:text-white"
+                aria-label="닫기"
+              >
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="grid gap-2">
+              {PSALTER_PURCHASE_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 cursor-pointer items-center justify-between rounded-lg bg-brand-beige/70 px-3 py-2 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-[#2A1B12] dark:text-brand-grey dark:hover:bg-brand-gold dark:hover:text-[#2A1B12]"
+                >
+                  {link.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+
   return (
-    <span className="relative inline-flex align-baseline group/psalter">
+    <>
       <button
         type="button"
-        className="cursor-pointer rounded-md border-b border-dashed border-brand-gold/70 px-1 text-brand-gold-dark underline-offset-4 transition-colors hover:text-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:text-brand-gold"
-        aria-describedby="psalter-purchase-links"
+        onClick={() => setIsOpen(true)}
+        className="cursor-pointer rounded-md border-b border-dashed border-brand-gold/70 px-1 text-brand-gold-dark underline-offset-4 transition-colors hover:text-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:text-brand-gold md:hidden"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
       >
         스코틀랜드 시편찬송 고려서원출판사
       </button>
-      <span
-        id="psalter-purchase-links"
-        className="invisible absolute left-1/2 top-full z-30 mt-3 w-64 -translate-x-1/2 rounded-xl border border-brand-gold/20 bg-white p-3 text-left opacity-0 shadow-[0_18px_60px_rgba(44,29,19,0.18)] transition-all duration-200 group-hover/psalter:visible group-hover/psalter:opacity-100 group-focus-within/psalter:visible group-focus-within/psalter:opacity-100 dark:bg-[#3F2C20]"
-      >
-        <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-brand-gold/20 bg-white dark:bg-[#3F2C20]" />
-        <span className="relative block text-[11px] font-bold uppercase tracking-widest text-brand-gold">구매처 바로가기</span>
-        <span className="relative mt-2 grid gap-2">
-          {PSALTER_PURCHASE_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex cursor-pointer items-center justify-between rounded-lg bg-brand-beige/70 px-3 py-2 text-xs font-bold text-brand-navy transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-[#2A1B12] dark:text-brand-grey dark:hover:bg-brand-gold dark:hover:text-[#2A1B12]"
-            >
-              {link.label}
-              <span aria-hidden="true">↗</span>
-            </a>
-          ))}
+      {isOpen ? createPortal(modal, document.body) : null}
+
+      <span className="relative hidden align-baseline md:inline-flex group/psalter">
+        <button
+          type="button"
+          className="cursor-pointer rounded-md border-b border-dashed border-brand-gold/70 px-1 text-brand-gold-dark underline-offset-4 transition-colors hover:text-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:text-brand-gold"
+          aria-describedby="psalter-purchase-links"
+        >
+          스코틀랜드 시편찬송 고려서원출판사
+        </button>
+        <span
+          id="psalter-purchase-links"
+          className="invisible absolute left-1/2 top-full z-30 mt-3 w-64 -translate-x-1/2 rounded-xl border border-brand-gold/20 bg-white p-3 text-left opacity-0 shadow-[0_18px_60px_rgba(44,29,19,0.18)] transition-all duration-200 group-hover/psalter:visible group-hover/psalter:opacity-100 group-focus-within/psalter:visible group-focus-within/psalter:opacity-100 dark:bg-[#3F2C20]"
+        >
+          <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-brand-gold/20 bg-white dark:bg-[#3F2C20]" />
+          <span className="relative block text-[11px] font-bold uppercase tracking-widest text-brand-gold">구매처 바로가기</span>
+          <span className="relative mt-2 grid gap-2">
+            {PSALTER_PURCHASE_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex cursor-pointer items-center justify-between rounded-lg bg-brand-beige/70 px-3 py-2 text-xs font-bold text-brand-navy transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-[#2A1B12] dark:text-brand-grey dark:hover:bg-brand-gold dark:hover:text-[#2A1B12]"
+              >
+                {link.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </span>
         </span>
       </span>
-    </span>
+    </>
   );
 }
 
@@ -214,18 +325,7 @@ export default function WorshipFeaturesSection() {
     "영원히 사는 것을 믿사옵나이다. 아멘.";
 
   const copyApostlesCreed = async () => {
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(APOSTLES_CREED_TEXT);
-    } else {
-      const textarea = document.createElement("textarea");
-      textarea.value = APOSTLES_CREED_TEXT;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      textarea.remove();
-    }
+    await copyTextToClipboard(APOSTLES_CREED_TEXT);
     setIsCopiedText(true);
     window.setTimeout(() => setIsCopiedText(false), 1800);
   };
@@ -263,7 +363,7 @@ export default function WorshipFeaturesSection() {
                   {item.title}
                 </h3>
                 {item.subTitle && (
-                  <p className="text-sm text-brand-navy-light/90 dark:text-brand-grey/80 font-medium">
+                  <div className="text-sm text-brand-navy-light/90 dark:text-brand-grey/80 font-medium">
                     {item.id === 2 ? (
                       <>
                         (주일 오전 · 오후 · 수요예배 —<PsalterPurchasePopover />)
@@ -271,7 +371,7 @@ export default function WorshipFeaturesSection() {
                     ) : (
                       item.subTitle
                     )}
-                  </p>
+                  </div>
                 )}
                 {item.desc && (
                   item.id === 10 ? (
@@ -323,7 +423,7 @@ export default function WorshipFeaturesSection() {
               {/* Header */}
               <div className="flex items-center justify-between border-b border-brand-gold/15 pb-4">
                 <div>
-                  <span className="text-[10px] font-bold text-brand-gold tracking-widest uppercase">Apostles' Creed</span>
+                  <span className="text-[10px] font-bold text-brand-gold tracking-widest uppercase">Apostles&apos; Creed</span>
                   <h3 className="text-lg md:text-xl font-extrabold text-brand-navy dark:text-brand-grey mt-0.5">사도신경 고백 (원문 및 옛 번역)</h3>
                 </div>
                 <button
