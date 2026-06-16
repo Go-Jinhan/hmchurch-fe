@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Info, X, Lock, KeyRound } from "lucide-react";
 import { ALL_BOOKS } from "@/data/pastorBooks";
+import { getApiUrl } from "@/lib/api";
 
 type ProfileTab = "career" | "books" | "theses";
 
@@ -112,8 +113,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
     e.preventDefault();
     setAuthError("");
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8282";
-      const res = await fetch(`${apiUrl}/auth/login`, {
+      const res = await fetch(getApiUrl("/auth/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),

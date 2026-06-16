@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, Edit, Image as ImageIcon } from "lucide-react";
+import { getApiUrl } from "@/lib/api";
 
 interface AlbumImage {
   id?: string;
@@ -33,8 +34,6 @@ export default function AdminPage() {
   const [category, setCategory] = useState("FOOD_SHARING");
   const [thumbnail, setThumbnail] = useState("");
   
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8282";
-
   useEffect(() => {
     // 마운트 시 인증 토큰 확인
     const token = localStorage.getItem("hm_admin_token");
@@ -49,13 +48,16 @@ export default function AdminPage() {
   const fetchAlbums = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch(`${apiUrl}/albums`);
+      const res = await fetch(getApiUrl("/albums"));
       if (res.ok) {
         const data = await res.json();
         setAlbums(data);
+      } else {
+        throw new Error(`Server responded with ${res.status}`);
       }
     } catch (error) {
       console.error("Failed to fetch albums", error);
+      alert("백엔드 서버에 연결할 수 없습니다. 서버가 켜져 있는지 확인해주세요.");
     } finally {
       setIsLoading(false);
     }
@@ -91,8 +93,8 @@ export default function AdminPage() {
       // 썸네일 추가 등은 백엔드 구현에 맞추어 보완 가능
       const method = editingAlbum ? "PATCH" : "POST";
       const url = editingAlbum 
-        ? `${apiUrl}/admin/albums/${editingAlbum.id}` 
-        : `${apiUrl}/admin/albums`;
+        ? getApiUrl(`/admin/albums/${editingAlbum.id}`)
+        : getApiUrl("/admin/albums");
         
       const res = await fetch(url, {
         method,
@@ -124,7 +126,7 @@ export default function AdminPage() {
     if (!confirm("정말 삭제하시겠습니까?")) return;
     try {
       const token = localStorage.getItem("hm_admin_token");
-      const res = await fetch(`${apiUrl}/admin/albums/${id}`, {
+      const res = await fetch(getApiUrl(`/admin/albums/${id}`), {
         method: "DELETE",
         headers: {
           "Authorization": `Bearer ${token}`

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import fallbackAlbums from "@/data/crawled_albums.json";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { getApiUrl } from "@/lib/api";
 
 interface AlbumImage {
   url: string;
@@ -47,8 +48,7 @@ export default function FellowshipGallery() {
   useEffect(() => {
     const fetchAlbums = async () => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8282";
-        const res = await fetch(`${apiUrl}/albums`);
+        const res = await fetch(getApiUrl("/albums"));
         if (!res.ok) throw new Error("Failed to fetch albums");
         const data = await res.json();
         setAlbums(data);
