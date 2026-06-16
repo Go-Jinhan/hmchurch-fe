@@ -113,22 +113,24 @@ export default function VisionSection() {
                 delay: isMobile ? index * 0.035 : index * 0.15,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="bg-white dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-lg transition-all duration-350 flex flex-col items-center text-center gap-4 group transform-gpu will-change-transform"
+              className="h-full transform-gpu will-change-transform"
             >
-              <div className={`p-4 rounded-full shadow-inner transition-all duration-300 group-hover:scale-110
-                ${item.color === 'brand-burgundy' ? 'bg-brand-burgundy/10 dark:bg-brand-burgundy/20' : ''}
-                ${item.color === 'brand-gold' ? 'bg-brand-gold/10 dark:bg-brand-gold/20' : ''}
-                ${item.color === 'brand-green' ? 'bg-brand-green/10 dark:bg-brand-green/20' : ''}
-                ${item.color === 'brand-navy' ? 'bg-brand-navy/10 dark:bg-brand-navy/20' : ''}
-              `}>
-                {item.icon}
+              <div className="group flex h-full flex-col items-center gap-4 rounded-2xl border border-brand-gold/10 bg-white p-8 text-center shadow-sm transition-all duration-350 hover:border-brand-gold/30 hover:shadow-lg dark:bg-[#4A3527]">
+                <div className={`p-4 rounded-full shadow-inner transition-all duration-300 group-hover:scale-110
+                  ${item.color === 'brand-burgundy' ? 'bg-brand-burgundy/10 dark:bg-brand-burgundy/20' : ''}
+                  ${item.color === 'brand-gold' ? 'bg-brand-gold/10 dark:bg-brand-gold/20' : ''}
+                  ${item.color === 'brand-green' ? 'bg-brand-green/10 dark:bg-brand-green/20' : ''}
+                  ${item.color === 'brand-navy' ? 'bg-brand-navy/10 dark:bg-brand-navy/20' : ''}
+                `}>
+                  {item.icon}
+                </div>
+                <h3 className={`text-xl font-semibold text-brand-navy dark:text-brand-grey transition-colors ${item.hoverColor}`}>
+                  {item.title}
+                </h3>
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed">
+                  {item.description}
+                </p>
               </div>
-              <h3 className={`text-xl font-semibold text-brand-navy dark:text-brand-grey transition-colors ${item.hoverColor}`}>
-                {item.title}
-              </h3>
-              <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed">
-                {item.description}
-              </p>
             </motion.div>
           ))}
         </div>

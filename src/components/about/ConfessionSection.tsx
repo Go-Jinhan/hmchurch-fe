@@ -63,15 +63,17 @@ export default function ConfessionSection() {
                 delay: isMobile ? index * 0.018 : index * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="bg-brand-grey/40 dark:bg-[#4A3527] p-4 md:p-6 rounded-2xl border border-brand-gold/10 shadow-sm flex flex-col gap-1.5 md:gap-2 hover:border-brand-gold/30 transition-all duration-300 transform-gpu will-change-transform"
+              className="h-full transform-gpu will-change-transform"
             >
-              <h3 className="text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey flex items-start gap-1.5 md:gap-2">
-                <span className="w-1.5 h-3.5 md:h-4 bg-brand-gold rounded mt-1 md:mt-1.5 shrink-0" />
-                {doc.name}
-              </h3>
-              <p className="text-brand-navy-light dark:text-brand-grey/90 text-xs md:text-sm leading-relaxed">
-                {doc.desc}
-              </p>
+              <div className="flex h-full flex-col gap-1.5 rounded-2xl border border-brand-gold/10 bg-brand-grey/40 p-4 shadow-sm transition-all duration-300 hover:border-brand-gold/30 dark:bg-[#4A3527] md:gap-2 md:p-6">
+                <h3 className="text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey flex items-start gap-1.5 md:gap-2">
+                  <span className="w-1.5 h-3.5 md:h-4 bg-brand-gold rounded mt-1 md:mt-1.5 shrink-0" />
+                  {doc.name}
+                </h3>
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-xs md:text-sm leading-relaxed">
+                  {doc.desc}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
