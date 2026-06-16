@@ -8,6 +8,7 @@ import {
   PASTOR_PHONE,
 } from "@/data/churchLinks";
 import ContentTodoTooltip from "@/components/common/ContentTodoTooltip";
+import useIsMobile from "@/hooks/useIsMobile";
 
 function MapPlatformIcon({ platform }: { platform: "kakao" | "naver" | "google" }) {
   if (platform === "kakao") {
@@ -56,6 +57,7 @@ function MapPlatformIcon({ platform }: { platform: "kakao" | "naver" | "google" 
 export default function LocationSection() {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [isNameCopied, setIsNameCopied] = useState(false);
+  const isMobile = useIsMobile();
   const searchKeyword = CHURCH_ADDRESS;
   const googleMapSearchKeyword = "경기도 성남시 분당구 야탑로 243";
   const addressUnit = "501호";
@@ -247,41 +249,46 @@ export default function LocationSection() {
 
         {/* Right Column: Directions Guide */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, x: isMobile ? 0 : 30, y: isMobile ? 12 : 0 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="w-full bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/15 shadow-md relative group hover:border-brand-gold/30 transition-all duration-300 self-stretch flex flex-col justify-center"
+          transition={{
+            duration: isMobile ? 0.34 : 0.8,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="w-full self-stretch transform-gpu will-change-transform"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(158,111,72,0.16),transparent_32%),radial-gradient(circle_at_80%_70%,rgba(3,199,90,0.16),transparent_34%)]" />
-          <div className="relative z-10 flex flex-col items-center justify-center gap-8 p-8 md:p-12 text-center min-h-[350px] md:min-h-[420px]">
-            <div className="flex flex-col items-center gap-4">
-              <span className="text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">
-                Directions Guide
-              </span>
-              <div className="p-4 bg-[#03C75A]/10 dark:bg-[#03C75A]/20 rounded-full mb-2">
-                <svg className="w-12 h-12 text-[#03C75A]" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M16.2 3H20v18h-3.8l-8.4-12.8V21H4V3h3.8l8.4 12.8z" />
-                </svg>
+          <div className="group relative flex h-full flex-col justify-center overflow-hidden rounded-3xl border border-brand-gold/15 bg-white shadow-md transition-all duration-300 hover:border-brand-gold/30 dark:bg-[#4A3527]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(158,111,72,0.16),transparent_32%),radial-gradient(circle_at_80%_70%,rgba(3,199,90,0.16),transparent_34%)]" />
+            <div className="relative z-10 flex flex-col items-center justify-center gap-8 p-8 md:p-12 text-center min-h-[350px] md:min-h-[420px]">
+              <div className="flex flex-col items-center gap-4">
+                <span className="text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">
+                  Directions Guide
+                </span>
+                <div className="p-4 bg-[#03C75A]/10 dark:bg-[#03C75A]/20 rounded-full mb-2">
+                  <svg className="w-12 h-12 text-[#03C75A]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M16.2 3H20v18h-3.8l-8.4-12.8V21H4V3h3.8l8.4 12.8z" />
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-extrabold text-brand-navy dark:text-brand-grey">
+                  교회 오시는 길 <span className="inline-block">상세 안내</span>
+                </h3>
+                <p className="mx-auto max-w-sm text-sm leading-relaxed text-brand-navy-light/85 dark:text-brand-grey/85">
+                  사진과 함께 상세히 설명된 네이버 카페 안내글에서 교회 위치와 방문 요령을 더 쉽게 확인하실 수 있습니다.
+                </p>
               </div>
-              <h3 className="text-2xl font-extrabold text-brand-navy dark:text-brand-grey">
-                교회 오시는 길 <span className="inline-block">상세 안내</span>
-              </h3>
-              <p className="mx-auto max-w-sm text-sm leading-relaxed text-brand-navy-light/85 dark:text-brand-grey/85">
-                사진과 함께 상세히 설명된 네이버 카페 안내글에서 교회 위치와 방문 요령을 더 쉽게 확인하실 수 있습니다.
-              </p>
+              <a
+                href={cafeDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#03C75A] hover:bg-[#00A84E] px-8 py-4 text-base font-bold text-white shadow-[0_4px_14px_rgba(3,199,90,0.3)] hover:shadow-[0_6px_20px_rgba(3,199,90,0.4)] transition-all duration-300 w-full max-w-xs transform hover:-translate-y-0.5"
+              >
+                네이버 카페 안내글 보기
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
             </div>
-            <a
-              href={cafeDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#03C75A] hover:bg-[#00A84E] px-8 py-4 text-base font-bold text-white shadow-[0_4px_14px_rgba(3,199,90,0.3)] hover:shadow-[0_6px_20px_rgba(3,199,90,0.4)] transition-all duration-300 w-full max-w-xs transform hover:-translate-y-0.5"
-            >
-              네이버 카페 안내글 보기
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </a>
           </div>
         </motion.div>
 

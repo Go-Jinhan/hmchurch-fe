@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import ChannelIcon from "@/components/ChannelIcon";
 import type { ChannelIconName } from "@/components/ChannelIcon";
 import { CAFE_GUIDE_LINKS, CHURCH_LINKS } from "@/data/churchLinks";
+import useIsMobile from "@/hooks/useIsMobile";
 
 type OnlineChannel = {
   name: string;
@@ -82,6 +83,8 @@ const ONLINE_CHANNELS: OnlineChannel[] = [
 ];
 
 export default function OnlineChannelsSection() {
+  const isMobile = useIsMobile();
+
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] border-t border-black/[0.02] dark:border-white/[0.04]">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
@@ -104,69 +107,85 @@ export default function OnlineChannelsSection() {
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 w-full">
           {ONLINE_CHANNELS.map((item, index) => (
-            <motion.a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
+            <motion.div
               key={item.name}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: isMobile ? 12 : 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              className={`bg-brand-beige/45 dark:bg-[#4A3527] p-4 md:p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${item.accent} shadow-sm hover:bg-brand-beige/70 dark:hover:bg-[#4A3527] hover:shadow-md transition-all duration-300 flex flex-row sm:flex-col gap-3 md:gap-4 text-left group items-center sm:items-start`}
+              transition={{
+                duration: isMobile ? 0.34 : 0.6,
+                delay: isMobile ? index * 0.025 : index * 0.15,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="h-full transform-gpu will-change-transform"
             >
-              <div className="flex h-10 w-10 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg md:rounded-xl border border-brand-gold/15 bg-brand-grey/30 dark:border-white/5 dark:bg-white/5 transition-transform duration-300 group-hover:scale-110">
-                <ChannelIcon
-                  name={item.icon}
-                  className="h-6 w-6 md:h-8 md:w-8"
-                />
-              </div>
-              <div className="flex flex-col flex-grow min-w-0">
-                <h3 className={`hidden sm:block text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
-                  {item.name}
-                </h3>
-                <h3 className={`block sm:hidden text-sm font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
-                  {item.mobileName || item.name}
-                </h3>
-                <p className="block sm:hidden text-brand-navy-light dark:text-brand-grey/90 text-[11px] leading-snug mt-0.5 break-keep line-clamp-2">
-                  {item.mobileDetail}
-                </p>
-                <p className="hidden sm:block text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed flex-grow break-keep mt-1">
-                  {item.detail}
-                </p>
-                <span className="hidden sm:block text-xs text-brand-gold font-mono tracking-wider mt-4">
-                  {item.value}
-                </span>
-              </div>
-            </motion.a>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group flex h-full flex-row items-center gap-3 rounded-2xl border border-brand-gold/25 bg-brand-beige/45 p-4 text-left shadow-sm transition-all duration-300 hover:bg-brand-beige/70 hover:shadow-md dark:border-brand-gold/10 dark:bg-[#4A3527] dark:hover:bg-[#4A3527] sm:flex-col sm:items-start md:gap-4 md:p-8 ${item.accent}`}
+              >
+                <div className="flex h-10 w-10 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg md:rounded-xl border border-brand-gold/15 bg-brand-grey/30 dark:border-white/5 dark:bg-white/5 transition-transform duration-300 group-hover:scale-110">
+                  <ChannelIcon
+                    name={item.icon}
+                    className="h-6 w-6 md:h-8 md:w-8"
+                  />
+                </div>
+                <div className="flex flex-col flex-grow min-w-0">
+                  <h3 className={`hidden sm:block text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+                    {item.name}
+                  </h3>
+                  <h3 className={`block sm:hidden text-sm font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+                    {item.mobileName || item.name}
+                  </h3>
+                  <p className="block sm:hidden text-brand-navy-light dark:text-brand-grey/90 text-[11px] leading-snug mt-0.5 break-keep line-clamp-2">
+                    {item.mobileDetail}
+                  </p>
+                  <p className="hidden sm:block text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed flex-grow break-keep mt-1">
+                    {item.detail}
+                  </p>
+                  <span className="hidden sm:block text-xs text-brand-gold font-mono tracking-wider mt-4">
+                    {item.value}
+                  </span>
+                </div>
+              </a>
+            </motion.div>
           ))}
         </div>
 
-        <motion.a
-          href={CAFE_GUIDE_LINKS.onlineRegistration.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 30 }}
+        <motion.div
+          initial={{ opacity: 0, y: isMobile ? 12 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-8 flex w-full flex-col gap-3 rounded-2xl border border-brand-gold/25 bg-brand-beige/60 p-8 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:bg-brand-beige/80 hover:shadow-md dark:bg-[#4A3527] dark:hover:bg-[#4A3527] sm:flex-row sm:items-center sm:justify-between"
+          transition={{
+            duration: isMobile ? 0.34 : 0.6,
+            delay: isMobile ? 0.04 : 0.2,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="mt-8 w-full transform-gpu will-change-transform"
         >
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
-              Online Registration
+          <a
+            href={CAFE_GUIDE_LINKS.onlineRegistration.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full flex-col gap-3 rounded-2xl border border-brand-gold/25 bg-brand-beige/60 p-8 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:bg-brand-beige/80 hover:shadow-md dark:bg-[#4A3527] dark:hover:bg-[#4A3527] sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+                Online Registration
+              </span>
+              <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
+                주변에 개혁교회가 없는 분들을 위한 {CAFE_GUIDE_LINKS.onlineRegistration.label}
+              </h3>
+              <p className="text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+                원거리나 해외에서 함께 예배와 교제를 이어가고 싶은 분들은 네이버 카페의 등록 안내글을 확인해 주세요.
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#03C75A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00A84E]">
+              안내글 보기
             </span>
-            <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
-              주변에 개혁교회가 없는 분들을 위한 {CAFE_GUIDE_LINKS.onlineRegistration.label}
-            </h3>
-            <p className="text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
-              원거리나 해외에서 함께 예배와 교제를 이어가고 싶은 분들은 네이버 카페의 등록 안내글을 확인해 주세요.
-            </p>
-          </div>
-          <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#03C75A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00A84E]">
-            안내글 보기
-          </span>
-        </motion.a>
+          </a>
+        </motion.div>
       </div>
     </section>
   );

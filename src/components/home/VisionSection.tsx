@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import ContentTodoTooltip from "@/components/common/ContentTodoTooltip";
+import useIsMobile from "@/hooks/useIsMobile";
 
 const VISION_ITEMS = [
   {
@@ -50,21 +50,6 @@ const VISION_ITEMS = [
     ),
   },
 ];
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 767px)");
-    const updateIsMobile = () => setIsMobile(mediaQuery.matches);
-
-    updateIsMobile();
-    mediaQuery.addEventListener("change", updateIsMobile);
-    return () => mediaQuery.removeEventListener("change", updateIsMobile);
-  }, []);
-
-  return isMobile;
-}
 
 export default function VisionSection() {
   const isMobile = useIsMobile();

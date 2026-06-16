@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import useIsMobile from "@/hooks/useIsMobile";
 
 const CONFESSION_DOCUMENTS = [
   { name: "성경", desc: "하나님의 말씀, 신앙과 생활의 유일한 최종 권위" },
@@ -15,21 +15,6 @@ const CONFESSION_DOCUMENTS = [
   { name: "대요리문답 · 소요리문답", desc: "성경의 교리를 배우고 가르치기 위한 문답서" },
   { name: "예배모범 · 정치모범", desc: "성경적 예배와 교회 질서를 위한 지침" },
 ];
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 767px)");
-    const updateIsMobile = () => setIsMobile(mediaQuery.matches);
-
-    updateIsMobile();
-    mediaQuery.addEventListener("change", updateIsMobile);
-    return () => mediaQuery.removeEventListener("change", updateIsMobile);
-  }, []);
-
-  return isMobile;
-}
 
 export default function ConfessionSection() {
   const isMobile = useIsMobile();

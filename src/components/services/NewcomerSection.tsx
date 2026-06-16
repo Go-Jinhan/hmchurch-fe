@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { CAFE_GUIDE_LINKS } from "@/data/churchLinks";
+import useIsMobile from "@/hooks/useIsMobile";
 
 const NEWCOMER_MESSAGES = [
   { title: "편안하게 예배하십시오", desc: "별도의 사전 등록이나 어색한 강요 없이, 누구나 오셔서 예배의 은혜에 동참하실 수 있습니다." },
@@ -13,6 +14,8 @@ const NEWCOMER_MESSAGES = [
 ];
 
 export default function NewcomerSection() {
+  const isMobile = useIsMobile();
+
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] border-t border-brand-gold/10">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
@@ -32,48 +35,62 @@ export default function NewcomerSection() {
           {NEWCOMER_MESSAGES.map((msg, index) => (
             <motion.div
               key={msg.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: isMobile ? 12 : 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-brand-grey/40 dark:bg-[#4A3527] p-8 rounded-3xl border border-brand-gold/10 shadow-sm flex flex-col gap-4 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300"
+              transition={{
+                duration: isMobile ? 0.34 : 0.6,
+                delay: isMobile ? index * 0.025 : index * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="h-full transform-gpu will-change-transform"
             >
-              <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey text-left flex items-start gap-2">
-                <span className="w-1.5 h-4 bg-brand-gold rounded mt-1.5 shrink-0" />
-                {msg.title}
-              </h3>
-              <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed text-left font-normal flex-grow">
-                {msg.desc}
-              </p>
+              <div className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/10 bg-brand-grey/40 p-8 shadow-sm transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md dark:bg-[#4A3527]">
+                <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey text-left flex items-start gap-2">
+                  <span className="w-1.5 h-4 bg-brand-gold rounded mt-1.5 shrink-0" />
+                  {msg.title}
+                </h3>
+                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed text-left font-normal flex-grow">
+                  {msg.desc}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
 
-        <motion.a
-          href={CAFE_GUIDE_LINKS.onlineRegistration.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 30 }}
+        <motion.div
+          initial={{ opacity: 0, y: isMobile ? 12 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-12 flex w-full flex-col gap-3 rounded-2xl border border-brand-gold/25 bg-brand-beige/60 p-8 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:bg-brand-beige/80 hover:shadow-md dark:bg-[#4A3527] dark:hover:bg-[#4A3527] sm:flex-row sm:items-center sm:justify-between"
+          transition={{
+            duration: isMobile ? 0.34 : 0.6,
+            delay: isMobile ? 0.04 : 0.2,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="mt-12 w-full transform-gpu will-change-transform"
         >
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
-              Online Registration
+          <a
+            href={CAFE_GUIDE_LINKS.onlineRegistration.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full flex-col gap-3 rounded-2xl border border-brand-gold/25 bg-brand-beige/60 p-8 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:bg-brand-beige/80 hover:shadow-md dark:bg-[#4A3527] dark:hover:bg-[#4A3527] sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+                Online Registration
+              </span>
+              <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
+                주변에 개혁교회가 없는 분들을 위한 {CAFE_GUIDE_LINKS.onlineRegistration.label}
+              </h3>
+              <p className="text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+                원거리나 해외에서 함께 예배와 교제를 이어가고 싶은 분들은 네이버 카페의 등록 안내글을 확인해 주세요.
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#03C75A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00A84E]">
+              안내글 보기
             </span>
-            <h3 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
-              주변에 개혁교회가 없는 분들을 위한 {CAFE_GUIDE_LINKS.onlineRegistration.label}
-            </h3>
-            <p className="text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
-              원거리나 해외에서 함께 예배와 교제를 이어가고 싶은 분들은 네이버 카페의 등록 안내글을 확인해 주세요.
-            </p>
-          </div>
-          <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#03C75A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00A84E]">
-            안내글 보기
-          </span>
-        </motion.a>
+          </a>
+        </motion.div>
       </div>
     </section>
   );

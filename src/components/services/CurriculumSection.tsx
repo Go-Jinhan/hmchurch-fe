@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import useIsMobile from "@/hooks/useIsMobile";
 
 const CURRICULUM_ITEMS = [
   { num: "01", name: "웨스트민스터 소요리문답", desc: "성경의 핵심 교리를 쉽고 체계적으로 학습" },
@@ -12,6 +13,8 @@ const CURRICULUM_ITEMS = [
 ];
 
 export default function CurriculumSection() {
+  const isMobile = useIsMobile();
+
   return (
     <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#38261B]">
       <div className="max-w-7xl mx-auto">
@@ -34,16 +37,22 @@ export default function CurriculumSection() {
           {CURRICULUM_ITEMS.map((item, index) => (
             <motion.div
               key={item.name}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: isMobile ? 12 : 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-white dark:bg-[#4A3527] p-8 rounded-3xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md transition-all duration-300 flex gap-6 items-start"
+              transition={{
+                duration: isMobile ? 0.34 : 0.6,
+                delay: isMobile ? index * 0.025 : index * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="h-full transform-gpu will-change-transform"
             >
-              <div className="text-3xl font-bold text-brand-gold">{item.num}</div>
-              <div className="flex flex-col gap-2">
-                <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey">{item.name}</h3>
-                <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal">{item.desc}</p>
+              <div className="flex h-full items-start gap-6 rounded-3xl border border-brand-gold/10 bg-white p-8 shadow-sm transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md dark:bg-[#4A3527]">
+                <div className="text-3xl font-bold text-brand-gold">{item.num}</div>
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey">{item.name}</h3>
+                  <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal">{item.desc}</p>
+                </div>
               </div>
             </motion.div>
           ))}
