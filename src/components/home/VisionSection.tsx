@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import ContentTodoTooltip from "@/components/common/ContentTodoTooltip";
 
@@ -50,7 +51,24 @@ const VISION_ITEMS = [
   },
 ];
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const updateIsMobile = () => setIsMobile(mediaQuery.matches);
+
+    updateIsMobile();
+    mediaQuery.addEventListener("change", updateIsMobile);
+    return () => mediaQuery.removeEventListener("change", updateIsMobile);
+  }, []);
+
+  return isMobile;
+}
+
 export default function VisionSection() {
+  const isMobile = useIsMobile();
+
   return (
     <section id="vision-section" className="relative py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-[#3F2C20]">
       <ContentTodoTooltip 
@@ -87,11 +105,15 @@ export default function VisionSection() {
           {VISION_ITEMS.map((item, index) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: isMobile ? 14 : 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: index * 0.15 }}
-              className="bg-white dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-lg transition-all duration-350 flex flex-col items-center text-center gap-4 group"
+              transition={{
+                duration: isMobile ? 0.38 : 0.8,
+                delay: isMobile ? index * 0.035 : index * 0.15,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="bg-white dark:bg-[#4A3527] p-8 rounded-2xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-lg transition-all duration-350 flex flex-col items-center text-center gap-4 group transform-gpu will-change-transform"
             >
               <div className={`p-4 rounded-full shadow-inner transition-all duration-300 group-hover:scale-110
                 ${item.color === 'brand-burgundy' ? 'bg-brand-burgundy/10 dark:bg-brand-burgundy/20' : ''}

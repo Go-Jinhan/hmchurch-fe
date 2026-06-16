@@ -58,6 +58,8 @@ export default function LocationSection() {
   const [isNameCopied, setIsNameCopied] = useState(false);
   const searchKeyword = CHURCH_ADDRESS;
   const googleMapSearchKeyword = "경기도 성남시 분당구 야탑로 243";
+  const addressUnit = "501호";
+  const addressPrefix = CHURCH_ADDRESS.replace(addressUnit, "").trimEnd();
 
   // KakaoMap, NaverMap, GoogleMap search URL using the church address
   const kakaoMapUrl = `https://map.kakao.com/?q=${encodeURIComponent(searchKeyword)}`;
@@ -140,7 +142,23 @@ export default function LocationSection() {
               </div>
               <div>
                 <h4 className="font-semibold text-brand-navy dark:text-brand-grey text-base">교회 위치</h4>
-                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div className="mt-1 md:hidden">
+                  <p className="font-light">
+                    {addressPrefix}{" "}
+                    <span className="whitespace-nowrap">
+                      {addressUnit}
+                      <button
+                        type="button"
+                        onClick={copyAddress}
+                        className="ml-2 cursor-pointer align-baseline text-xs font-semibold text-brand-gold transition-colors hover:text-brand-gold-dark dark:hover:text-white"
+                        aria-label="교회 주소 복사"
+                      >
+                        {isAddressCopied ? "복사됨" : "주소 복사"}
+                      </button>
+                    </span>
+                  </p>
+                </div>
+                <div className="mt-1 hidden flex-wrap items-center gap-x-2 gap-y-1 md:flex">
                   <p className="font-light">{CHURCH_ADDRESS}</p>
                   <button
                     type="button"

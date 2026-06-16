@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const CONFESSION_DOCUMENTS = [
@@ -15,7 +16,24 @@ const CONFESSION_DOCUMENTS = [
   { name: "예배모범 · 정치모범", desc: "성경적 예배와 교회 질서를 위한 지침" },
 ];
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const updateIsMobile = () => setIsMobile(mediaQuery.matches);
+
+    updateIsMobile();
+    mediaQuery.addEventListener("change", updateIsMobile);
+    return () => mediaQuery.removeEventListener("change", updateIsMobile);
+  }, []);
+
+  return isMobile;
+}
+
 export default function ConfessionSection() {
+  const isMobile = useIsMobile();
+
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
       <div className="max-w-7xl mx-auto">
@@ -37,11 +55,15 @@ export default function ConfessionSection() {
           {CONFESSION_DOCUMENTS.map((doc, index) => (
             <motion.div
               key={doc.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: isMobile ? 10 : 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="bg-brand-grey/40 dark:bg-[#4A3527] p-4 md:p-6 rounded-2xl border border-brand-gold/10 shadow-sm flex flex-col gap-1.5 md:gap-2 hover:border-brand-gold/30 transition-all duration-300"
+              transition={{
+                duration: isMobile ? 0.32 : 0.5,
+                delay: isMobile ? index * 0.018 : index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="bg-brand-grey/40 dark:bg-[#4A3527] p-4 md:p-6 rounded-2xl border border-brand-gold/10 shadow-sm flex flex-col gap-1.5 md:gap-2 hover:border-brand-gold/30 transition-all duration-300 transform-gpu will-change-transform"
             >
               <h3 className="text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey flex items-start gap-1.5 md:gap-2">
                 <span className="w-1.5 h-3.5 md:h-4 bg-brand-gold rounded mt-1 md:mt-1.5 shrink-0" />
