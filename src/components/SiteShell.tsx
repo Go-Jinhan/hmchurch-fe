@@ -1,0 +1,32 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import FaqWidget from "@/components/faq/FaqWidget";
+
+/**
+ * 공개 사이트 크롬(GNB/Footer/FAQ 위젯)을 렌더링한다.
+ * 어드민(/admin) 경로에서는 자체 사이드바 레이아웃을 사용하므로 크롬을 숨긴다.
+ */
+export default function SiteShell({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin");
+
+  if (isAdmin) {
+    return <>{children}</>;
+  }
+
+  return (
+    <>
+      <Header />
+      <main className="flex-1 flex flex-col">{children}</main>
+      <Footer />
+      <FaqWidget />
+    </>
+  );
+}

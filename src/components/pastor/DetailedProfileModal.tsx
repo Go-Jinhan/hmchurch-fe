@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Info, X, Lock, KeyRound } from "lucide-react";
+import { Info, X } from "lucide-react";
 import { ALL_BOOKS } from "@/data/pastorBooks";
-import { getApiUrl } from "@/lib/api";
 
 type ProfileTab = "career" | "books" | "theses";
 
@@ -77,63 +76,22 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
   const [activeTab, setActiveTab] = useState<ProfileTab>("career");
 
   const router = useRouter();
-  const [secretClicks, setSecretClicks] = useState(0);
   const lastClickTimeRef = useRef<number>(0);
-  const [showPasswordModal, setShowPasswordModal] = useState(false);
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [authError, setAuthError] = useState("");
+  const secretClicksRef = useRef<number>(0);
 
+  // Info 아이콘을 빠르게 3번 클릭하면 관리자 로그인 페이지로 이동
   const handleSecretIconClick = () => {
     const now = Date.now();
     if (now - lastClickTimeRef.current > 500) {
-      setSecretClicks(1);
+      secretClicksRef.current = 1;
     } else {
-      setSecretClicks((prev) => {
-        const newCount = prev + 1;
-        if (newCount === 3) {
-          setShowPasswordModal(true);
-          return 0;
-        }
-        return newCount;
-      });
+      secretClicksRef.current += 1;
+      if (secretClicksRef.current === 3) {
+        secretClicksRef.current = 0;
+        router.push("/admin/login");
+      }
     }
     lastClickTimeRef.current = now;
-  };
-
-  useEffect(() => {
-    if (!showPasswordModal) {
-      setUsername("");
-      setPassword("");
-      setAuthError("");
-    }
-  }, [showPasswordModal]);
-
-  const handleAuthSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthError("");
-    try {
-      const res = await fetch(getApiUrl("/auth/login"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-      });
-
-      if (!res.ok) {
-        setAuthError("아이디 또는 비밀번호가 일치하지 않습니다.");
-        setPassword("");
-        return;
-      }
-
-      const data = await res.json();
-      if (data.access_token) {
-        // 토큰을 로컬스토리지에 저장하고 어드민으로 이동
-        localStorage.setItem("hm_admin_token", data.access_token);
-        router.push("/admin");
-      }
-    } catch (error) {
-      setAuthError("서버와의 통신에 실패했습니다.");
-    }
   };
 
   return (
@@ -251,74 +209,6 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
             </div>
           </motion.div>
         </motion.div>
-      )}
-
-      {/* Secret Admin Access Modal */}
-      {showPasswordModal && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="bg-white dark:bg-[#32221A] rounded-2xl shadow-2xl p-8 max-w-sm w-full border border-brand-gold/20"
-          >
-            <div className="flex flex-col items-center mb-6">
-              <div className="w-12 h-12 bg-brand-gold/10 rounded-full flex items-center justify-center mb-4">
-                <Lock className="w-6 h-6 text-brand-gold" />
-              </div>
-              <h3 className="text-xl font-bold text-brand-navy dark:text-brand-beige">Admin Access</h3>
-              <p className="text-sm text-brand-navy-light/70 dark:text-brand-grey/70 mt-1">
-                관리자 페이지에 접속합니다.
-              </p>
-            </div>
-
-            <form onSubmit={handleAuthSubmit}>
-              <div className="mb-4 space-y-3">
-                <div className="relative">
-                  <input
-                    type="text"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="아이디 입력"
-                    className="w-full px-4 py-3 bg-white dark:bg-black/20 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/50 transition-all text-black dark:text-white"
-                    autoFocus
-                  />
-                </div>
-                <div className="relative">
-                  <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-gold/70" />
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="비밀번호 입력"
-                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-black/20 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/50 transition-all text-black dark:text-white"
-                  />
-                </div>
-                {authError && (
-                  <p className="text-red-500 text-xs mt-2 ml-1 animate-pulse">
-                    {authError}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowPasswordModal(false)}
-                  className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-navy/60 dark:text-brand-grey bg-brand-navy/5 dark:bg-white/5 hover:bg-brand-navy/10 dark:hover:bg-white/10 transition-colors"
-                >
-                  취소
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 px-4 py-2.5 rounded-xl text-sm font-bold text-brand-navy bg-brand-gold hover:bg-[#c2a348] transition-colors shadow-lg shadow-brand-gold/20"
-                >
-                  로그인
-                </button>
-              </div>
-            </form>
-          </motion.div>
-        </div>
       )}
     </AnimatePresence>
   );
