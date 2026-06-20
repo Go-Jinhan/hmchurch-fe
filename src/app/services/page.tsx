@@ -3,6 +3,7 @@ import ScheduleSection from "@/components/services/ScheduleSection";
 import WorshipFeaturesSection from "@/components/services/WorshipFeaturesSection";
 import CurriculumSection from "@/components/services/CurriculumSection";
 import NewcomerSection from "@/components/services/NewcomerSection";
+import WeeklyScriptureSection from "@/components/home/WeeklyScriptureSection";
 
 export default function ServicesPage() {
   return (
@@ -10,7 +11,7 @@ export default function ServicesPage() {
       {/* 1. Header Banner */}
       <PageHeader
         label="Service Guide"
-        title="예배 및 훈련 안내"
+        title="예배 및 교육 안내"
         subtitle={
           <>
             성경대로 예배하는 분당한마음개혁교회의 예배 일정과 예배 안내
@@ -25,17 +26,20 @@ export default function ServicesPage() {
         <ScheduleSection />
       </div>
 
-      {/* 3. Worship Features (예배의 다름) */}
+      {/* 3. Weekly Scripture Section */}
+      <WeeklyScriptureSection />
+
+      {/* 4. Worship Features (예배의 다름) */}
       <div id="worship-features" className="scroll-mt-28">
         <WorshipFeaturesSection />
       </div>
 
-      {/* 4. Core Education Curriculum (교리 교육 안내) */}
+      {/* 5. Core Education Curriculum (교리 교육 안내) */}
       <div id="curriculum" className="scroll-mt-28">
         <CurriculumSection />
       </div>
 
-      {/* 5. Welcome Messages for Newcomers (처음 오신 분들) */}
+      {/* 6. Welcome Messages for Newcomers (처음 오신 분들) */}
       <div id="newcomer" className="scroll-mt-28">
         <NewcomerSection />
       </div>

@@ -342,8 +342,8 @@ export default function WorshipFeaturesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Church Guide</span>
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-navy dark:text-brand-grey mt-2">한마음교회 안내서</h2>
+          <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Worship Guide</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-brand-navy dark:text-brand-grey mt-2">예배 안내서</h2>
           <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
         </motion.div>
 
