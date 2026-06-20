@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { getAdminToken } from "@/lib/adminApi";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 export default function AdminAuthGuard({
   children,
@@ -11,26 +11,27 @@ export default function AdminAuthGuard({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [authorized, setAuthorized] = useState(false);
+  const { user, status } = useAuth();
 
   useEffect(() => {
-    // localStorage 접근은 클라이언트에서만 가능하므로 마이크로태스크로 지연 처리한다.
-    void Promise.resolve().then(() => {
-      const token = getAdminToken();
-      if (!token) {
-        // 로그인 후 원래 가려던 페이지로 돌아오도록 redirect 파라미터 전달
-        const redirect = encodeURIComponent(pathname || "/admin");
-        router.replace(`/admin/login?redirect=${redirect}`);
-        return;
-      }
-      setAuthorized(true);
-    });
-  }, [router, pathname]);
+    if (status === "loading") return;
 
-  if (!authorized) {
+    if (status === "unauthenticated") {
+      const redirect = encodeURIComponent(pathname || "/admin");
+      router.replace(`/admin/login?redirect=${redirect}`);
+      return;
+    }
+
+    if (user?.role !== "ADMIN") {
+      localStorage.removeItem("hm_admin_token");
+      router.replace("/forbidden");
+    }
+  }, [pathname, router, status, user?.role]);
+
+  if (status !== "authenticated" || user?.role !== "ADMIN") {
     return (
-      <div className="flex justify-center items-center h-[60vh]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-gold" />
+      <div className="flex min-h-screen items-center justify-center bg-brand-beige dark:bg-[#1C120D]">
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-brand-gold" />
       </div>
     );
   }

@@ -177,7 +177,17 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-brand-gold/15 flex flex-col xl:flex-row xl:items-center justify-between gap-6 text-xs text-brand-navy-light/80 dark:text-brand-grey/50">
-        <p className="whitespace-nowrap order-last xl:order-first">© {currentYear} 분당한마음개혁교회. All rights reserved.</p>
+        <div className="order-last flex flex-wrap items-center gap-x-3 gap-y-1 xl:order-first">
+          <p className="whitespace-nowrap">
+            © {currentYear} 분당한마음개혁교회. All rights reserved.
+          </p>
+          <Link
+            href="/privacy"
+            className="font-semibold text-brand-navy-light hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white"
+          >
+            개인정보처리방침
+          </Link>
+        </div>
 
         {/* Address, Contact & Online Channels */}
         <div className="flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-6 order-first xl:order-last">

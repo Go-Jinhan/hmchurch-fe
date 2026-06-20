@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, ChevronUp, Moon, SunMedium } from "lucide-react";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -11,17 +12,54 @@ import {
   PRIMARY_ONLINE_LINKS,
 } from "@/data/churchLinks";
 import ChannelIcon from "@/components/ChannelIcon";
+import { DesktopAuth, MobileAuth } from "@/components/auth/HeaderAuth";
 
 const NAV_ITEMS = [
-  { name: "교회 소개", href: "/about" },
-  { name: "목사님 소개", href: "/pastor" },
-  { name: "예배 안내", href: "/services" },
-  { name: "찾아오시는 길", href: "/contact" },
+  {
+    name: "교회 소개",
+    href: "/about",
+    sections: [
+      { name: "핵심 비전", id: "vision" },
+      { name: "주요 링크", id: "quick-links" },
+      { name: "주간 말씀", id: "weekly-scripture" },
+      { name: "온라인 채널", id: "online-channels" },
+      { name: "성도의 교제", id: "fellowship" },
+    ],
+  },
+  {
+    name: "목사님 소개",
+    href: "/pastor",
+    sections: [
+      { name: "인사 및 프로필", id: "profile" },
+      { name: "주요 저서", id: "books" },
+      { name: "설교 시리즈", id: "sermons" },
+    ],
+  },
+  {
+    name: "예배 안내",
+    href: "/services",
+    sections: [
+      { name: "예배 일정", id: "schedule" },
+      { name: "예배 안내", id: "worship-features" },
+      { name: "교리 교육", id: "curriculum" },
+      { name: "처음 오신 분", id: "newcomer" },
+    ],
+  },
+  {
+    name: "찾아오시는 길",
+    href: "/contact",
+    sections: [
+      { name: "위치 및 연락처", id: "location" },
+      { name: "교통 안내", id: "transport" },
+    ],
+  },
 ];
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeDesktopNavHref, setActiveDesktopNavHref] = useState<string | null>(null);
+  const [expandedMobileNavHref, setExpandedMobileNavHref] = useState<string | null>(null);
   const pathname = usePathname();
   const [shouldShow, setShouldShow] = useState(pathname !== "/");
   const [isAddressCopied, setIsAddressCopied] = useState(false);
@@ -80,11 +118,26 @@ export default function Header() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "light" ? "dark" : "light";
+  const setColorTheme = (nextTheme: "light" | "dark") => {
     setTheme(nextTheme);
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
     localStorage.setItem("theme", nextTheme);
+  };
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    setColorTheme(nextTheme);
+  };
+
+  const toggleMobileMenu = () => {
+    if (isMobileMenuOpen) {
+      setIsMobileMenuOpen(false);
+      return;
+    }
+
+    const activeItem = NAV_ITEMS.find((item) => item.href === pathname);
+    setExpandedMobileNavHref(activeItem?.href ?? null);
+    setIsMobileMenuOpen(true);
   };
 
   useEffect(() => {
@@ -172,28 +225,70 @@ export default function Header() {
           <nav className="flex items-center gap-8">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
+              const isDesktopSubmenuOpen = activeDesktopNavHref === item.href;
+
               return (
-                <Link
+                <div
                   key={item.href}
-                  href={item.href}
-                  className="relative text-sm font-semibold tracking-wide text-brand-navy-light dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold transition-colors py-2"
+                  className="relative"
+                  onMouseEnter={() => setActiveDesktopNavHref(item.href)}
+                  onMouseLeave={() => setActiveDesktopNavHref(null)}
+                  onFocus={() => setActiveDesktopNavHref(item.href)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setActiveDesktopNavHref(null);
+                    }
+                  }}
                 >
-                  {item.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavBorder"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-gold"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  <Link
+                    href={item.href}
+                    onClick={() => setActiveDesktopNavHref(null)}
+                    className="relative inline-flex items-center gap-1.5 py-2 text-sm font-semibold tracking-wide text-brand-navy-light transition-colors hover:text-brand-gold dark:text-brand-grey dark:hover:text-brand-gold"
+                  >
+                    <span className="relative inline-block">
+                      {item.name}
+                      {isActive && (
+                        <motion.span
+                          layoutId="activeNavBorder"
+                          className="absolute -bottom-2 left-0 right-0 h-0.5 bg-brand-gold"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-3.5 w-3.5 text-brand-navy-light/45 transition-all dark:text-brand-grey/45 ${
+                        isDesktopSubmenuOpen ? "rotate-180 text-brand-gold" : ""
+                      }`}
                     />
+                  </Link>
+
+                  {isDesktopSubmenuOpen && item.sections.length > 0 && (
+                    <div className="absolute left-1/2 top-full w-44 -translate-x-1/2 pt-3">
+                      <div className="overflow-hidden rounded-xl border border-brand-gold/15 bg-white/95 py-2 shadow-lg backdrop-blur-md dark:bg-brand-navy/95 dark:border-brand-gold/10">
+                        {item.sections.map((section) => (
+                          <Link
+                            key={section.id}
+                            href={`${item.href}#${section.id}`}
+                            onClick={() => setActiveDesktopNavHref(null)}
+                            className="block px-4 py-2.5 text-sm font-semibold text-brand-navy-light transition-colors hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey dark:hover:text-brand-gold"
+                          >
+                            {section.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   )}
-                </Link>
+                </div>
               );
             })}
           </nav>
 
+          <DesktopAuth />
+
           <button
             onClick={toggleTheme}
-            className="p-2.5 rounded-full hover:bg-brand-grey dark:hover:bg-brand-navy-light text-brand-navy dark:text-brand-grey transition-colors focus:outline-none"
+            className="p-2.5 rounded-full cursor-pointer hover:bg-brand-grey dark:hover:bg-brand-navy-light text-brand-navy dark:text-brand-grey transition-colors focus:outline-none"
             aria-label="Toggle Theme"
           >
             {mounted && theme === "dark" ? (
@@ -210,25 +305,11 @@ export default function Header() {
 
         {/* Mobile Buttons */}
         <div className="flex items-center gap-2 lg:hidden">
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-brand-grey dark:hover:bg-brand-navy-light text-brand-navy dark:text-brand-grey transition-colors focus:outline-none"
-            aria-label="Toggle Theme"
-          >
-            {mounted && theme === "dark" ? (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-              </svg>
-            ) : (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-            )}
-          </button>
+          <MobileAuth onNavigate={() => setIsMobileMenuOpen(false)} />
 
           {/* Mobile Menu Button */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onClick={toggleMobileMenu}
             className="flex flex-col gap-1.5 p-2 focus:outline-none z-50"
             aria-label="Toggle Menu"
           >
@@ -283,10 +364,43 @@ export default function Header() {
               transition={{ type: "spring", bounce: 0, duration: 0.4 }}
               className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5 touch-pan-y"
             >
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.05 }}
+                className="mb-6 flex items-center justify-end"
+              >
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="inline-flex cursor-pointer items-center gap-3 rounded-full border border-brand-gold/20 bg-white/35 px-4 py-2 text-brand-navy transition-colors hover:border-brand-gold hover:bg-white/55 dark:bg-black/15 dark:text-brand-grey dark:hover:bg-black/25"
+                  aria-label="테마 전환"
+                  aria-pressed={mounted && theme === "dark"}
+                >
+                  <SunMedium
+                    aria-hidden="true"
+                    className={`h-4 w-4 transition-colors ${
+                      mounted && theme === "light" ? "text-brand-gold" : "text-brand-navy-light/60 dark:text-brand-grey/60"
+                    }`}
+                  />
+                  <span className="h-3.5 w-px bg-brand-gold/20" />
+                  <Moon
+                    aria-hidden="true"
+                    className={`h-4 w-4 transition-colors ${
+                      mounted && theme === "dark" ? "text-brand-gold" : "text-brand-navy-light/60 dark:text-brand-grey/60"
+                    }`}
+                  />
+                </button>
+              </motion.div>
+
               {/* 메뉴 목록 */}
-              <div className="flex flex-col gap-5 my-auto">
+              <div className="flex flex-col gap-5">
                 {NAV_ITEMS.map((item, index) => {
                   const isActive = pathname === item.href;
+                  const isExpanded = expandedMobileNavHref === item.href;
+                  const panelId = `mobile-nav-sections-${item.href.replace("/", "")}`;
+                  const isLastItem = index === NAV_ITEMS.length - 1;
+
                   return (
                     <motion.div
                       key={item.href}
@@ -294,34 +408,78 @@ export default function Header() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.05 }}
                     >
-                      <Link
-                        href={item.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="group relative flex items-center justify-between py-3 border-b border-brand-gold/10 dark:border-brand-grey/10"
+                      <div
+                        className={`border-brand-gold/10 dark:border-brand-grey/10 ${
+                          isLastItem ? "pb-5" : "border-b"
+                        }`}
                       >
-                        <span
-                          className={`text-xl font-bold tracking-wide transition-colors ${
-                            isActive
-                              ? "text-brand-gold"
-                              : "text-brand-navy dark:text-brand-grey group-hover:text-brand-gold"
-                          }`}
-                        >
-                          {item.name}
-                        </span>
-                        
-                        {isActive ? (
-                          <span className="w-2 h-2 rounded-full bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.6)]" />
-                        ) : (
-                          <svg
-                            className="w-4 h-4 text-brand-navy/30 dark:text-brand-grey/30 group-hover:text-brand-gold transition-colors transform group-hover:translate-x-1"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
+                        <div className="flex items-center justify-between gap-4 py-3">
+                          <Link
+                            href={item.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="group min-w-0 flex-1 text-left"
                           >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                          </svg>
-                        )}
-                      </Link>
+                          <span
+                            className={`text-xl font-bold tracking-wide transition-colors ${
+                              isActive
+                                ? "text-brand-gold"
+                                : "text-brand-navy dark:text-brand-grey group-hover:text-brand-gold"
+                            }`}
+                          >
+                            {item.name}
+                          </span>
+                          </Link>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedMobileNavHref((current) =>
+                                current === item.href ? null : item.href
+                              )
+                            }
+                            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors ${
+                              isExpanded
+                                ? "text-brand-gold"
+                                : "text-brand-navy/45 hover:text-brand-gold dark:text-brand-grey/45"
+                            }`}
+                            aria-label={`${item.name} 하위 섹션 ${isExpanded ? "닫기" : "열기"}`}
+                            aria-expanded={isExpanded}
+                            aria-controls={panelId}
+                          >
+                            {isExpanded ? (
+                              <ChevronUp aria-hidden="true" className="h-4 w-4" />
+                            ) : (
+                              <ChevronDown aria-hidden="true" className="h-4 w-4" />
+                            )}
+                          </button>
+                        </div>
+
+                        <AnimatePresence initial={false}>
+                          {isExpanded && (
+                            <motion.div
+                              id={panelId}
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.22, ease: "easeOut" }}
+                              className="overflow-hidden"
+                            >
+                              <div className="flex flex-col gap-1 pb-3 pl-3">
+                                {item.sections.map((section) => (
+                                  <Link
+                                    key={section.id}
+                                    href={`${item.href}#${section.id}`}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="rounded-lg px-3 py-2 text-sm font-semibold text-brand-navy-light transition-colors hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey/80 dark:hover:text-brand-gold"
+                                  >
+                                    {section.name}
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     </motion.div>
                   );
                 })}

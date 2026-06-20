@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FaqWidget from "@/components/faq/FaqWidget";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 
 /**
  * 공개 사이트 크롬(GNB/Footer/FAQ 위젯)을 렌더링한다.
@@ -22,11 +23,11 @@ export default function SiteShell({
   }
 
   return (
-    <>
+    <AuthProvider>
       <Header />
       <main className="flex-1 flex flex-col">{children}</main>
       <Footer />
       <FaqWidget />
-    </>
+    </AuthProvider>
   );
 }

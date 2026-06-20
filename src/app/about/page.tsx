@@ -32,9 +32,7 @@ export default function AboutPage() {
       </div>
 
       {/* 6. Fellowship Gallery (성도의 교제) */}
-      <div id="fellowship" className="scroll-mt-28">
-        <FellowshipGallery />
-      </div>
+      <FellowshipGallery />
     </div>
   );
 }

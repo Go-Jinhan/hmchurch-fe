@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">기본 프로필 아바타</title>
+  <desc id="desc">진한 갈색 배경 위에 단순한 사람 형태가 있는 기본 프로필 이미지</desc>
+  <rect width="256" height="256" rx="128" fill="#2C1D13"/>
+  <circle cx="128" cy="88" r="42" fill="#9E6F48"/>
+  <path fill="#9E6F48" d="M24 256c13-63 53-100 104-100s91 37 104 100H24Z"/>
+</svg>

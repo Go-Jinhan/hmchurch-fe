@@ -3,21 +3,20 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Lock, KeyRound, User, Home, Loader2 } from "lucide-react";
+import { Lock, KeyRound, Mail, Home, Loader2 } from "lucide-react";
 import { getApiUrl } from "@/lib/api";
-import { getAdminToken } from "@/lib/adminApi";
 
 function LoginInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || "/admin";
 
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // 테마 초기화 (어드민 영역은 공개 Header가 없음) + 이미 로그인 시 이동
+  // 테마 초기화 (어드민 영역은 공개 Header가 없음) + ADMIN 세션이면 이동
   useEffect(() => {
     void Promise.resolve().then(() => {
       const saved = localStorage.getItem("theme");
@@ -28,7 +27,24 @@ function LoginInner() {
         "dark",
         (saved ?? system) === "dark",
       );
-      if (getAdminToken()) router.replace(redirectTo);
+
+      void fetch(getApiUrl("/auth/me"), {
+        credentials: "include",
+      })
+        .then(async (res) => {
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .then((user) => {
+          if (user?.role === "ADMIN") {
+            router.replace(redirectTo);
+            return;
+          }
+          localStorage.removeItem("hm_admin_token");
+        })
+        .catch(() => {
+          localStorage.removeItem("hm_admin_token");
+        });
     });
   }, [router, redirectTo]);
 
@@ -42,16 +58,27 @@ function LoginInner() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ email, password }),
       });
 
       if (!res.ok) {
-        setError("아이디 또는 비밀번호가 일치하지 않습니다.");
+        setError("이메일 또는 비밀번호가 일치하지 않습니다.");
         setPassword("");
         return;
       }
 
       const data = await res.json();
+      if (data?.user?.role !== "ADMIN") {
+        localStorage.removeItem("hm_admin_token");
+        await fetch(getApiUrl("/auth/logout"), {
+          method: "POST",
+          credentials: "include",
+        }).catch(() => undefined);
+        setError("관리자 권한이 있는 계정만 접근할 수 있습니다.");
+        setPassword("");
+        return;
+      }
+
       if (data.access_token) {
         localStorage.setItem("hm_admin_token", data.access_token);
         router.replace(redirectTo);
@@ -83,12 +110,13 @@ function LoginInner() {
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-gold/70" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-gold/70" />
               <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="아이디"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="이메일"
+                autoComplete="email"
                 autoFocus
                 className="w-full pl-10 pr-4 py-3 bg-white dark:bg-black/20 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/50 transition-all text-black dark:text-white"
               />

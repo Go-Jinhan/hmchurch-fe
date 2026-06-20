@@ -71,6 +71,21 @@ const CHURCH_GUIDE = [
   },
 ];
 
+const APOSTLES_CREED_HIGHLIGHT = "지옥에 내려가신지*";
+
+const APOSTLES_CREED_LINES = [
+  "전능하사 천지를 만드신 하나님 아버지를 내가 믿사오며, 그 외아들 우리 주 예수",
+  "그리스도를 믿사오니, 이는 성령으로 잉태하사, 동정녀 마리아에게 나시고,",
+  "본디오 빌라도에게 고난을 받으사, 십자가에 못 박혀 죽으시고,",
+  "장사되사, 지옥에 내려가신지* 사흘 만에 죽은 자 가운데서 다시 살아나시며,",
+  "하늘에 오르사, 전능하신 하나님 우편에 앉아 계시다가,",
+  "저리로서 산 자와 죽은 자를 심판하러 오시리라. 성령을 믿사오며, 거룩한 공회와,",
+  "성도가 서로 교통하는 것과, 죄를 사하여 주시는 것과, 몸이 다시 사는 것과,",
+  "영원히 사는 것을 믿사옵나이다. 아멘",
+];
+
+const APOSTLES_CREED_TEXT = APOSTLES_CREED_LINES.join("\n");
+
 async function copyTextToClipboard(text: string) {
   try {
     if (navigator.clipboard?.writeText) {
@@ -311,19 +326,6 @@ export default function WorshipFeaturesSection() {
   const [isApostlesModalOpen, setIsApostlesModalOpen] = useState(false);
   const [isCopiedText, setIsCopiedText] = useState(false);
 
-  const APOSTLES_CREED_TEXT = 
-    "전능하사 천지를 만드신 하나님 아버지를 내가 믿사오며,\n" +
-    "그 외아들 우리 주 예수 그리스도를 믿사오니,\n" +
-    "이는 성령으로 잉태하사 동정녀 마리아에게 나시고,\n" +
-    "본디오 빌라도에게 고난을 받으사, 십자가에 못 박혀 죽으시고,\n" +
-    "장사한 지 사흘 만에 죽은 자 가운데서 다시 살아나시며,\n" +
-    "지옥에 내려가신 지 사흘 만에 죽은 자 가운데서 다시 살아나시며,\n" +
-    "하늘에 오르사, 전능하신 하나님 우편에 앉아 계시다가,\n" +
-    "저리로서 산 자와 죽은 자를 심판하러 오시리라.\n" +
-    "성령을 믿사오며, 거룩한 공회와, 성도가 서로 교통하는 것과,\n" +
-    "죄를 사하여 주시는 것과, 몸이 다시 사는 것과,\n" +
-    "영원히 사는 것을 믿사옵나이다. 아멘.";
-
   const copyApostlesCreed = async () => {
     await copyTextToClipboard(APOSTLES_CREED_TEXT);
     setIsCopiedText(true);
@@ -418,13 +420,13 @@ export default function WorshipFeaturesSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.5 }}
-              className="relative bg-white dark:bg-[#3F2C20] rounded-3xl border border-brand-gold/20 shadow-2xl p-6 md:p-8 w-full max-w-lg z-10 flex flex-col gap-5"
+              className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-[#3F2C20] rounded-3xl border border-brand-gold/20 shadow-2xl p-6 md:p-8 w-full max-w-4xl z-10 flex flex-col gap-5"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-brand-gold/15 pb-4">
                 <div>
                   <span className="text-[10px] font-bold text-brand-gold tracking-widest uppercase">Apostles&apos; Creed</span>
-                  <h3 className="text-lg md:text-xl font-extrabold text-brand-navy dark:text-brand-grey mt-0.5">사도신경 고백 (원문 및 옛 번역)</h3>
+                  <h3 className="text-lg md:text-xl font-extrabold text-brand-navy dark:text-brand-grey mt-0.5">사도신경 (원문 및 옛 번역)</h3>
                 </div>
                 <button
                   onClick={() => setIsApostlesModalOpen(false)}
@@ -438,9 +440,26 @@ export default function WorshipFeaturesSection() {
               </div>
 
               {/* Content Box */}
-              <div className="bg-brand-beige/45 dark:bg-[#2A1B12]/80 p-5 rounded-2xl border border-brand-gold/10 font-normal leading-relaxed text-sm md:text-base text-brand-navy/90 dark:text-brand-grey whitespace-pre-wrap select-all">
-                {APOSTLES_CREED_TEXT}
+              <div className="overflow-x-hidden md:overflow-x-auto bg-brand-beige/45 dark:bg-[#2A1B12]/80 p-5 rounded-2xl border border-brand-gold/10 font-normal leading-relaxed text-sm md:text-base text-brand-navy/90 dark:text-brand-grey select-all">
+                {APOSTLES_CREED_LINES.map((line) => {
+                  const [beforeHighlight, afterHighlight] = line.split(APOSTLES_CREED_HIGHLIGHT);
+
+                  return (
+                    <span key={line} className="block whitespace-normal md:whitespace-nowrap">
+                      {beforeHighlight}
+                      {afterHighlight !== undefined && (
+                        <span className="font-extrabold text-brand-gold underline decoration-brand-gold decoration-2 underline-offset-4 dark:text-[#F0C46C] dark:decoration-[#F0C46C]">
+                          {APOSTLES_CREED_HIGHLIGHT}
+                        </span>
+                      )}
+                      {afterHighlight}
+                    </span>
+                  );
+                })}
               </div>
+              <p className="-mt-2 text-xs md:text-sm font-medium leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/70">
+                * 공인된 원문(forma recepta)과 종교개혁 교리문답에 있습니다(우리 대신 지옥과 같은 고통을 받으심).
+              </p>
 
               {/* Footer Buttons */}
               <div className="flex items-center gap-3 mt-1.5">

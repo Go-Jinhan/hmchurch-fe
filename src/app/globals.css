@@ -62,6 +62,74 @@ body {
   overflow-wrap: break-word;
 }
 
+.auth-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 20%, transparent);
+  background: #fff;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  color: var(--brand-navy);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-input:focus {
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-gold) 15%, transparent);
+}
+
+.auth-input-password {
+  padding-right: 3rem;
+}
+
+.auth-input-with-action {
+  padding-right: 6.5rem;
+}
+
+.auth-input-error,
+.auth-input-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
+}
+
+.dark .auth-input {
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+.registered-avatar-ring {
+  position: relative;
+  border-radius: 9999px;
+}
+
+.registered-avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    rgba(158, 111, 72, 0.12),
+    #f6d46b,
+    #fff4bb,
+    #b9822f,
+    rgba(158, 111, 72, 0.12)
+  );
+  animation: registered-avatar-spin 2.6s linear infinite;
+}
+
+.registered-avatar-ring > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes registered-avatar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Custom Scrollbar for premium feel */
 ::-webkit-scrollbar {
   width: 8px;
