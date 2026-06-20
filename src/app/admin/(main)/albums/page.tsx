@@ -9,11 +9,15 @@ import {
   ImageIcon,
   ArrowUpDown,
   ChevronRight,
+  Loader2,
+  DownloadCloud,
+  ArrowRight,
 } from "lucide-react";
 import {
   listAlbums,
   createAlbum,
   deleteAlbum,
+  crawlAlbums,
   AdminAlbum,
 } from "@/lib/adminApi";
 import {
@@ -57,6 +61,35 @@ function AlbumsPageInner() {
   );
   const [newDate, setNewDate] = useState("");
   const [creating, setCreating] = useState(false);
+  const [isCrawling, setIsCrawling] = useState(false);
+
+  const handleCrawl = async () => {
+    if (isCrawling) return;
+    if (
+      !confirm(
+        "네이버 카페에서 아직 가져오지 않은 최신 앨범을 자동으로 수집·등록합니다.\n사진 수에 따라 1~수 분 걸릴 수 있습니다. 진행할까요?",
+      )
+    )
+      return;
+    setIsCrawling(true);
+    try {
+      const result = await crawlAlbums();
+      fetchAlbums();
+      if (result.added > 0) {
+        alert(
+          `자동 추가 완료!\n\n신규 ${result.added}개 추가 / ${result.skipped}개 건너뜀 / ${result.failed}개 실패\n\n새 앨범은 임시저장(DRAFT) 상태입니다. 앨범 관리에서 확인 후 발행하세요.`,
+        );
+      } else {
+        alert(
+          `새로 가져올 앨범이 없습니다.\n(검토 대상 ${result.totalFound}개 중 신규 0개 — 이미 모두 등록됨)`,
+        );
+      }
+    } catch (e) {
+      alert((e as Error)?.message ?? "자동 추가에 실패했습니다.");
+    } finally {
+      setIsCrawling(false);
+    }
+  };
 
   const fetchAlbums = () => {
     setIsLoading(true);
@@ -148,11 +181,61 @@ function AlbumsPageInner() {
               : `총 ${albums.length}개 앨범 · ${filtered.length}개 표시`}
           </p>
         </div>
+      </div>
+
+      {/* 앨범 추가 액션 박스 */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* 자동 추가 (크롤링) */}
+        <button
+          onClick={handleCrawl}
+          disabled={isCrawling}
+          className="text-left cursor-pointer flex items-center gap-4 bg-white dark:bg-[#32221A] rounded-2xl p-5 shadow-sm border border-brand-gold/10 hover:shadow-md hover:border-brand-gold/30 transition-all group disabled:opacity-70 disabled:cursor-wait"
+        >
+          <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
+            {isCrawling ? (
+              <Loader2 size={22} className="animate-spin" />
+            ) : (
+              <DownloadCloud size={22} />
+            )}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-semibold text-brand-navy dark:text-white">
+              {isCrawling ? "수집 중..." : "자동 추가"}
+            </p>
+            <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
+              {isCrawling
+                ? "네이버 카페에서 앨범을 가져오는 중입니다."
+                : "네이버 카페 최신 앨범을 자동 수집·최적화·등록합니다."}
+            </p>
+          </div>
+          {!isCrawling && (
+            <ArrowRight
+              size={18}
+              className="text-brand-navy-light/40 group-hover:text-brand-gold transition-colors shrink-0"
+            />
+          )}
+        </button>
+
+        {/* 수동 앨범 추가 */}
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="cursor-pointer flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-gold hover:bg-[#c2a348] text-white dark:text-brand-navy text-sm font-bold rounded-xl transition-colors shadow-md shadow-brand-gold/20"
+          className="text-left cursor-pointer flex items-center gap-4 bg-white dark:bg-[#32221A] rounded-2xl p-5 shadow-sm border border-brand-gold/10 hover:shadow-md hover:border-brand-gold/30 transition-all group"
         >
-          <Plus size={18} />새 앨범 추가
+          <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
+            <Plus size={22} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-semibold text-brand-navy dark:text-white">
+              수동 앨범 추가
+            </p>
+            <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
+              직접 새 앨범을 만들고 사진을 올립니다.
+            </p>
+          </div>
+          <ArrowRight
+            size={18}
+            className="text-brand-navy-light/40 group-hover:text-brand-gold transition-colors shrink-0"
+          />
         </button>
       </div>
 

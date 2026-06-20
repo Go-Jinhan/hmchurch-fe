@@ -400,97 +400,85 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* 빠른 작업 */}
-      <section>
-        <h3 className="font-bold text-brand-navy dark:text-white mb-3">
+      <section className="space-y-4">
+        <h3 className="font-bold text-brand-navy dark:text-white mb-1">
           빠른 작업
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* 자동 추가 (크롤링) */}
-          <button
-            onClick={handleCrawl}
-            disabled={isCrawling}
-            className="text-left cursor-pointer flex items-center gap-4 bg-white dark:bg-[#32221A] rounded-2xl p-5 shadow-sm border border-brand-gold/10 hover:shadow-md hover:border-brand-gold/30 transition-all group disabled:opacity-70 disabled:cursor-wait"
-          >
-            <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
-              {isCrawling ? (
-                <Loader2 size={22} className="animate-spin" />
-              ) : (
-                <DownloadCloud size={22} />
+        
+        {/* 앨범 관리 기능 섹션 박스 */}
+        <div className="bg-white dark:bg-[#32221A] rounded-2xl p-5 shadow-sm border border-brand-gold/10">
+          <div className="flex items-center justify-between mb-4 border-b border-brand-gold/10 pb-3">
+            <div>
+              <h4 className="font-bold text-brand-navy dark:text-white flex items-center gap-2">
+                <Images size={18} className="text-brand-gold" />
+                앨범 관리 기능
+              </h4>
+              <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
+                앨범 페이지로 이동하지 않고 대시보드에서 빠르게 앨범을 추가할 수 있습니다.
+              </p>
+            </div>
+            <Link
+              href="/admin/albums"
+              className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1 shrink-0"
+            >
+              앨범 관리로 이동 <ArrowRight size={12} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* 자동 추가 (크롤링) */}
+            <button
+              onClick={handleCrawl}
+              disabled={isCrawling}
+              className="text-left cursor-pointer flex items-center gap-4 bg-brand-beige/30 dark:bg-black/20 rounded-xl p-4 border border-brand-gold/10 hover:border-brand-gold/30 hover:bg-brand-beige/50 dark:hover:bg-black/30 transition-all group disabled:opacity-70 disabled:cursor-wait"
+            >
+              <div className="w-10 h-10 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
+                {isCrawling ? (
+                  <Loader2 size={20} className="animate-spin" />
+                ) : (
+                  <DownloadCloud size={20} />
+                )}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-sm text-brand-navy dark:text-white">
+                  {isCrawling ? "수집 중..." : "자동 추가"}
+                </p>
+                <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
+                  {isCrawling
+                    ? "네이버 카페에서 앨범을 가져오는 중입니다."
+                    : "네이버 카페 최신 앨범을 자동 수집·최적화·등록합니다."}
+                </p>
+              </div>
+              {!isCrawling && (
+                <ArrowRight
+                  size={16}
+                  className="text-brand-navy-light/40 group-hover:text-brand-gold transition-colors shrink-0"
+                />
               )}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-semibold text-brand-navy dark:text-white">
-                {isCrawling ? "수집 중..." : "자동 추가"}
-              </p>
-              <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
-                {isCrawling
-                  ? "네이버 카페에서 앨범을 가져오는 중입니다."
-                  : "네이버 카페 최신 앨범을 자동 수집·최적화·등록합니다."}
-              </p>
-            </div>
-            {!isCrawling && (
+            </button>
+
+            {/* 수동 앨범 추가 */}
+            <Link
+              href="/admin/albums?new=1"
+              className="flex items-center gap-4 bg-brand-beige/30 dark:bg-black/20 rounded-xl p-4 border border-brand-gold/10 hover:border-brand-gold/30 hover:bg-brand-beige/50 dark:hover:bg-black/30 transition-all group"
+            >
+              <div className="w-10 h-10 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
+                <Plus size={20} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-sm text-brand-navy dark:text-white">
+                  수동 앨범 추가
+                </p>
+                <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
+                  직접 새 앨범을 만들고 사진을 올립니다.
+                </p>
+              </div>
               <ArrowRight
-                size={18}
+                size={16}
                 className="text-brand-navy-light/40 group-hover:text-brand-gold transition-colors shrink-0"
               />
-            )}
-          </button>
-
-          {/* 수동 앨범 추가 */}
-          <Link
-            href="/admin/albums?new=1"
-            className="flex items-center gap-4 bg-white dark:bg-[#32221A] rounded-2xl p-5 shadow-sm border border-brand-gold/10 hover:shadow-md hover:border-brand-gold/30 transition-all group"
-          >
-            <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
-              <Plus size={22} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-semibold text-brand-navy dark:text-white">
-                수동 앨범 추가
-              </p>
-              <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
-                직접 새 앨범을 만들고 사진을 올립니다.
-              </p>
-            </div>
-            <ArrowRight
-              size={18}
-              className="text-brand-navy-light/40 group-hover:text-brand-gold transition-colors shrink-0"
-            />
-          </Link>
-        </div>
-      </section>
-
-      {/* 준비 중 기능 */}
-      <section>
-        <h3 className="font-bold text-brand-navy dark:text-white mb-3">
-          준비 중인 기능
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {[
-            { label: "방문 통계", icon: Users },
-            { label: "문의 관리", icon: MessageSquare },
-            { label: "예배 일정", icon: CalendarDays },
-          ].map((f) => {
-            const Icon = f.icon;
-            return (
-              <div
-                key={f.label}
-                className="flex items-center gap-3 bg-white/50 dark:bg-[#32221A]/50 rounded-2xl p-5 border border-dashed border-brand-gold/20"
-              >
-                <div className="w-10 h-10 rounded-xl bg-brand-grey/20 flex items-center justify-center text-brand-navy-light/40">
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <p className="font-semibold text-brand-navy-light/60 dark:text-brand-grey/60">
-                    {f.label}
-                  </p>
-                  <p className="text-xs text-brand-navy-light/40 dark:text-brand-grey/40">
-                    준비 중
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+            </Link>
+          </div>
         </div>
       </section>
     </div>
