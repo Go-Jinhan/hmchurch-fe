@@ -9,7 +9,7 @@ import {
   CHURCH_LINKS,
   PASTOR_PHONE,
 } from "@/data/churchLinks";
-import ChannelIcon from "@/components/ChannelIcon";
+import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
 
 const FOOTER_SITEMAP = [
   {
@@ -44,8 +44,8 @@ const FOOTER_SITEMAP = [
     href: "/services",
     links: [
       { name: "예배 시간표", href: "/services#schedule" },
-      { name: "예배 특징", href: "/services#worship-features" },
-      { name: "교회 학교", href: "/services#curriculum" },
+      { name: "예배 안내서", href: "/services#worship-features" },
+      { name: "교리 교육", href: "/services#curriculum" },
       { name: "새가족 안내", href: "/services#newcomer" },
     ]
   },
@@ -291,7 +291,7 @@ export default function Footer() {
                     className="block opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
                     title={`${channel.label} 바로가기`}
                   >
-                    <ChannelIcon name={channel.name as any} className="h-6 w-6 rounded-[6px]" />
+                    <ChannelIcon name={channel.name as ChannelIconName} className="h-6 w-6 rounded-[6px]" />
                   </a>
                 </div>
               ))}

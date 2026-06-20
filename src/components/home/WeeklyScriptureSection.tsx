@@ -16,8 +16,9 @@ export default function WeeklyScriptureSection() {
           className="flex flex-col items-center gap-6"
         >
           <span className="p-2.5 bg-white dark:bg-brand-navy-light rounded-full text-brand-gold shadow-sm">
-            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M13 14.725c0-5.141 3.892-10.519 10-11.725l.944 2c-4.38 1.433-5.944 4.505-5.944 6.891h4.944v8.109h-9.944zm-13 0c0-5.141 3.892-10.519 10-11.725l.944 2c-4.38 1.433-5.944 4.505-5.944 6.891h4.944v8.109h-9.944z" />
+            {/* Book/Scripture Icon */}
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
           </span>
           <p className="text-xl md:text-2xl lg:text-3xl lg:whitespace-nowrap font-normal italic text-brand-navy dark:text-brand-grey leading-relaxed max-w-3xl lg:max-w-none">

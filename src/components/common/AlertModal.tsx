@@ -43,33 +43,33 @@ export default function AlertModal({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-beige p-6 text-center shadow-2xl dark:bg-[#20140D]"
+            className="relative w-full max-w-[19rem] overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-beige p-5 text-center shadow-2xl dark:bg-[#20140D] sm:max-w-sm sm:p-6 md:max-w-md md:p-7"
           >
             <button
               onClick={onClose}
-              className="absolute right-4 top-4 rounded-full p-1.5 text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-white"
+              className="absolute right-3 top-3 rounded-full p-1.5 text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-white sm:right-4 sm:top-4"
               aria-label="닫기"
             >
               <X size={18} />
             </button>
 
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-500/10 text-red-500 dark:text-red-400">
-              <AlertCircle size={28} />
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-500 dark:text-red-400 sm:h-14 sm:w-14">
+              <AlertCircle className="h-6 w-6 sm:h-7 sm:w-7" />
             </div>
 
             {title && (
-              <h2 className="mt-4 text-lg font-bold text-brand-navy dark:text-white">
+              <h2 className="mt-3 text-base font-bold text-brand-navy dark:text-white sm:mt-4 sm:text-lg md:text-xl">
                 {title}
               </h2>
             )}
 
-            <p className="mt-2 text-sm leading-relaxed text-brand-navy-light/85 dark:text-brand-grey/80">
+            <p className="mt-2 whitespace-pre-line text-[13px] leading-relaxed text-brand-navy-light/85 dark:text-brand-grey/80 sm:text-sm md:text-base">
               {message}
             </p>
 
             <button
               onClick={onClose}
-              className="mt-6 w-full rounded-xl bg-brand-gold px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] dark:text-brand-navy"
+              className="mt-5 w-full cursor-pointer rounded-xl bg-brand-gold px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] dark:text-brand-navy sm:mt-6 sm:py-3 md:text-base"
             >
               {confirmLabel}
             </button>

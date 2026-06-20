@@ -34,7 +34,7 @@ export default function ChannelIcon({
         <img
           src="/images/naver-cafe.jpeg"
           alt="네이버 카페"
-          className={`${className} rounded-[6px] object-cover`}
+          className={`${className} rounded-[6px] object-contain`}
           aria-hidden="true"
         />
       );
@@ -43,7 +43,7 @@ export default function ChannelIcon({
         <img
           src="/images/naver-band.jpeg"
           alt="네이버 밴드"
-          className={`${className} rounded-[6px] object-cover`}
+          className={`${className} rounded-[6px] object-contain`}
           aria-hidden="true"
         />
       );
