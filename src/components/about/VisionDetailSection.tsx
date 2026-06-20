@@ -2,14 +2,10 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import ContentTodoTooltip from "@/components/common/ContentTodoTooltip";
 
 export default function VisionDetailSection() {
   return (
     <section className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
-      <ContentTodoTooltip 
-        content="교회사명/비전 정리한 것 구현하기" 
-      />
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
