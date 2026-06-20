@@ -1,8 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 
 export default function WeeklyScriptureSection() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    const scriptureText = `“하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라.”\n— 요한복음 4장 24절`;
+    try {
+      await navigator.clipboard.writeText(scriptureText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("복사에 실패했습니다.", err);
+    }
+  };
+
   return (
     <section id="weekly-scripture" className="py-24 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] text-center relative overflow-hidden scroll-mt-28">
       <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#966b43_1px,transparent_1px)] [background-size:16px_16px] dark:opacity-[0.02]" />
@@ -15,12 +29,32 @@ export default function WeeklyScriptureSection() {
           transition={{ duration: 0.8 }}
           className="flex flex-col items-center gap-6"
         >
-          <span className="p-2.5 bg-white dark:bg-brand-navy-light rounded-full text-brand-gold shadow-sm">
-            {/* Book/Scripture Icon */}
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-          </span>
+          <button
+            onClick={handleCopy}
+            className="p-2.5 bg-white dark:bg-brand-navy-light rounded-full text-brand-gold shadow-sm hover:bg-brand-gold/10 dark:hover:bg-brand-gold/20 transition-all hover:scale-105 active:scale-95 cursor-pointer relative group focus:outline-none"
+            title="말씀 복사하기"
+            aria-label="말씀 복사하기"
+          >
+            {copied ? (
+              <svg className="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            )}
+
+            {/* 툴팁 말풍선 */}
+            <span className={`absolute -top-11 left-1/2 -translate-x-1/2 px-2.5 py-1 text-xs font-medium text-white bg-brand-navy dark:bg-brand-gold rounded shadow-md transition-all duration-200 whitespace-nowrap pointer-events-none ${
+              copied
+                ? "opacity-100 scale-100 translate-y-0"
+                : "opacity-0 scale-95 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0"
+            }`}>
+              {copied ? "복사 완료! ✨" : "말씀 복사하기"}
+              <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-brand-navy dark:border-t-brand-gold" />
+            </span>
+          </button>
           <p className="text-xl md:text-2xl lg:text-3xl lg:whitespace-nowrap font-normal italic text-brand-navy dark:text-brand-grey leading-relaxed max-w-3xl lg:max-w-none">
             &ldquo;하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라.&rdquo;
           </p>
