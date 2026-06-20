@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   BadgeCheck,
   BookOpen,
@@ -9,6 +9,8 @@ import {
   ChevronRight,
   GraduationCap,
   Landmark,
+  Minus,
+  Plus,
   Scale,
   Target,
   Video,
@@ -276,16 +278,23 @@ const FOUNDATION_STATS = [
 ];
 
 export default function PublicMissionSection() {
-  const [activeId, setActiveId] = useState(MISSIONS[0].id);
-  const activeMission = useMemo(
-    () => MISSIONS.find((mission) => mission.id === activeId) ?? MISSIONS[0],
-    [activeId],
-  );
-  const ActiveIcon = activeMission.icon;
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set([MISSIONS[0].id]));
+
+  const toggle = (id: string) =>
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
 
   return (
     <section id="public-mission" className="scroll-mt-28 bg-white px-6 py-24 dark:bg-[#2A1B12] md:px-12">
-      <div className="mx-auto flex max-w-7xl flex-col gap-12">
+      <div className="mx-auto max-w-6xl">
+        {/* Intro */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -309,178 +318,225 @@ export default function PublicMissionSection() {
               살리는 공교회적 사명을 감당하고자 합니다.
             </p>
             <p className="font-semibold text-brand-navy dark:text-brand-grey">
-              아래에는 핵심 방향만 먼저 정리하고, 각 항목을 선택하면 목표·예산·시대·관련
-              인물·세부 과제를 나누어 확인할 수 있습니다.
+              다섯 갈래의 사명을 하나의 여정으로 이어 정리했습니다. 각 단계를 펼치면
+              목표·예산·시대·관련 인물·세부 과제까지 확인할 수 있습니다.
             </p>
           </div>
         </motion.div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FOUNDATION_STATS.map((stat, index) => {
+        {/* Foundation stats strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-gold/20 sm:grid-cols-4"
+        >
+          {FOUNDATION_STATS.map((stat) => {
             const StatIcon = stat.icon;
 
             return (
-              <motion.div
+              <div
                 key={stat.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="flex min-h-28 items-start gap-4 rounded-2xl border border-brand-gold/15 bg-brand-beige/45 p-5 shadow-sm dark:bg-[#4A3527]"
+                className="flex flex-col gap-3 bg-white p-6 dark:bg-[#2A1B12]"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-brand-gold shadow-sm dark:bg-brand-navy-light">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-beige/60 text-brand-gold dark:bg-white/5">
                   <StatIcon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span>
-                  <strong className="block text-xl font-bold text-brand-navy dark:text-brand-grey">
-                    {stat.label}
-                  </strong>
-                  <span className="mt-1 block text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/85">
-                    {stat.value}
-                  </span>
+                <strong className="text-2xl font-bold leading-none text-brand-navy dark:text-brand-grey">
+                  {stat.label}
+                </strong>
+                <span className="text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/85">
+                  {stat.value}
                 </span>
-              </motion.div>
+              </div>
             );
           })}
-        </div>
+        </motion.div>
 
-        <div className="grid gap-8 lg:grid-cols-[360px_1fr]">
-          <div className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
-            {MISSIONS.map((mission) => {
-              const MissionIcon = mission.icon;
-              const selected = activeMission.id === mission.id;
+        {/* Mission journey timeline */}
+        <ol className="relative mt-16 space-y-6">
+          {MISSIONS.map((mission, index) => {
+            const MissionIcon = mission.icon;
+            const open = openIds.has(mission.id);
+            const isLast = index === MISSIONS.length - 1;
+            const order = String(index + 1).padStart(2, "0");
 
-              return (
-                <button
-                  key={mission.id}
-                  type="button"
-                  onClick={() => setActiveId(mission.id)}
-                  aria-pressed={selected}
-                  className={`group flex min-w-[260px] items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-300 lg:min-w-0 ${
-                    selected
-                      ? "border-brand-gold/45 bg-brand-beige shadow-md dark:bg-[#4A3527]"
-                      : "border-brand-gold/10 bg-brand-beige/30 hover:border-brand-gold/30 hover:bg-brand-beige/60 dark:bg-[#3F2C20] dark:hover:bg-[#4A3527]"
-                  }`}
-                >
-                  <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border ${TONE_CLASS[mission.tone]}`}>
-                    <MissionIcon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
-                      {mission.eyebrow}
-                    </span>
-                    <span className="mt-1 block text-sm font-bold leading-snug text-brand-navy dark:text-brand-grey">
-                      {mission.title}
-                    </span>
-                  </span>
-                  <ChevronRight
-                    className={`h-4 w-4 shrink-0 text-brand-gold transition-transform duration-300 ${
-                      selected ? "translate-x-1" : "group-hover:translate-x-1"
-                    }`}
+            return (
+              <motion.li
+                key={mission.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                className="relative sm:pl-24"
+              >
+                {/* Timeline connector */}
+                {!isLast ? (
+                  <span
+                    className="absolute left-[35px] top-16 hidden w-px bg-gradient-to-b from-brand-gold/40 to-brand-gold/0 sm:block"
+                    style={{ bottom: "-1.5rem" }}
                     aria-hidden="true"
                   />
-                </button>
-              );
-            })}
-          </div>
+                ) : null}
 
-          <motion.div
-            key={activeMission.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="py-2 lg:py-0"
-          >
-            <div className="grid gap-8 xl:grid-cols-[1fr_280px]">
-              <div>
-                <div className="flex items-start gap-4">
-                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASS[activeMission.tone]}`}>
-                    <ActiveIcon className="h-6 w-6" aria-hidden="true" />
+                {/* Timeline node */}
+                <span
+                  className={`absolute left-0 top-2 hidden h-[72px] w-[72px] flex-col items-center justify-center rounded-2xl border bg-white text-center shadow-sm dark:bg-[#2A1B12] sm:flex ${
+                    open ? "border-brand-gold/45" : "border-brand-gold/15"
+                  }`}
+                  aria-hidden="true"
+                >
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-brand-gold">
+                    Step
                   </span>
-                  <div>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
-                      {activeMission.eyebrow}
-                    </span>
-                    <h3 className="mt-1 text-2xl font-bold leading-tight text-brand-navy dark:text-brand-grey md:text-3xl">
-                      {activeMission.title}
-                    </h3>
-                  </div>
-                </div>
+                  <span className="text-2xl font-bold leading-none text-brand-navy dark:text-brand-grey">
+                    {order}
+                  </span>
+                </span>
 
-                <p className="mt-6 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-base">
-                  {activeMission.summary}
-                </p>
-
-                <div className="mt-7 space-y-3">
-                  {activeMission.highlights.map((highlight) => (
-                    <div key={highlight} className="flex gap-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
-                      <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-green dark:text-brand-gold" aria-hidden="true" />
-                      <span>{highlight}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <aside className="rounded-2xl border border-brand-gold/15 bg-brand-beige/45 p-5 shadow-sm dark:bg-[#4A3527]">
-                <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey">메타 데이터</h4>
-                <dl className="mt-4 space-y-4">
-                  {activeMission.meta.map((item) => (
-                    <div key={item.label}>
-                      <dt className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
-                        {item.label}
-                      </dt>
-                      <dd className="mt-1 text-sm font-semibold leading-snug text-brand-navy dark:text-brand-grey">
-                        {item.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </aside>
-            </div>
-
-            <div className="mt-8 border-t border-brand-gold/15 pt-7">
-              <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey">세부 과제</h4>
-              <div className="mt-4 grid gap-4 md:grid-cols-2">
-                {activeMission.details.map((detail) => (
-                  <article
-                    key={detail.title}
-                    className="rounded-2xl border border-brand-gold/10 bg-brand-beige/35 p-5 shadow-sm dark:bg-[#3F2C20]"
+                {/* Mission card */}
+                <div
+                  className={`overflow-hidden rounded-3xl border bg-brand-beige/40 transition-colors duration-300 dark:bg-[#3F2C20] ${
+                    open
+                      ? "border-brand-gold/40 shadow-md"
+                      : "border-brand-gold/12 shadow-sm"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggle(mission.id)}
+                    aria-expanded={open}
+                    aria-controls={`mission-detail-${mission.id}`}
+                    className="flex w-full items-start gap-4 px-6 py-6 text-left sm:px-8"
                   >
-                    <h5 className="text-base font-bold text-brand-navy dark:text-brand-grey">
-                      {detail.title}
-                    </h5>
-                    <p className="mt-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
-                      {detail.body}
-                    </p>
-                    {detail.tags ? (
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {detail.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-brand-gold/15 bg-brand-beige/55 px-3 py-1 text-[11px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                    {detail.href ? (
-                      <a
-                        href={detail.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-gold transition-colors hover:text-brand-gold-dark"
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASS[mission.tone]}`}>
+                      <MissionIcon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
+                        <span className="sm:hidden">{order} · </span>
+                        {mission.eyebrow}
+                      </span>
+                      <span className="mt-1 block text-xl font-bold leading-snug text-brand-navy dark:text-brand-grey md:text-2xl">
+                        {mission.title}
+                      </span>
+                      <span className="mt-2 block text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+                        {mission.summary}
+                      </span>
+                    </span>
+                    <span
+                      className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
+                        open
+                          ? "border-brand-gold/40 bg-brand-gold/15 text-brand-gold"
+                          : "border-brand-gold/20 text-brand-navy-light dark:text-brand-grey/80"
+                      }`}
+                    >
+                      {open ? (
+                        <Minus className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Plus className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </span>
+                  </button>
+
+                  {/* Always-visible meta + highlights */}
+                  <div className="border-t border-brand-gold/12 px-6 py-6 sm:px-8">
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                      {mission.meta.map((item) => (
+                        <div
+                          key={item.label}
+                          className="rounded-2xl bg-white/70 px-4 py-3 dark:bg-white/5"
+                        >
+                          <dt className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
+                            {item.label}
+                          </dt>
+                          <dd className="mt-1 text-sm font-semibold leading-snug text-brand-navy dark:text-brand-grey">
+                            {item.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 space-y-3">
+                      {mission.highlights.map((highlight) => (
+                        <div
+                          key={highlight}
+                          className="flex gap-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90"
+                        >
+                          <BadgeCheck
+                            className="mt-0.5 h-4 w-4 shrink-0 text-brand-green dark:text-brand-gold"
+                            aria-hidden="true"
+                          />
+                          <span>{highlight}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Expandable detailed tasks */}
+                  <AnimatePresence initial={false}>
+                    {open ? (
+                      <motion.div
+                        id={`mission-detail-${mission.id}`}
+                        key="detail"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="overflow-hidden"
                       >
-                        참고 영상 보기
-                        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                        <div className="border-t border-brand-gold/12 px-6 py-7 sm:px-8">
+                          <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey">
+                            세부 과제
+                          </h4>
+                          <div className="mt-4 grid gap-4 md:grid-cols-2">
+                            {mission.details.map((detail) => (
+                              <article
+                                key={detail.title}
+                                className="rounded-2xl border border-brand-gold/10 bg-white/70 p-5 shadow-sm dark:bg-[#3F2C20]"
+                              >
+                                <h5 className="text-base font-bold text-brand-navy dark:text-brand-grey">
+                                  {detail.title}
+                                </h5>
+                                <p className="mt-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+                                  {detail.body}
+                                </p>
+                                {detail.tags ? (
+                                  <div className="mt-4 flex flex-wrap gap-2">
+                                    {detail.tags.map((tag) => (
+                                      <span
+                                        key={tag}
+                                        className="rounded-full border border-brand-gold/15 bg-brand-beige/55 px-3 py-1 text-[11px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
+                                      >
+                                        {tag}
+                                      </span>
+                                    ))}
+                                  </div>
+                                ) : null}
+                                {detail.href ? (
+                                  <a
+                                    href={detail.href}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-gold transition-colors hover:text-brand-gold-dark"
+                                  >
+                                    참고 영상 보기
+                                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                  </a>
+                                ) : null}
+                              </article>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
                     ) : null}
-                  </article>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
+                  </AnimatePresence>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
