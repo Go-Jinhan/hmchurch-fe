@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
@@ -12,9 +12,16 @@ import AlertModal from "@/components/common/AlertModal";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { refresh } = useAuth();
+  const { refresh, status } = useAuth();
   const next = searchParams.get("next") || "/";
   const oauthError = searchParams.get("error") === "oauth";
+
+  // 이미 로그인된 상태면 로그인 페이지 접근을 막고 이동시킨다.
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.replace(next.startsWith("/") ? next : "/");
+    }
+  }, [status, next, router]);
 
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -42,20 +49,25 @@ function LoginForm() {
           : "이메일/전화번호 또는 비밀번호가 올바르지 않습니다.";
       setModalMessage(message);
       setError("이메일/전화번호 또는 비밀번호를 다시 확인해주세요.");
-      setPassword("");
     } finally {
       setSubmitting(false);
     }
   };
 
+  if (status === "authenticated") {
+    return (
+      <div className="min-h-screen bg-brand-beige pt-28 dark:bg-[#2A1B12] sm:pt-36" />
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-brand-beige dark:bg-[#2A1B12] px-6 pt-36 pb-20">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-brand-gold/15 bg-white p-7 shadow-sm dark:bg-[#32221A]">
-        <div className="mb-7">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-gold">
+    <div className="min-h-screen bg-brand-beige dark:bg-[#2A1B12] px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-20">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-brand-gold/15 bg-white p-5 shadow-sm dark:bg-[#32221A] sm:p-7">
+        <div className="mb-6 sm:mb-7">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-brand-gold sm:text-xs">
             Member Login
           </span>
-          <h1 className="mt-2 text-2xl font-bold text-brand-navy dark:text-white">
+          <h1 className="mt-2 text-xl font-bold text-brand-navy dark:text-white sm:text-2xl">
             로그인
           </h1>
         </div>
@@ -163,7 +175,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-brand-beige pt-36 dark:bg-[#2A1B12]" />
+        <div className="min-h-screen bg-brand-beige pt-28 dark:bg-[#2A1B12] sm:pt-36" />
       }
     >
       <LoginForm />

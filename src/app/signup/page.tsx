@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -15,6 +15,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { checkNickname, signUp } from "@/lib/authApi";
+import { useAuth } from "@/components/auth/AuthProvider";
 import AlertModal from "@/components/common/AlertModal";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -36,6 +37,15 @@ type FieldKey =
 
 export default function SignUpPage() {
   const router = useRouter();
+  const { status } = useAuth();
+
+  // 이미 로그인된 상태면 회원가입 페이지 접근을 막고 홈으로 이동시킨다.
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.replace("/");
+    }
+  }, [status, router]);
+
   const [nickname, setNickname] = useState("");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -60,7 +70,7 @@ export default function SignUpPage() {
     accuracyConsent: false,
   });
   const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
+  const [modalTitle, setModalTitle] = useState("회원가입 실패");
   const [modalMessage, setModalMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -158,7 +168,8 @@ export default function SignUpPage() {
       }
     } catch (e) {
       setNicknameStatus("idle");
-      setError(e instanceof Error ? e.message : "닉네임 확인에 실패했습니다.");
+      setModalTitle("오류");
+      setModalMessage(e instanceof Error ? e.message : "닉네임 확인에 실패했습니다.");
     }
   };
 
@@ -167,15 +178,43 @@ export default function SignUpPage() {
     nicknameStatus === "available" &&
     checkedNickname === trimmedNickname;
 
+  const focusFirstInvalid = () => {
+    const nicknameError =
+      fieldErrors.nickname ||
+      (nicknameStatus === "unavailable"
+        ? "이미 사용 중인 닉네임입니다."
+        : nicknameCheckRequired
+          ? "닉네임 중복 확인을 해주세요."
+          : "");
+
+    const issues: { id: string; message: string }[] = [
+      { id: "signup-nickname", message: nicknameError },
+      { id: "signup-name", message: fieldErrors.name },
+      { id: "signup-phone", message: fieldErrors.phone },
+      { id: "signup-email", message: fieldErrors.email },
+      { id: "signup-password", message: fieldErrors.password },
+      { id: "signup-password-confirm", message: fieldErrors.passwordConfirm },
+      { id: "signup-privacy", message: fieldErrors.privacyConsent },
+      { id: "signup-accuracy", message: fieldErrors.accuracyConsent },
+    ];
+
+    // 클라이언트 검증 실패는 모달 없이 해당 항목으로 포커스만 이동한다.
+    const first = issues.find((issue) => issue.message);
+    if (!first) return;
+
+    const el = document.getElementById(first.id);
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: "center", behavior: "smooth" });
+  };
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
 
     setSubmitted(true);
-    setError("");
 
     if (!canSubmit) {
-      setError("입력한 정보를 다시 확인해주세요.");
+      focusFirstInvalid();
       return;
     }
 
@@ -196,6 +235,7 @@ export default function SignUpPage() {
       router.replace("/signup/complete");
     } catch (e) {
       // 이미 가입된 이메일/전화번호/닉네임 등 서버 에러는 모달로 안내한다.
+      setModalTitle("회원가입 실패");
       setModalMessage(
         e instanceof Error ? e.message : "회원가입에 실패했습니다.",
       );
@@ -204,14 +244,20 @@ export default function SignUpPage() {
     }
   };
 
+  if (status === "authenticated") {
+    return (
+      <div className="min-h-screen bg-brand-beige pt-28 dark:bg-[#2A1B12] sm:pt-36" />
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-brand-beige px-6 pt-36 pb-20 dark:bg-[#2A1B12]">
-      <div className="mx-auto w-full max-w-lg rounded-2xl border border-brand-gold/15 bg-white p-7 shadow-sm dark:bg-[#32221A]">
-        <div className="mb-7">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-gold">
+    <div className="min-h-screen bg-brand-beige px-4 pt-28 pb-16 dark:bg-[#2A1B12] sm:px-6 sm:pt-36 sm:pb-20">
+      <div className="mx-auto w-full max-w-lg rounded-2xl border border-brand-gold/15 bg-white p-5 shadow-sm dark:bg-[#32221A] sm:p-7">
+        <div className="mb-6 sm:mb-7">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-brand-gold sm:text-xs">
             Member Signup
           </span>
-          <h1 className="mt-2 text-2xl font-bold text-brand-navy dark:text-white">
+          <h1 className="mt-2 text-xl font-bold text-brand-navy dark:text-white sm:text-2xl">
             회원가입
           </h1>
         </div>
@@ -226,6 +272,7 @@ export default function SignUpPage() {
             success={nicknameStatus === "available"}
           >
             <input
+              id="signup-nickname"
               type="text"
               value={nickname}
               onChange={(e) => handleNicknameChange(e.target.value)}
@@ -254,6 +301,7 @@ export default function SignUpPage() {
             invalid={Boolean(visibleError("name"))}
           >
             <input
+              id="signup-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -274,6 +322,7 @@ export default function SignUpPage() {
             invalid={Boolean(visibleError("phone"))}
           >
             <input
+              id="signup-phone"
               type="tel"
               value={phone}
               onChange={(e) => handlePhoneChange(e.target.value)}
@@ -294,6 +343,7 @@ export default function SignUpPage() {
             invalid={Boolean(visibleError("email"))}
           >
             <input
+              id="signup-email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -313,6 +363,7 @@ export default function SignUpPage() {
             success={!fieldErrors.password && Boolean(password)}
           >
             <PasswordInput
+              id="signup-password"
               value={password}
               visible={showPassword}
               invalid={Boolean(visibleError("password"))}
@@ -331,6 +382,7 @@ export default function SignUpPage() {
             success={!fieldErrors.passwordConfirm && Boolean(passwordConfirm)}
           >
             <PasswordInput
+              id="signup-password-confirm"
               value={passwordConfirm}
               visible={showPasswordConfirm}
               invalid={Boolean(visibleError("passwordConfirm"))}
@@ -376,6 +428,7 @@ export default function SignUpPage() {
                 }`}
               >
                 <input
+                  id="signup-privacy"
                   type="checkbox"
                   checked={privacyConsent}
                   onChange={(e) => setPrivacyConsent(e.target.checked)}
@@ -411,6 +464,7 @@ export default function SignUpPage() {
           </div>
 
           <ConsentBox
+            id="signup-accuracy"
             checked={accuracyConsent}
             invalid={Boolean(visibleError("accuracyConsent"))}
             title="입력 정보 정확성 확인 동의"
@@ -419,8 +473,6 @@ export default function SignUpPage() {
             onChange={setAccuracyConsent}
             onBlur={() => markTouched("accuracyConsent")}
           />
-
-          {error && <p className="text-sm font-medium text-red-600">{error}</p>}
 
           <button
             type="submit"
@@ -451,7 +503,7 @@ export default function SignUpPage() {
       <AlertModal
         isOpen={Boolean(modalMessage)}
         onClose={() => setModalMessage("")}
-        title="회원가입 실패"
+        title={modalTitle}
         message={modalMessage}
       />
     </div>
@@ -545,6 +597,7 @@ function MemberOption({
 }
 
 function ConsentBox({
+  id,
   checked,
   invalid,
   title,
@@ -553,6 +606,7 @@ function ConsentBox({
   onChange,
   onBlur,
 }: {
+  id?: string;
   checked: boolean;
   invalid: boolean;
   title: string;
@@ -580,6 +634,7 @@ function ConsentBox({
           }`}
         >
           <input
+            id={id}
             type="checkbox"
             checked={checked}
             onChange={(e) => onChange(e.target.checked)}
@@ -603,6 +658,7 @@ function ConsentBox({
 }
 
 function PasswordInput({
+  id,
   value,
   visible,
   invalid,
@@ -610,6 +666,7 @@ function PasswordInput({
   onBlur,
   onToggle,
 }: {
+  id?: string;
   value: string;
   visible: boolean;
   invalid: boolean;
@@ -622,6 +679,7 @@ function PasswordInput({
   return (
     <>
       <input
+        id={id}
         type={visible ? "text" : "password"}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -666,7 +724,7 @@ function validateName(value: string) {
 function validatePhone(value: string) {
   if (!value) return "전화번호를 입력해주세요.";
   if (!PHONE_PATTERN.test(value)) {
-    return "전화번호는 010-0000-0000 또는 01000000000 형식으로 입력해주세요.";
+    return "올바른 전화번호 형식이 아닙니다. (예시: 010-1234-5678)";
   }
   return "";
 }
