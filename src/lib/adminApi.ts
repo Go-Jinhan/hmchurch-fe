@@ -1,4 +1,10 @@
 import { getApiUrl } from "./api";
+import type {
+  AccountStatus,
+  ChurchMemberStatus,
+  ProfileAvatar,
+  UserRole,
+} from "./authApi";
 
 export interface AdminAlbumImage {
   id: string;
@@ -32,6 +38,23 @@ export interface AlbumPayload {
   status?: string;
   sortOrder?: number;
   thumbnailId?: string | null;
+}
+
+export interface AdminUser {
+  id: string;
+  nickname: string | null;
+  email: string | null;
+  name: string | null;
+  phone: string | null;
+  role: UserRole;
+  accountStatus: AccountStatus;
+  accountStatusReason: string | null;
+  suspendedUntil: string | null;
+  churchMemberClaim: boolean;
+  churchMemberStatus: ChurchMemberStatus;
+  profileAvatar: ProfileAvatar;
+  createdAt: string;
+  updatedAt: string;
 }
 
 const TOKEN_KEY = "hm_admin_token";
@@ -104,10 +127,11 @@ async function refreshAdminSession() {
     });
     if (!res.ok) return false;
     const data = await res.json();
-    if (data?.access_token) {
+    if (data?.access_token && data?.user?.role === "ADMIN") {
       localStorage.setItem(TOKEN_KEY, data.access_token);
       return true;
     }
+    localStorage.removeItem(TOKEN_KEY);
     return false;
   } catch {
     return false;
@@ -135,6 +159,34 @@ async function parseResponse<T>(res: Response): Promise<T> {
 }
 
 // ---- Albums ----
+
+export function listUsers() {
+  return request<AdminUser[]>("/admin/users");
+}
+
+export function updateUserChurchMemberStatus(
+  id: string,
+  churchMemberStatus: ChurchMemberStatus,
+) {
+  return request<AdminUser>(`/admin/users/${id}/church-member-status`, {
+    method: "PATCH",
+    body: JSON.stringify({ churchMemberStatus }),
+  });
+}
+
+export function updateUserAccountStatus(
+  id: string,
+  payload: {
+    accountStatus: AccountStatus;
+    suspendedUntil?: string | null;
+    accountStatusReason?: string | null;
+  },
+) {
+  return request<AdminUser>(`/admin/users/${id}/account-status`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
 
 export function listAlbums() {
   return request<AdminAlbum[]>("/admin/albums");
