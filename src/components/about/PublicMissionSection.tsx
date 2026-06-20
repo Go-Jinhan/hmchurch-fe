@@ -292,252 +292,216 @@ export default function PublicMissionSection() {
     });
 
   return (
-    <section id="public-mission" className="scroll-mt-28 bg-white px-6 py-24 dark:bg-[#2A1B12] md:px-12">
-      <div className="mx-auto max-w-6xl">
-        {/* Intro */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end"
-        >
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
-              Public Church Mission
-            </span>
-            <h2 className="mt-3 text-3xl font-bold leading-tight text-brand-navy dark:text-brand-grey md:text-4xl">
-              공교회적 사명과<br className="hidden sm:block" /> 장기 비전
-            </h2>
-            <div className="mt-5 h-1 w-12 bg-brand-gold" />
-          </div>
+    <div id="public-mission" className="scroll-mt-28">
+      {/* Intro */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end"
+      >
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+            Public Church Mission
+          </span>
+          <h3 className="mt-3 text-2xl font-bold leading-tight text-brand-navy dark:text-brand-grey md:text-3xl">
+            공교회적 사명과 장기 비전
+          </h3>
+          <div className="mt-5 h-1 w-12 bg-brand-gold" />
+        </div>
 
-          <div className="space-y-4 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-base">
-            <p>
-              분당한마음개혁교회는 개교회의 부흥만이 아니라, 교단과 한국 장로교회 전체를
-              살리는 공교회적 사명을 감당하고자 합니다.
-            </p>
-            <p className="font-semibold text-brand-navy dark:text-brand-grey">
-              다섯 갈래의 사명을 하나의 여정으로 이어 정리했습니다. 각 단계를 펼치면
-              목표·예산·시대·관련 인물·세부 과제까지 확인할 수 있습니다.
-            </p>
-          </div>
-        </motion.div>
+        <div className="space-y-4 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-base">
+          <p>
+            분당한마음개혁교회는 개교회의 부흥만이 아니라, 교단과 한국 장로교회 전체를
+            살리는 공교회적 사명을 감당하고자 합니다.
+          </p>
+          <p className="font-semibold text-brand-navy dark:text-brand-grey">
+            아래 다섯 갈래의 사명은 각각 독립적으로 추진하는 사업입니다. 각 항목을
+            펼치면 목표·예산·시대·관련 인물·세부 과제까지 확인할 수 있습니다.
+          </p>
+        </div>
+      </motion.div>
 
-        {/* Foundation stats strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-gold/20 sm:grid-cols-4"
-        >
-          {FOUNDATION_STATS.map((stat) => {
-            const StatIcon = stat.icon;
+      {/* Foundation stats strip */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-gold/20 sm:grid-cols-4"
+      >
+        {FOUNDATION_STATS.map((stat) => {
+          const StatIcon = stat.icon;
 
-            return (
-              <div
-                key={stat.label}
-                className="flex flex-col gap-3 bg-white p-6 dark:bg-[#2A1B12]"
+          return (
+            <div
+              key={stat.label}
+              className="flex flex-col gap-3 bg-white p-6 dark:bg-[#4A3527]"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-beige/60 text-brand-gold dark:bg-white/5">
+                <StatIcon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <strong className="text-2xl font-bold leading-none text-brand-navy dark:text-brand-grey">
+                {stat.label}
+              </strong>
+              <span className="text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/85">
+                {stat.value}
+              </span>
+            </div>
+          );
+        })}
+      </motion.div>
+
+      {/* Mission cards (각각 독립적으로 추진하는 사업) */}
+      <div className="mt-12 space-y-5">
+        {MISSIONS.map((mission, index) => {
+          const MissionIcon = mission.icon;
+          const open = openIds.has(mission.id);
+
+          return (
+            <motion.div
+              key={mission.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
+              className={`overflow-hidden rounded-3xl border bg-white transition-colors duration-300 dark:bg-[#4A3527] ${
+                open ? "border-brand-gold/40 shadow-md" : "border-brand-gold/12 shadow-sm"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => toggle(mission.id)}
+                aria-expanded={open}
+                aria-controls={`mission-detail-${mission.id}`}
+                className="flex w-full items-start gap-4 px-6 py-6 text-left sm:px-8"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-beige/60 text-brand-gold dark:bg-white/5">
-                  <StatIcon className="h-5 w-5" aria-hidden="true" />
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASS[mission.tone]}`}>
+                  <MissionIcon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <strong className="text-2xl font-bold leading-none text-brand-navy dark:text-brand-grey">
-                  {stat.label}
-                </strong>
-                <span className="text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/85">
-                  {stat.value}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
+                    {mission.eyebrow}
+                  </span>
+                  <span className="mt-1 block text-xl font-bold leading-snug text-brand-navy dark:text-brand-grey md:text-2xl">
+                    {mission.title}
+                  </span>
+                  <span className="mt-2 block text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+                    {mission.summary}
+                  </span>
                 </span>
-              </div>
-            );
-          })}
-        </motion.div>
-
-        {/* Mission journey timeline */}
-        <ol className="relative mt-16 space-y-6">
-          {MISSIONS.map((mission, index) => {
-            const MissionIcon = mission.icon;
-            const open = openIds.has(mission.id);
-            const isLast = index === MISSIONS.length - 1;
-            const order = String(index + 1).padStart(2, "0");
-
-            return (
-              <motion.li
-                key={mission.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="relative sm:pl-24"
-              >
-                {/* Timeline connector */}
-                {!isLast ? (
-                  <span
-                    className="absolute left-[35px] top-16 hidden w-px bg-gradient-to-b from-brand-gold/40 to-brand-gold/0 sm:block"
-                    style={{ bottom: "-1.5rem" }}
-                    aria-hidden="true"
-                  />
-                ) : null}
-
-                {/* Timeline node */}
                 <span
-                  className={`absolute left-0 top-2 hidden h-[72px] w-[72px] flex-col items-center justify-center rounded-2xl border bg-white text-center shadow-sm dark:bg-[#2A1B12] sm:flex ${
-                    open ? "border-brand-gold/45" : "border-brand-gold/15"
-                  }`}
-                  aria-hidden="true"
-                >
-                  <span className="text-[10px] font-semibold uppercase tracking-widest text-brand-gold">
-                    Step
-                  </span>
-                  <span className="text-2xl font-bold leading-none text-brand-navy dark:text-brand-grey">
-                    {order}
-                  </span>
-                </span>
-
-                {/* Mission card */}
-                <div
-                  className={`overflow-hidden rounded-3xl border bg-brand-beige/40 transition-colors duration-300 dark:bg-[#3F2C20] ${
+                  className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
                     open
-                      ? "border-brand-gold/40 shadow-md"
-                      : "border-brand-gold/12 shadow-sm"
+                      ? "border-brand-gold/40 bg-brand-gold/15 text-brand-gold"
+                      : "border-brand-gold/20 text-brand-navy-light dark:text-brand-grey/80"
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggle(mission.id)}
-                    aria-expanded={open}
-                    aria-controls={`mission-detail-${mission.id}`}
-                    className="flex w-full items-start gap-4 px-6 py-6 text-left sm:px-8"
-                  >
-                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASS[mission.tone]}`}>
-                      <MissionIcon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
-                        <span className="sm:hidden">{order} · </span>
-                        {mission.eyebrow}
-                      </span>
-                      <span className="mt-1 block text-xl font-bold leading-snug text-brand-navy dark:text-brand-grey md:text-2xl">
-                        {mission.title}
-                      </span>
-                      <span className="mt-2 block text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
-                        {mission.summary}
-                      </span>
-                    </span>
-                    <span
-                      className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
-                        open
-                          ? "border-brand-gold/40 bg-brand-gold/15 text-brand-gold"
-                          : "border-brand-gold/20 text-brand-navy-light dark:text-brand-grey/80"
-                      }`}
+                  {open ? (
+                    <Minus className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </span>
+              </button>
+
+              {/* Always-visible meta + highlights */}
+              <div className="border-t border-brand-gold/12 px-6 py-6 sm:px-8">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {mission.meta.map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-2xl bg-brand-beige/50 px-4 py-3 dark:bg-white/5"
                     >
-                      {open ? (
-                        <Minus className="h-4 w-4" aria-hidden="true" />
-                      ) : (
-                        <Plus className="h-4 w-4" aria-hidden="true" />
-                      )}
-                    </span>
-                  </button>
-
-                  {/* Always-visible meta + highlights */}
-                  <div className="border-t border-brand-gold/12 px-6 py-6 sm:px-8">
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                      {mission.meta.map((item) => (
-                        <div
-                          key={item.label}
-                          className="rounded-2xl bg-white/70 px-4 py-3 dark:bg-white/5"
-                        >
-                          <dt className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
-                            {item.label}
-                          </dt>
-                          <dd className="mt-1 text-sm font-semibold leading-snug text-brand-navy dark:text-brand-grey">
-                            {item.value}
-                          </dd>
-                        </div>
-                      ))}
+                      <dt className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
+                        {item.label}
+                      </dt>
+                      <dd className="mt-1 text-sm font-semibold leading-snug text-brand-navy dark:text-brand-grey">
+                        {item.value}
+                      </dd>
                     </div>
-
-                    <div className="mt-5 space-y-3">
-                      {mission.highlights.map((highlight) => (
-                        <div
-                          key={highlight}
-                          className="flex gap-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90"
-                        >
-                          <BadgeCheck
-                            className="mt-0.5 h-4 w-4 shrink-0 text-brand-green dark:text-brand-gold"
-                            aria-hidden="true"
-                          />
-                          <span>{highlight}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Expandable detailed tasks */}
-                  <AnimatePresence initial={false}>
-                    {open ? (
-                      <motion.div
-                        id={`mission-detail-${mission.id}`}
-                        key="detail"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="border-t border-brand-gold/12 px-6 py-7 sm:px-8">
-                          <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey">
-                            세부 과제
-                          </h4>
-                          <div className="mt-4 grid gap-4 md:grid-cols-2">
-                            {mission.details.map((detail) => (
-                              <article
-                                key={detail.title}
-                                className="rounded-2xl border border-brand-gold/10 bg-white/70 p-5 shadow-sm dark:bg-[#3F2C20]"
-                              >
-                                <h5 className="text-base font-bold text-brand-navy dark:text-brand-grey">
-                                  {detail.title}
-                                </h5>
-                                <p className="mt-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
-                                  {detail.body}
-                                </p>
-                                {detail.tags ? (
-                                  <div className="mt-4 flex flex-wrap gap-2">
-                                    {detail.tags.map((tag) => (
-                                      <span
-                                        key={tag}
-                                        className="rounded-full border border-brand-gold/15 bg-brand-beige/55 px-3 py-1 text-[11px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
-                                      >
-                                        {tag}
-                                      </span>
-                                    ))}
-                                  </div>
-                                ) : null}
-                                {detail.href ? (
-                                  <a
-                                    href={detail.href}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-gold transition-colors hover:text-brand-gold-dark"
-                                  >
-                                    참고 영상 보기
-                                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                  </a>
-                                ) : null}
-                              </article>
-                            ))}
-                          </div>
-                        </div>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
+                  ))}
                 </div>
-              </motion.li>
-            );
-          })}
-        </ol>
+
+                <div className="mt-5 space-y-3">
+                  {mission.highlights.map((highlight) => (
+                    <div
+                      key={highlight}
+                      className="flex gap-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90"
+                    >
+                      <BadgeCheck
+                        className="mt-0.5 h-4 w-4 shrink-0 text-brand-green dark:text-brand-gold"
+                        aria-hidden="true"
+                      />
+                      <span>{highlight}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Expandable detailed tasks */}
+              <AnimatePresence initial={false}>
+                {open ? (
+                  <motion.div
+                    id={`mission-detail-${mission.id}`}
+                    key="detail"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                  >
+                    <div className="border-t border-brand-gold/12 px-6 py-7 sm:px-8">
+                      <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey">
+                        세부 과제
+                      </h4>
+                      <div className="mt-4 grid gap-4 md:grid-cols-2">
+                        {mission.details.map((detail) => (
+                          <article
+                            key={detail.title}
+                            className="rounded-2xl border border-brand-gold/10 bg-brand-beige/40 p-5 shadow-sm dark:bg-[#3F2C20]"
+                          >
+                            <h5 className="text-base font-bold text-brand-navy dark:text-brand-grey">
+                              {detail.title}
+                            </h5>
+                            <p className="mt-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
+                              {detail.body}
+                            </p>
+                            {detail.tags ? (
+                              <div className="mt-4 flex flex-wrap gap-2">
+                                {detail.tags.map((tag) => (
+                                  <span
+                                    key={tag}
+                                    className="rounded-full border border-brand-gold/15 bg-white/70 px-3 py-1 text-[11px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            ) : null}
+                            {detail.href ? (
+                              <a
+                                href={detail.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-gold transition-colors hover:text-brand-gold-dark"
+                              >
+                                참고 영상 보기
+                                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </a>
+                            ) : null}
+                          </article>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
       </div>
-    </section>
+    </div>
   );
 }

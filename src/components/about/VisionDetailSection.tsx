@@ -2,11 +2,13 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import PublicMissionSection from "@/components/about/PublicMissionSection";
 
 export default function VisionDetailSection() {
   return (
     <section className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -70,6 +72,12 @@ export default function VisionDetailSection() {
             </p>
           </div>
         </motion.div>
+        </div>
+
+        {/* 공교회적 사명 — 비전 섹션의 하위 계층 */}
+        <div className="mt-20 border-t border-brand-gold/15 pt-16">
+          <PublicMissionSection />
+        </div>
       </div>
     </section>
   );
