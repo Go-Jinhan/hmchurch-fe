@@ -338,16 +338,16 @@ export default function FellowshipGallery() {
                 </div>
 
                 {/* Counter & Close */}
-                <div className="flex items-center gap-4">
-                  <span className="text-xs md:text-sm font-mono text-white/65">
+                <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 ml-4">
+                  <span className="text-[11px] md:text-sm font-mono text-white/65 whitespace-nowrap">
                     {currentImageIndex + 1} / {activeAlbum.images.length}
                   </span>
                   <button
                     onClick={closeLightbox}
-                    className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer"
+                    className="p-1.5 md:p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer"
                     aria-label="닫기"
                   >
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   </button>
