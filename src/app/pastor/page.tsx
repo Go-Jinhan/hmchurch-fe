@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import PageHeader from "@/components/common/PageHeader";
 import ProfileSection from "@/components/pastor/ProfileSection";
+import IntroVideoSection from "@/components/pastor/IntroVideoSection";
 import BooksSection from "@/components/pastor/BooksSection";
 import SermonsSection from "@/components/pastor/SermonsSection";
 import DetailedProfileModal from "@/components/pastor/DetailedProfileModal";
@@ -35,10 +36,13 @@ export default function PastorPage() {
       {/* 2. Message and Photo */}
       <ProfileSection onOpenModal={() => setIsModalOpen(true)} />
 
-      {/* 3. Publications Section */}
+      {/* 3. Introduction Video */}
+      <IntroVideoSection />
+
+      {/* 4. Publications Section */}
       <BooksSection />
 
-      {/* 4. Sermons Section (주요 저서 다음) */}
+      {/* 5. Sermons Section (주요 저서 다음) */}
       <SermonsSection />
 
       {/* Detailed Profile Modal */}
