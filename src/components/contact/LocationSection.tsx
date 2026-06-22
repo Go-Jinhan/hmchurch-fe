@@ -57,18 +57,18 @@ function MapPlatformIcon({ platform }: { platform: "kakao" | "naver" | "google" 
 const ENTRANCE_STEPS = [
   {
     src: "/images/contact/entrance_1.png",
-    title: "1. 정문 입구 위치 안내",
-    desc: "건물 정문 입구입니다. 정문을 통해 진입하실 수 있습니다.",
+    title: "1. 교회 건물 및 정문 안내",
+    desc: "위 상가 건물 5층이 교회입니다. 공인중개사 왼쪽 문으로 들어오시면 됩니다.",
   },
   {
     src: "/images/contact/entrance_2.png",
     title: "2. 옆길, 옆문으로 돌아가는 길 안내",
-    desc: "정문 외에 건물 옆길을 따라 옆문으로 돌아가실 수 있는 경로입니다.",
+    desc: "교회 건물을 끼고 돌아가면 건물 안으로 들어갈 수 있는 옆문이 있습니다.",
   },
   {
     src: "/images/contact/entrance_3.png",
     title: "3. 옆문 안내",
-    desc: "건물 옆문을 통해 내부로 편리하게 진입하실 수 있습니다.",
+    desc: "공인중개사 왼쪽에 교회 안으로 들어갈 수 있는 입구가 하나 더 있습니다.",
   },
 ];
 
@@ -347,7 +347,7 @@ export default function LocationSection() {
               </div>
             </div>
 
-            {/* Slider text and Naver Cafe Link */}
+            {/* Slider text */}
             <div className="flex flex-col gap-4">
               <div className="min-h-[70px]">
                 <h4 className="font-bold text-brand-navy dark:text-brand-grey text-base">
@@ -356,23 +356,6 @@ export default function LocationSection() {
                 <p className="mt-1 text-sm text-brand-navy-light/85 dark:text-brand-grey/85 leading-relaxed font-normal">
                   {ENTRANCE_STEPS[activeStep].desc}
                 </p>
-              </div>
-
-              <div className="border-t border-brand-gold/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span className="text-xs text-brand-navy-light/70 dark:text-brand-grey/70 text-center sm:text-left leading-relaxed">
-                  더 자세한 사진 정보는 네이버 카페 안내를 참고해 주세요.
-                </span>
-                <a
-                  href={cafeDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#03C75A] hover:bg-[#00A84E] px-4 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md shrink-0"
-                >
-                  네이버 카페 안내 보기
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </a>
               </div>
             </div>
           </div>
