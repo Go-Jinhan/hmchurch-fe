@@ -1,10 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import useIsMobile from "@/hooks/useIsMobile";
 
 export default function TransportSection() {
   const isMobile = useIsMobile();
+  const [isParkingOpen, setIsParkingOpen] = useState(false);
+  const [isTransportOpen, setIsTransportOpen] = useState(false);
 
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
@@ -16,65 +19,213 @@ export default function TransportSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Transport</span>
-          <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">교통수단 및 예배 참석 안내</h2>
+          <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Details</span>
+          <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">상세 찾아오시는 길</h2>
           <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Public Transport */}
-          <motion.div
-            initial={{ opacity: 0, y: isMobile ? 12 : 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: isMobile ? 0.34 : 0.6,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="h-full transform-gpu will-change-transform"
-          >
-            <div className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/10 bg-brand-grey/30 p-8 shadow-sm transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md dark:bg-[#4A3527]">
-              <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey flex items-center gap-2">
-                <span className="p-2 bg-white dark:bg-[#2A1B12] text-brand-gold rounded-xl shadow-sm">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        <div className="flex flex-col gap-6 max-w-4xl mx-auto">
+          {/* 1. Parking Accordion */}
+          <div className="border border-brand-gold/15 dark:border-brand-gold/10 rounded-3xl overflow-hidden bg-brand-grey/10 dark:bg-[#3F2C20]/40 shadow-sm transition-all duration-300 hover:border-brand-gold/35">
+            <button
+              onClick={() => setIsParkingOpen(!isParkingOpen)}
+              className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors hover:bg-brand-grey/25 dark:hover:bg-[#4A3527]/50"
+              aria-expanded={isParkingOpen}
+            >
+              <div className="flex items-center gap-4">
+                <span className="p-3 bg-white dark:bg-[#2A1B12] text-brand-gold rounded-2xl shadow-sm shrink-0">
+                  <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                   </svg>
                 </span>
-                대중교통 이용 안내
-              </h3>
-              <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal">
-                분당한마음개혁교회는 성남 분당구 지하철(수인분당선/신분당선) 및 버스 노선들을 통해 편리하게 접근하실 수 있습니다.<br />
-                구체적인 정거장 위치와 하차 안내는 <strong>교회 네이버 카페</strong>를 통해 제공되는 안내문을 참고해 주시기 바랍니다.
-              </p>
-            </div>
-          </motion.div>
+                <span className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
+                  🚗 주차장 위치 및 이용 안내
+                </span>
+              </div>
+              <motion.span
+                animate={{ rotate: isParkingOpen ? 180 : 0 }}
+                transition={{ duration: 0.2 }}
+                className="text-brand-gold shrink-0 ml-4"
+              >
+                <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </motion.span>
+            </button>
 
-          {/* Visit Guide */}
-          <motion.div
-            initial={{ opacity: 0, y: isMobile ? 12 : 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: isMobile ? 0.34 : 0.6,
-              delay: isMobile ? 0.025 : 0.2,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="h-full transform-gpu will-change-transform"
-          >
-            <div className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/10 bg-brand-grey/30 p-8 shadow-sm transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md dark:bg-[#4A3527]">
-              <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey flex items-center gap-2">
-                <span className="p-2 bg-white dark:bg-[#2A1B12] text-brand-gold rounded-xl shadow-sm">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            <AnimatePresence initial={false}>
+              {isParkingOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <div className="p-6 md:p-8 border-t border-brand-gold/10 bg-white/60 dark:bg-[#3F2C20]/20 flex flex-col gap-8">
+                    {/* Parking Images Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="flex flex-col gap-3">
+                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
+                          <img
+                            src="/images/contact/parking_1.jpg"
+                            alt="상가 지하주차장 입구"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey text-center">
+                          1. 건물 지하주차장 입구
+                        </span>
+                      </div>
+                      <div className="flex flex-col gap-3">
+                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
+                          <img
+                            src="/images/contact/parking_2.jpg"
+                            alt="지하 주차장 내부"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey text-center">
+                          2. B1 ~ B4 지하 주차장
+                        </span>
+                      </div>
+                      <div className="flex flex-col gap-3">
+                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
+                          <img
+                            src="/images/contact/parking_3.jpg"
+                            alt="인근 야탑 공영주차장"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey text-center">
+                          3. 인근 야탑 공영주차장
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Parking Description */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed font-normal">
+                      <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
+                        <h4 className="font-bold text-brand-navy dark:text-brand-grey text-base mb-2 flex items-center gap-2">
+                          <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
+                          건물 내 지하 주차장 (B1 ~ B4)
+                        </h4>
+                        <ul className="list-disc list-inside space-y-1.5 pl-1">
+                          <li>예배 참석 성도 및 방문객 무료 주차 지원</li>
+                          <li>출차 전 안내 데스크에서 할인 등록 필수</li>
+                          <li>주차장 진입 시 높이 제한 (2.3m) 주의</li>
+                        </ul>
+                      </div>
+                      <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
+                        <h4 className="font-bold text-brand-navy dark:text-brand-grey text-base mb-2 flex items-center gap-2">
+                          <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
+                          야탑 제1공영주차장 (인근 주차)
+                        </h4>
+                        <ul className="list-disc list-inside space-y-1.5 pl-1">
+                          <li>건물 주차장이 만차일 경우 이용 권장</li>
+                          <li>야탑역 근처의 넓고 여유로운 주차 공간 완비</li>
+                          <li>교회 건물에서 도보 약 3분 거리 위치</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* 2. Public Transport Accordion */}
+          <div className="border border-brand-gold/15 dark:border-brand-gold/10 rounded-3xl overflow-hidden bg-brand-grey/10 dark:bg-[#3F2C20]/40 shadow-sm transition-all duration-300 hover:border-brand-gold/35">
+            <button
+              onClick={() => setIsTransportOpen(!isTransportOpen)}
+              className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors hover:bg-brand-grey/25 dark:hover:bg-[#4A3527]/50"
+              aria-expanded={isTransportOpen}
+            >
+              <div className="flex items-center gap-4">
+                <span className="p-3 bg-white dark:bg-[#2A1B12] text-brand-gold rounded-2xl shadow-sm shrink-0">
+                  <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                   </svg>
                 </span>
-                첫 방문 및 예배 참석 안내
-              </h3>
-              <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal">
-                온라인으로 함께하시는 해외 및 원거리 거주 성도님들을 위해 예배 유튜브 라이브 생중계 및 카페 소식을 실시간으로 제공합니다. 처음 방문 시 위 주소와 지도 경로를 확인 후 참석해 주시기 바랍니다.
-              </p>
-            </div>
-          </motion.div>
+                <span className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
+                  🚇 대중교통 이용 안내
+                </span>
+              </div>
+              <motion.span
+                animate={{ rotate: isTransportOpen ? 180 : 0 }}
+                transition={{ duration: 0.2 }}
+                className="text-brand-gold shrink-0 ml-4"
+              >
+                <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </motion.span>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isTransportOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <div className="p-6 md:p-8 border-t border-brand-gold/10 bg-white/60 dark:bg-[#3F2C20]/20 flex flex-col gap-6 text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed font-normal">
+                    <p className="mb-2">
+                      분당한마음개혁교회는 지하철 및 버스를 이용해 편리하게 오실 수 있습니다.
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Subway Info */}
+                      <div className="flex flex-col gap-3 p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
+                        <h4 className="font-bold text-[#3B78E7] dark:text-brand-gold text-base flex items-center gap-2">
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                          지하철 이용 시
+                        </h4>
+                        <div className="flex flex-col gap-1 pl-1">
+                          <span className="font-semibold text-brand-navy dark:text-white">수인분당선 야탑역 하차</span>
+                          <span className="font-light text-xs text-brand-navy-light/80 dark:text-brand-grey/80">
+                            야탑역 4번 출구에서 도보 약 10분 (약 600m 직진 후 사거리에서 우회전)
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Bus Info */}
+                      <div className="flex flex-col gap-3 p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
+                        <h4 className="font-bold text-[#00B956] dark:text-brand-gold text-base flex items-center gap-2">
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                          버스 이용 시
+                        </h4>
+                        <div className="flex flex-col gap-2 pl-1">
+                          <div>
+                            <span className="font-semibold text-brand-navy dark:text-white block">야탑역/종합버스터미널 정류장 하차 (도보 8분)</span>
+                            <span className="font-light text-xs text-brand-navy-light/80 dark:text-brand-grey/80">
+                              일반 버스: 50, 57, 60, 90, 103, 300, 330 등<br />
+                              광역 버스: 9300, 9403, 9408, M4102 등
+                            </span>
+                          </div>
+                          <div>
+                            <span className="font-semibold text-brand-navy dark:text-white block">성남금융고등학교 정류장 하차 (도보 2분)</span>
+                            <span className="font-light text-xs text-brand-navy-light/80 dark:text-brand-grey/80">
+                              일반 버스: 200, 250, 340, 382 등
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 p-4 rounded-xl bg-brand-gold/10 border border-brand-gold/20 text-xs text-center text-brand-navy-light dark:text-brand-grey/80 font-light">
+                      ※ 첫 방문 시 길 안내나 상세 정보가 더 필요하신 성도님께서는{" "}
+                      <strong className="font-bold">교회 연락처(신원균 목사님)</strong>로 연락해 주시면 자세히 안내해 드립니다.
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

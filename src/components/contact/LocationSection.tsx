@@ -54,9 +54,36 @@ function MapPlatformIcon({ platform }: { platform: "kakao" | "naver" | "google" 
   );
 }
 
+const ENTRANCE_STEPS = [
+  {
+    src: "/images/contact/entrance_1.jpg",
+    title: "1. 상가 건물 입구 진입",
+    desc: "야탑로 243 야탑동 상가 건물 입구로 진입합니다.",
+  },
+  {
+    src: "/images/contact/entrance_2.jpg",
+    title: "2. 엘리베이터 5층 이동",
+    desc: "엘리베이터를 타고 5층으로 올라오시면 됩니다.",
+  },
+  {
+    src: "/images/contact/entrance_3.jpg",
+    title: "3. 한마음개혁교회 입구",
+    desc: "5층 엘리베이터 하차 후 우측 501호로 오시면 교회 입구가 있습니다.",
+  },
+];
+
 export default function LocationSection() {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [isNameCopied, setIsNameCopied] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
+
+  const nextStep = () => {
+    setActiveStep((prev) => (prev + 1) % ENTRANCE_STEPS.length);
+  };
+
+  const prevStep = () => {
+    setActiveStep((prev) => (prev - 1 + ENTRANCE_STEPS.length) % ENTRANCE_STEPS.length);
+  };
   const isMobile = useIsMobile();
   const searchKeyword = CHURCH_ADDRESS;
   const googleMapSearchKeyword = "경기도 성남시 분당구 야탑로 243";
@@ -247,7 +274,7 @@ export default function LocationSection() {
           </div>
         </motion.div>
 
-        {/* Right Column: Directions Guide */}
+        {/* Right Column: Entrance Carousel Guide */}
         <motion.div
           initial={{ opacity: 0, x: isMobile ? 0 : 30, y: isMobile ? 12 : 0 }}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
@@ -256,38 +283,95 @@ export default function LocationSection() {
             duration: isMobile ? 0.34 : 0.8,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="w-full self-stretch transform-gpu will-change-transform"
+          className="w-full self-stretch transform-gpu will-change-transform animate-fade-in"
         >
-          <div className="group relative flex h-full flex-col justify-center overflow-hidden rounded-3xl border border-brand-gold/15 bg-white shadow-md transition-all duration-300 hover:border-brand-gold/30 dark:bg-[#4A3527]">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(158,111,72,0.16),transparent_32%),radial-gradient(circle_at_80%_70%,rgba(3,199,90,0.16),transparent_34%)]" />
-            <div className="relative z-10 flex flex-col items-center justify-center gap-8 p-8 md:p-12 text-center min-h-[350px] md:min-h-[420px]">
-              <div className="flex flex-col items-center gap-4">
+          <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-brand-gold/15 bg-white shadow-md transition-all duration-300 hover:border-brand-gold/30 dark:bg-[#4A3527] p-6 md:p-8">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">
-                  Directions Guide
+                  Entrance Guide
                 </span>
-                <div className="p-4 bg-[#03C75A]/10 dark:bg-[#03C75A]/20 rounded-full mb-2">
-                  <svg className="w-12 h-12 text-[#03C75A]" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M16.2 3H20v18h-3.8l-8.4-12.8V21H4V3h3.8l8.4 12.8z" />
+                <span className="text-xs font-semibold text-brand-navy-light/70 dark:text-brand-grey/70">
+                  {activeStep + 1} / {ENTRANCE_STEPS.length}
+                </span>
+              </div>
+              <h3 className="text-2xl font-extrabold text-brand-navy dark:text-brand-grey">
+                교회 입구 위치
+              </h3>
+            </div>
+
+            {/* Slider Image Container */}
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] my-4 shadow-inner">
+              <div className="absolute inset-0 flex items-center justify-between z-10 px-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <button
+                  onClick={prevStep}
+                  className="p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer"
+                  aria-label="이전 단계"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                   </svg>
-                </div>
-                <h3 className="text-2xl font-extrabold text-brand-navy dark:text-brand-grey">
-                  교회 오시는 길 <span className="inline-block">상세 안내</span>
-                </h3>
-                <p className="mx-auto max-w-sm text-sm leading-relaxed text-brand-navy-light/85 dark:text-brand-grey/85">
-                  사진과 함께 상세히 설명된 네이버 카페 안내글에서 교회 위치와 방문 요령을 더 쉽게 확인하실 수 있습니다.
+                </button>
+                <button
+                  onClick={nextStep}
+                  className="p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer"
+                  aria-label="다음 단계"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Slider Image */}
+              <img
+                src={ENTRANCE_STEPS[activeStep].src}
+                alt={ENTRANCE_STEPS[activeStep].title}
+                className="w-full h-full object-cover select-none transition-all duration-500"
+              />
+
+              {/* Indicator Dots */}
+              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
+                {ENTRANCE_STEPS.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveStep(idx)}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === activeStep ? "w-6 bg-brand-gold" : "w-2 bg-white/50 hover:bg-white/80"
+                    }`}
+                    aria-label={`지정 단계 ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Slider text and Naver Cafe Link */}
+            <div className="flex flex-col gap-4">
+              <div className="min-h-[70px]">
+                <h4 className="font-bold text-brand-navy dark:text-brand-grey text-base">
+                  {ENTRANCE_STEPS[activeStep].title}
+                </h4>
+                <p className="mt-1 text-sm text-brand-navy-light/85 dark:text-brand-grey/85 leading-relaxed font-normal">
+                  {ENTRANCE_STEPS[activeStep].desc}
                 </p>
               </div>
-              <a
-                href={cafeDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#03C75A] hover:bg-[#00A84E] px-8 py-4 text-base font-bold text-white shadow-[0_4px_14px_rgba(3,199,90,0.3)] hover:shadow-[0_6px_20px_rgba(3,199,90,0.4)] transition-all duration-300 w-full max-w-xs transform hover:-translate-y-0.5"
-              >
-                네이버 카페 안내글 보기
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
+
+              <div className="border-t border-brand-gold/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span className="text-xs text-brand-navy-light/70 dark:text-brand-grey/70 text-center sm:text-left leading-relaxed">
+                  더 자세한 사진 정보는 네이버 카페 안내를 참고해 주세요.
+                </span>
+                <a
+                  href={cafeDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#03C75A] hover:bg-[#00A84E] px-4 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md shrink-0"
+                >
+                  네이버 카페 안내 보기
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </motion.div>
