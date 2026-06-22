@@ -56,19 +56,19 @@ function MapPlatformIcon({ platform }: { platform: "kakao" | "naver" | "google" 
 
 const ENTRANCE_STEPS = [
   {
-    src: "/images/contact/entrance_1.jpg",
-    title: "1. 상가 건물 입구 진입",
-    desc: "야탑로 243 야탑동 상가 건물 입구로 진입합니다.",
+    src: "/images/contact/entrance_1.png",
+    title: "1. 정문 입구 위치 안내",
+    desc: "건물 정문 입구입니다. 정문을 통해 진입하실 수 있습니다.",
   },
   {
-    src: "/images/contact/entrance_2.jpg",
-    title: "2. 엘리베이터 5층 이동",
-    desc: "엘리베이터를 타고 5층으로 올라오시면 됩니다.",
+    src: "/images/contact/entrance_2.png",
+    title: "2. 옆길, 옆문으로 돌아가는 길 안내",
+    desc: "정문 외에 건물 옆길을 따라 옆문으로 돌아가실 수 있는 경로입니다.",
   },
   {
-    src: "/images/contact/entrance_3.jpg",
-    title: "3. 한마음개혁교회 입구",
-    desc: "5층 엘리베이터 하차 후 우측 501호로 오시면 교회 입구가 있습니다.",
+    src: "/images/contact/entrance_3.png",
+    title: "3. 옆문 안내",
+    desc: "건물 옆문을 통해 내부로 편리하게 진입하실 수 있습니다.",
   },
 ];
 
