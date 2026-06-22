@@ -296,7 +296,7 @@ export default function FellowshipGallery() {
                       <span className="text-[11px] text-brand-gold font-mono tracking-widest block mb-2">
                         {album.date || '최근'}
                       </span>
-                      <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-300 line-clamp-1 break-all">
+                      <h3 className="text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-300 line-clamp-1 break-all">
                         {album.title}
                       </h3>
                     </div>
@@ -332,7 +332,7 @@ export default function FellowshipGallery() {
                   <span className="text-xs text-brand-gold font-semibold uppercase tracking-widest">
                     {CATEGORY_MAP[activeAlbum.category] || activeAlbum.category}
                   </span>
-                  <h4 className="text-base md:text-lg font-bold line-clamp-1 break-all">
+                  <h4 className="text-sm md:text-lg font-bold line-clamp-1 break-all">
                     {activeAlbum.title}
                   </h4>
                 </div>
