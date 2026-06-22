@@ -325,12 +325,40 @@ export default function LocationSection() {
                 </button>
               </div>
 
-              {/* Slider Image */}
-              <img
-                src={ENTRANCE_STEPS[activeStep].src}
-                alt={ENTRANCE_STEPS[activeStep].title}
-                className="w-full h-full object-cover select-none transition-all duration-500"
-              />
+              {/* Slider Image (motion.div for drag & swipe/tap) */}
+              <motion.div
+                key={activeStep}
+                drag="x"
+                dragElastic={0.2}
+                dragConstraints={{ left: 0, right: 0 }}
+                onDragEnd={(event, info) => {
+                  const threshold = 50;
+                  if (info.offset.x < -threshold) {
+                    nextStep();
+                  } else if (info.offset.x > threshold) {
+                    prevStep();
+                  }
+                }}
+                onTap={(event, info) => {
+                  const target = event.currentTarget as HTMLElement | null;
+                  if (!target) return;
+                  const rect = target.getBoundingClientRect();
+                  const clickX = info.point.x - rect.left;
+                  const width = rect.width;
+                  if (clickX < width / 2) {
+                    prevStep();
+                  } else {
+                    nextStep();
+                  }
+                }}
+                className="w-full h-full cursor-grab active:cursor-grabbing select-none"
+              >
+                <img
+                  src={ENTRANCE_STEPS[activeStep].src}
+                  alt={ENTRANCE_STEPS[activeStep].title}
+                  className="w-full h-full object-cover pointer-events-none"
+                />
+              </motion.div>
 
               {/* Indicator Dots */}
               <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
