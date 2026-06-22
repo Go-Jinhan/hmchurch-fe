@@ -393,27 +393,34 @@ export default function FellowshipGallery() {
                     transition={{ duration: 0.3 }}
                     className="relative flex items-center justify-center h-full w-full"
                   >
-                    <Image
-                      src={activeAlbum.images[currentImageIndex].url}
-                      alt={activeAlbum.images[currentImageIndex].caption || activeAlbum.title}
-                      fill
-                      sizes="100vw"
-                      className="object-contain"
-                    />
+                    {activeAlbum.images[currentImageIndex] ? (
+                      <Image
+                        src={activeAlbum.images[currentImageIndex].url}
+                        alt={activeAlbum.images[currentImageIndex].caption || activeAlbum.title}
+                        fill
+                        sizes="100vw"
+                        className="object-contain"
+                      />
+                    ) : (
+                      <div className="text-white text-sm">이미지를 불러오는 중...</div>
+                    )}
                   </motion.div>
                 </AnimatePresence>
 
                   {/* Mobile Touch Navigation Hints & Swipeable area */}
-                  <div className="flex sm:hidden justify-center gap-8 mt-4 w-full">
+                  <div 
+                    className="flex sm:hidden justify-center gap-8 mt-4 w-full"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <button
                       onClick={showPrevImage}
-                      className="px-4 py-2 bg-white/10 text-white rounded-full text-xs font-semibold"
+                      className="px-4 py-2 bg-white/10 text-white rounded-full text-xs font-semibold cursor-pointer"
                     >
                       이전
                     </button>
                     <button
                       onClick={showNextImage}
-                      className="px-4 py-2 bg-white/10 text-white rounded-full text-xs font-semibold"
+                      className="px-4 py-2 bg-white/10 text-white rounded-full text-xs font-semibold cursor-pointer"
                     >
                       다음
                     </button>
