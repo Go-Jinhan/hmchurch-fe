@@ -1,5 +1,3 @@
-import { useId } from "react";
-
 export type ChannelIconName =
   | "youtube"
   | "naverCafe"
@@ -17,8 +15,6 @@ export default function ChannelIcon({
   name,
   className = "h-7 w-7",
 }: ChannelIconProps) {
-  const uniqueId = useId();
-  const instagramGradientId = `instagram-gradient-${uniqueId.replace(/:/g, "")}`;
   const commonProps = {
     "aria-hidden": true,
     className,
@@ -35,28 +31,21 @@ export default function ChannelIcon({
       );
     case "naverCafe":
       return (
-        <svg {...commonProps}>
-          <rect width="24" height="24" rx="6" fill="#03C75A" />
-          {/* 컵 본체 */}
-          <path d="M7 11.5C7 15.5 8.8 18 12 18C15.2 18 17 15.5 17 11.5H7Z" fill="#FFFFFF" />
-          {/* 컵 손잡이 */}
-          <path d="M17 13.5C18.2 13.5 19 13.8 19 14.5C19 15.2 18.2 15.5 17 15.5" fill="none" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
-          {/* 나뭇잎 */}
-          <path d="M10.7 8.5C9.5 7.5 10.2 5.5 11.7 4.7C13.5 3.7 15.2 5 14.3 7C13.5 8.7 11.7 9.2 10.7 8.5Z" fill="#FFFFFF" />
-        </svg>
+        <img
+          src="/images/naver-cafe.jpeg"
+          alt="네이버 카페"
+          className={`${className} rounded-[6px] object-contain`}
+          aria-hidden="true"
+        />
       );
     case "naverBand":
       return (
-        <svg {...commonProps}>
-          <rect width="24" height="24" rx="6" fill="#06C755" />
-          {/* 밴드 'b' 로고 */}
-          <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M12 17c-2.21 0-4-1.79-4-4 0-1.86 1.28-3.41 3-3.86V7.07c-2.28.46-4 2.48-4 4.93 0 2.76 2.24 5 5 5 2.76 0 5-2.24 5-5 0-1.04-.32-2.01-.86-2.82l-1.42 1.42c.18.43.28.9.28 1.4 0 2.21-1.79 4-4 4zm1-8.93V6c0-1.1-.9-2-2-2s-2 .9-2 2v2.07c-1.72.45-3 2-3 3.93 0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.93-1.28-3.48-3-3.93z"
-            fill="#FFFFFF"
-          />
-        </svg>
+        <img
+          src="/images/naver-band.jpeg"
+          alt="네이버 밴드"
+          className={`${className} rounded-[6px] object-contain`}
+          aria-hidden="true"
+        />
       );
     case "facebook":
       return (
@@ -73,7 +62,7 @@ export default function ChannelIcon({
         <svg {...commonProps}>
           <defs>
             <radialGradient
-              id={instagramGradientId}
+              id="instagram-gradient"
               cx="0"
               cy="0"
               r="1"
@@ -87,7 +76,7 @@ export default function ChannelIcon({
               <stop offset="1" stopColor="#7638FA" />
             </radialGradient>
           </defs>
-          <rect width="24" height="24" rx="6" fill={`url(#${instagramGradientId})`} />
+          <rect width="24" height="24" rx="6" fill="url(#instagram-gradient)" />
           <rect
             x="6.5"
             y="6.5"
