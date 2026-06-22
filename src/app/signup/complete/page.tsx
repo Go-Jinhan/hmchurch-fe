@@ -1,7 +1,29 @@
+"use client";
+
+import { useEffect } from "react";
 import Link from "next/link";
-import { CheckCircle2, Home, LogIn } from "lucide-react";
+import { CheckCircle2, Home, LogIn, UserRound } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 export default function SignUpCompletePage() {
+  const { status, user, refresh } = useAuth();
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  const primaryAction =
+    status === "authenticated" && user
+      ? {
+          href: "/mypage",
+          label: "마이페이지",
+          icon: <UserRound size={16} />,
+        }
+      : {
+          href: "/login",
+          label: "로그인",
+          icon: <LogIn size={16} />,
+        };
+
   return (
     <main className="min-h-screen bg-brand-beige px-6 pt-36 pb-20 dark:bg-[#2A1B12]">
       <section className="mx-auto w-full max-w-lg rounded-2xl border border-brand-gold/15 bg-white p-7 text-center shadow-sm dark:bg-[#32221A]">
@@ -12,8 +34,8 @@ export default function SignUpCompletePage() {
           회원가입이 완료되었습니다
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/75">
-          가입은 정상적으로 완료되었습니다. 다만 교회 운영 기준과 관리자
-          확인에 따라 계정 이용이 제한되거나 취소될 수 있습니다.
+          가입은 정상적으로 완료되었습니다. 바로 로그인된 상태로 이용할 수
+          있습니다.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/75">
           등록교인 여부는 관리자가 확인한 뒤 확정됩니다.
@@ -28,11 +50,11 @@ export default function SignUpCompletePage() {
             홈으로
           </Link>
           <Link
-            href="/login"
+            href={primaryAction.href}
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-gold/25 px-4 py-3 text-sm font-bold text-brand-navy transition hover:border-brand-gold hover:text-brand-gold dark:text-brand-grey"
           >
-            <LogIn size={16} />
-            로그인
+            {primaryAction.icon}
+            {primaryAction.label}
           </Link>
         </div>
       </section>

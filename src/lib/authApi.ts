@@ -138,8 +138,6 @@ export interface ChangePasswordPayload {
 
 /**
  * 본인 프로필(닉네임/전화번호) 수정.
- * TODO(backend): `PATCH /auth/me` 엔드포인트가 아직 구현되어 있지 않다.
- * 현재 백엔드 auth 컨트롤러에는 본인 정보 수정 라우트가 없으므로 추가 필요.
  */
 export function updateProfile(payload: UpdateProfilePayload) {
   return request<CurrentUser>("/auth/me", {

@@ -56,6 +56,11 @@ export default function MyPageEdit() {
           <p className="mt-2 text-sm text-brand-navy-light/70 dark:text-brand-grey/65">
             닉네임과 전화번호를 변경하거나 비밀번호를 재설정할 수 있습니다.
           </p>
+          {!user.phone && (
+            <p className="mt-1 text-sm font-medium text-brand-gold">
+              전화번호가 없는 계정입니다. 여기서 번호를 추가하면 이후 일반 로그인 정보와 함께 사용할 수 있습니다.
+            </p>
+          )}
         </div>
 
         <ProfileForm
