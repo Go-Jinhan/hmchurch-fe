@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import VisionSection from "@/components/home/VisionSection";
-import ConfessionSection from "@/components/about/ConfessionSection";
 import TheologicalLineageSection from "@/components/lineage/TheologicalLineageSection";
+import ConfessionSection from "@/components/about/ConfessionSection";
 
 export default function Home() {
   return (

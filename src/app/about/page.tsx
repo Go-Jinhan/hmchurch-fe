@@ -1,5 +1,6 @@
 import PageHeader from "@/components/common/PageHeader";
 import VisionDetailSection from "@/components/about/VisionDetailSection";
+import PublicMissionSection from "@/components/about/PublicMissionSection";
 import QuickLinksSection from "@/components/home/QuickLinksSection";
 import OnlineChannelsSection from "@/components/home/OnlineChannelsSection";
 import FellowshipGallery from "@/components/FellowshipGallery";
@@ -15,23 +16,26 @@ export default function AboutPage() {
         subtitle="성경을 배우고, 성경대로 예배하는 분당한마음개혁교회입니다."
       />
 
-      {/* 2. Core Vision Detail (공교회적 사명 포함) */}
-      <div id="vision" className="scroll-mt-28">
+      {/* 2. Identity */}
+      <div id="identity" className="scroll-mt-28">
         <VisionDetailSection />
       </div>
 
-      {/* 3. 교회 안내 및 주요 링크 */}
+      {/* 3. Vision */}
+      <PublicMissionSection />
+
+      {/* 5. 교회 안내 및 주요 링크 */}
       <QuickLinksSection />
 
-      {/* 5. Church Scripture Section */}
+      {/* 6. Church Scripture Section */}
       <ChurchScriptureSection />
 
-      {/* 6. Online Channel Section */}
+      {/* 7. Online Channel Section */}
       <div id="online-channels" className="scroll-mt-28">
         <OnlineChannelsSection />
       </div>
 
-      {/* 7. Fellowship Gallery (성도의 교제) */}
+      {/* 8. Fellowship Gallery (성도의 교제) */}
       <FellowshipGallery />
     </div>
   );

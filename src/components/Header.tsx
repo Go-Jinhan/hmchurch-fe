@@ -19,9 +19,10 @@ const NAV_ITEMS = [
     name: "교회 소개",
     href: "/about",
     sections: [
+      { name: "교회 정체성", id: "identity" },
       { name: "핵심 비전", id: "vision" },
       { name: "주요 링크", id: "quick-links" },
-      { name: "주간 말씀", id: "weekly-scripture" },
+      { name: "주간 말씀", id: "church-scripture" },
       { name: "온라인 채널", id: "online-channels" },
       { name: "성도의 교제", id: "fellowship" },
     ],
@@ -31,6 +32,7 @@ const NAV_ITEMS = [
     href: "/pastor",
     sections: [
       { name: "인사 및 프로필", id: "profile" },
+      { name: "안내 영상", id: "intro-video" },
       { name: "주요 저서", id: "books" },
       { name: "설교 시리즈", id: "sermons" },
     ],

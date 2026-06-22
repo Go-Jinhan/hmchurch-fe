@@ -1,507 +1,686 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
-  BadgeCheck,
   BookOpen,
   Building2,
+  ChevronDown,
   ChevronRight,
   GraduationCap,
   Landmark,
-  Minus,
-  Plus,
-  Scale,
-  Target,
+  Pin,
   Video,
-  WalletCards,
-  type LucideIcon,
 } from "lucide-react";
+import MissionDetailModal from "./MissionDetailModal";
+import type { MissionCategory } from "./MissionDetailModal";
 
-type MissionTone = "gold" | "green" | "burgundy" | "navy";
+/* ───────────────────────────────────────────
+   데이터: 원본 텍스트를 기반으로 보강된 버전
+   ─────────────────────────────────────────── */
 
-type Mission = {
-  id: string;
-  title: string;
-  eyebrow: string;
-  summary: string;
-  icon: LucideIcon;
-  tone: MissionTone;
-  meta: {
-    label: string;
-    value: string;
-  }[];
-  highlights: string[];
-  details: {
-    title: string;
-    body: string;
-    tags?: string[];
-    href?: string;
-  }[];
-};
-
-const TONE_CLASS: Record<MissionTone, string> = {
-  gold: "border-brand-gold/35 bg-brand-gold/10 text-brand-gold dark:bg-brand-gold/15",
-  green: "border-brand-green/25 bg-brand-green/10 text-brand-green dark:bg-brand-green/15",
-  burgundy: "border-brand-burgundy/25 bg-brand-burgundy/10 text-brand-burgundy dark:bg-brand-burgundy/15",
-  navy: "border-brand-navy/10 bg-brand-navy/5 text-brand-navy dark:border-brand-gold/15 dark:bg-white/5 dark:text-brand-gold",
-};
-
-const MISSIONS: Mission[] = [
+const MISSION_CATEGORIES: MissionCategory[] = [
+  /* ── 01. 교회 자립과 성장 ── */
   {
     id: "self-support",
     title: "교회 자립과 성장",
-    eyebrow: "Foundation",
+    eyebrow: "Mission Category 01",
     summary:
-      "개교회 성장에 머물지 않고 장로교회 전체를 섬길 수 있도록 예배 공간, 조직, 재정, 법률 역량을 함께 세워갑니다.",
+      "공교회적 사명을 감당하기 위한 기초 체력입니다. 예배 공간, 공동체 규모, 법률·재정 역량, 장로교 정치 구조를 함께 세워갑니다.",
+    detailSummary: [
+      "오늘날 참된 진리가 위협받고 교회를 향한 세상의 핍박이 거세지는 위기 속에서 교회가 영적, 물리적, 경제적으로 든든히 자립하는 것은 선택이 아닌 필수입니다.",
+      "이는 무너져가는 장로교 신학을 다시 세우고, 거대한 번역 사업을 완수하며, 반기독교적인 악법들로부터 교회를 지켜내는 '공교회적 사명'을 온전히 감당하기 위한 필수적인 동력입니다.",
+    ],
     icon: Building2,
     tone: "gold",
-    meta: [
-      { label: "기한", value: "2030년 건물 매입 목표" },
-      { label: "공동체 규모", value: "등록 교인 100-200명 이상" },
-      { label: "교회 정치", value: "장로·안수집사 임직" },
-      { label: "필요 역량", value: "법률·재정 성도 양성" },
-    ],
-    highlights: [
-      "월세 부담을 줄이고 다음 세대가 안정적으로 예배할 공간을 준비합니다.",
-      "번역, 신학교, 대안학교 같은 공교회적 사역을 감당할 재정 기반을 마련합니다.",
-      "교회와 목회자를 보호할 기독교인 법률 전문가와 재정 성도를 세워가기를 기도합니다.",
-    ],
-    details: [
+    goals: [
       {
         title: "2030년까지 교회 건물 매입",
-        body:
-          "장기적인 월세 지출을 줄이고 다음 세대가 안정적으로 예배할 수 있는 공간을 확보하기 위한 우선 목표입니다.",
-        tags: ["공간", "재정 안정", "다음 세대"],
+        summary:
+          "재정적 압박을 줄이고 다음 세대가 안정적으로 예배할 수 있는 공간을 확보합니다.",
+        details: [
+          "교회가 계속 월세를 부담하게 되면 향후 막대한 재정이 소모되므로, 재정적 압박을 줄이고 다음 세대가 안정적으로 예배할 수 있는 공간을 확보하기 위해 2030년까지 상가 건물을 매입하는 것을 우선적 목표로 합니다.",
+        ],
+        meta: [
+          { label: "기한", value: "2030년" },
+          { label: "분야", value: "예배 공간·재정 안정" },
+          { label: "목적", value: "다음 세대 예배 터전" },
+        ],
+        tags: ["건물 매입", "자립", "다음 세대"],
       },
       {
-        title: "등록 교인 100-200명 이상",
-        body:
-          "기초 운영비를 감당하는 수준을 넘어, 성경 주석 번역과 교육 기관 설립을 실제로 감당할 수 있는 공동체 규모를 지향합니다.",
-        tags: ["자립", "공교회 사역", "공동체"],
+        title: "등록 교인 100~200명 이상",
+        summary:
+          "약 10억 원 규모의 번역 사업, 신학교 설립 등 공교회적 사역들을 감당할 공동체 규모를 지향합니다.",
+        details: [
+          "교회 운영비 등 기초적인 재정 자립을 이룰 수 있는 최소 인원인 100명을 넘어 200명 이상의 규모로 성장하기를 기도합니다.",
+          "이는 단순한 개교회의 양적 부흥 욕망이 아니라 약 10억 원 규모의 성경 주석 번역 사업, 신학교 및 대안학교 설립 등 무너져가는 한국 장로교회와 대한민국을 살리기 위한 거대한 공교회적 사역들을 온전히 감당하기 위함입니다.",
+        ],
+        meta: [
+          { label: "규모", value: "100~200명 이상" },
+          { label: "성격", value: "개교회 성장보다 사명 수행" },
+          { label: "연결 사역", value: "번역·신학교·대안학교" },
+        ],
+        tags: ["재정 자립", "공동체", "공교회 사역"],
       },
       {
-        title: "법률 지원 체계",
-        body:
-          "공적 현안에 대해 교회가 책임 있게 목소리를 낼 때 필요한 법률 자문과 변론의 울타리를 마련하고자 합니다.",
-        tags: ["변호사", "법률 자문", "공적 대응"],
+        title: "변호사 성도 확보",
+        summary:
+          "교회를 핍박하는 악법에 저항하고, 명예훼손·고발로부터 교회와 목회자를 보호할 법적 울타리를 세웁니다.",
+        details: [
+          "교회를 핍박하는 악법에 저항하고 목소리를 내야 할 때, 명예훼손이나 고발 등으로부터 교회와 목회자를 보호해 줄 수 있는 기독교인 변호사의 무료 변론과 법적 지원이 절실히 요구됩니다.",
+          "인터넷이나 SNS 등에서 바른 목소리를 내는 목회자를 명예훼손이나 모욕죄 고발로부터 적극적으로 방어해 줄 수 있는 기독교 우파 변호사의 무료 변론과 법적 울타리가 시급히 필요합니다.",
+        ],
+        bulletList: {
+          heading: "교회를 위협하는 주요 악법들",
+          items: [
+            "포괄적 차별금지법",
+            "방송통신법 개정안 (정보통신망법 개정안)",
+            "종교법인 해산법 (민법 일부개정법률안)",
+            "모자보건법 개정안",
+            "학생인권조례 등",
+          ],
+        },
+        meta: [
+          { label: "필요 역량", value: "기독교인 변호사" },
+          { label: "지원 방식", value: "무료 변론·법률 자문" },
+          { label: "관련 현안", value: "차별금지법·종교법인·학생인권조례 등" },
+        ],
+        tags: ["법률 지원", "공적 대응", "교회 보호"],
       },
       {
-        title: "조직교회 구성",
-        body:
-          "성경적인 장로교 정치가 구현되도록 장로와 안수집사 임직을 준비하며, 대의적으로 다스려지는 교회를 세워갑니다.",
-        tags: ["장로교 정치", "장로", "안수집사"],
+        title: "조직교회 구성 (장로·안수집사 임직)",
+        summary:
+          "성경적 장로교 교회 정치를 온전히 구현하도록 장로와 안수집사 임직을 준비합니다.",
+        details: [
+          "성경적인 장로교 교회 정치를 온전히 구현하기 위하여, 교회를 대의적으로 다스릴 장로와 안수집사 임직이 이루어지도록 간절히 기도하며 흔들림 없이 자립하는 조직교회를 세워가고자 합니다.",
+        ],
+        meta: [
+          { label: "교회 정치", value: "장로교 정치" },
+          { label: "직분", value: "장로·안수집사" },
+          { label: "목표", value: "흔들림 없는 조직교회" },
+        ],
+        tags: ["장로", "안수집사", "조직교회"],
       },
       {
         title: "재정 성도 양성",
-        body:
-          "제8계명에 기초한 성경적 재정 원리와 경제 공부를 통해, 큰 재정을 하나님 나라와 공교회적 사명에 바르게 사용할 성도를 양성합니다.",
-        tags: ["제8계명", "경제 특강", "청지기직"],
+        summary:
+          "제8계명에 입각한 성경적 재정 원리를 가르치며, 공교회적 사명을 위해 큰 재정을 바르게 사용할 성도를 세웁니다.",
+        details: [
+          "교회의 굵직한 번역 사업과 신학교 설립 등을 위해서는 성도 개인의 부를 넘어 공교회적 목적에 헌신할 수 있는 100억 이상의 자산을 가진 큰 사업가(재정 성도) 10명이 세워지기를 30년 전부터 간절히 기도해 오고 있습니다.",
+          "이를 위해 목회자가 직접 제8계명에 입각한 성경적 재정 원리를 가르치며, 주기적인 경제 특강과 스터디 팀 운영을 통해 성도들에게 부동산 및 주식 투자와 경제 공부를 끊임없이 훈련시킵니다.",
+          "큰 재정을 관리하려면 그에 맞는 그릇이 준비되어야 합니다. 사치스러운 소비 습관을 철저히 통제하고 십일조와 특별 선교 헌금 등 공교회적 사역과 하나님 나라를 위해 헌금을 하고, 가정과 이웃을 돌보는 데 돈을 짜임새 있게 사용하는 훈련이 필요합니다.",
+        ],
+        meta: [
+          { label: "기도 목표", value: "100억 이상 자산가 10명" },
+          { label: "교육 기준", value: "제8계명에 입각한 재정 원리" },
+          { label: "훈련", value: "경제 특강·스터디·헌금 훈련" },
+        ],
+        tags: ["제8계명", "청지기직", "경제 공부"],
       },
     ],
   },
+
+  /* ── 02. 성경 번역 사업 ── */
   {
     id: "bible-translation",
-    title: "성경 주석 번역 사업",
-    eyebrow: "Bible Notes",
+    title: "성경 번역 사업",
+    eyebrow: "Mission Category 02",
     summary:
-      "제네바, 잉글랜드, 네덜란드 주석 성경을 한국 교회에 소개하여 개혁주의 성경 해석의 토대를 넓힙니다.",
+      "종교개혁과 개혁파 정통주의의 주석 성경을 번역해, 성도들이 개혁주의 성경 해석으로 무장하도록 돕는 사역입니다.",
+    detailSummary: [
+      "종교개혁의 산물인 『제네바 주석 성경』, 웨스트민스터 총회 학자들이 남긴 『잉글랜드 주석 성경』, 그리고 도르트 총회에서 만들어진 『네덜란드 주석 성경』은 우리 성도들이 혼합주의적인 신학에 흔들리지 않도록 지켜주는 훌륭한 무기입니다.",
+      "이 세 가지 주석 성경은 성도들이 칼빈주의적이며 개혁주의적인 성경 해석으로 철저히 무장할 수 있도록 돕는 필수적인 교과서 역할을 합니다.",
+      "이 거대한 프로젝트는 단순한 번역 작업이 아니라, 구약학자, 신약학자, 조직신학자 등 여러 전문가들이 힘을 합쳐 오랜 시간 매달려야 하는 중요한 공교회적 사역입니다.",
+      "이를 온전히 번역하여 한국 교회에 보급하기 위해 천 권 단위의 출판을 하려면 약 10억 원이라는 큰 규모의 예산이 필요할 것으로 예상하고 있습니다.",
+    ],
     icon: BookOpen,
     tone: "green",
-    meta: [
-      { label: "예상 예산", value: "출판 포함 약 10억 원" },
-      { label: "시대", value: "종교개혁·웨스트민스터·도르트 총회" },
-      { label: "전문 분야", value: "구약·신약·조직신학 협업" },
-      { label: "목표", value: "천 권 단위 출판·보급" },
-    ],
-    highlights: [
-      "혼합주의적 신학에 흔들리지 않도록 개혁주의 주석 성경을 번역합니다.",
-      "단순 번역을 넘어 신학자들의 검토와 장기적인 출판 계획이 필요한 사역입니다.",
-      "제네바 주석 성경을 시작으로 웨스트민스터와 도르트의 유산까지 확장합니다.",
-    ],
-    details: [
+    goals: [
       {
-        title: "제네바 주석 성경 번역",
-        body:
-          "존 낙스와 동료들이 영어권으로 번역하고 신학적 각주를 붙인 성경입니다. 종교개혁자들과 영국 장로교 전통에 중요한 토대가 되었습니다.",
-        tags: ["스위스", "존 낙스", "종교개혁"],
+        title: "제네바 주석 성경 번역 (스위스)",
+        summary:
+          "존 낙스와 동료들이 영어권으로 번역한, 종교개혁자들의 신앙의 토대가 된 성경입니다.",
+        details: [
+          "칼빈의 제자인 존 낙스와 그의 동료들이 영어권으로 번역하고 하단에 짧고 명확한 신학적 각주(관주)를 달아놓은 성경입니다.",
+          "종교개혁자들이 킹제임스 성경보다 훨씬 더 소중하게 사용했으며, 훗날 웨스트민스터 총회를 이룬 기라성 같은 영국의 신학자들을 길러낸 신앙의 든든한 토대가 되어준 성경입니다.",
+        ],
+        meta: [
+          { label: "지역", value: "스위스·영어권" },
+          { label: "관련 인물", value: "존 낙스와 동료들" },
+          { label: "시대", value: "종교개혁" },
+        ],
+        tags: ["제네바", "존 낙스", "종교개혁"],
       },
       {
-        title: "잉글랜드 주석 성경 번역",
-        body:
-          "웨스트민스터 총회에 참여한 신학자들이 킹제임스 성경을 바탕으로 주석을 단 방대한 주석 성경입니다.",
+        title: "잉글랜드 주석 성경 번역 (웨스트민스터)",
+        summary:
+          "웨스트민스터 총회 학자들이 킹제임스 성경에 주석을 단 방대한 신학 해설서입니다.",
+        details: [
+          "웨스트민스터 신앙고백서를 작성한 총회에 참석했던 당대 최고의 신학자들이 킹제임스 성경을 바탕으로 주석을 단 성경으로, 이른바 '잉글랜드 주석 성경'으로 불립니다.",
+          "제네바 주석 성경보다 훨씬 방대한 분량의 해설이 담겨 있으며, 종교개혁과 웨스트민스터 학자들의 깊이 있는 신학적 정수가 모두 녹아들어 있습니다.",
+        ],
+        meta: [
+          { label: "지역", value: "잉글랜드" },
+          { label: "관련 회의", value: "웨스트민스터 총회" },
+          { label: "특징", value: "방대한 신학 해설" },
+        ],
         tags: ["웨스트민스터", "17세기", "장로교"],
       },
       {
-        title: "네덜란드 주석 성경 번역",
-        body:
-          "도르트 총회의 개혁주의 신앙을 배경으로 만들어진 주석 성경으로, 유럽 개혁교회의 성경 해석 전통을 소개하는 장기 목표입니다.",
-        tags: ["도르트 총회", "네덜란드", "개혁교회"],
+        title: "네덜란드 주석 성경 번역 (도르트 총회)",
+        summary:
+          "도르트 총회 학자들이 만든 개혁주의 성경 해석의 완벽한 교과서입니다.",
+        details: [
+          "장로교의 기준이 웨스트민스터라면, 유럽 개혁교회(네덜란드 등)의 신앙을 견고하게 지탱하는 또 다른 핵심 기둥이 바로 도르트 신조입니다. 이 도르트 총회에서 학자들이 심혈을 기울여 만든 네덜란드 주석 성경은 개혁주의 성경 해석의 완벽한 교과서 중 하나입니다.",
+          "제네바와 잉글랜드 주석 성경에 이어, 교회의 재정적 여유와 역량이 확보되는 대로 이 도르트 주석 성경까지 한국 교회에 소개하는 것이 궁극적인 목표입니다.",
+        ],
+        meta: [
+          { label: "지역", value: "네덜란드" },
+          { label: "관련 회의", value: "도르트 총회" },
+          { label: "목표", value: "개혁교회 해석 전통 소개" },
+        ],
+        tags: ["도르트", "개혁교회", "장기 목표"],
       },
     ],
   },
+
+  /* ── 03. 신학 서적 번역 사업 ── */
   {
     id: "theology-books",
     title: "신학 서적 번역 사업",
-    eyebrow: "Theology Texts",
+    eyebrow: "Mission Category 03",
     summary:
-      "폴라누스, 튜레틴, 핫지, 워필드 등 장로교 조직신학의 핵심 저작을 번역해 한국 교회의 교과서를 회복합니다.",
+      "칼빈 이후 장로교 조직신학의 흐름을 세운 핵심 저작들을 번역해, 한국 장로교회가 바른 교과서로 공부하도록 돕습니다.",
+    detailSummary: [
+      "장로교 조직신학은 칼빈의 『기독교 강요』를 기초로 하여 아만두스 폴라누스가 발전시켰고, 프란시스 튜레틴이 이를 완성했으며, 이를 바탕으로 미국 장로교회의 찰스 핫지가 집대성했습니다.",
+      "이들의 저서는 한국 장로교 목회자들이 바른 신학을 공부하기 위해 반드시 읽어야 할 필수 교과서이자 장로교 신학의 핵심 근간입니다.",
+      "수많은 목회자들이 바른 교과서 없이 공부해야 하는 이 안타까운 현실을 타개하기 위해, 우리 교회의 손으로 직접 이 소중한 교과서들을 모두 번역해 한국 교회에 보급하겠다는 강력한 사명감이 있습니다.",
+      "찰스 핫지의 『조직신학 미번역본(2, 3권)』과 폴라누스, 튜레틴 등의 신학 책들을 한국어로 번역하여 각각 천 권 단위의 출판을 위해, 책 한 권당 약 1억 원의 예산을 목표로 하고 있습니다.",
+    ],
     icon: Landmark,
     tone: "burgundy",
-    meta: [
-      { label: "예산 기준", value: "책 한 권당 약 1억 원" },
-      { label: "시대", value: "16-19세기 개혁주의·프린스턴" },
-      { label: "핵심 인물", value: "폴라누스·튜레틴·핫지·워필드" },
-      { label: "출판 목표", value: "각 권 천 권 단위" },
-    ],
-    highlights: [
-      "칼빈 이후 장로교 조직신학의 흐름을 한국어 교재로 정리합니다.",
-      "목회자와 신학생이 바른 교과서로 공부할 수 있도록 번역과 출판을 추진합니다.",
-      "미번역 또는 부분 번역에 머문 핵심 저작을 장기적으로 보급합니다.",
-    ],
-    details: [
+    goals: [
       {
-        title: "아만두스 폴라누스",
-        body:
-          "칼빈의 신학을 이어 장로교 조직신학의 뼈대를 발전시킨 인물로, 후대 프린스턴 신학에도 중요한 기초가 되었습니다.",
-        tags: ["Amandus Polanus", "16-17세기", "조직신학"],
+        title: "아만두스 폴라누스 조직신학 책 번역",
+        summary:
+          "칼빈의 신학을 이어 장로교 조직신학의 뼈대를 발전시킨 인물의 미번역 저작입니다.",
+        details: [
+          "칼빈의 수제자인 테오도르 베자(Beza)는 훌륭한 학자였으나 별도의 조직신학 책을 집필하지 않았습니다. 이에 칼빈의 신학을 온전히 이어받아 장로교 조직신학을 더욱 발전시키고 완성한 인물이 바로 폴라누스입니다.",
+          "그의 저서는 훗날 찰스 핫지가 자신의 신학을 전개하는 데 기초로 삼았을 만큼 중요한 핵심 뼈대입니다.",
+          "그럼에도 한국 장로교회에는 아직 번역되지 않은 부끄러운 현실이기에, 이를 번역하여 한국 교회의 신학적 기초를 튼튼히 하고자 합니다.",
+        ],
+        meta: [
+          { label: "관련 인물", value: "Amandus Polanus" },
+          { label: "시대", value: "16~17세기" },
+          { label: "분야", value: "조직신학" },
+          { label: "예산 기준", value: "책 한 권당 약 1억 원" },
+        ],
+        tags: ["폴라누스", "조직신학", "미번역"],
       },
       {
-        title: "프란시스 튜레틴",
-        body:
-          "개혁주의 조직신학을 집대성한 학자로, 프린스턴 신학교에서 오랫동안 교과서처럼 사용된 중요한 저작을 남겼습니다.",
-        tags: ["Francis Turretin", "17세기", "개혁파 정통주의"],
+        title: "프란시스 튜레틴 조직신학 책 번역",
+        summary:
+          "프린스턴 신학교에서 40~50년간 교과서로 사용된 개혁주의 조직신학의 집대성 저작입니다.",
+        details: [
+          "폴라누스의 신학을 바탕으로 개혁주의 조직신학을 더욱 집대성한 위대한 신학자입니다.",
+          "미국 프린스턴 신학교의 찰스 핫지가 무려 40~50년 동안 자신의 교과서처럼 학생들에게 가르쳤던 책이 바로 튜레틴의 조직신학이었습니다.",
+          "이토록 장로교의 근간이 되는 중요한 교과서임에도 불구하고, 한국에는 오래전 1권만 번역되었을 뿐 전체가 온전히 번역되지 않았습니다.",
+        ],
+        meta: [
+          { label: "관련 인물", value: "Francis Turretin" },
+          { label: "시대", value: "17세기" },
+          { label: "전통", value: "개혁파 정통주의" },
+          { label: "한국 번역", value: "1권만 번역됨" },
+        ],
+        tags: ["튜레틴", "프린스턴", "개혁파 정통주의"],
       },
       {
-        title: "찰스 핫지",
-        body:
-          "프린스턴 신학교의 조직신학 교수로서 장로교 조직신학을 집대성한 인물입니다. 미번역된 조직신학 2, 3권 번역을 중요한 과제로 봅니다.",
-        tags: ["Charles Hodge", "19세기", "프린스턴"],
+        title: "찰스 핫지 조직신학 책 번역",
+        summary:
+          "장로교 신학의 아버지 — 총 3권 중 2·3권이 미번역인 탄식스러운 현실을 타개합니다.",
+        details: [
+          "미국 북장로교회의 프린스턴 신학교 조직신학 교수로서, 폴라누스와 튜레틴의 유산을 바탕으로 오늘날 장로교 조직신학을 완성한 '장로교 신학의 아버지'와 같은 인물입니다.",
+          "140년의 역사를 가진 한국 장로교회가 찰스 핫지의 조직신학조차 판매 부진과 출판사 재정 문제로 총 3권 중 1권만 번역하고 2, 3권은 출판하지 못한 것은 대단히 탄식스러운 일입니다.",
+        ],
+        meta: [
+          { label: "관련 인물", value: "Charles Hodge" },
+          { label: "시대", value: "19세기" },
+          { label: "과제", value: "조직신학 2·3권 미번역" },
+          { label: "예산 기준", value: "책 한 권당 약 1억 원" },
+        ],
+        tags: ["핫지", "프린스턴", "장로교 조직신학"],
       },
       {
-        title: "B.B. 워필드와 17세기 개혁주의 신학자들",
-        body:
-          "워필드, 베자, 낙스, 불링거 등 복음과 교회 정치, 종교개혁의 핵심 유산을 남긴 저작들을 한국 교회에 소개합니다.",
-        tags: ["B.B. Warfield", "Beza", "Knox", "Bullinger"],
+        title: "B.B. 워필드 신학전집 책 번역",
+        summary:
+          "\"올바른 장로교 정치가 복음을 잘 보존한다\" — 복음과 교회 정치의 관계를 밝힌 학자입니다.",
+        details: [
+          "훌륭한 후대 칼빈주의 신학자로, \"올바른 장로교 정치가 복음을 잘 보존한다\"며 복음과 교회 정치의 관계를 '복음과 그릇'의 관계로 훌륭하게 비유한 학자입니다.",
+        ],
+        meta: [
+          { label: "관련 인물", value: "B.B. Warfield" },
+          { label: "시대", value: "19~20세기" },
+          { label: "주제", value: "복음과 장로교 정치" },
+        ],
+        tags: ["워필드", "프린스턴", "교회 정치"],
+      },
+      {
+        title: "17세기 개혁주의 신학자 책 번역 (베자·낙스·불링거 등)",
+        summary:
+          "종교개혁의 뼈대를 세운 위대한 선조들의 저작을 번역해 신학의 역사적 토대를 회복합니다.",
+        details: [
+          "이들은 종교개혁의 뼈대를 세운 위대한 선조들입니다. 베자는 칼빈의 수제자로서 그의 사역을 계승했으며, 존 낙스는 스코틀랜드와 영국의 장로교를 세우고 기라성 같은 웨스트민스터 학자들을 길러낸 젖줄인 '제네바 주석 성경'의 영어권 번역을 주도했습니다.",
+        ],
+        meta: [
+          { label: "관련 인물", value: "베자·낙스·불링거 등" },
+          { label: "시대", value: "종교개혁·17세기" },
+          { label: "예산 기준", value: "책 한 권당 약 1억 원" },
+        ],
+        tags: ["베자", "존 낙스", "불링거"],
       },
     ],
   },
+
+  /* ── 04. 목회자·신학자 육성 및 신학교와 대안학교 설립 ── */
   {
     id: "schools",
-    title: "목회자·신학자 육성과 학교 설립",
-    eyebrow: "Formation",
+    title: "목회자·신학자 육성 및 신학교와 대안학교 설립",
+    eyebrow: "Mission Category 04",
     summary:
-      "바른 장로교 신학을 계승할 목회자와 신학자를 길러내고, 성경적 세계관을 가진 다음 세대 교육 기관을 세웁니다.",
+      "바른 장로교 신학을 계승할 목회자와 신학자를 길러내고, 성경적 세계관을 가진 다음 세대 교육 기관을 세우는 비전입니다.",
+    detailSummary: [
+      "오늘날 한국 교회는 정통 장로교 신학의 근간인 『웨스트민스터 신앙고백서』마저 필수 교육에서 제외될 만큼 심각한 신학적 변질과 위기를 겪고 있습니다.",
+      "동시에 우리의 자녀들이 자라나는 공교육 현장은 좌파 사회주의, 반미주의, 동성애 옹호 등 반기독교적이고 편향된 이념으로 심각하게 오염되어, 더 이상 자녀들의 영혼과 가치관을 마음 놓고 맡길 수 없는 절체절명의 위기에 처해 있습니다.",
+      "오직 바른 신앙으로 장로교 신학의 뼈대를 계승할 훌륭한 목회자와 신학자를 우리 손으로 발굴하고 또한, 철저한 성경적 교리 교육을 바탕으로 올바른 우파적 역사관과 자유민주주의 국가관을 갖춘 다음 세대 리더들을 길러내기 위한 '신학교'와 '대안학교'를 설립할 것입니다.",
+    ],
     icon: GraduationCap,
     tone: "navy",
-    meta: [
-      { label: "신학교 예산", value: "매년 약 3억 원 목표" },
-      { label: "교수진", value: "최소 5명, 연 1억 5천만 원" },
-      { label: "신학생", value: "5-10명, 연 1억 5천만 원" },
-      { label: "대안학교", value: "교사 3-5명, 학생 10-20명" },
-    ],
-    highlights: [
-      "웨스트민스터 신앙고백과 개혁주의 신학을 깊이 가르칠 작지만 강한 신학교를 준비합니다.",
-      "전문 신학자를 발굴해 해외 유학과 생활비까지 지원하는 장기 계획을 품고 있습니다.",
-      "자녀들에게 교리문답과 자유민주주의 국가관을 함께 가르치는 대안학교 설립을 지향합니다.",
-    ],
-    details: [
+    goals: [
       {
         title: "신학교 설립",
-        body:
-          "제네바 성경, 잉글랜드 주석, 칼빈 주석, 웨스트민스터 표준문서를 바탕으로 장로교 신학의 정수를 가르치는 교수진을 세웁니다.",
-        tags: ["교수 5명", "신학생 5-10명", "연 3억 원"],
-      },
-      {
-        title: "신학생과 전문 신학자 지원",
-        body:
-          "목회자 후보생이 생계 걱정 없이 공부하도록 생활비와 장학금을 지원하고, 조직신학·역사신학·구약학·신약학 전문 학자를 길러냅니다.",
-        tags: ["월 200만 원 수준", "해외 유학", "전문 신학자"],
+        summary:
+          "장로교의 정수를 가르치는 작지만 강한 신학교 — 교수 5명, 신학생 5~10명 규모.",
+        details: [
+          "목회자들이 기독교 강요를 한 번도 제대로 읽지 않고 목사 안수를 받으며, 자유주의 신학자들이 보수 교단 신학교에 들어와 가르치는 등 정통 장로교 신학이 심각하게 무너져 내린 절망적인 현실입니다.",
+          "이에 바른 장로교 신학을 사랑하는 교수진을 구성하여, 제네바 성경, 잉글랜드 주석, 칼빈의 주석 등을 바탕으로 장로교의 정수를 온전히 가르치는 작지만 강한 신학교를 세우고자 합니다.",
+        ],
+        subSections: [
+          {
+            icon: "👨‍🏫",
+            title: "교수진 지원 (연 1억 5천만 원)",
+            content:
+              "바른 신학을 가르칠 훌륭한 교수님 최소 5명을 모시고, 이분들이 안정적으로 후학을 양성할 수 있도록 각 교수님께 월 200~300만 원(1인당 연 약 3천만 원)의 정당한 사례비를 지원합니다.",
+          },
+          {
+            icon: "🧑‍🎓",
+            title: "신학생 지원 (연 1억 5천만 원, 유학 포함 약 10억 원)",
+            content:
+              "무너진 장로교회를 다시 세울 훌륭한 목회자 후보생 5~10명을 선발하여, 아르바이트나 생계 걱정 없이 신학 공부에만 전념할 수 있도록 월 200만 원 수준의 장학금과 생활비를 전적으로 지원합니다. 조직신학, 역사신학, 구약학, 신약학을 전공할 최소 4명의 훌륭한 '전문 신학자'를 발굴하여 해외 유학을 보내고 생활비를 전적으로 지원하여 학자로 키워내기 위해 헌신합니다.",
+          },
+        ],
+        meta: [
+          { label: "교수진", value: "최소 5명" },
+          { label: "신학생", value: "5~10명" },
+          { label: "운영 예산", value: "매년 약 3억 원" },
+          { label: "유학 포함", value: "약 10억 원 예상" },
+        ],
+        tags: ["신학교", "교수 지원", "신학생 지원"],
       },
       {
         title: "대안학교 설립",
-        body:
-          "철저한 교리문답 교육과 함께 건국 이념, 한미동맹, 자유시장 경제 등 성경적 세계관에 기초한 다음 세대 교육을 준비합니다.",
-        tags: ["교리문답", "다음 세대", "자유민주주의"],
+        summary:
+          "철저한 교리문답 교육과 성경적 세계관에 기초한 다음 세대 교육 기관을 세웁니다.",
+        details: [
+          "오늘날의 공교육은 좌파 사회주의, 반미주의, 동성애 옹호 등 반기독교적이고 편향된 윤리관으로 물들어 있어 자녀들을 맡기기 어려운 위기에 처해 있습니다.",
+          "따라서 자녀들에게 철저한 교리문답 교육과 더불어 이승만 대통령의 건국 이념, 한미동맹의 가치, 자유시장 경제 등 올바른 우파적 국가관과 역사관을 가르치기 위해 대안학교 설립이 필수적입니다.",
+          "특별히 이제 곧 아이를 학교에 보내야 하는 부모들은 이 부분에 대해서 함께 고민을 해야 합니다.",
+        ],
+        meta: [
+          { label: "교사", value: "3~5명" },
+          { label: "학생", value: "10~20명" },
+          { label: "교육", value: "교리문답·역사관·국가관" },
+        ],
+        tags: ["대안학교", "교리문답", "다음 세대"],
       },
     ],
   },
+
+  /* ── 05. 유튜브 영상 자료 구축 ── */
   {
     id: "video-archive",
     title: "유튜브 영상 자료 구축",
-    eyebrow: "Media Archive",
+    eyebrow: "Mission Category 05",
     summary:
-      "종이책 중심의 시대를 넘어 다음 세대가 언제 어디서나 개혁주의 설교와 교리 강의를 접하도록 영상 아카이브를 구축합니다.",
+      "영상 중심의 시대에도 개혁주의 진리를 배울 수 있도록 설교와 교리 강의를 장기 아카이브로 정리하는 사역입니다.",
+    detailSummary: [
+      "종이책의 시대가 저물고 정보의 흐름이 영상으로 급변한 오늘날, 시대적 변화 속에서도 자료가 없어 개혁주의 진리를 배우지 못하는 안타까운 일이 없도록 설교 영상 자료를 구축합니다.",
+      "우리 교회는 다음 세대가 언제 어디서나 진리의 말씀을 접하고 바른 신학의 뼈대를 세울 수 있도록, 지난 10여 년간 목회자의 뼈를 깎는 헌신을 통해 '거대한 개혁주의 신학 영상 데이터베이스'를 구축해 오고 있습니다.",
+      "이는 단순한 설교 기록을 넘어, 무너져가는 한국 장로교회의 귀중한 신학 유산을 후대에 온전히 물려주기 위한 우리 교회의 가장 위대한 영적 투자입니다.",
+    ],
     icon: Video,
     tone: "green",
-    meta: [
-      { label: "축적 기간", value: "10여 년 이상" },
-      { label: "핵심 콘텐츠", value: "신·구약 강해, 교리, 신조" },
-      { label: "매체", value: "유튜브 재생목록" },
-      { label: "목표", value: "개혁주의 신학 데이터베이스" },
-    ],
-    highlights: [
-      "신구약 성경 강해와 주요 교리 강의를 영상 자료로 정리합니다.",
-      "칼빈의 기독교 강요, 웨스트민스터 표준문서, 도르트 신조 등의 강의를 축적합니다.",
-      "무너져가는 한국 장로교회의 신학 유산을 후대에 남기는 영적 투자로 봅니다.",
-    ],
-    details: [
+    goals: [
       {
-        title: "칼빈의 기독교 강요",
-        body:
-          "기독교 강요 상·중 강의 자료가 구축되어 있으며, 하권까지 이어지는 장기 아카이브로 정리합니다.",
+        title: "신·구약 성경 강해 설교 전체",
+        summary:
+          "다음 세대가 언제 어디서나 성경 본문을 배우도록 강해 설교를 체계적으로 축적합니다.",
+        details: [
+          "다음 세대가 언제 어디서나 성경 본문을 배우도록 신약과 구약 강해 설교 자료를 체계적으로 축적합니다.",
+        ],
+        checklist: [
+          { label: "신약 성경", done: false },
+          { label: "구약 성경", done: false },
+        ],
+        meta: [
+          { label: "범위", value: "신약·구약 전체" },
+          { label: "매체", value: "유튜브 영상" },
+          { label: "목표", value: "성경 강해 데이터베이스" },
+        ],
+        tags: ["신약", "구약", "강해설교"],
+      },
+      {
+        title: "칼빈의 기독교 강요 전체",
+        summary:
+          "기독교 강요 상·중·하 강의를 통해 개혁주의 교리의 큰 뼈대를 반복해서 배울 수 있도록 정리합니다.",
+        details: [
+          "기독교 강요 상·중·하 강의를 통해 개혁주의 교리의 큰 뼈대를 반복해서 배울 수 있도록 정리합니다.",
+        ],
+        checklist: [
+          { label: "기독교 강요 (상)", done: true },
+          { label: "기독교 강요 (중)", done: true },
+          { label: "기독교 강요 (하)", done: false },
+        ],
+        meta: [
+          { label: "관련 인물", value: "존 칼빈" },
+          { label: "콘텐츠", value: "기독교 강요 상·중·하" },
+          { label: "상태", value: "상·중 구축, 하 진행 목표" },
+        ],
         tags: ["칼빈", "기독교 강요", "교리"],
       },
       {
-        title: "웨스트민스터와 개혁주의 신조",
-        body:
+        title: "웨스트민스터 신앙고백서와 개혁주의 신조들 전체",
+        summary:
+          "웨스트민스터, 도르트, 제네바 교리문답 등 개혁주의 핵심 문서를 영상으로 배웁니다.",
+        details: [
           "웨스트민스터 신앙고백서, 도르트 신조, 제네바 교리문답, 소요리문답 등 개혁주의 신앙의 핵심 문서를 영상으로 배웁니다.",
-        tags: ["웨스트민스터", "도르트", "제네바"],
-        href: "https://www.youtube.com/watch?v=GUSDWvmkyWQ&list=PLF06YeqU21ugkBktPybqP8gGjIncwpyYS&index=134",
-      },
-      {
-        title: "조직신학과 7대 교리",
-        body:
-          "조석만 박사 조직신학, 기독교 7대 교리 등 성도가 반복해서 확인할 수 있는 교리 교육 자료를 함께 정리합니다.",
-        tags: ["조직신학", "7대 교리", "교리 교육"],
-        href: "https://www.youtube.com/watch?v=ItDzPPCeHG4&list=PLF06YeqU21ugkBNM5HTz2ntDwpOOUTM7v",
+        ],
+        checklist: [
+          { label: "기독교 7대 교리", done: true },
+          { label: "웨스트민스터 신앙고백서", done: true, href: "https://www.youtube.com/watch?v=GUSDWvmkyWQ&list=PLF06YeqU21ugkBktPybqP8gGjIncwpyYS&index=134" },
+          { label: "도르트 신조", done: false },
+          {
+            label: "조석만 박사 조직신학",
+            done: true,
+            href: "https://www.youtube.com/watch?v=ItDzPPCeHG4&list=PLF06YeqU21ugkBNM5HTz2ntDwpOOUTM7v",
+          },
+          {
+            label: "제네바 교리문답",
+            done: true,
+            href: "https://www.youtube.com/watch?v=_n6rXOyh7f8&list=PLF06YeqU21uhGWi5y9ZC2nba5nCSUUB32&index=126",
+          },
+          {
+            label: "웨스트민스터 소요리문답",
+            done: true,
+            href: "https://www.youtube.com/watch?v=KoS6LiBHrz8&list=PLF06YeqU21uiVmemT6_IWv2eNuhXTzdEr&index=20",
+          },
+        ],
+        meta: [
+          { label: "문서", value: "웨스트민스터·도르트·제네바" },
+          { label: "자료", value: "조석만 조직신학·7대 교리 포함" },
+          { label: "축적 기간", value: "10여 년 이상" },
+        ],
+        tags: ["웨스트민스터", "도르트", "제네바 교리문답"],
+
       },
     ],
   },
 ];
 
-const FOUNDATION_STATS = [
-  { icon: Target, label: "2030", value: "교회 건물 매입 목표" },
-  { icon: WalletCards, label: "10억 원", value: "주석 성경 번역·출판 예상" },
-  { icon: Scale, label: "연 3억 원", value: "신학교 운영 기도 목표" },
-  { icon: BadgeCheck, label: "5대 사명", value: "자립·번역·교육·영상" },
-];
+/* ───────────────────────────────────────────
+   톤 스타일
+   ─────────────────────────────────────────── */
+
+const TONE_CLASS: Record<MissionCategory["tone"], string> = {
+  gold: "border-brand-gold/35 bg-brand-gold/10 text-brand-gold dark:bg-brand-gold/15",
+  green:
+    "border-brand-green/25 bg-brand-green/10 text-brand-green dark:bg-brand-green/15",
+  burgundy:
+    "border-brand-burgundy/25 bg-brand-burgundy/10 text-brand-burgundy dark:bg-brand-burgundy/15",
+  navy: "border-brand-navy/10 bg-brand-navy/5 text-brand-navy dark:border-brand-gold/15 dark:bg-white/5 dark:text-brand-gold",
+};
+
+/* ───────────────────────────────────────────
+   메인 컴포넌트
+   ─────────────────────────────────────────── */
 
 export default function PublicMissionSection() {
-  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set([MISSIONS[0].id]));
+  const [activeId, setActiveId] = useState(MISSION_CATEGORIES[0].id);
+  const [isExpanded, setIsExpanded] = useState(true);
+  // 모달 상태
+  const [modalGoalIndex, setModalGoalIndex] = useState<number | null>(null);
 
-  const toggle = (id: string) =>
-    setOpenIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
+  const activeCategory = useMemo(
+    () =>
+      MISSION_CATEGORIES.find((category) => category.id === activeId) ??
+      MISSION_CATEGORIES[0],
+    [activeId],
+  );
+  const ActiveIcon = activeCategory.icon;
 
   return (
-    <div id="public-mission" className="scroll-mt-28">
-      {/* Intro */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-        className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end"
-      >
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
-            Public Church Mission
-          </span>
-          <h3 className="mt-3 text-2xl font-bold leading-tight text-brand-navy dark:text-brand-grey md:text-3xl">
-            공교회적 사명과 장기 비전
-          </h3>
-          <div className="mt-5 h-1 w-12 bg-brand-gold" />
+    <section
+      id="vision"
+      className="scroll-mt-28 bg-brand-grey/20 px-6 py-24 dark:bg-[#38261B] md:px-12"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65 }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+              Vision
+            </span>
+            <h3 className="mt-3 text-2xl font-bold leading-tight text-brand-navy dark:text-brand-grey md:text-3xl">
+              공교회적 사명과 비전
+            </h3>
+            <div className="mt-5 h-1 w-10 bg-brand-gold" />
+            <button
+              type="button"
+              onClick={() => setIsExpanded((current) => !current)}
+              aria-expanded={isExpanded}
+              aria-controls="public-mission-content"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand-gold/25 bg-white/75 px-4 py-2 text-xs font-semibold text-brand-navy shadow-sm transition-colors hover:border-brand-gold/45 hover:bg-white dark:bg-white/5 dark:text-brand-grey dark:hover:bg-white/10"
+            >
+              {isExpanded ? "접기" : "펼치기"}
+              <ChevronDown
+                className={`h-4 w-4 text-brand-gold transition-transform duration-300 ${
+                  isExpanded ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.08 }}
+            className="text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-base"
+          >
+            <p>
+              개교회의 부흥만을 위한 것이 아닌, 교단과 한국 장로교회 전체를
+              살리기 위해 헌신하는 &lsquo;공교회적 사명&rsquo;을 감당합니다.
+            </p>
+            <p className="mt-3 text-[13px] leading-relaxed opacity-85">
+              성도 개개인이나 가족 단위로 교회의 굵직한 사역들을 하나씩 맡아서
+              헌신하거나, 당장 교회가 작정하고 있는 사역들에 헌신하여 공교회적
+              사명을 이루고자 하는 성도에게 주시는 하나님의 축복을 누리시길
+              바랍니다.
+            </p>
+          </motion.div>
         </div>
 
-        <div className="space-y-4 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-base">
-          <p>
-            분당한마음개혁교회는 개교회의 부흥만이 아니라, 교단과 한국 장로교회 전체를
-            살리는 공교회적 사명을 감당하고자 합니다.
-          </p>
-          <p className="font-semibold text-brand-navy dark:text-brand-grey">
-            아래 다섯 갈래의 사명은 각각 독립적으로 추진하는 사업입니다. 각 항목을
-            펼치면 목표·예산·시대·관련 인물·세부 과제까지 확인할 수 있습니다.
-          </p>
-        </div>
-      </motion.div>
+        {isExpanded ? (
+          <motion.div
+            id="public-mission-content"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28 }}
+            className="mt-10"
+          >
+            <div className="grid gap-8 lg:grid-cols-[340px_1fr]">
+              {/* ── 좌측 카테고리 네비 ── */}
+              <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-col lg:gap-3">
+                {MISSION_CATEGORIES.map((category) => {
+                  const CategoryIcon = category.icon;
+                  const selected = activeCategory.id === category.id;
 
-      {/* Foundation stats strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-gold/20 sm:grid-cols-4"
-      >
-        {FOUNDATION_STATS.map((stat) => {
-          const StatIcon = stat.icon;
-
-          return (
-            <div
-              key={stat.label}
-              className="flex flex-col gap-3 bg-white p-6 dark:bg-[#4A3527]"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-beige/60 text-brand-gold dark:bg-white/5">
-                <StatIcon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <strong className="text-2xl font-bold leading-none text-brand-navy dark:text-brand-grey">
-                {stat.label}
-              </strong>
-              <span className="text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/85">
-                {stat.value}
-              </span>
-            </div>
-          );
-        })}
-      </motion.div>
-
-      {/* Mission cards (각각 독립적으로 추진하는 사업) */}
-      <div className="mt-12 space-y-5">
-        {MISSIONS.map((mission, index) => {
-          const MissionIcon = mission.icon;
-          const open = openIds.has(mission.id);
-
-          return (
-            <motion.div
-              key={mission.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className={`overflow-hidden rounded-3xl border bg-white transition-colors duration-300 dark:bg-[#4A3527] ${
-                open ? "border-brand-gold/40 shadow-md" : "border-brand-gold/12 shadow-sm"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => toggle(mission.id)}
-                aria-expanded={open}
-                aria-controls={`mission-detail-${mission.id}`}
-                className="flex w-full items-start gap-4 px-6 py-6 text-left sm:px-8"
-              >
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASS[mission.tone]}`}>
-                  <MissionIcon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
-                    {mission.eyebrow}
-                  </span>
-                  <span className="mt-1 block text-xl font-bold leading-snug text-brand-navy dark:text-brand-grey md:text-2xl">
-                    {mission.title}
-                  </span>
-                  <span className="mt-2 block text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
-                    {mission.summary}
-                  </span>
-                </span>
-                <span
-                  className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
-                    open
-                      ? "border-brand-gold/40 bg-brand-gold/15 text-brand-gold"
-                      : "border-brand-gold/20 text-brand-navy-light dark:text-brand-grey/80"
-                  }`}
-                >
-                  {open ? (
-                    <Minus className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </span>
-              </button>
-
-              {/* Always-visible meta + highlights */}
-              <div className="border-t border-brand-gold/12 px-6 py-6 sm:px-8">
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {mission.meta.map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-2xl bg-brand-beige/50 px-4 py-3 dark:bg-white/5"
+                  return (
+                    <button
+                      key={category.id}
+                      type="button"
+                      onClick={() => setActiveId(category.id)}
+                      aria-pressed={selected}
+                      className={`group flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center transition-all duration-300 lg:flex-row lg:items-center lg:gap-4 lg:rounded-2xl lg:px-4 lg:py-4 lg:text-left ${
+                        selected
+                          ? "border-brand-gold/60 bg-brand-beige shadow-md dark:bg-[#4A3527]"
+                          : "border-brand-gold/25 bg-[#F8F1E6] hover:border-brand-gold/45 hover:bg-white dark:bg-[#3F2C20] dark:hover:bg-[#4A3527]"
+                      }`}
                     >
-                      <dt className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
-                        {item.label}
-                      </dt>
-                      <dd className="mt-1 text-sm font-semibold leading-snug text-brand-navy dark:text-brand-grey">
-                        {item.value}
-                      </dd>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-5 space-y-3">
-                  {mission.highlights.map((highlight) => (
-                    <div
-                      key={highlight}
-                      className="flex gap-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90"
-                    >
-                      <BadgeCheck
-                        className="mt-0.5 h-4 w-4 shrink-0 text-brand-green dark:text-brand-gold"
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border lg:h-12 lg:w-12 ${TONE_CLASS[category.tone]}`}
+                      >
+                        <CategoryIcon
+                          className="h-3.5 w-3.5 lg:h-5 lg:w-5"
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span className="min-w-0 lg:flex-1">
+                        <span className="hidden text-[11px] font-semibold uppercase tracking-widest text-brand-gold lg:block">
+                          {category.eyebrow}
+                        </span>
+                        <span className="block text-[11px] font-bold leading-tight text-brand-navy dark:text-brand-grey lg:mt-1 lg:text-sm lg:leading-snug">
+                          {category.title}
+                        </span>
+                      </span>
+                      <ChevronRight
+                        className={`hidden h-4 w-4 shrink-0 text-brand-gold transition-transform duration-300 lg:block ${
+                          selected
+                            ? "translate-x-1"
+                            : "group-hover:translate-x-1"
+                        }`}
                         aria-hidden="true"
                       />
-                      <span>{highlight}</span>
-                    </div>
-                  ))}
-                </div>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Expandable detailed tasks */}
-              <AnimatePresence initial={false}>
-                {open ? (
-                  <motion.div
-                    id={`mission-detail-${mission.id}`}
-                    key="detail"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                    className="overflow-hidden"
+              {/* ── 우측 콘텐츠 영역 ── */}
+              <motion.div
+                key={activeCategory.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+              >
+                {/* 카테고리 헤더 */}
+                <div className="flex items-start gap-4">
+                  <span
+                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASS[activeCategory.tone]}`}
                   >
-                    <div className="border-t border-brand-gold/12 px-6 py-7 sm:px-8">
-                      <h4 className="text-sm font-bold text-brand-navy dark:text-brand-grey">
-                        세부 과제
-                      </h4>
-                      <div className="mt-4 grid gap-4 md:grid-cols-2">
-                        {mission.details.map((detail) => (
-                          <article
-                            key={detail.title}
-                            className="rounded-2xl border border-brand-gold/10 bg-brand-beige/40 p-5 shadow-sm dark:bg-[#3F2C20]"
-                          >
-                            <h5 className="text-base font-bold text-brand-navy dark:text-brand-grey">
-                              {detail.title}
-                            </h5>
-                            <p className="mt-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90">
-                              {detail.body}
-                            </p>
-                            {detail.tags ? (
-                              <div className="mt-4 flex flex-wrap gap-2">
-                                {detail.tags.map((tag) => (
-                                  <span
-                                    key={tag}
-                                    className="rounded-full border border-brand-gold/15 bg-white/70 px-3 py-1 text-[11px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                              </div>
-                            ) : null}
-                            {detail.href ? (
-                              <a
-                                href={detail.href}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-gold transition-colors hover:text-brand-gold-dark"
-                              >
-                                참고 영상 보기
-                                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                              </a>
-                            ) : null}
-                          </article>
-                        ))}
+                    <ActiveIcon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+                      {activeCategory.eyebrow}
+                    </span>
+                    <h4 className="mt-1 text-2xl font-bold leading-tight text-brand-navy dark:text-brand-grey md:text-3xl">
+                      {activeCategory.title}
+                    </h4>
+                  </div>
+                </div>
+
+                <p className="mt-5 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-base">
+                  {activeCategory.summary}
+                </p>
+
+                {/* ── Goal 카드 그리드: 간결한 카드 (클릭 → 모달) ── */}
+                <div className="mt-7 grid gap-4 md:grid-cols-2">
+                  {activeCategory.goals.map((goal, index) => (
+                    <article
+                      key={goal.title}
+                      onClick={() => setModalGoalIndex(index)}
+                      className="group cursor-pointer rounded-2xl border border-brand-gold/10 bg-white/80 p-5 shadow-sm transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-0.5 dark:bg-[#4A3527] dark:hover:bg-[#553F31]"
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setModalGoalIndex(index);
+                        }
+                      }}
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold dark:bg-brand-gold/15">
+                          <Pin className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <span className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
+                            Goal {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <h5 className="mt-1 text-base font-bold leading-snug text-brand-navy dark:text-brand-grey">
+                            {goal.title}
+                          </h5>
+                        </div>
+                        <ChevronRight
+                          className="mt-1 h-4 w-4 shrink-0 text-brand-gold/40 transition-all duration-300 group-hover:text-brand-gold group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
                       </div>
-                    </div>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
+
+                      <p className="mt-3 text-sm leading-relaxed text-brand-navy-light dark:text-brand-grey/90 line-clamp-2">
+                        {goal.summary}
+                      </p>
+
+                      {/* 태그 (최대 3개만 표시) */}
+                      {goal.tags && goal.tags.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {goal.tags.slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full border border-brand-gold/15 bg-white/60 px-2.5 py-0.5 text-[10px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* 클릭 유도 힌트 */}
+                      <p className="mt-3 text-[11px] font-medium text-brand-gold/50 transition-colors group-hover:text-brand-gold">
+                        자세히 보기 →
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        ) : null}
       </div>
-    </div>
+
+      {/* ── 모달 ── */}
+      <MissionDetailModal
+        isOpen={modalGoalIndex !== null}
+        onClose={() => setModalGoalIndex(null)}
+        category={activeCategory}
+        goalIndex={modalGoalIndex ?? 0}
+      />
+    </section>
   );
 }

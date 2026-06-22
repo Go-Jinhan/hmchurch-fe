@@ -101,7 +101,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "어떤 교단이고, 신학적으로 어떤 특징이 있나요?",
     answer:
       "장로교 개혁주의를 표방하는 교회로, 웨스트민스터 신앙고백서 등 역사적 신앙고백과 오직 성경 중심의 예배를 추구합니다. 교리와 예배 순서에 대해 궁금하신 점은 언제든 목회자에게 질문하실 수 있습니다.",
-    link: { href: "/#confession", label: "신앙고백 보기" },
+    link: { href: "/about", label: "교회 소개 보기" },
   },
   {
     category: "register",

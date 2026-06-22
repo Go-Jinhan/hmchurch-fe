@@ -2,37 +2,36 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import PublicMissionSection from "@/components/about/PublicMissionSection";
 
 export default function VisionDetailSection() {
   return (
     <section className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="flex flex-col gap-6"
-        >
-          <span className="text-brand-gold text-sm font-semibold tracking-wider">Vision & Identity</span>
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
-            역사적 개혁주의 전통을<br />묵묵히 계승하는 교회
-          </h2>
-          <div className="h-1 w-12 bg-brand-gold"></div>
-          <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
-            <strong className="font-bold">분당한마음개혁교회는 삼위일체 하나님을 온전히 예배하며, 성경의 권위에 절대 복종하는 정통 장로교회입니다.</strong>{" "}
-            사람의 생각과 유행이 아닌, 오직 하나님의 말씀인 성경 66권이 가르치는 바를 성경적 질서와 원리 그대로 순종하기 위해 몸부림치는 공동체입니다.
-          </p>
-          <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
-            성도 한 명 한 명이 교리적으로 확고히 세워져 흔들리지 않는 신앙의 기준을 가지도록 체계적인 교리 교육을 가르치고 있습니다.
-            신앙의 선조들이 걸었던 정통 신앙의 유산을 배우고자 하시는 모든 분들을 따뜻하게 맞이합니다.
-          </p>
-          <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed font-bold">
-            저희 분당한마음개혁교회는 대한예수교장로회(대신)총회 소속이며 장로교 개혁주의와 우파정치를 추구하고 WCC, WEA, NCCK를 반대합니다.
-          </p>
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex flex-col gap-6"
+          >
+            <span className="text-brand-gold text-sm font-semibold tracking-wider">Identity</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
+              역사적 개혁주의 전통을<br />묵묵히 계승하는 교회
+            </h2>
+            <div className="h-1 w-12 bg-brand-gold"></div>
+            <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
+              <strong className="font-bold">분당한마음개혁교회는 삼위일체 하나님을 온전히 예배하며, 성경의 권위에 절대 복종하는 정통 장로교회입니다.</strong>{" "}
+              사람의 생각과 유행이 아닌, 오직 하나님의 말씀인 성경 66권이 가르치는 바를 성경적 질서와 원리 그대로 순종하기 위해 몸부림치는 공동체입니다.
+            </p>
+            <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed">
+              성도 한 명 한 명이 교리적으로 확고히 세워져 흔들리지 않는 신앙의 기준을 가지도록 체계적인 교리 교육을 가르치고 있습니다.
+              신앙의 선조들이 걸었던 정통 신앙의 유산을 배우고자 하시는 모든 분들을 따뜻하게 맞이합니다.
+            </p>
+            <p className="text-brand-navy-light dark:text-brand-grey text-sm md:text-base leading-relaxed font-bold">
+              저희 분당한마음개혁교회는 대한예수교장로회(대신)총회 소속이며 장로교 개혁주의와 우파정치를 추구하고 WCC, WEA, NCCK를 반대합니다.
+            </p>
+          </motion.div>
 
         <motion.div
           initial={{ opacity: 0, x: 30 }}
@@ -50,7 +49,7 @@ export default function VisionDetailSection() {
             className="object-cover object-[22%_0%] md:object-[center_20%] lg:object-[center_5%] filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
           />
           {/* Gradient Overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent dark:from-brand-navy/95 dark:via-brand-navy/45 dark:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-light/90 via-brand-navy-light/40 to-transparent dark:from-brand-navy/95 dark:via-brand-navy/45 dark:to-transparent" />
           
           <div className="relative z-10">
             <span className="text-[#EAD0B9] text-[10px] md:text-xs font-semibold tracking-wider mb-1 md:mb-2 block">Core Slogan</span>
@@ -74,10 +73,6 @@ export default function VisionDetailSection() {
         </motion.div>
         </div>
 
-        {/* 공교회적 사명 — 비전 섹션의 하위 계층 */}
-        <div className="mt-20 border-t border-brand-gold/15 pt-16">
-          <PublicMissionSection />
-        </div>
       </div>
     </section>
   );

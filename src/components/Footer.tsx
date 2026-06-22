@@ -16,7 +16,6 @@ const FOOTER_SITEMAP = [
     title: "홈",
     href: "/",
     links: [
-      { name: "신앙 고백 문서", href: "/#confession" },
       { name: "믿음의 선조들", href: "/#lineage" },
     ]
   },
@@ -24,8 +23,10 @@ const FOOTER_SITEMAP = [
     title: "교회 소개",
     href: "/about",
     links: [
-      { name: "인사말", href: "/about" },
-      { name: "교회 비전", href: "/about#vision" },
+      { name: "교회 정체성", href: "/about#identity" },
+      { name: "핵심 비전", href: "/about#vision" },
+      { name: "주요 링크", href: "/about#quick-links" },
+      { name: "주간 말씀", href: "/about#church-scripture" },
       { name: "온라인 채널", href: "/about#online-channels" },
       { name: "성도의 교제", href: "/about#fellowship" },
     ]
@@ -35,6 +36,7 @@ const FOOTER_SITEMAP = [
     href: "/pastor",
     links: [
       { name: "프로필", href: "/pastor#profile" },
+      { name: "안내 영상", href: "/pastor#intro-video" },
       { name: "주요 저서", href: "/pastor#books" },
       { name: "설교 및 강의", href: "/pastor#sermons" },
     ]
@@ -288,10 +290,10 @@ export default function Footer() {
                     href={channel.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                    className="flex items-center justify-center w-6 h-6 flex-shrink-0 opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
                     title={`${channel.label} 바로가기`}
                   >
-                    <ChannelIcon name={channel.name as ChannelIconName} className="h-6 w-6 rounded-[6px]" />
+                    <ChannelIcon name={channel.name as ChannelIconName} className="w-full h-full rounded-[6px]" />
                   </a>
                 </div>
               ))}
