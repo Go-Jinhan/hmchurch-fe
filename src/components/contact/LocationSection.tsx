@@ -301,7 +301,9 @@ export default function LocationSection() {
             </div>
 
             {/* Slider Image Container */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] my-4 shadow-inner">
+            <div className={`relative w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] my-4 shadow-inner transition-all duration-500 ${
+              activeStep === 0 ? "aspect-[4/5]" : "aspect-[4/3]"
+            }`}>
               <div className="absolute inset-0 flex items-center justify-between z-10 px-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <button
                   onClick={prevStep}
