@@ -133,17 +133,13 @@ export default function TransportSection() {
                       </div>
                     ) : (
                       <div className="flex flex-col gap-6 animate-fade-in">
-                        {/* External Parking Images Placeholders (3 images) */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                          <div className="flex items-center justify-center p-6 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[100px] text-center">
-                            📷 이미지 첨부 예정 1
-                          </div>
-                          <div className="flex items-center justify-center p-6 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[100px] text-center">
-                            📷 이미지 첨부 예정 2
-                          </div>
-                          <div className="flex items-center justify-center p-6 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[100px] text-center">
-                            📷 이미지 첨부 예정 3
-                          </div>
+                        {/* External Parking Image */}
+                        <div className="w-full overflow-hidden rounded-2xl border border-brand-gold/10 shadow-sm bg-brand-grey/20 dark:bg-[#3F2C20]/20 flex justify-center">
+                          <img 
+                            src="/images/contact/parking_external.png" 
+                            alt="건물 외 주차 가능 지역 안내도" 
+                            className="w-full h-auto object-cover max-h-[500px]" 
+                          />
                         </div>
 
                         {/* External Parking Description */}
@@ -156,6 +152,10 @@ export default function TransportSection() {
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
                               <span>건물 지하 주차장이 만차이거나 혼잡할 경우 인근 주차 구역을 이용하실 수 있습니다.</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
+                              <span>주차 가능구역 안내: 안내도 내 <strong className="font-medium text-brand-gold">빨간 실선</strong>으로 표시된 곳이 주차 가능한 구역입니다. (단, <strong className="font-medium text-red-500 dark:text-red-400">X 표시</strong>가 된 곳은 빌라 입구이므로 차량을 세우지 마세요.)</span>
                             </li>
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
