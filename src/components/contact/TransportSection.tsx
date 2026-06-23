@@ -102,26 +102,29 @@ export default function TransportSection() {
 
                     {/* Parking Description */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed font-normal">
-                      <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
-                        <h4 className="font-bold text-brand-navy dark:text-brand-grey text-base mb-2 flex items-center gap-2">
+                      {/* 건물 내 지하 주차장 안내 */}
+                      <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5 flex flex-col gap-2">
+                        <h4 className="font-bold text-brand-navy dark:text-white text-base flex items-center gap-2">
                           <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
-                          건물 내 지하 주차장 (B1 ~ B4)
+                          건물 내 지하 주차장 안내
                         </h4>
-                        <ul className="list-disc list-inside space-y-1.5 pl-1">
-                          <li>예배 참석 성도 및 방문객 무료 주차 지원</li>
-                          <li>출차 전 안내 데스크에서 할인 등록 필수</li>
-                          <li>주차장 진입 시 높이 제한 (2.3m) 주의</li>
+                        <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
+                          <li>예배 참석 성도 및 방문객에게 <strong className="font-medium text-brand-gold">무료 주차 지원</strong>이 가능합니다.</li>
+                          <li>출차하시기 전에 반드시 5층 안내 데스크에서 차량 할인 등록을 진행해 주세요.</li>
+                          <li>지하 1층부터 지하 4층까지 이용 가능하며, 주차장 진입 시 높이 제한(2.3m)에 주의해 주세요.</li>
                         </ul>
                       </div>
-                      <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
-                        <h4 className="font-bold text-brand-navy dark:text-brand-grey text-base mb-2 flex items-center gap-2">
+
+                      {/* 건물 외 주차 가능 지역 안내 */}
+                      <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5 flex flex-col gap-2">
+                        <h4 className="font-bold text-brand-navy dark:text-white text-base flex items-center gap-2">
                           <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
-                          야탑 제1공영주차장 (인근 주차)
+                          건물 외 주차 가능 지역 안내
                         </h4>
-                        <ul className="list-disc list-inside space-y-1.5 pl-1">
-                          <li>건물 주차장이 만차일 경우 이용 권장</li>
-                          <li>야탑역 근처의 넓고 여유로운 주차 공간 완비</li>
-                          <li>교회 건물에서 도보 약 3분 거리 위치</li>
+                        <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
+                          <li>건물 지하 주차장이 만차이거나 혼잡할 경우 인근 주차 구역을 이용하실 수 있습니다.</li>
+                          <li><strong className="font-medium text-brand-gold">야탑 제1공영주차장</strong>: 교회 건물에서 도보 약 3분 거리에 위치하여 넓고 여유로운 주차 공간이 완비되어 있습니다.</li>
+                          <li>공영주차장 외 인근 이면도로 및 공용 주차 라인 이용 시 차량 통행에 방해가 되지 않도록 주의해 주세요.</li>
                         </ul>
                       </div>
                     </div>
@@ -230,11 +233,6 @@ export default function TransportSection() {
                           </div>
                         </div>
                       </div>
-                    </div>
-
-                    <div className="mt-4 p-4 rounded-xl bg-brand-gold/10 border border-brand-gold/20 text-xs text-center text-brand-navy-light dark:text-brand-grey/80 font-light">
-                      ※ 첫 방문 시 길 안내나 상세 정보가 더 필요하신 성도님께서는{" "}
-                      <strong className="font-bold">교회 연락처(신원균 목사님)</strong>로 연락해 주시면 자세히 안내해 드립니다.
                     </div>
                   </div>
                 </motion.div>
