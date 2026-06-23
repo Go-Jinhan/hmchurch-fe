@@ -4,15 +4,12 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowUpRight,
   CalendarDays,
   CheckCircle2,
-  Church,
   Clock3,
   Loader2,
   LogOut,
   Mail,
-  MapPin,
   Phone,
   Settings,
   ShieldAlert,
@@ -29,32 +26,6 @@ import {
   type ChurchMemberStatus,
 } from "@/lib/authApi";
 
-const QUICK_LINKS = [
-  {
-    href: "/services",
-    label: "예배 안내",
-    description: "주일예배와 교육 시간을 확인합니다.",
-    icon: CalendarDays,
-  },
-  {
-    href: "/contact",
-    label: "오시는 길",
-    description: "교회 위치와 교통편을 확인합니다.",
-    icon: MapPin,
-  },
-  {
-    href: "/pastor",
-    label: "목사님 소개",
-    description: "목회 방향과 설교 자료를 봅니다.",
-    icon: UserRound,
-  },
-  {
-    href: "/about",
-    label: "교회 소개",
-    description: "교회의 신앙과 비전을 살펴봅니다.",
-    icon: Church,
-  },
-];
 
 const MEMBER_STATUS_STYLES: Record<ChurchMemberStatus, string> = {
   SAINT:
@@ -229,47 +200,6 @@ export default function MyPage() {
                 />
               </div>
 
-              <section className="mt-10">
-                <div className="mb-4 flex items-center justify-between gap-4">
-                  <div>
-                    <h3 className="text-base font-extrabold text-brand-navy dark:text-white">
-                      바로가기
-                    </h3>
-                    <p className="mt-1 text-sm text-brand-navy-light/70 dark:text-brand-grey/65">
-                      자주 확인하는 교회 정보를 빠르게 열 수 있습니다.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {QUICK_LINKS.map((link) => {
-                    const Icon = link.icon;
-                    return (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-brand-gold/12 bg-[#FCFAF6] p-4 transition hover:-translate-y-0.5 hover:border-brand-gold/40 hover:shadow-md dark:bg-[#2A1B12]/45"
-                      >
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold transition group-hover:bg-brand-gold group-hover:text-white dark:group-hover:text-[#2A1B12]">
-                          <Icon size={20} />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-bold text-brand-navy dark:text-white">
-                            {link.label}
-                          </span>
-                          <span className="mt-0.5 block text-sm leading-5 text-brand-navy-light/65 dark:text-brand-grey/65">
-                            {link.description}
-                          </span>
-                        </span>
-                        <ArrowUpRight
-                          size={17}
-                          className="shrink-0 text-brand-navy-light/35 transition group-hover:text-brand-gold"
-                        />
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
 
               {user.accountStatus !== "ACTIVE" && (
                 <section className="mt-8 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm leading-6 text-red-700 dark:text-red-200">
