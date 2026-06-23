@@ -177,13 +177,28 @@ export default function TransportSection() {
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                           </svg>
-                          지하철 이용 시
+                          지하철 이용 시 (야탑역 하차)
                         </h4>
-                        <div className="flex flex-col gap-1 pl-1">
-                          <span className="font-semibold text-brand-navy dark:text-white">수인분당선 야탑역 하차</span>
-                          <span className="font-light text-xs text-brand-navy-light/80 dark:text-brand-grey/80">
-                            야탑역 4번 출구에서 도보 약 10분 (약 600m 직진 후 사거리에서 우회전)
-                          </span>
+                        <div className="flex flex-col gap-3 pl-1 text-xs text-brand-navy-light/80 dark:text-brand-grey/80 leading-relaxed font-light">
+                          <span className="font-semibold text-brand-navy dark:text-white block text-sm">수인분당선 야탑역에서 하차하여 오실 수 있습니다.</span>
+                          
+                          <div className="flex flex-col gap-1.5 bg-white/40 dark:bg-black/20 p-4 rounded-xl">
+                            <span className="font-semibold text-brand-navy dark:text-white flex items-center gap-1.5 text-xs">
+                              🚶‍♂️ 1. 도보로 이동 시 (약 10분 소요)
+                            </span>
+                            <p className="pl-5 text-[11px] text-brand-navy-light/90 dark:text-brand-grey/90">
+                              야탑역 4번 출구에서 야탑로를 따라 약 600m 직진 후, 성남금융고교 사거리에서 우회전하여 조금만 걸어오시면 됩니다.
+                            </p>
+                          </div>
+
+                          <div className="flex flex-col gap-1.5 bg-white/40 dark:bg-black/20 p-4 rounded-xl">
+                            <span className="font-semibold text-brand-navy dark:text-white flex items-center gap-1.5 text-xs">
+                              🚌 2. 버스로 환승 시 (약 5분 소요)
+                            </span>
+                            <p className="pl-5 text-[11px] text-brand-navy-light/90 dark:text-brand-grey/90">
+                              야탑역 3번 또는 4번 출구 앞 정류장에서 버스로 환승하여 오시는 길은 우측의 <strong className="font-medium text-brand-gold">‘야탑역에서 버스로 교회 오시는 길’</strong> 가이드를 참고해 주세요.
+                            </p>
+                          </div>
                         </div>
                       </div>
 
@@ -196,10 +211,7 @@ export default function TransportSection() {
                           야탑역에서 버스로 교회 오시는 길
                         </h4>
                         <div className="flex flex-col gap-3 pl-1 text-xs text-brand-navy-light/80 dark:text-brand-grey/80 leading-relaxed font-light">
-                          <p className="text-sm font-normal text-brand-navy dark:text-white">
-                            지하철 야탑역에서 내려 버스로 환승한 후, 상탑초등학교·한마음복지관 앞 정류장까지 오시는 방법입니다.
-                          </p>
-                          <ol className="list-decimal list-inside space-y-2 bg-white/40 dark:bg-black/20 p-4 rounded-xl">
+                          <ol className="list-decimal list-inside space-y-2.5">
                             <li>
                               <span className="font-medium text-brand-navy dark:text-white">야탑역 3번 또는 4번 출구</span> 앞 버스 정류장으로 이동합니다.
                             </li>
