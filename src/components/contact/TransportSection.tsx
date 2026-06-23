@@ -10,6 +10,7 @@ export default function TransportSection() {
   const [isParkingOpen, setIsParkingOpen] = useState(false);
   const [isTransportOpen, setIsTransportOpen] = useState(false);
   const [parkingTab, setParkingTab] = useState<"internal" | "external">("internal");
+  const [isMapModalOpen, setIsMapModalOpen] = useState(false);
 
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
@@ -63,27 +64,27 @@ export default function TransportSection() {
                 >
                   <div className="p-6 md:p-8 border-t border-brand-gold/10 bg-white/60 dark:bg-[#3F2C20]/20 flex flex-col gap-8">
                     {/* Parking Tab Buttons */}
-                    <div className="flex gap-4 border-b border-brand-gold/10 pb-4">
+                    <div className="flex gap-2 sm:gap-4 border-b border-brand-gold/10 pb-4">
                       <button
                         onClick={() => setParkingTab("internal")}
-                        className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
+                        className={`flex-1 py-2.5 px-2 sm:py-3 sm:px-4 rounded-xl text-[10px] min-[375px]:text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center justify-center gap-1 sm:gap-2 ${
                           parkingTab === "internal"
                             ? "bg-brand-gold text-white dark:text-[#2A1B12] shadow-sm"
                             : "bg-brand-grey/30 hover:bg-brand-grey/50 text-brand-navy-light dark:bg-[#4A3527]/30 dark:hover:bg-[#4A3527]/50 dark:text-brand-grey"
                         }`}
                       >
-                        <Building2 className="w-4 h-4 shrink-0" />
+                        <Building2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                         <span>건물 내 지하 주차장 안내</span>
                       </button>
                       <button
                         onClick={() => setParkingTab("external")}
-                        className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
+                        className={`flex-1 py-2.5 px-2 sm:py-3 sm:px-4 rounded-xl text-[10px] min-[375px]:text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center justify-center gap-1 sm:gap-2 ${
                           parkingTab === "external"
                             ? "bg-brand-gold text-white dark:text-[#2A1B12] shadow-sm"
                             : "bg-brand-grey/30 hover:bg-brand-grey/50 text-brand-navy-light dark:bg-[#4A3527]/30 dark:hover:bg-[#4A3527]/50 dark:text-brand-grey"
                         }`}
                       >
-                        <MapPin className="w-4 h-4 shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                         <span>건물 외 주차 가능 지역 안내</span>
                       </button>
                     </div>
@@ -134,15 +135,27 @@ export default function TransportSection() {
                     ) : (
                       <div className="flex flex-col gap-6 animate-fade-in">
                         {/* External Parking Image */}
-                        <div className="relative w-full overflow-hidden rounded-2xl border border-brand-gold/10 shadow-sm bg-brand-grey/20 dark:bg-[#3F2C20]/20 flex justify-center">
+                        <div 
+                          onClick={() => setIsMapModalOpen(true)}
+                          className="relative w-full overflow-hidden rounded-2xl border border-brand-gold/10 shadow-sm bg-brand-grey/20 dark:bg-[#3F2C20]/20 flex justify-center cursor-zoom-in group"
+                        >
                           <img 
                             src="/images/contact/parking_external.png" 
                             alt="건물 외 주차 가능 지역 안내도" 
-                            className="w-full h-auto object-cover max-h-[500px]" 
+                            className="w-full h-auto object-cover max-h-[500px] transition-transform duration-300 group-hover:scale-[1.015]" 
                           />
                           <span className="absolute bottom-2 right-3 text-[10px] text-black/60 font-light select-none">
                             출처: 카카오 맵
                           </span>
+                          {/* Zoom indicator on hover */}
+                          <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                            <span className="bg-black/65 text-white text-[10px] sm:text-xs px-3 py-1.5 rounded-full font-medium tracking-wide flex items-center gap-1 shadow-md">
+                              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                              </svg>
+                              클릭 시 확대
+                            </span>
+                          </div>
                         </div>
 
                         {/* External Parking Description */}
@@ -275,6 +288,43 @@ export default function TransportSection() {
           </div>
         </div>
       </div>
+
+      {/* Image Zoom Modal */}
+      <AnimatePresence>
+        {isMapModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsMapModalOpen(false)}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-xs cursor-zoom-out"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="relative max-w-5xl w-full max-h-[90vh] flex items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src="/images/contact/parking_external.png"
+                alt="건물 외 주차 가능 지역 안내도 확대"
+                className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl"
+              />
+              <button
+                onClick={() => setIsMapModalOpen(false)}
+                className="absolute -top-12 right-0 text-white hover:text-brand-gold transition-colors p-2 cursor-pointer flex items-center gap-1 text-sm font-semibold"
+              >
+                <span>닫기</span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
