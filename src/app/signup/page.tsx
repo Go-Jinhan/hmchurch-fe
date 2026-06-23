@@ -23,6 +23,7 @@ const PHONE_PATTERN = /^01[016789]-?\d{3,4}-?\d{4}$/;
 const NICKNAME_PATTERN = /^[가-힣A-Za-z0-9_]{2,30}$/;
 const PRIVACY_CONSENT_VERSION = "2026-06-19";
 const ACCURACY_CONSENT_VERSION = "2026-06-19";
+const AGE_CONSENT_VERSION = "2026-06-19";
 
 type NicknameStatus = "idle" | "checking" | "available" | "unavailable";
 type FieldKey =
@@ -33,7 +34,8 @@ type FieldKey =
   | "password"
   | "passwordConfirm"
   | "privacyConsent"
-  | "accuracyConsent";
+  | "accuracyConsent"
+  | "ageConsent";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -57,6 +59,7 @@ export default function SignUpPage() {
   const [churchMemberClaim, setChurchMemberClaim] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [accuracyConsent, setAccuracyConsent] = useState(false);
+  const [ageConsent, setAgeConsent] = useState(false);
   const [nicknameStatus, setNicknameStatus] = useState<NicknameStatus>("idle");
   const [checkedNickname, setCheckedNickname] = useState("");
   const [touched, setTouched] = useState<Record<FieldKey, boolean>>({
@@ -68,6 +71,7 @@ export default function SignUpPage() {
     passwordConfirm: false,
     privacyConsent: false,
     accuracyConsent: false,
+    ageConsent: false,
   });
   const [submitted, setSubmitted] = useState(false);
   const [modalTitle, setModalTitle] = useState("회원가입 실패");
@@ -89,9 +93,11 @@ export default function SignUpPage() {
       passwordConfirm: validatePasswordConfirm(password, passwordConfirm),
       privacyConsent: validatePrivacyConsent(privacyConsent),
       accuracyConsent: validateAccuracyConsent(accuracyConsent),
+      ageConsent: validateAgeConsent(ageConsent),
     }),
     [
       accuracyConsent,
+      ageConsent,
       password,
       passwordConfirm,
       privacyConsent,
@@ -196,6 +202,7 @@ export default function SignUpPage() {
       { id: "signup-password-confirm", message: fieldErrors.passwordConfirm },
       { id: "signup-privacy", message: fieldErrors.privacyConsent },
       { id: "signup-accuracy", message: fieldErrors.accuracyConsent },
+      { id: "signup-age", message: fieldErrors.ageConsent },
     ];
 
     // 클라이언트 검증 실패는 모달 없이 해당 항목으로 포커스만 이동한다.
@@ -409,6 +416,17 @@ export default function SignUpPage() {
               />
             </div>
           </fieldset>
+
+          <ConsentBox
+            id="signup-age"
+            checked={ageConsent}
+            invalid={Boolean(visibleError("ageConsent"))}
+            title="만 14세 이상 확인"
+            description="본 서비스는 만 14세 미만 아동의 회원가입을 제한하고 있습니다. 본인은 만 14세 이상입니다."
+            error={visibleError("ageConsent")}
+            onChange={setAgeConsent}
+            onBlur={() => markTouched("ageConsent")}
+          />
 
           <div
             className={`rounded-xl border p-4 transition ${
@@ -774,3 +792,8 @@ function validateAccuracyConsent(value: boolean) {
     ? ""
     : "허위 정보 입력 시 가입이 취소될 수 있음에 동의해주세요.";
 }
+
+function validateAgeConsent(value: boolean) {
+  return value ? "" : "만 14세 이상인지 확인해 주세요.";
+}
+
