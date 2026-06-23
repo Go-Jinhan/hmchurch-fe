@@ -33,13 +33,11 @@ export default function TransportSection() {
               aria-expanded={isParkingOpen}
             >
               <div className="flex items-center gap-4">
-                <span className="p-3 bg-white dark:bg-[#2A1B12] text-brand-gold rounded-2xl shadow-sm shrink-0">
-                  <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                  </svg>
+                <span className="bg-white dark:bg-[#2A1B12] rounded-2xl shadow-sm shrink-0 text-2xl md:text-3xl flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
+                  🚗
                 </span>
                 <span className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
-                  🚗 주차장 위치 및 이용 안내
+                  주차장 위치 및 이용 안내
                 </span>
               </div>
               <motion.span
@@ -141,13 +139,11 @@ export default function TransportSection() {
               aria-expanded={isTransportOpen}
             >
               <div className="flex items-center gap-4">
-                <span className="p-3 bg-white dark:bg-[#2A1B12] text-brand-gold rounded-2xl shadow-sm shrink-0">
-                  <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                  </svg>
+                <span className="bg-white dark:bg-[#2A1B12] rounded-2xl shadow-sm shrink-0 text-2xl md:text-3xl flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
+                  🚌
                 </span>
                 <span className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
-                  🚇 대중교통 이용 안내
+                  대중교통 이용 안내
                 </span>
               </div>
               <motion.span
