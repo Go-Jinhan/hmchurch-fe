@@ -67,7 +67,7 @@ export default function TransportSection() {
                         onClick={() => setParkingTab("internal")}
                         className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer text-center ${
                           parkingTab === "internal"
-                            ? "bg-brand-gold text-white shadow-sm"
+                            ? "bg-brand-gold text-white dark:text-[#2A1B12] shadow-sm"
                             : "bg-brand-grey/30 hover:bg-brand-grey/50 text-brand-navy-light dark:bg-[#4A3527]/30 dark:hover:bg-[#4A3527]/50 dark:text-brand-grey"
                         }`}
                       >
@@ -77,7 +77,7 @@ export default function TransportSection() {
                         onClick={() => setParkingTab("external")}
                         className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer text-center ${
                           parkingTab === "external"
-                            ? "bg-brand-gold text-white shadow-sm"
+                            ? "bg-brand-gold text-white dark:text-[#2A1B12] shadow-sm"
                             : "bg-brand-grey/30 hover:bg-brand-grey/50 text-brand-navy-light dark:bg-[#4A3527]/30 dark:hover:bg-[#4A3527]/50 dark:text-brand-grey"
                         }`}
                       >
@@ -123,9 +123,9 @@ export default function TransportSection() {
                             건물 내 지하 주차장 안내
                           </h4>
                           <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
-                            <li>예배 참석 성도 및 방문객에게 <strong className="font-medium text-brand-gold">무료 주차 지원</strong>이 가능합니다.</li>
-                            <li>출차하시기 전에 반드시 5층 안내 데스크에서 차량 할인 등록을 진행해 주세요.</li>
-                            <li>지하 1층부터 지하 4층까지 이용 가능하며, 주차장 진입 시 높이 제한(2.3m)에 주의해 주세요.</li>
+                            <li>건물 뒤편 골목으로 진입하시면 지하 주차장으로 연결되는 <strong className="font-medium text-brand-gold">차량용 엘리베이터</strong>가 있습니다. (지하 주차장은 이 엘리베이터를 통해서만 진입이 가능합니다.)</li>
+                            <li>차량용 엘리베이터를 이용하실 때는 안전을 위해 시동을 끄고 차량이 완전히 멈춘 것을 확인한 후 이동해 주시길 부탁드립니다.</li>
+                            <li>예배 참석 성도 및 방문객에게는 <strong className="font-medium text-brand-gold">무료 주차 지원</strong>이 가능하오니, 출차 전 5층 안내 데스크에서 차량 할인 등록을 꼭 진행해 주세요.</li>
                           </ul>
                         </div>
                       </div>
