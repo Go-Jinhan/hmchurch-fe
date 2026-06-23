@@ -160,14 +160,6 @@ export default function TransportSection() {
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
                               <span>주차 가능구역 안내: 안내도 내 <strong className="font-medium text-brand-gold">빨간 실선</strong>으로 표시된 곳이 주차 가능한 구역입니다. (단, <strong className="font-medium text-red-500 dark:text-red-400">X 표시</strong>가 된 곳은 빌라 입구이므로 차량을 세우지 마세요.)</span>
                             </li>
-                            <li className="flex items-start gap-2">
-                              <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
-                              <span><strong className="font-medium text-brand-gold">야탑 제1공영주차장</strong>: 교회 건물에서 도보 약 3분 거리에 위치하여 넓고 여유로운 주차 공간이 완비되어 있습니다.</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                              <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
-                              <span>공영주차장 외 인근 이면도로 및 공용 주차 라인 이용 시 차량 통행에 방해가 되지 않도록 주의해 주세요.</span>
-                            </li>
                           </ul>
                         </div>
                       </div>
