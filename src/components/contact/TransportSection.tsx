@@ -8,6 +8,7 @@ export default function TransportSection() {
   const isMobile = useIsMobile();
   const [isParkingOpen, setIsParkingOpen] = useState(false);
   const [isTransportOpen, setIsTransportOpen] = useState(false);
+  const [parkingTab, setParkingTab] = useState<"internal" | "external">("internal");
 
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
@@ -60,74 +61,104 @@ export default function TransportSection() {
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                 >
                   <div className="p-6 md:p-8 border-t border-brand-gold/10 bg-white/60 dark:bg-[#3F2C20]/20 flex flex-col gap-8">
-                    {/* Parking Images Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      <div className="flex flex-col gap-3">
-                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
-                          <img
-                            src="/images/contact/parking_1.jpg"
-                            alt="상가 지하주차장 입구"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey text-center">
-                          1. 건물 지하주차장 입구
-                        </span>
-                      </div>
-                      <div className="flex flex-col gap-3">
-                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
-                          <img
-                            src="/images/contact/parking_2.jpg"
-                            alt="지하 주차장 내부"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey text-center">
-                          2. B1 ~ B4 지하 주차장
-                        </span>
-                      </div>
-                      <div className="flex flex-col gap-3">
-                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
-                          <img
-                            src="/images/contact/parking_3.jpg"
-                            alt="인근 야탑 공영주차장"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        <span className="text-sm font-semibold text-brand-navy dark:text-brand-grey text-center">
-                          3. 인근 야탑 공영주차장
-                        </span>
-                      </div>
+                    {/* Parking Tab Buttons */}
+                    <div className="flex gap-4 border-b border-brand-gold/10 pb-4">
+                      <button
+                        onClick={() => setParkingTab("internal")}
+                        className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer text-center ${
+                          parkingTab === "internal"
+                            ? "bg-brand-gold text-white shadow-sm"
+                            : "bg-brand-grey/30 hover:bg-brand-grey/50 text-brand-navy-light dark:bg-[#4A3527]/30 dark:hover:bg-[#4A3527]/50 dark:text-brand-grey"
+                        }`}
+                      >
+                        🏢 건물 내 지하 주차장 안내
+                      </button>
+                      <button
+                        onClick={() => setParkingTab("external")}
+                        className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer text-center ${
+                          parkingTab === "external"
+                            ? "bg-brand-gold text-white shadow-sm"
+                            : "bg-brand-grey/30 hover:bg-brand-grey/50 text-brand-navy-light dark:bg-[#4A3527]/30 dark:hover:bg-[#4A3527]/50 dark:text-brand-grey"
+                        }`}
+                      >
+                        🚗 건물 외 주차 가능 지역 안내
+                      </button>
                     </div>
 
-                    {/* Parking Description */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed font-normal">
-                      {/* 건물 내 지하 주차장 안내 */}
-                      <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5 flex flex-col gap-2">
-                        <h4 className="font-bold text-brand-navy dark:text-white text-base flex items-center gap-2">
-                          <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
-                          건물 내 지하 주차장 안내
-                        </h4>
-                        <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
-                          <li>예배 참석 성도 및 방문객에게 <strong className="font-medium text-brand-gold">무료 주차 지원</strong>이 가능합니다.</li>
-                          <li>출차하시기 전에 반드시 5층 안내 데스크에서 차량 할인 등록을 진행해 주세요.</li>
-                          <li>지하 1층부터 지하 4층까지 이용 가능하며, 주차장 진입 시 높이 제한(2.3m)에 주의해 주세요.</li>
-                        </ul>
-                      </div>
+                    {/* Active Tab Content */}
+                    {parkingTab === "internal" ? (
+                      <div className="flex flex-col gap-6 animate-fade-in">
+                        {/* Internal Parking Images */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                          <div className="flex flex-col gap-3">
+                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
+                              <img
+                                src="/images/contact/parking_1.jpg"
+                                alt="상가 지하주차장 입구"
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                            <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey text-center">
+                              1. 건물 지하주차장 입구
+                            </span>
+                          </div>
+                          <div className="flex flex-col gap-3">
+                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
+                              <img
+                                src="/images/contact/parking_2.jpg"
+                                alt="지하 주차장 내부"
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                            <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey text-center">
+                              2. B1 ~ B4 지하 주차장
+                            </span>
+                          </div>
+                        </div>
 
-                      {/* 건물 외 주차 가능 지역 안내 */}
-                      <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5 flex flex-col gap-2">
-                        <h4 className="font-bold text-brand-navy dark:text-white text-base flex items-center gap-2">
-                          <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
-                          건물 외 주차 가능 지역 안내
-                        </h4>
-                        <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
-                          <li>건물 지하 주차장이 만차이거나 혼잡할 경우 인근 주차 구역을 이용하실 수 있습니다.</li>
-                          <li><strong className="font-medium text-brand-gold">야탑 제1공영주차장</strong>: 교회 건물에서 도보 약 3분 거리에 위치하여 넓고 여유로운 주차 공간이 완비되어 있습니다.</li>
-                          <li>공영주차장 외 인근 이면도로 및 공용 주차 라인 이용 시 차량 통행에 방해가 되지 않도록 주의해 주세요.</li>
-                        </ul>
+                        {/* Internal Parking Description */}
+                        <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5 flex flex-col gap-2">
+                          <h4 className="font-bold text-brand-navy dark:text-white text-base flex items-center gap-2">
+                            <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
+                            건물 내 지하 주차장 안내
+                          </h4>
+                          <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
+                            <li>예배 참석 성도 및 방문객에게 <strong className="font-medium text-brand-gold">무료 주차 지원</strong>이 가능합니다.</li>
+                            <li>출차하시기 전에 반드시 5층 안내 데스크에서 차량 할인 등록을 진행해 주세요.</li>
+                            <li>지하 1층부터 지하 4층까지 이용 가능하며, 주차장 진입 시 높이 제한(2.3m)에 주의해 주세요.</li>
+                          </ul>
+                        </div>
                       </div>
-                    </div>
+                    ) : (
+                      <div className="flex flex-col gap-6 animate-fade-in">
+                        {/* External Parking Images */}
+                        <div className="max-w-md mx-auto w-full flex flex-col gap-3">
+                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
+                            <img
+                              src="/images/contact/parking_3.jpg"
+                              alt="인근 야탑 공영주차장"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey text-center">
+                            3. 인근 야탑 공영주차장
+                          </span>
+                        </div>
+
+                        {/* External Parking Description */}
+                        <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5 flex flex-col gap-2">
+                          <h4 className="font-bold text-brand-navy dark:text-white text-base flex items-center gap-2">
+                            <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
+                            건물 외 주차 가능 지역 안내
+                          </h4>
+                          <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
+                            <li>건물 지하 주차장이 만차이거나 혼잡할 경우 인근 주차 구역을 이용하실 수 있습니다.</li>
+                            <li><strong className="font-medium text-brand-gold">야탑 제1공영주차장</strong>: 교회 건물에서 도보 약 3분 거리에 위치하여 넓고 여유로운 주차 공간이 완비되어 있습니다.</li>
+                            <li>공영주차장 외 인근 이면도로 및 공용 주차 라인 이용 시 차량 통행에 방해가 되지 않도록 주의해 주세요.</li>
+                          </ul>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               )}
