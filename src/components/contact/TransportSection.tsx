@@ -88,32 +88,9 @@ export default function TransportSection() {
                     {/* Active Tab Content */}
                     {parkingTab === "internal" ? (
                       <div className="flex flex-col gap-6 animate-fade-in">
-                        {/* Internal Parking Images */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                          <div className="flex flex-col gap-3">
-                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
-                              <img
-                                src="/images/contact/parking_1.jpg"
-                                alt="상가 지하주차장 입구"
-                                className="w-full h-full object-cover"
-                              />
-                            </div>
-                            <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey text-center">
-                              1. 건물 지하주차장 입구
-                            </span>
-                          </div>
-                          <div className="flex flex-col gap-3">
-                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
-                              <img
-                                src="/images/contact/parking_2.jpg"
-                                alt="지하 주차장 내부"
-                                className="w-full h-full object-cover"
-                              />
-                            </div>
-                            <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey text-center">
-                              2. B1 ~ B4 지하 주차장
-                            </span>
-                          </div>
+                        {/* Internal Parking Images Placeholder */}
+                        <div className="flex items-center justify-center p-8 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
+                          📷 이미지 첨부 예정
                         </div>
 
                         {/* Internal Parking Description */}
@@ -125,24 +102,15 @@ export default function TransportSection() {
                           <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
                             <li>건물 뒤편 골목으로 진입하시면 지하 주차장으로 연결되는 <strong className="font-medium text-brand-gold">차량용 엘리베이터</strong>가 있습니다. (지하 주차장은 이 엘리베이터를 통해서만 진입이 가능합니다.)</li>
                             <li>차량용 엘리베이터를 이용하실 때는 안전을 위해 시동을 끄고 차량이 완전히 멈춘 것을 확인한 후 이동해 주시길 부탁드립니다.</li>
-                            <li>예배 참석 성도 및 방문객에게는 <strong className="font-medium text-brand-gold">무료 주차 지원</strong>이 가능하오니, 출차 전 5층 안내 데스크에서 차량 할인 등록을 꼭 진행해 주세요.</li>
+                            <li><strong className="font-medium text-brand-gold">이용 가능 차량 안내</strong>: 차량용 엘리베이터의 제격 및 중량 제원에 따라 대형 SUV 등의 일부 차종은 지하 진입이 제한될 수 있으니 방문 전 확인을 부탁드립니다.</li>
                           </ul>
                         </div>
                       </div>
                     ) : (
                       <div className="flex flex-col gap-6 animate-fade-in">
-                        {/* External Parking Images */}
-                        <div className="max-w-md mx-auto w-full flex flex-col gap-3">
-                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] shadow-sm">
-                            <img
-                              src="/images/contact/parking_3.jpg"
-                              alt="인근 야탑 공영주차장"
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <span className="text-xs font-semibold text-brand-navy dark:text-brand-grey text-center">
-                            3. 인근 야탑 공영주차장
-                          </span>
+                        {/* External Parking Images Placeholder */}
+                        <div className="flex items-center justify-center p-8 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
+                          📷 이미지 첨부 예정
                         </div>
 
                         {/* External Parking Description */}
