@@ -16,6 +16,7 @@ const FOOTER_SITEMAP = [
     title: "홈",
     href: "/",
     links: [
+      { name: "신앙고백", href: "/#confession" },
       { name: "믿음의 선조들", href: "/#lineage" },
     ]
   },
@@ -26,7 +27,6 @@ const FOOTER_SITEMAP = [
       { name: "교회 정체성", href: "/about#identity" },
       { name: "핵심 비전", href: "/about#vision" },
       { name: "주요 링크", href: "/about#quick-links" },
-      { name: "주간 말씀", href: "/about#church-scripture" },
       { name: "온라인 채널", href: "/about#online-channels" },
       { name: "성도의 교제", href: "/about#fellowship" },
     ]
@@ -35,7 +35,7 @@ const FOOTER_SITEMAP = [
     title: "목사님 소개",
     href: "/pastor",
     links: [
-      { name: "프로필", href: "/pastor#profile" },
+      { name: "인사 및 프로필", href: "/pastor#profile" },
       { name: "안내 영상", href: "/pastor#intro-video" },
       { name: "주요 저서", href: "/pastor#books" },
       { name: "설교 및 강의", href: "/pastor#sermons" },
@@ -45,18 +45,18 @@ const FOOTER_SITEMAP = [
     title: "예배 안내",
     href: "/services",
     links: [
-      { name: "예배 시간표", href: "/services#schedule" },
-      { name: "예배 안내서", href: "/services#worship-features" },
+      { name: "예배 일정", href: "/services#schedule" },
+      { name: "예배 안내", href: "/services#worship-features" },
       { name: "교리 교육", href: "/services#curriculum" },
-      { name: "새가족 안내", href: "/services#newcomer" },
+      { name: "처음 오신 분", href: "/services#newcomer" },
     ]
   },
   {
     title: "오시는 길",
     href: "/contact",
     links: [
-      { name: "연락처 및 주소", href: "/contact#location" },
-      { name: "교통 안내", href: "/contact#transport" },
+      { name: "위치 및 연락처", href: "/contact#location" },
+      { name: "주차 및 대중교통", href: "/contact#transport" },
     ]
   }
 ];
