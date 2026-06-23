@@ -197,7 +197,16 @@ export default function IntroVideoSection() {
   }, [activeIndex, transcript.length]);
 
   function handleTimeUpdate() {
-    const currentTime = videoRef.current?.currentTime ?? 0;
+    const video = videoRef.current;
+    if (!video) return;
+
+    const currentTime = video.currentTime;
+    const currentDuration = video.duration;
+
+    if (currentDuration && currentDuration !== duration) {
+      setDuration(currentDuration);
+    }
+
     const currentIndex = transcript.findIndex(
       (cue, index) => {
         const nextCue = transcript[index + 1];
@@ -507,6 +516,7 @@ export default function IntroVideoSection() {
                 ref={videoRef}
                 onClick={togglePlayback}
                 className="w-full aspect-[9/16] cursor-pointer rounded-2xl bg-black object-cover shadow-lg border border-brand-gold/15"
+                crossOrigin="anonymous"
                 playsInline
                 preload="metadata"
                 onLoadedMetadata={handleLoadedMetadata}
@@ -515,7 +525,7 @@ export default function IntroVideoSection() {
                 onPause={handlePause}
                 onVolumeChange={handleVolumeChange}
               >
-                <source src="/videos/pastor-intro-final.mp4" type="video/mp4" />
+                <source src="https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/videos/pastor-intro-final.mp4" type="video/mp4" />
                 <track
                   kind="subtitles"
                   src={TRANSCRIPT_URL}
