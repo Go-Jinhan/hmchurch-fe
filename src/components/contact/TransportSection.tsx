@@ -110,15 +110,23 @@ export default function TransportSection() {
                           <ul className="list-none pl-0 space-y-2.5 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
-                              <span>건물 뒤편 골목으로 진입하시면 지하 주차장으로 연결되는 <strong className="font-medium text-brand-gold">차량용 엘리베이터</strong>가 있습니다. (지하 주차장은 이 엘리베이터를 통해서만 진입이 가능합니다.)</span>
+                              <span>건물 뒤편 골목으로 진입하시면 지하 주차장으로 연결되는 <strong className="font-medium text-brand-gold">차량용 엘리베이터(카리프트)</strong>가 있습니다. (지하 주차장은 이 엘리베이터를 통해서만 진입이 가능합니다.)</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
+                              <span>승용차는 지하에 카리프트로 내려가시면 12대 정도 주차 가능합니다.</span>
                             </li>
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">※</span>
-                              <span>차량용 엘리베이터를 이용하실 때는 안전을 위해 시동을 끄고 차량이 완전히 멈춘 것을 확인한 후 이동해 주시길 부탁드립니다.</span>
+                              <span>카리프트 사용 시 내리지 마시고 입구에 정차하면 자동으로 문이 열립니다.</span>
                             </li>
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">※</span>
-                              <span><strong className="font-medium text-brand-gold">이용 가능 차량 안내</strong>: 차량용 엘리베이터의 규격 및 중량 제원에 따라 대형 SUV 등의 일부 차종은 지하 진입이 제한될 수 있으니 방문 전 확인을 부탁드립니다.</span>
+                              <span>차량용 엘리베이터(카리프트)를 이용하실 때는 안전을 위해 시동을 끄고 차량이 완전히 멈춘 것을 확인한 후 이동해 주시길 부탁드립니다.</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">※</span>
+                              <span><strong className="font-medium text-brand-gold">이용 가능 차량 안내</strong>: 카리프트의 규격 및 중량 제원에 따라 대형 SUV 등의 일부 차종은 지하 진입이 제한될 수 있으니 방문 전 확인을 부탁드립니다.</span>
                             </li>
                           </ul>
                         </div>
@@ -256,7 +264,7 @@ export default function TransportSection() {
                               <span className="font-medium text-brand-navy dark:text-white">‘상탑초등학교·성남시한마음복지관’</span> 정류장에서 하차합니다. (약 5~7분 소요)
                             </li>
                             <li>
-                              정류장에서 내려 길 건너편을 보시면 <strong className="font-semibold text-brand-gold">사거리를 끼고 있는 상가 건물</strong>이 있습니다. 해당 건물(야탑로 243) <strong className="font-semibold text-brand-gold">5층</strong>으로 올라오시면 됩니다. (도보 1분 소요)
+                              정류장에서 내려 길 건너편을 보시면 바로 맞은편 건물 5층에 교회가 보입니다. (도보 1분 소요)
                             </li>
                           </ol>
                           <div className="text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60 border-t border-brand-gold/10 pt-2">
