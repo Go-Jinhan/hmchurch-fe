@@ -225,7 +225,7 @@ export default function TransportSection() {
                               <span className="font-medium text-brand-navy dark:text-white">‘상탑초등학교·성남시한마음복지관’</span> 정류장에서 하차합니다. (약 5~7분 소요)
                             </li>
                             <li>
-                              정류장에서 내려서 상가 도로변을 따라 <strong className="font-semibold text-brand-gold">도보 1~2분(약 100m)</strong> 직진하시면 교회 건물(야탑로 243) 입구에 도착합니다.
+                              정류장에서 내려 길 건너편을 보시면 <strong className="font-semibold text-brand-gold">사거리를 끼고 있는 상가 건물</strong>이 있습니다. 해당 건물(야탑로 243) <strong className="font-semibold text-brand-gold">5층</strong>으로 올라오시면 됩니다. (도보 1분 소요)
                             </li>
                           </ol>
                           <div className="text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60 border-t border-brand-gold/10 pt-2">
