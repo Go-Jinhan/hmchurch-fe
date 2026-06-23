@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Info, X } from "lucide-react";
 import { ALL_BOOKS } from "@/data/pastorBooks";
@@ -75,24 +74,6 @@ type DetailedProfileModalProps = {
 export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfileModalProps) {
   const [activeTab, setActiveTab] = useState<ProfileTab>("career");
 
-  const router = useRouter();
-  const lastClickTimeRef = useRef<number>(0);
-  const secretClicksRef = useRef<number>(0);
-
-  // Info 아이콘을 빠르게 3번 클릭하면 관리자 로그인 페이지로 이동
-  const handleSecretIconClick = () => {
-    const now = Date.now();
-    if (now - lastClickTimeRef.current > 500) {
-      secretClicksRef.current = 1;
-    } else {
-      secretClicksRef.current += 1;
-      if (secretClicksRef.current === 3) {
-        secretClicksRef.current = 0;
-        router.push("/admin/login");
-      }
-    }
-    lastClickTimeRef.current = now;
-  };
 
   return (
     <AnimatePresence>
@@ -119,13 +100,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-brand-navy-light/20">
               <h2 className="text-xl font-bold text-brand-navy dark:text-white flex items-center gap-2">
-                <button 
-                  onClick={handleSecretIconClick}
-                  className="focus:outline-none flex items-center cursor-default"
-                  aria-label="상세 이력 정보"
-                >
-                  <Info className="text-brand-gold" size={20} />
-                </button>
+                <Info className="text-brand-gold" size={20} />
                 상세 이력 및 학술 활동
               </h2>
               <button

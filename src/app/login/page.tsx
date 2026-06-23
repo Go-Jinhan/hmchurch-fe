@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { login } from "@/lib/authApi";
 import { useAuth } from "@/components/auth/AuthProvider";
-import OAuthLoginButtons from "@/components/auth/OAuthLoginButtons";
 import AlertModal from "@/components/common/AlertModal";
 
 function LoginForm() {
@@ -14,7 +13,6 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const { refresh, status } = useAuth();
   const next = searchParams.get("next") || "/";
-  const oauthError = searchParams.get("error") === "oauth";
 
   // 이미 로그인된 상태면 로그인 페이지 접근을 막고 이동시킨다.
   useEffect(() => {
@@ -135,15 +133,6 @@ function LoginForm() {
           </button>
         </form>
 
-        {oauthError && (
-          <p className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-600 dark:text-red-300">
-            소셜 로그인에 실패했습니다. 다시 시도해주세요.
-          </p>
-        )}
-
-        <div className="mt-6">
-          <OAuthLoginButtons next={next} />
-        </div>
 
         <div className="mt-5 flex items-center justify-between text-sm">
           <Link
