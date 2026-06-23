@@ -193,21 +193,28 @@ export default function TransportSection() {
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                           </svg>
-                          버스 이용 시
+                          야탑역에서 버스로 교회 오시는 길
                         </h4>
-                        <div className="flex flex-col gap-2 pl-1">
-                          <div>
-                            <span className="font-semibold text-brand-navy dark:text-white block">야탑역/종합버스터미널 정류장 하차 (도보 8분)</span>
-                            <span className="font-light text-xs text-brand-navy-light/80 dark:text-brand-grey/80">
-                              일반 버스: 50, 57, 60, 90, 103, 300, 330 등<br />
-                              광역 버스: 9300, 9403, 9408, M4102 등
-                            </span>
-                          </div>
-                          <div>
-                            <span className="font-semibold text-brand-navy dark:text-white block">성남금융고등학교 정류장 하차 (도보 2분)</span>
-                            <span className="font-light text-xs text-brand-navy-light/80 dark:text-brand-grey/80">
-                              일반 버스: 200, 250, 340, 382 등
-                            </span>
+                        <div className="flex flex-col gap-3 pl-1 text-xs text-brand-navy-light/80 dark:text-brand-grey/80 leading-relaxed font-light">
+                          <p className="text-sm font-normal text-brand-navy dark:text-white">
+                            지하철 야탑역에서 내려 버스로 환승한 후, 상탑초등학교·한마음복지관 앞 정류장까지 오시는 방법입니다.
+                          </p>
+                          <ol className="list-decimal list-inside space-y-2 bg-white/40 dark:bg-black/20 p-4 rounded-xl">
+                            <li>
+                              <span className="font-medium text-brand-navy dark:text-white">야탑역 3번 또는 4번 출구</span> 앞 버스 정류장으로 이동합니다.
+                            </li>
+                            <li>
+                              일반 버스 <strong className="font-semibold text-brand-gold">8번, 8-1번, 50번, 57번, 222번</strong> 중 먼저 오는 버스에 탑승합니다.
+                            </li>
+                            <li>
+                              <span className="font-medium text-brand-navy dark:text-white">‘상탑초등학교·성남시한마음복지관’</span> 정류장에서 하차합니다. (약 5~7분 소요)
+                            </li>
+                            <li>
+                              정류장에서 내려서 상가 도로변을 따라 <strong className="font-semibold text-brand-gold">도보 1~2분(약 100m)</strong> 직진하시면 교회 건물(야탑로 243) 입구에 도착합니다.
+                            </li>
+                          </ol>
+                          <div className="text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60 border-t border-brand-gold/10 pt-2">
+                            * 기타 성남금융고등학교 정류장(200, 250, 340, 382번)이나 야탑역/종합버스터미널 정류장에서 내려서 도보로 걸어오실 수도 있습니다.
                           </div>
                         </div>
                       </div>
