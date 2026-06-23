@@ -134,12 +134,15 @@ export default function TransportSection() {
                     ) : (
                       <div className="flex flex-col gap-6 animate-fade-in">
                         {/* External Parking Image */}
-                        <div className="w-full overflow-hidden rounded-2xl border border-brand-gold/10 shadow-sm bg-brand-grey/20 dark:bg-[#3F2C20]/20 flex justify-center">
+                        <div className="relative w-full overflow-hidden rounded-2xl border border-brand-gold/10 shadow-sm bg-brand-grey/20 dark:bg-[#3F2C20]/20 flex justify-center">
                           <img 
                             src="/images/contact/parking_external.png" 
                             alt="건물 외 주차 가능 지역 안내도" 
                             className="w-full h-auto object-cover max-h-[500px]" 
                           />
+                          <span className="absolute bottom-2 right-3 text-[10px] text-black/60 font-light select-none">
+                            출처: 카카오 맵
+                          </span>
                         </div>
 
                         {/* External Parking Description */}
