@@ -56,17 +56,17 @@ function MapPlatformIcon({ platform }: { platform: "kakao" | "naver" | "google" 
 
 const ENTRANCE_STEPS = [
   {
-    src: "/images/contact/entrance_1.png",
+    src: "/images/contact/entrance_1.jpg",
     title: "1. 교회 건물 및 정문 안내",
     desc: "위 상가 건물 5층이 교회입니다. 공인중개사 왼쪽 문으로 들어오시면 됩니다.",
   },
   {
-    src: "/images/contact/entrance_2.png",
+    src: "/images/contact/entrance_2.jpg",
     title: "2. 옆길, 옆문으로 돌아가는 길 안내",
     desc: "교회 건물을 끼고 돌아가면 건물 안으로 들어갈 수 있는 옆문이 있습니다.",
   },
   {
-    src: "/images/contact/entrance_3.png",
+    src: "/images/contact/entrance_3.jpg",
     title: "3. 옆문 안내",
     desc: "공인중개사 왼쪽에 교회 안으로 들어갈 수 있는 입구가 하나 더 있습니다.",
   },
