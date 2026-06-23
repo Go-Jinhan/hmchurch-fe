@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import useIsMobile from "@/hooks/useIsMobile";
+import { Car, Bus, Building2, MapPin, Train, Footprints } from "lucide-react";
 
 export default function TransportSection() {
   const isMobile = useIsMobile();
@@ -34,8 +35,8 @@ export default function TransportSection() {
               aria-expanded={isParkingOpen}
             >
               <div className="flex items-center gap-4">
-                <span className="bg-white dark:bg-[#2A1B12] rounded-2xl shadow-sm shrink-0 text-2xl md:text-3xl flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
-                  🚗
+                <span className="bg-white dark:bg-[#2A1B12] rounded-2xl shadow-sm shrink-0 flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
+                  <Car className="w-6 h-6 md:w-7 md:h-7 text-brand-gold" />
                 </span>
                 <span className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
                   주차장 위치 및 이용 안내
@@ -65,32 +66,39 @@ export default function TransportSection() {
                     <div className="flex gap-4 border-b border-brand-gold/10 pb-4">
                       <button
                         onClick={() => setParkingTab("internal")}
-                        className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer text-center ${
+                        className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
                           parkingTab === "internal"
                             ? "bg-brand-gold text-white dark:text-[#2A1B12] shadow-sm"
                             : "bg-brand-grey/30 hover:bg-brand-grey/50 text-brand-navy-light dark:bg-[#4A3527]/30 dark:hover:bg-[#4A3527]/50 dark:text-brand-grey"
                         }`}
                       >
-                        🏢 건물 내 지하 주차장 안내
+                        <Building2 className="w-4 h-4 shrink-0" />
+                        <span>건물 내 지하 주차장 안내</span>
                       </button>
                       <button
                         onClick={() => setParkingTab("external")}
-                        className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer text-center ${
+                        className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
                           parkingTab === "external"
                             ? "bg-brand-gold text-white dark:text-[#2A1B12] shadow-sm"
                             : "bg-brand-grey/30 hover:bg-brand-grey/50 text-brand-navy-light dark:bg-[#4A3527]/30 dark:hover:bg-[#4A3527]/50 dark:text-brand-grey"
                         }`}
                       >
-                        🚗 건물 외 주차 가능 지역 안내
+                        <MapPin className="w-4 h-4 shrink-0" />
+                        <span>건물 외 주차 가능 지역 안내</span>
                       </button>
                     </div>
 
                     {/* Active Tab Content */}
                     {parkingTab === "internal" ? (
                       <div className="flex flex-col gap-6 animate-fade-in">
-                        {/* Internal Parking Images Placeholder */}
-                        <div className="flex items-center justify-center p-8 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
-                          📷 이미지 첨부 예정
+                        {/* Internal Parking Images Placeholders (2 images) */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                          <div className="flex items-center justify-center p-8 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[120px] text-center">
+                            📷 이미지 첨부 예정 (차량 엘리베이터 입구)
+                          </div>
+                          <div className="flex items-center justify-center p-8 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[120px] text-center">
+                            📷 이미지 첨부 예정 (지하 주차장 내부)
+                          </div>
                         </div>
 
                         {/* Internal Parking Description */}
@@ -99,18 +107,35 @@ export default function TransportSection() {
                             <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
                             건물 내 지하 주차장 안내
                           </h4>
-                          <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
-                            <li>건물 뒤편 골목으로 진입하시면 지하 주차장으로 연결되는 <strong className="font-medium text-brand-gold">차량용 엘리베이터</strong>가 있습니다. (지하 주차장은 이 엘리베이터를 통해서만 진입이 가능합니다.)</li>
-                            <li>차량용 엘리베이터를 이용하실 때는 안전을 위해 시동을 끄고 차량이 완전히 멈춘 것을 확인한 후 이동해 주시길 부탁드립니다.</li>
-                            <li><strong className="font-medium text-brand-gold">이용 가능 차량 안내</strong>: 차량용 엘리베이터의 제격 및 중량 제원에 따라 대형 SUV 등의 일부 차종은 지하 진입이 제한될 수 있으니 방문 전 확인을 부탁드립니다.</li>
+                          <ul className="list-none pl-0 space-y-2.5 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
+                              <span>건물 뒤편 골목으로 진입하시면 지하 주차장으로 연결되는 <strong className="font-medium text-brand-gold">차량용 엘리베이터</strong>가 있습니다. (지하 주차장은 이 엘리베이터를 통해서만 진입이 가능합니다.)</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">※</span>
+                              <span>차량용 엘리베이터를 이용하실 때는 안전을 위해 시동을 끄고 차량이 완전히 멈춘 것을 확인한 후 이동해 주시길 부탁드립니다.</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">※</span>
+                              <span><strong className="font-medium text-brand-gold">이용 가능 차량 안내</strong>: 차량용 엘리베이터의 규격 및 중량 제원에 따라 대형 SUV 등의 일부 차종은 지하 진입이 제한될 수 있으니 방문 전 확인을 부탁드립니다.</span>
+                            </li>
                           </ul>
                         </div>
                       </div>
                     ) : (
                       <div className="flex flex-col gap-6 animate-fade-in">
-                        {/* External Parking Images Placeholder */}
-                        <div className="flex items-center justify-center p-8 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
-                          📷 이미지 첨부 예정
+                        {/* External Parking Images Placeholders (3 images) */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          <div className="flex items-center justify-center p-6 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[100px] text-center">
+                            📷 이미지 첨부 예정 1
+                          </div>
+                          <div className="flex items-center justify-center p-6 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[100px] text-center">
+                            📷 이미지 첨부 예정 2
+                          </div>
+                          <div className="flex items-center justify-center p-6 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[100px] text-center">
+                            📷 이미지 첨부 예정 3
+                          </div>
                         </div>
 
                         {/* External Parking Description */}
@@ -119,10 +144,19 @@ export default function TransportSection() {
                             <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
                             건물 외 주차 가능 지역 안내
                           </h4>
-                          <ul className="list-disc list-inside space-y-1.5 pl-1 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
-                            <li>건물 지하 주차장이 만차이거나 혼잡할 경우 인근 주차 구역을 이용하실 수 있습니다.</li>
-                            <li><strong className="font-medium text-brand-gold">야탑 제1공영주차장</strong>: 교회 건물에서 도보 약 3분 거리에 위치하여 넓고 여유로운 주차 공간이 완비되어 있습니다.</li>
-                            <li>공영주차장 외 인근 이면도로 및 공용 주차 라인 이용 시 차량 통행에 방해가 되지 않도록 주의해 주세요.</li>
+                          <ul className="list-none pl-0 space-y-2 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
+                              <span>건물 지하 주차장이 만차이거나 혼잡할 경우 인근 주차 구역을 이용하실 수 있습니다.</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
+                              <span><strong className="font-medium text-brand-gold">야탑 제1공영주차장</strong>: 교회 건물에서 도보 약 3분 거리에 위치하여 넓고 여유로운 주차 공간이 완비되어 있습니다.</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                              <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
+                              <span>공영주차장 외 인근 이면도로 및 공용 주차 라인 이용 시 차량 통행에 방해가 되지 않도록 주의해 주세요.</span>
+                            </li>
                           </ul>
                         </div>
                       </div>
@@ -141,8 +175,8 @@ export default function TransportSection() {
               aria-expanded={isTransportOpen}
             >
               <div className="flex items-center gap-4">
-                <span className="bg-white dark:bg-[#2A1B12] rounded-2xl shadow-sm shrink-0 text-2xl md:text-3xl flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
-                  🚌
+                <span className="bg-white dark:bg-[#2A1B12] rounded-2xl shadow-sm shrink-0 flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
+                  <Bus className="w-6 h-6 md:w-7 md:h-7 text-brand-gold" />
                 </span>
                 <span className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
                   대중교통 이용 안내
@@ -176,9 +210,7 @@ export default function TransportSection() {
                       {/* Subway Info */}
                       <div className="flex flex-col gap-3 p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
                         <h4 className="font-bold text-[#3B78E7] dark:text-brand-gold text-base flex items-center gap-2">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
+                          <Train className="w-5 h-5 shrink-0" />
                           지하철 이용 시 (야탑역 하차)
                         </h4>
                         <div className="flex flex-col gap-3 pl-1 text-xs text-brand-navy-light/80 dark:text-brand-grey/80 leading-relaxed font-light">
@@ -186,7 +218,8 @@ export default function TransportSection() {
                           
                           <div className="flex flex-col gap-1.5 bg-white/40 dark:bg-black/20 p-4 rounded-xl">
                             <span className="font-semibold text-brand-navy dark:text-white flex items-center gap-1.5 text-xs">
-                              🚶‍♂️ 1. 도보로 이동 시 (약 10분 소요)
+                              <Footprints className="w-4 h-4 text-brand-gold shrink-0" />
+                              1. 도보로 이동 시 (약 10분 소요)
                             </span>
                             <p className="pl-5 text-[11px] text-brand-navy-light/90 dark:text-brand-grey/90">
                               야탑역 4번 출구에서 야탑로를 따라 약 600m 직진 후, 성남금융고교 사거리에서 우회전하여 조금만 걸어오시면 됩니다.
@@ -195,7 +228,8 @@ export default function TransportSection() {
 
                           <div className="flex flex-col gap-1.5 bg-white/40 dark:bg-black/20 p-4 rounded-xl">
                             <span className="font-semibold text-brand-navy dark:text-white flex items-center gap-1.5 text-xs">
-                              🚌 2. 버스로 환승 시 (약 5분 소요)
+                              <Bus className="w-4 h-4 text-brand-gold shrink-0" />
+                              2. 버스로 환승 시 (약 5분 소요)
                             </span>
                             <p className="pl-5 text-[11px] text-brand-navy-light/90 dark:text-brand-grey/90">
                               야탑역 3번 또는 4번 출구 앞 정류장에서 버스로 환승하여 오시는 길은 우측의 <strong className="font-medium text-brand-gold">‘야탑역에서 버스로 교회 오시는 길’</strong> 가이드를 참고해 주세요.
@@ -207,9 +241,7 @@ export default function TransportSection() {
                       {/* Bus Info */}
                       <div className="flex flex-col gap-3 p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
                         <h4 className="font-bold text-[#00B956] dark:text-brand-gold text-base flex items-center gap-2">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
+                          <Bus className="w-5 h-5 shrink-0" />
                           야탑역에서 버스로 교회 오시는 길
                         </h4>
                         <div className="flex flex-col gap-3 pl-1 text-xs text-brand-navy-light/80 dark:text-brand-grey/80 leading-relaxed font-light">
