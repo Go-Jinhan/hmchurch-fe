@@ -304,10 +304,10 @@ export default function LocationSection() {
             <div className={`relative w-full overflow-hidden rounded-2xl bg-brand-grey dark:bg-[#3F2C20] my-4 shadow-inner transition-all duration-500 ${
               activeStep === 0 ? "aspect-[4/5]" : "aspect-[4/3]"
             }`}>
-              <div className="absolute inset-0 flex items-center justify-between z-10 px-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="absolute inset-0 flex items-center justify-between z-10 px-3 pointer-events-none">
                 <button
                   onClick={prevStep}
-                  className="p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer"
+                  className="p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer pointer-events-auto shadow-md"
                   aria-label="이전 단계"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -316,7 +316,7 @@ export default function LocationSection() {
                 </button>
                 <button
                   onClick={nextStep}
-                  className="p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer"
+                  className="p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer pointer-events-auto shadow-md"
                   aria-label="다음 단계"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
