@@ -142,7 +142,12 @@ function LoginInner() {
               className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-white dark:text-brand-navy bg-brand-gold hover:bg-[#c2a348] transition-colors shadow-md shadow-brand-gold/20 cursor-pointer disabled:opacity-60"
             >
               {submitting && <Loader2 size={16} className="animate-spin" />}
-              {submitting ? "로그인 중..." : "로그인"}
+              <span className="relative">
+                {submitting ? "로그인 중..." : "로그인"}
+                <span className="absolute left-full bottom-[-2px] ml-1 text-[9px] font-normal leading-none text-white/70 dark:text-brand-navy/70">
+                  Beta
+                </span>
+              </span>
             </button>
           </form>
         </div>

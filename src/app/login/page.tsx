@@ -129,7 +129,12 @@ function LoginForm() {
             className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-gold px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-60 dark:text-brand-navy"
           >
             {submitting && <Loader2 size={16} className="animate-spin" />}
-            {submitting ? "로그인 중" : "로그인"}
+            <span className="relative">
+              {submitting ? "로그인 중" : "로그인"}
+              <span className="absolute left-full bottom-[-2px] ml-1 text-[9px] font-normal leading-none text-white/70 dark:text-brand-navy/70">
+                Beta
+              </span>
+            </span>
           </button>
         </form>
 
