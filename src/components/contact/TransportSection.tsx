@@ -23,7 +23,7 @@ export default function TransportSection() {
           className="text-center mb-16"
         >
           <span className="text-brand-gold text-xs font-semibold tracking-widest uppercase">Details</span>
-          <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">상세 찾아오시는 길</h2>
+          <h2 className="text-3xl font-bold text-brand-navy dark:text-white mt-2">주차장 · 대중교통 안내</h2>
           <div className="h-1 w-8 bg-brand-gold mx-auto mt-4"></div>
         </motion.div>
 

@@ -76,29 +76,41 @@ async function request<T>(
   };
   if (!isFormData) headers["Content-Type"] = "application/json";
 
-  const res = await fetch(getApiUrl(path), {
-    ...options,
-    headers,
-    credentials: "include",
-  });
+  try {
+    const res = await fetch(getApiUrl(path), {
+      ...options,
+      headers,
+      credentials: "include",
+    });
 
-  if (!res.ok) {
-    let message = `요청에 실패했습니다. (${res.status})`;
-    try {
-      const data = await res.json();
-      if (data?.message) {
-        message = Array.isArray(data.message)
-          ? data.message.join(", ")
-          : data.message;
+    if (!res.ok) {
+      let message = `요청에 실패했습니다. (${res.status})`;
+      try {
+        const data = await res.json();
+        if (data?.message) {
+          message = Array.isArray(data.message)
+            ? data.message.join(", ")
+            : data.message;
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
+      throw new Error(message);
     }
-    throw new Error(message);
-  }
 
-  if (res.status === 204) return undefined as T;
-  return (await res.json()) as T;
+    if (res.status === 204) return undefined as T;
+    return (await res.json()) as T;
+  } catch (error) {
+    if (error instanceof Error) {
+      if (error.message === "Failed to fetch") {
+        throw new Error(
+          "서버와 통신할 수 없습니다. 인터넷 연결 또는 CORS 설정을 확인해 주세요.",
+        );
+      }
+      throw error;
+    }
+    throw new Error("알 수 없는 네트워크 오류가 발생했습니다.");
+  }
 }
 
 export function signUp(payload: SignUpPayload) {
