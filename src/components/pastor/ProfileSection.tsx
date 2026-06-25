@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Info, Compass } from "lucide-react";
@@ -29,6 +31,20 @@ type ProfileSectionProps = {
 };
 
 export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
+  const router = useRouter();
+  const [clickCount, setClickCount] = useState(0);
+
+  const handleImageClick = () => {
+    setClickCount((prev) => {
+      const nextCount = prev + 1;
+      if (nextCount >= 3) {
+        router.push("/admin");
+        return 0;
+      }
+      return nextCount;
+    });
+  };
+
   return (
     <section id="profile" className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20] scroll-mt-28">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-16 items-start">
@@ -50,8 +66,9 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
               alt="신원균 담임목사"
               fill
               sizes="(max-width: 1024px) 100vw, 400px"
-              className="object-cover object-center filter sepia-[15%] contrast-[102%] brightness-[98%] dark:brightness-[90%] dark:contrast-[98%]"
+              className="object-cover object-center filter sepia-[15%] contrast-[102%] brightness-[98%] dark:brightness-[90%] dark:contrast-[98%] cursor-pointer"
               priority
+              onClick={handleImageClick}
             />
 
             {/* 홈페이지 테마에 맞추어 이미지를 조화롭게 믹스해주는 오버레이 필터 */}
