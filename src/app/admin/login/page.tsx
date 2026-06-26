@@ -28,7 +28,14 @@ function LoginInner() {
         (saved ?? system) === "dark",
       );
 
+      const token = localStorage.getItem("hm_admin_token");
+      const headers: Record<string, string> = {};
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+      }
+
       void fetch(getApiUrl("/auth/me"), {
+        headers,
         credentials: "include",
       })
         .then(async (res) => {
@@ -81,6 +88,7 @@ function LoginInner() {
 
       if (data.access_token) {
         localStorage.setItem("hm_admin_token", data.access_token);
+        localStorage.setItem("access_token", data.access_token);
         router.replace(redirectTo);
       } else {
         setError("로그인 응답이 올바르지 않습니다.");
