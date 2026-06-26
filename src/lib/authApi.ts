@@ -66,6 +66,25 @@ export function isRegisteredProfileStatus(status: ChurchMemberStatus) {
   return status === "REGISTERED_MEMBER" || status === "NEWCOMER";
 }
 
+const TOKEN_KEY = "access_token";
+
+export function getAccessToken(): string | null {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setAccessToken(token: string) {
+  if (typeof window !== "undefined") {
+    localStorage.setItem(TOKEN_KEY, token);
+  }
+}
+
+export function removeAccessToken() {
+  if (typeof window !== "undefined") {
+    localStorage.removeItem(TOKEN_KEY);
+  }
+}
+
 async function request<T>(
   path: `/${string}`,
   options: RequestInit = {},
@@ -75,6 +94,11 @@ async function request<T>(
     ...(options.headers as Record<string, string>),
   };
   if (!isFormData) headers["Content-Type"] = "application/json";
+
+  const token = getAccessToken();
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
 
   try {
     const res = await fetch(getApiUrl(path), {
@@ -113,11 +137,15 @@ async function request<T>(
   }
 }
 
-export function signUp(payload: SignUpPayload) {
-  return request<AuthResponse>("/auth/signup", {
+export async function signUp(payload: SignUpPayload) {
+  const data = await request<AuthResponse>("/auth/signup", {
     method: "POST",
     body: JSON.stringify(payload),
   });
+  if (data?.access_token) {
+    setAccessToken(data.access_token);
+  }
+  return data;
 }
 
 export function checkNickname(nickname: string) {
@@ -127,11 +155,15 @@ export function checkNickname(nickname: string) {
 }
 
 /** identifier 는 이메일 또는 전화번호를 받는다. */
-export function login(identifier: string, password: string) {
-  return request<AuthResponse>("/auth/login", {
+export async function login(identifier: string, password: string) {
+  const data = await request<AuthResponse>("/auth/login", {
     method: "POST",
     body: JSON.stringify({ identifier, password }),
   });
+  if (data?.access_token) {
+    setAccessToken(data.access_token);
+  }
+  return data;
 }
 
 export function getCurrentUser() {
@@ -169,10 +201,19 @@ export function changePassword(payload: ChangePasswordPayload) {
   });
 }
 
-export function refreshSession() {
-  return request<AuthResponse>("/auth/refresh", { method: "POST" });
+export async function refreshSession() {
+  const data = await request<AuthResponse>("/auth/refresh", { method: "POST" });
+  if (data?.access_token) {
+    setAccessToken(data.access_token);
+  }
+  return data;
 }
 
-export function logout() {
-  return request<{ success: boolean }>("/auth/logout", { method: "POST" });
+export async function logout() {
+  try {
+    const data = await request<{ success: boolean }>("/auth/logout", { method: "POST" });
+    return data;
+  } finally {
+    removeAccessToken();
+  }
 }
