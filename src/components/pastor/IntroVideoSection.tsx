@@ -69,6 +69,10 @@ export default function IntroVideoSection() {
   const cueRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const hideControlsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const progressFrameRef = useRef<number | null>(null);
+  // DOM 직접 조작용 ref — React 렌더링 없이 60fps 부드러운 이동
+  const progressFillRef = useRef<HTMLDivElement>(null);
+  const progressThumbRef = useRef<HTMLDivElement>(null);
+  const progressTimeRef = useRef<HTMLSpanElement>(null);
   const [transcript, setTranscript] = useState<TranscriptCue[]>([]);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [currentTime, setCurrentTime] = useState(0);
@@ -161,8 +165,20 @@ export default function IntroVideoSection() {
     if (!isPlaying) return;
 
     const syncProgress = () => {
-      const currentTime = videoRef.current?.currentTime ?? 0;
-      setCurrentTime(currentTime);
+      const video = videoRef.current;
+      if (!video) return;
+      const t = video.currentTime;
+      const d = video.duration || 0;
+      const pct = d > 0 ? (t / d) * 100 : 0;
+      const pctStr = `${pct}%`;
+
+      // DOM 직접 조작 — React state/렌더링 없이 60fps 업데이트
+      if (progressFillRef.current) progressFillRef.current.style.width = pctStr;
+      if (progressThumbRef.current) progressThumbRef.current.style.left = pctStr;
+      if (progressTimeRef.current) progressTimeRef.current.textContent = formatTime(t);
+
+      // React state는 자막 동기화에만 사용 (빈도 낮음)
+      setCurrentTime(t);
 
       progressFrameRef.current = requestAnimationFrame(syncProgress);
     };
@@ -377,24 +393,37 @@ export default function IntroVideoSection() {
 
     return (
       <div className={`${controlsContainerClass} ${className}`}>
-        <input
-          type="range"
-          min="0"
-          max={duration || 0}
-          step="0.1"
-          value={currentTime}
-          onChange={(event) => handleSeek(event.target.value)}
-          className="pastor-video-range"
-          aria-label="영상 재생 위치"
-          style={
-            {
-              "--progress": `${duration > 0 ? (currentTime / duration) * 100 : 0}%`,
-            } as React.CSSProperties
-          }
-        />
+        {/* 커스텀 progress bar — lineage shimmer 효과 적용 */}
+        <div className="pastor-progress-wrap">
+          {/* 실제 시각 표현 — width/left는 rAF DOM 직접 조작 */}
+          <div className="pastor-progress-track">
+            <div
+              ref={progressFillRef}
+              className="pastor-progress-fill"
+              style={{ width: "0%" }}
+            />
+            {/* thumb */}
+            <div
+              ref={progressThumbRef}
+              className="pastor-progress-thumb"
+              style={{ left: "0%" }}
+            />
+          </div>
+          {/* 투명 input — 클릭/드래그 상호작용용 */}
+          <input
+            type="range"
+            min="0"
+            max={duration || 0}
+            step="0.1"
+            value={currentTime}
+            onChange={(event) => handleSeek(event.target.value)}
+            className="pastor-progress-input"
+            aria-label="영상 재생 위치"
+          />
+        </div>
 
         <div className={`mt-2 flex items-center justify-between gap-3 text-[10px] font-semibold sm:text-[11px] ${timeTextClass}`}>
-          <span>{formatTime(currentTime)}</span>
+          <span ref={progressTimeRef}>{formatTime(currentTime)}</span>
           <span>{playbackRate}x</span>
           <span>{formatTime(duration)}</span>
         </div>
