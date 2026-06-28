@@ -386,6 +386,11 @@ export default function IntroVideoSection() {
           onChange={(event) => handleSeek(event.target.value)}
           className="pastor-video-range"
           aria-label="영상 재생 위치"
+          style={
+            {
+              "--progress": `${duration > 0 ? (currentTime / duration) * 100 : 0}%`,
+            } as React.CSSProperties
+          }
         />
 
         <div className={`mt-2 flex items-center justify-between gap-3 text-[10px] font-semibold sm:text-[11px] ${timeTextClass}`}>
