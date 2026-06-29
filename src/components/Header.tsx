@@ -207,12 +207,22 @@ export default function Header() {
             <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:hidden">
               HANMAUM REFORMED CHURCH
             </span>
-            <div className="flex lg:hidden w-full justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none mt-1">
-              {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
-                <span key={i} className={char === " " ? "w-[3px]" : ""}>
-                  {char === " " ? "\u00A0" : char}
-                </span>
-              ))}
+            <div className="lg:hidden mt-1 relative overflow-visible">
+              <AnimatePresence>
+                {!isScrolled && (
+                  <motion.div
+                    initial={{ opacity: 1, y: 0 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
+                    className="flex w-full justify-between text-[7.5px] max-[390px]:text-[6.7px] min-[400px]:text-[8.2px] font-bold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none"
+                  >
+                    {"대한예수교장로회(대신)".split("").map((char, i) => (
+                      <span key={i}>{char}</span>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
           <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden md:inline-block"></span>
