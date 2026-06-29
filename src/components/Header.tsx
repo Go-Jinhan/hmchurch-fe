@@ -527,40 +527,47 @@ export default function Header() {
                   <span className="text-sm font-extrabold text-brand-navy dark:text-brand-grey">
                     분당한마음개혁교회
                   </span>
-                  <span className="text-[11px] text-brand-navy-light dark:text-brand-grey/85 leading-relaxed">
-                    <button
-                      type="button"
-                      onClick={copyAddress}
-                      className="text-left hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer"
-                      aria-label="교회 주소 복사"
-                    >
-                      주소: {CHURCH_ADDRESS}
-                      <br />
-                      ({CHURCH_LOT_ADDRESS})
-                      <span className="text-[10px] ml-1 text-brand-gold font-bold">
-                        {isAddressCopied ? " · 복사됨" : " · 복사"}
-                      </span>
-                    </button><br />
-                    연락처:{" "}
-                    <a href={PASTOR_PHONE.href} className="hover:text-brand-gold transition-colors">
-                      {PASTOR_PHONE.label}
-                    </a>{" "}
-                    <button
-                      type="button"
-                      onClick={copyPastorName}
-                      className="hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer text-xs font-semibold"
-                      aria-label="목사님 성함 복사"
-                    >
-                      (신원균 목사님)
-                      {isNameCopied && (
-                        <span className="text-[10px] ml-1 text-brand-gold font-bold">
-                          복사됨
+                  <div className="text-[11.5px] text-brand-navy-light dark:text-brand-grey/85 leading-relaxed space-y-1.5 mt-1.5">
+                    <div>
+                      <button
+                        type="button"
+                        onClick={copyAddress}
+                        className="text-left hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer group/addr"
+                        aria-label="교회 주소 복사"
+                      >
+                        <span className="font-extrabold text-brand-gold dark:text-[#EAD0B9] mr-1.5">주소</span>
+                        <span className="font-semibold text-brand-navy dark:text-brand-grey group-hover/addr:text-brand-gold">{CHURCH_ADDRESS}</span>
+                        <span className="block text-[10px] text-brand-navy-light/65 dark:text-brand-grey/60 pl-8">
+                          ({CHURCH_LOT_ADDRESS})
+                          <span className="text-brand-gold font-bold ml-1 text-[9.5px]">
+                            {isAddressCopied ? " · 복사됨" : " · 복사"}
+                          </span>
                         </span>
-                      )}
-                    </button>
-                    <br />
-                    성경을 바르게 배우고, 성경의 원리대로 예배합니다.
-                  </span>
+                      </button>
+                    </div>
+                    <div>
+                      <span className="font-extrabold text-brand-gold dark:text-[#EAD0B9] mr-1.5">연락처</span>
+                      <a href={PASTOR_PHONE.href} className="font-semibold text-brand-navy dark:text-brand-grey hover:text-brand-gold transition-colors">
+                        {PASTOR_PHONE.label}
+                      </a>{" "}
+                      <button
+                        type="button"
+                        onClick={copyPastorName}
+                        className="hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer text-[10px] font-semibold text-brand-navy-light/60 dark:text-brand-grey/60 ml-1"
+                        aria-label="목사님 성함 복사"
+                      >
+                        (신원균 목사님)
+                        {isNameCopied && (
+                          <span className="text-[9px] ml-0.5 text-brand-gold font-bold">
+                            복사됨
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                    <div className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/50 pt-1 font-medium">
+                      성경을 바르게 배우고, 성경의 원리대로 예배합니다.
+                    </div>
+                  </div>
                 </div>
 
                 {/* 빠른 바로가기 링크 버튼 */}
