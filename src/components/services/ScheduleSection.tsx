@@ -52,23 +52,23 @@ export default function ScheduleSection() {
             <h2 className="text-2xl font-bold text-brand-navy dark:text-brand-grey">예배 시간표</h2>
           </div>
 
-          <div className="w-full overflow-x-auto rounded-2xl border border-brand-gold/15 bg-white dark:bg-[#4A3527] shadow-sm">
-            <table className="w-full text-left border-collapse min-w-[500px] text-sm">
+          <div className="w-full overflow-hidden rounded-2xl border border-brand-gold/15 bg-white dark:bg-[#4A3527] shadow-sm">
+            <table className="w-full text-left border-collapse min-w-0 text-[11.5px] sm:text-sm">
               <thead>
                 <tr className="bg-brand-grey dark:bg-[#38261B] text-brand-navy dark:text-brand-grey font-bold border-b border-brand-gold/15">
-                  <th className="p-5 w-[30%]">예배 및 모임</th>
-                  <th className="p-5 w-[25%]">시간</th>
-                  <th className="p-5 w-[20%]">장소</th>
-                  <th className="p-5 w-[25%]">대상</th>
+                  <th className="p-2 py-3 sm:p-4 md:p-5 pl-3 sm:pl-5 w-[30%]">예배 및 모임</th>
+                  <th className="p-2 py-3 sm:p-4 md:p-5 w-[25%]">시간</th>
+                  <th className="p-2 py-3 sm:p-4 md:p-5 w-[15%]">장소</th>
+                  <th className="p-2 py-3 sm:p-4 md:p-5 pr-3 sm:pr-5 w-[30%]">대상</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-brand-gold/10 text-brand-navy-light dark:text-brand-grey">
                 {MAIN_SERVICES.map((service) => (
                   <tr key={service.name} className="hover:bg-brand-grey/50 dark:hover:bg-brand-navy/30 transition-colors">
-                    <td className="p-5 font-semibold text-brand-navy dark:text-brand-grey">{service.name}</td>
-                    <td className="p-5 text-brand-gold font-semibold">{service.time}</td>
-                    <td className="p-5">{service.place}</td>
-                    <td className="p-5 font-normal">{service.target}</td>
+                    <td className="p-2 py-3.5 sm:p-4 md:p-5 pl-3 sm:pl-5 font-semibold text-brand-navy dark:text-brand-grey">{service.name}</td>
+                    <td className="p-2 py-3.5 sm:p-4 md:p-5 text-brand-gold font-semibold whitespace-nowrap">{service.time}</td>
+                    <td className="p-2 py-3.5 sm:p-4 md:p-5">{service.place}</td>
+                    <td className="p-2 py-3.5 sm:p-4 md:p-5 pr-3 sm:pr-5 font-normal leading-tight">{service.target}</td>
                   </tr>
                 ))}
               </tbody>
