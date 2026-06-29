@@ -384,22 +384,13 @@ export default function Header() {
               className="fixed inset-0 bg-black/45 backdrop-blur-xs z-30 lg:hidden"
             />
 
-            {/* 실제 메뉴 패널 (오른쪽 배치, 왼쪽 여백) */}
+            {/* 실제 메뉴 패널 (오른쪽 배치, 왼쪽 여백 - 드래그 제스처 제거로 흔들림 방지) */}
             <motion.div
-              drag="x"
-              dragConstraints={{ left: 0, right: 300 }}
-              dragElastic={{ left: 0.05, right: 0.85 }}
-              onDragEnd={(event, info) => {
-                // 오른쪽으로 100px 이상 밀었거나 밀어내는 속도가 빠를 때 드로어 닫기
-                if (info.offset.x > 100 || info.velocity.x > 400) {
-                  setIsMobileMenuOpen(false);
-                }
-              }}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5 touch-pan-y"
+              transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5"
             >
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
