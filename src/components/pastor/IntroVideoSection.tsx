@@ -69,10 +69,15 @@ export default function IntroVideoSection() {
   const cueRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const hideControlsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const progressFrameRef = useRef<number | null>(null);
-  // DOM 직접 조작용 ref — React 렌더링 없이 60fps 부드러운 이동
-  const progressFillRef = useRef<HTMLDivElement>(null);
-  const progressThumbRef = useRef<HTMLDivElement>(null);
-  const progressTimeRef = useRef<HTMLSpanElement>(null);
+  // DOM 직접 조작용 ref — 모바일용
+  const progressFillMobileRef = useRef<HTMLDivElement>(null);
+  const progressThumbMobileRef = useRef<HTMLDivElement>(null);
+  const progressTimeMobileRef = useRef<HTMLSpanElement>(null);
+  // DOM 직접 조작용 ref — 데스크톱용
+  const progressFillDesktopRef = useRef<HTMLDivElement>(null);
+  const progressThumbDesktopRef = useRef<HTMLDivElement>(null);
+  const progressTimeDesktopRef = useRef<HTMLSpanElement>(null);
+
   const [transcript, setTranscript] = useState<TranscriptCue[]>([]);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [currentTime, setCurrentTime] = useState(0);
@@ -172,10 +177,15 @@ export default function IntroVideoSection() {
       const pct = d > 0 ? (t / d) * 100 : 0;
       const pctStr = `${pct}%`;
 
-      // DOM 직접 조작 — React state/렌더링 없이 60fps 업데이트
-      if (progressFillRef.current) progressFillRef.current.style.width = pctStr;
-      if (progressThumbRef.current) progressThumbRef.current.style.left = pctStr;
-      if (progressTimeRef.current) progressTimeRef.current.textContent = formatTime(t);
+      // 모바일 컨트롤 업데이트
+      if (progressFillMobileRef.current) progressFillMobileRef.current.style.width = pctStr;
+      if (progressThumbMobileRef.current) progressThumbMobileRef.current.style.left = pctStr;
+      if (progressTimeMobileRef.current) progressTimeMobileRef.current.textContent = formatTime(t);
+
+      // 데스크톱 컨트롤 업데이트
+      if (progressFillDesktopRef.current) progressFillDesktopRef.current.style.width = pctStr;
+      if (progressThumbDesktopRef.current) progressThumbDesktopRef.current.style.left = pctStr;
+      if (progressTimeDesktopRef.current) progressTimeDesktopRef.current.textContent = formatTime(t);
 
       // React state는 자막 동기화에만 사용 (빈도 낮음)
       setCurrentTime(t);
@@ -299,6 +309,19 @@ export default function IntroVideoSection() {
     const nextTime = Number(value);
     video.currentTime = nextTime;
     setCurrentTime(nextTime);
+
+    // 멈춤 상태에서도 드래그 시 진행률 바 위치가 수동으로 즉각 갱신되도록 처리
+    const d = video.duration || 0;
+    const pct = d > 0 ? (nextTime / d) * 100 : 0;
+    const pctStr = `${pct}%`;
+
+    if (progressFillMobileRef.current) progressFillMobileRef.current.style.width = pctStr;
+    if (progressThumbMobileRef.current) progressThumbMobileRef.current.style.left = pctStr;
+    if (progressTimeMobileRef.current) progressTimeMobileRef.current.textContent = formatTime(nextTime);
+
+    if (progressFillDesktopRef.current) progressFillDesktopRef.current.style.width = pctStr;
+    if (progressThumbDesktopRef.current) progressThumbDesktopRef.current.style.left = pctStr;
+    if (progressTimeDesktopRef.current) progressTimeDesktopRef.current.textContent = formatTime(nextTime);
   }
 
   function toggleMute() {
@@ -375,7 +398,7 @@ export default function IntroVideoSection() {
   const playButtonClass =
     "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/20 text-[#4A2B1B] shadow-sm transition-colors hover:bg-brand-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-brand-gold/20 dark:text-[#D8B98A] dark:hover:bg-brand-gold/30";
 
-  function renderVideoControls(className = "", isOverlay = false) {
+  function renderVideoControls(className = "", isOverlay = false, isMobile = false) {
     const controlsContainerClass = isOverlay
       ? "rounded-xl border border-white/15 bg-black/70 p-2.5 shadow-lg backdrop-blur-md"
       : "rounded-2xl border border-brand-gold/15 bg-brand-beige/70 p-4 shadow-sm dark:bg-[#20140D]";
@@ -391,6 +414,10 @@ export default function IntroVideoSection() {
     const iconSize = isOverlay ? 15 : 17;
     const playIconSize = isOverlay ? 16 : 18;
 
+    const fillRef = isMobile ? progressFillMobileRef : progressFillDesktopRef;
+    const thumbRef = isMobile ? progressThumbMobileRef : progressThumbDesktopRef;
+    const timeRef = isMobile ? progressTimeMobileRef : progressTimeDesktopRef;
+
     return (
       <div className={`${controlsContainerClass} ${className}`}>
         {/* 커스텀 progress bar — lineage shimmer 효과 적용 */}
@@ -398,13 +425,13 @@ export default function IntroVideoSection() {
           {/* 실제 시각 표현 — width/left는 rAF DOM 직접 조작 */}
           <div className="pastor-progress-track">
             <div
-              ref={progressFillRef}
+              ref={fillRef}
               className="pastor-progress-fill"
               style={{ width: "0%" }}
             />
             {/* thumb */}
             <div
-              ref={progressThumbRef}
+              ref={thumbRef}
               className="pastor-progress-thumb"
               style={{ left: "0%" }}
             />
@@ -423,7 +450,7 @@ export default function IntroVideoSection() {
         </div>
 
         <div className={`mt-2 flex items-center justify-between gap-3 text-[10px] font-semibold sm:text-[11px] ${timeTextClass}`}>
-          <span ref={progressTimeRef}>{formatTime(currentTime)}</span>
+          <span ref={timeRef}>{formatTime(currentTime)}</span>
           <span>{playbackRate}x</span>
           <span>{formatTime(duration)}</span>
         </div>
@@ -573,6 +600,7 @@ export default function IntroVideoSection() {
                   mobileControlsVisible ? "opacity-100" : "pointer-events-none opacity-0"
                 }`,
                 true,
+                true,
               )}
             </div>
           </motion.div>
@@ -619,7 +647,7 @@ export default function IntroVideoSection() {
               </div>
             </div>
 
-            {renderVideoControls("hidden lg:block")}
+            {renderVideoControls("hidden lg:block", false, false)}
           </motion.div>
         </div>
       </div>
