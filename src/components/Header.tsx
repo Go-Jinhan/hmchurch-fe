@@ -207,11 +207,21 @@ export default function Header() {
             <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:hidden">
               HANMAUM REFORMED CHURCH
             </span>
-            <div className="lg:hidden mt-1.5 h-3 flex items-center justify-center relative overflow-visible w-full">
+            {/* md 이상 lg 미만 (태블릿): 우측에 한글 교단명이 노출되므로 아래에는 영어만 꽉 차게 노출 */}
+            <div className="hidden md:flex lg:hidden mt-1.5 h-3 justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none w-full">
+              {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
+                <span key={i} className={char === " " ? "w-[2.5px]" : ""}>
+                  {char === " " ? "\u00A0" : char}
+                </span>
+              ))}
+            </div>
+
+            {/* md 미만 (모바일): 우측 한글 교단명이 사라지므로 아래 텍스트가 한글 <-> 영어로 스크롤 전환됨 */}
+            <div className="md:hidden mt-1.5 h-3 flex items-center justify-center relative overflow-visible w-full">
               <AnimatePresence mode="popLayout">
                 {isScrolled ? (
                   <motion.div
-                    key="english-sub"
+                    key="english-sub-mobile"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
@@ -226,7 +236,7 @@ export default function Header() {
                   </motion.div>
                 ) : (
                   <motion.div
-                    key="korean-sub"
+                    key="korean-sub-mobile"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
