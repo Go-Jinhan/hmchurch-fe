@@ -207,15 +207,15 @@ export default function Header() {
             <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:hidden">
               HANMAUM REFORMED CHURCH
             </span>
-            <div className="lg:hidden mt-1.5 h-3 relative">
+            <div className="lg:hidden mt-1.5 h-3 flex items-center justify-center">
               <AnimatePresence>
                 {!isScrolled && (
                   <motion.div
                     initial={{ opacity: 1, y: 0 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="absolute inset-x-0 top-0 flex items-center justify-center text-[8.5px] max-[390px]:text-[7.5px] min-[400px]:text-[9px] font-bold tracking-[0.18em] text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none whitespace-nowrap"
+                    exit={{ opacity: 0, y: 5 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="text-[8.5px] max-[390px]:text-[7.5px] min-[400px]:text-[9px] font-bold tracking-[0.18em] text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none whitespace-nowrap"
                   >
                     대한예수교장로회(대신)
                   </motion.div>
