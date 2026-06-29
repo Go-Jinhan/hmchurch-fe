@@ -1,6 +1,6 @@
 import { PASTOR_PHONE } from "@/data/churchLinks";
 
-const EFFECTIVE_DATE = "2026년 6월 19일";
+const EFFECTIVE_DATE = "2026년 6월 18일";
 
 const PRIVACY_SECTIONS = [
   {
