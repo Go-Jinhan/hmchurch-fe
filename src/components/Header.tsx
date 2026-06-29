@@ -207,8 +207,8 @@ export default function Header() {
             <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:hidden">
               HANMAUM REFORMED CHURCH
             </span>
-            {/* md 이상 lg 미만 (태블릿): 우측에 한글 교단명이 노출되므로 아래에는 영어만 꽉 차게 노출 */}
-            <div className="hidden md:flex lg:hidden mt-1.5 h-3 justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none w-full">
+            {/* md 이상 lg 미만 (태블릿): 우측에 한글 교단명이 노출되므로 아래에는 영어만 꽉 차게 노출 (우측 자간 여백 대응 pr-[0.27em] 추가) */}
+            <div className="hidden md:flex lg:hidden mt-1.5 h-3 justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none w-full pr-[0.27em]">
               {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
                 <span key={i} className={char === " " ? "w-[2.5px]" : ""}>
                   {char === " " ? "\u00A0" : char}
