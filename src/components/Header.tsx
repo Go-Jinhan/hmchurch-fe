@@ -207,21 +207,18 @@ export default function Header() {
             <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:hidden">
               HANMAUM REFORMED CHURCH
             </span>
-            <div className="lg:hidden mt-1.5 h-3 flex items-center justify-center">
-              <AnimatePresence>
-                {!isScrolled && (
-                  <motion.div
-                    initial={{ opacity: 1, y: 0 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 5 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="text-[8.5px] max-[390px]:text-[7.5px] min-[400px]:text-[9px] font-bold tracking-[0.18em] text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none whitespace-nowrap"
-                  >
-                    대한예수교장로회(대신)
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            <motion.div
+              animate={{
+                opacity: isScrolled ? 0 : 1,
+                y: isScrolled ? 6 : 0,
+                height: isScrolled ? 0 : "auto",
+                marginTop: isScrolled ? 0 : "0.375rem",
+              }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="lg:hidden w-full flex items-center justify-center text-[8.5px] max-[390px]:text-[7.5px] min-[400px]:text-[9.3px] font-bold tracking-[0.18em] text-brand-navy-light dark:text-brand-grey transition-colors group-hover:text-brand-gold/90 whitespace-nowrap overflow-hidden"
+            >
+              대한예수교장로회(대신)
+            </motion.div>
           </div>
           <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden md:inline-block"></span>
           <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden md:inline-block">
