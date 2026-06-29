@@ -4,6 +4,7 @@ export type ChurchMemberStatus = "SAINT" | "NEWCOMER" | "REGISTERED_MEMBER";
 export type AccountStatus = "ACTIVE" | "REJECTED" | "SUSPENDED" | "REMOVED";
 export type UserRole = "ADMIN" | "USER";
 export type ProfileAvatar = "DEFAULT";
+export type UserGender = "MALE" | "FEMALE";
 
 export const PROFILE_AVATAR_IMAGES: Record<ProfileAvatar, string> = {
   DEFAULT: "/images/avatars/default-avatar.svg",
@@ -15,6 +16,8 @@ export interface CurrentUser {
   nickname: string | null;
   name: string | null;
   phone: string | null;
+  gender: UserGender | null;
+  birthYear: number | null;
   role: UserRole;
   accountStatus: AccountStatus;
   accountStatusReason: string | null;
@@ -60,6 +63,11 @@ export const ACCOUNT_STATUS_LABELS: Record<AccountStatus, string> = {
   REJECTED: "거절",
   SUSPENDED: "일시 정지",
   REMOVED: "퇴장",
+};
+
+export const USER_GENDER_LABELS: Record<UserGender, string> = {
+  MALE: "남성",
+  FEMALE: "여성",
 };
 
 export function isRegisteredProfileStatus(status: ChurchMemberStatus) {
@@ -173,6 +181,8 @@ export function getCurrentUser() {
 export interface UpdateProfilePayload {
   nickname: string;
   phone: string;
+  gender: UserGender | null;
+  birthYear: number | null;
 }
 
 export interface ChangePasswordPayload {

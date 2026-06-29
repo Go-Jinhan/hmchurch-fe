@@ -22,6 +22,7 @@ import UserAvatar from "@/components/auth/UserAvatar";
 import {
   ACCOUNT_STATUS_LABELS,
   CHURCH_MEMBER_STATUS_LABELS,
+  USER_GENDER_LABELS,
   isRegisteredProfileStatus,
   type ChurchMemberStatus,
 } from "@/lib/authApi";
@@ -81,6 +82,8 @@ export default function MyPage() {
 
   const displayName = user.nickname || user.name || "회원";
   const realName = user.name || "-";
+  const genderLabel = user.gender ? USER_GENDER_LABELS[user.gender] : "-";
+  const birthYearLabel = user.birthYear ? `${user.birthYear}년` : "-";
   const joinedAt = formatJoinDate(user.createdAt);
   const updatedAt = formatShortDate(user.updatedAt);
   const registeredProfile = isRegisteredProfileStatus(user.churchMemberStatus);
@@ -184,7 +187,13 @@ export default function MyPage() {
               </div>
 
               <div className="mt-8 grid gap-4 md:grid-cols-2">
-                <InfoItem icon={UserRound} label="이름" value={realName} />
+                <InfoItem
+                  icon={UserRound}
+                  label="이름"
+                  value={realName}
+                  trailingValue={genderLabel}
+                />
+                <InfoItem icon={CalendarDays} label="출생연도" value={birthYearLabel} />
                 <InfoItem icon={Mail} label="이메일" value={user.email || "-"} />
                 <InfoItem icon={Phone} label="전화번호" value={user.phone || "-"} />
                 <InfoItem
@@ -261,25 +270,33 @@ function InfoItem({
   icon: Icon,
   label,
   value,
+  trailingValue,
 }: {
   icon: React.ComponentType<{ size?: number; className?: string }>;
   label: string;
   value: string;
+  trailingValue?: string;
 }) {
   return (
     <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-brand-gold/10 bg-[#FCFAF6] px-4 py-3.5 dark:bg-[#2A1B12]/45">
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold">
         <Icon size={18} />
       </span>
-      <div className="min-w-0">
-        <p className="text-xs font-bold text-brand-navy-light/60 dark:text-brand-grey/60">
-          {label}
-        </p>
-        <p className="truncate text-sm font-bold text-brand-navy dark:text-white">
-          {value}
-        </p>
+      <div className="flex min-w-0 flex-1 items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-bold text-brand-navy-light/60 dark:text-brand-grey/60">
+            {label}
+          </p>
+          <p className="truncate text-sm font-bold text-brand-navy dark:text-white">
+            {value}
+          </p>
+        </div>
+        {trailingValue && (
+          <span className="shrink-0 rounded-full border border-brand-gold/20 bg-brand-gold/10 px-2.5 py-1 text-xs font-extrabold text-brand-gold">
+            {trailingValue}
+          </span>
+        )}
       </div>
     </div>
   );
 }
-

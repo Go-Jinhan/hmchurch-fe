@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  CalendarDays,
   Eye,
   EyeOff,
   KeyRound,
@@ -15,11 +16,18 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import AlertModal from "@/components/common/AlertModal";
-import { changePassword, updateProfile } from "@/lib/authApi";
+import {
+  USER_GENDER_LABELS,
+  changePassword,
+  updateProfile,
+  type UserGender,
+} from "@/lib/authApi";
 
 const PHONE_PATTERN = /^01[016789]-?\d{3,4}-?\d{4}$/;
 const NICKNAME_PATTERN = /^[가-힣A-Za-z0-9_]{2,30}$/;
 const MIN_PASSWORD_LENGTH = 8;
+const MIN_BIRTH_YEAR = 1900;
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function MyPageEdit() {
   const { user, status, refresh } = useAuth();
@@ -66,6 +74,8 @@ export default function MyPageEdit() {
         <ProfileForm
           initialNickname={user.nickname || ""}
           initialPhone={user.phone || ""}
+          initialGender={user.gender}
+          initialBirthYear={user.birthYear}
           onUpdated={refresh}
         />
 
@@ -78,21 +88,33 @@ export default function MyPageEdit() {
 function ProfileForm({
   initialNickname,
   initialPhone,
+  initialGender,
+  initialBirthYear,
   onUpdated,
 }: {
   initialNickname: string;
   initialPhone: string;
+  initialGender: UserGender | null;
+  initialBirthYear: number | null;
   onUpdated: () => Promise<void>;
 }) {
   const [nickname, setNickname] = useState(initialNickname);
   const [phone, setPhone] = useState(initialPhone);
+  const [gender, setGender] = useState<UserGender | "">(initialGender || "");
+  const [birthYear, setBirthYear] = useState(
+    initialBirthYear ? String(initialBirthYear) : "",
+  );
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [modal, setModal] = useState<{ title: string; message: string } | null>(
     null,
   );
 
-  const dirty = nickname !== initialNickname || phone !== initialPhone;
+  const dirty =
+    nickname !== initialNickname ||
+    phone !== initialPhone ||
+    gender !== (initialGender || "") ||
+    birthYear !== (initialBirthYear ? String(initialBirthYear) : "");
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -106,11 +128,27 @@ function ProfileForm({
       setError("전화번호 형식을 확인해주세요. (예: 010-1234-5678)");
       return;
     }
+    if (birthYear) {
+      const parsedBirthYear = Number(birthYear);
+      if (
+        !Number.isInteger(parsedBirthYear) ||
+        parsedBirthYear < MIN_BIRTH_YEAR ||
+        parsedBirthYear > CURRENT_YEAR
+      ) {
+        setError(`출생연도는 ${MIN_BIRTH_YEAR}년부터 ${CURRENT_YEAR}년 사이여야 합니다.`);
+        return;
+      }
+    }
 
     setError("");
     setSubmitting(true);
     try {
-      await updateProfile({ nickname, phone });
+      await updateProfile({
+        nickname,
+        phone,
+        gender: gender || null,
+        birthYear: birthYear ? Number(birthYear) : null,
+      });
       await onUpdated();
       setModal({
         title: "저장 완료",
@@ -153,6 +191,31 @@ function ProfileForm({
             onChange={(e) => setPhone(e.target.value)}
             placeholder="010-1234-5678"
             required
+            className={inputClass}
+          />
+        </FieldLabel>
+
+        <FieldLabel label="성별" icon={<UserRound size={16} />}>
+          <select
+            value={gender}
+            onChange={(e) => setGender(e.target.value as UserGender | "")}
+            className={inputClass}
+          >
+            <option value="">선택 안 함</option>
+            <option value="MALE">{USER_GENDER_LABELS.MALE}</option>
+            <option value="FEMALE">{USER_GENDER_LABELS.FEMALE}</option>
+          </select>
+        </FieldLabel>
+
+        <FieldLabel label="출생연도" icon={<CalendarDays size={16} />}>
+          <input
+            type="number"
+            value={birthYear}
+            onChange={(e) => setBirthYear(e.target.value)}
+            min={MIN_BIRTH_YEAR}
+            max={CURRENT_YEAR}
+            inputMode="numeric"
+            placeholder="예: 1990"
             className={inputClass}
           />
         </FieldLabel>

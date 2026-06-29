@@ -3,6 +3,7 @@ import type {
   AccountStatus,
   ChurchMemberStatus,
   ProfileAvatar,
+  UserGender,
   UserRole,
 } from "./authApi";
 
@@ -46,6 +47,8 @@ export interface AdminUser {
   email: string | null;
   name: string | null;
   phone: string | null;
+  gender: UserGender | null;
+  birthYear: number | null;
   role: UserRole;
   accountStatus: AccountStatus;
   accountStatusReason: string | null;
