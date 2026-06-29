@@ -527,13 +527,15 @@ export default function Header() {
                     alt="분당한마음개혁교회 로고"
                     className="h-7 w-auto object-contain dark:brightness-95"
                   />
-                  <div className="flex flex-col text-left">
-                    <span className="text-sm font-extrabold text-brand-navy dark:text-brand-grey leading-tight">
+                  <div className="flex flex-col text-left min-w-0">
+                    <span className="text-sm font-extrabold text-brand-navy dark:text-brand-grey leading-tight whitespace-nowrap">
                       분당한마음개혁교회
                     </span>
-                    <span className="text-[9.5px] text-brand-gold dark:text-[#EAD0B9] font-bold tracking-wider leading-none mt-1">
-                      대한예수교장로회(대신)
-                    </span>
+                    <div className="w-full flex justify-between text-[9px] text-brand-gold dark:text-[#EAD0B9] font-bold leading-none mt-1.5">
+                      {"대한예수교장로회(대신)".split("").map((char, i) => (
+                        <span key={i}>{char}</span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
