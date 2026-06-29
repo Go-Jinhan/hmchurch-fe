@@ -32,12 +32,10 @@ const SERMON_CATEGORIES = ["전체", "주일예배", "교리강해", "성경강�
 
 export default function SermonsSection() {
   const [sermonCategory, setSermonCategory] = useState("전체");
-  const [visibleCount, setVisibleCount] = useState(4);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const handleCategoryChange = (category: string) => {
     setSermonCategory(category);
-    setVisibleCount(4);
     setExpandedIds({});
   };
 
@@ -50,7 +48,6 @@ export default function SermonsSection() {
   const filteredPlaylists = PLAYLISTS.filter(
     (p) => sermonCategory === "전체" || p.cat === sermonCategory
   );
-  const displayedPlaylists = filteredPlaylists.slice(0, visibleCount);
 
   return (
     <section id="sermons" className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#20140D] border-t border-brand-gold/10 scroll-mt-28">
@@ -95,10 +92,10 @@ export default function SermonsSection() {
 
         {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
         <div className="w-full rounded-3xl bg-white/40 dark:bg-brand-navy/30 border border-brand-gold/20 shadow-[inset_0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden">
-          {/* Inner Scrollable Container */}
-          <div className="w-full max-h-[840px] overflow-y-auto px-4 md:px-8 custom-scrollbar">
+          {/* Inner Scrollable Container (모바일은 2줄 높이인 h-[460px], 데스크톱은 2줄 높이인 lg:h-[780px]로 고정) */}
+          <div className="w-full h-[460px] sm:h-[500px] lg:h-[780px] overflow-y-auto px-4 md:px-8 custom-scrollbar">
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-8 sm:gap-y-12 w-full pt-6 pb-8 sm:pt-10 sm:pb-12">
-              {displayedPlaylists.map((item, idx) => (
+              {filteredPlaylists.map((item, idx) => (
                 <motion.div
                   key={item.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -164,17 +161,6 @@ export default function SermonsSection() {
                 </motion.div>
               ))}
             </div>
-            {/* 더보기 버튼 */}
-            {filteredPlaylists.length > visibleCount && (
-              <div className="w-full flex justify-center pb-8">
-                <button
-                  onClick={() => setVisibleCount((prev) => prev + 4)}
-                  className="cursor-pointer px-6 py-2.5 rounded-full border border-brand-gold/30 bg-white/70 hover:bg-white text-brand-navy-light hover:text-brand-gold font-bold text-xs tracking-wider transition-all duration-300 dark:bg-[#32221A]/70 dark:text-brand-grey dark:hover:bg-[#4A3527] dark:hover:text-brand-gold dark:border-brand-gold/20 shadow-xs"
-                >
-                  더 많은 설교 보기 (+4)
-                </button>
-              </div>
-            )}
           </div>
         </div>
       </div>
