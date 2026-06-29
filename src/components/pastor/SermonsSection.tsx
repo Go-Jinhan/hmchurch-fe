@@ -32,6 +32,22 @@ const SERMON_CATEGORIES = ["전체", "주일예배", "교리강해", "성경강�
 
 export default function SermonsSection() {
   const [sermonCategory, setSermonCategory] = useState("전체");
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const handleCategoryChange = (category: string) => {
+    setSermonCategory(category);
+    setExpandedIds({});
+  };
+
+  const toggleExpand = (id: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const filteredPlaylists = PLAYLISTS.filter(
+    (p) => sermonCategory === "전체" || p.cat === sermonCategory
+  );
 
   return (
     <section id="sermons" className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#20140D] border-t border-brand-gold/10 scroll-mt-28">
@@ -62,7 +78,7 @@ export default function SermonsSection() {
           {SERMON_CATEGORIES.map((category) => (
             <button
               key={category}
-              onClick={() => setSermonCategory(category)}
+              onClick={() => handleCategoryChange(category)}
               className={`cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
                 sermonCategory === category
                   ? "bg-brand-gold text-white dark:text-[#38261B] shadow-sm"
@@ -76,10 +92,10 @@ export default function SermonsSection() {
 
         {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
         <div className="w-full rounded-3xl bg-white/40 dark:bg-brand-navy/30 border border-brand-gold/20 shadow-[inset_0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden">
-          {/* Inner Scrollable Container */}
-          <div className="w-full max-h-[840px] overflow-y-auto px-6 md:px-8 custom-scrollbar">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 w-full pt-10 pb-16">
-              {PLAYLISTS.filter(p => sermonCategory === "전체" || p.cat === sermonCategory).map((item, idx) => (
+          {/* Inner Scrollable Container (모바일은 2줄 높이인 h-[460px], 데스크톱은 2줄 높이인 lg:h-[780px]로 고정) */}
+          <div className="w-full h-[460px] sm:h-[500px] lg:h-[780px] overflow-y-auto px-4 md:px-8 custom-scrollbar">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-8 sm:gap-y-12 w-full pt-6 pb-8 sm:pt-10 sm:pb-12">
+              {filteredPlaylists.map((item, idx) => (
                 <motion.div
                   key={item.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -92,38 +108,55 @@ export default function SermonsSection() {
                     href={`https://www.youtube.com/playlist?list=${item.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col gap-4 bg-white dark:bg-[#32221A] p-4 rounded-3xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full"
+                    className="flex flex-col gap-2.5 sm:gap-4 bg-white dark:bg-[#32221A] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
                   >
-                    {/* Thumbnail Image */}
-                    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#20140D] flex-shrink-0 border border-brand-gold/5 shadow-sm">
-                      <Image
-                        src={`https://img.youtube.com/vi/${item.vid}/hqdefault.jpg`}
-                        alt={item.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-102"
-                      />
-                      <div className="absolute inset-0 bg-brand-navy/30 dark:bg-brand-navy/55 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-brand-navy/35 transition-colors z-10">
-                        <PlayCircle className="w-12 h-12 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
+                    <div className="flex flex-col gap-2.5 sm:gap-4 min-w-0">
+                      {/* Thumbnail Image */}
+                      <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#20140D] flex-shrink-0 border border-brand-gold/5 shadow-sm">
+                        <Image
+                          src={`https://img.youtube.com/vi/${item.vid}/hqdefault.jpg`}
+                          alt={item.title}
+                          fill
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-102"
+                        />
+                        <div className="absolute inset-0 bg-brand-navy/30 dark:bg-brand-navy/55 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-brand-navy/35 transition-colors z-10">
+                          <PlayCircle className="w-8 h-8 sm:w-12 sm:h-12 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
+                        </div>
                       </div>
-                    </div>
-                    {/* Details */}
-                    <div className="flex flex-col flex-grow justify-between px-0.5">
-                      <div>
-                        <h4 className="text-base md:text-[17px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors leading-snug line-clamp-2">
-                          <span className="inline-block align-middle mr-2 px-2 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[10px] font-bold rounded tracking-wider">
+                      {/* Details */}
+                      <div className="flex flex-col px-0.5 min-w-0">
+                        {/* 뱃지와 타이틀 한 줄 배치 */}
+                        <div className="flex items-center gap-1.5 min-w-0 w-full">
+                          <span className="shrink-0 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[8px] sm:text-[9.5px] font-bold rounded tracking-wider">
                             {item.cat}
                           </span>
-                          <span className="align-middle">{item.title}</span>
-                        </h4>
-                        <p className="mt-2 text-[13px] text-brand-navy-light/80 dark:text-brand-grey/70 line-clamp-2 leading-relaxed font-light">
-                          {item.desc}
-                        </p>
+                          <h4 className="text-[11.5px] sm:text-[14px] md:text-[15px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors truncate leading-none min-w-0 flex-1">
+                            {item.title}
+                          </h4>
+                        </div>
+                        {/* 상세설명 접이식 토글 */}
+                        <div className="mt-1.5 min-w-0 text-left">
+                          <p
+                            className={`text-[10px] sm:text-[12.5px] text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed font-light ${
+                              expandedIds[item.id] ? "block whitespace-pre-wrap" : "line-clamp-2"
+                            }`}
+                          >
+                            {item.desc}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={(e) => toggleExpand(item.id, e)}
+                            className="mt-1 inline-block text-[9px] sm:text-[11px] font-bold text-brand-gold hover:underline cursor-pointer focus:outline-none"
+                          >
+                            {expandedIds[item.id] ? "접기" : "자세히 보기"}
+                          </button>
+                        </div>
                       </div>
-                      <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-4 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
-                        재생목록 보기 <span className="text-brand-gold">→</span>
-                      </span>
                     </div>
+                    <span className="text-[10px] sm:text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-2.5 sm:mt-4 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
+                      재생목록 보기 <span className="text-brand-gold">→</span>
+                    </span>
                   </a>
                 </motion.div>
               ))}

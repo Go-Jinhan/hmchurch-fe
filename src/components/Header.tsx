@@ -384,22 +384,13 @@ export default function Header() {
               className="fixed inset-0 bg-black/45 backdrop-blur-xs z-30 lg:hidden"
             />
 
-            {/* 실제 메뉴 패널 (오른쪽 배치, 왼쪽 여백) */}
+            {/* 실제 메뉴 패널 (오른쪽 배치, 왼쪽 여백 - 드래그 제스처 제거로 흔들림 방지) */}
             <motion.div
-              drag="x"
-              dragConstraints={{ left: 0, right: 300 }}
-              dragElastic={{ left: 0.05, right: 0.85 }}
-              onDragEnd={(event, info) => {
-                // 오른쪽으로 100px 이상 밀었거나 밀어내는 속도가 빠를 때 드로어 닫기
-                if (info.offset.x > 100 || info.velocity.x > 400) {
-                  setIsMobileMenuOpen(false);
-                }
-              }}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5 touch-pan-y"
+              transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5"
             >
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
@@ -529,47 +520,65 @@ export default function Header() {
                 transition={{ delay: 0.3 }}
                 className="flex flex-col gap-5 border-t border-brand-gold/20 dark:border-brand-gold/10 pt-6 mt-auto"
               >
-                <div className="flex flex-col gap-1">
-                  <span className="text-[10px] text-brand-gold font-bold tracking-widest uppercase">
-                    대한예수교장로회(대신)
-                  </span>
-                  <span className="text-sm font-extrabold text-brand-navy dark:text-brand-grey">
-                    분당한마음개혁교회
-                  </span>
-                  <span className="text-[11px] text-brand-navy-light dark:text-brand-grey/85 leading-relaxed">
+                {/* 로고 이미지 추가 및 한글 교단명을 교회명 하단에 배치 */}
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src="/images/church-logo-img.png"
+                    alt="분당한마음개혁교회 로고"
+                    className="h-7 w-auto object-contain dark:brightness-95"
+                  />
+                  <div className="flex flex-col text-left min-w-0">
+                    <span className="text-sm font-extrabold text-brand-navy dark:text-brand-grey leading-tight whitespace-nowrap">
+                      분당한마음개혁교회
+                    </span>
+                    <div className="w-full flex justify-between text-[9px] text-brand-gold dark:text-[#EAD0B9] font-bold leading-none mt-1.5">
+                      {"대한예수교장로회(대신)".split("").map((char, i) => (
+                        <span key={i}>{char}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="text-[11.5px] text-brand-navy-light dark:text-brand-grey/85 leading-relaxed space-y-1.5 mt-1.5">
+                  <div>
                     <button
                       type="button"
                       onClick={copyAddress}
-                      className="text-left hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer"
+                      className="text-left hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer group/addr"
                       aria-label="교회 주소 복사"
                     >
-                      주소: {CHURCH_ADDRESS}
-                      <br />
-                      ({CHURCH_LOT_ADDRESS})
-                      <span className="text-[10px] ml-1 text-brand-gold font-bold">
-                        {isAddressCopied ? " · 복사됨" : " · 복사"}
+                      <span className="font-extrabold text-brand-gold dark:text-[#EAD0B9] mr-1.5">주소</span>
+                      <span className="font-semibold text-brand-navy dark:text-brand-grey group-hover/addr:text-brand-gold">{CHURCH_ADDRESS}</span>
+                      <span className="block text-[10px] text-brand-navy-light/65 dark:text-brand-grey/60 pl-8">
+                        ({CHURCH_LOT_ADDRESS})
+                        <span className="text-brand-gold font-bold ml-1 text-[9.5px]">
+                          {isAddressCopied ? " · 복사됨" : " · 복사"}
+                        </span>
                       </span>
-                    </button><br />
-                    연락처:{" "}
-                    <a href={PASTOR_PHONE.href} className="hover:text-brand-gold transition-colors">
+                    </button>
+                  </div>
+                  <div>
+                    <span className="font-extrabold text-brand-gold dark:text-[#EAD0B9] mr-1.5">연락처</span>
+                    <a href={PASTOR_PHONE.href} className="font-semibold text-brand-navy dark:text-brand-grey hover:text-brand-gold transition-colors">
                       {PASTOR_PHONE.label}
                     </a>{" "}
                     <button
                       type="button"
                       onClick={copyPastorName}
-                      className="hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer text-xs font-semibold"
+                      className="hover:text-brand-gold dark:hover:text-brand-gold transition-colors cursor-pointer text-[10px] font-semibold text-brand-navy-light/60 dark:text-brand-grey/60 ml-1"
                       aria-label="목사님 성함 복사"
                     >
                       (신원균 목사님)
                       {isNameCopied && (
-                        <span className="text-[10px] ml-1 text-brand-gold font-bold">
+                        <span className="text-[9px] ml-0.5 text-brand-gold font-bold">
                           복사됨
                         </span>
                       )}
                     </button>
-                    <br />
+                  </div>
+                  <div className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/50 pt-1 font-medium">
                     성경을 바르게 배우고, 성경의 원리대로 예배합니다.
-                  </span>
+                  </div>
                 </div>
 
                 {/* 빠른 바로가기 링크 버튼 */}
