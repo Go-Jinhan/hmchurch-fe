@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PASTOR_PHONE } from "@/data/churchLinks";
 
 const EFFECTIVE_DATE = "2026년 6월 19일";
@@ -139,13 +138,6 @@ export default function PrivacyPage() {
         <div className="mt-8 rounded-2xl border border-brand-gold/15 bg-white/70 p-5 text-sm leading-relaxed text-brand-navy-light/80 dark:bg-[#32221A]/70 dark:text-brand-grey/75">
           <p>본 방침은 {EFFECTIVE_DATE}부터 적용됩니다.</p>
         </div>
-
-        <Link
-          href="/signup"
-          className="mt-8 inline-flex rounded-xl bg-brand-gold px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] dark:text-brand-navy"
-        >
-          회원가입으로 돌아가기
-        </Link>
       </section>
     </main>
   );
