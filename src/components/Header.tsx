@@ -216,7 +216,7 @@ export default function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none whitespace-nowrap"
+                    className="absolute w-full flex justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none"
                   >
                     {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
                       <span key={i} className={char === " " ? "w-[2.5px]" : ""}>
@@ -231,9 +231,11 @@ export default function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute text-[8.5px] max-[390px]:text-[7.5px] min-[400px]:text-[9.3px] font-bold tracking-[0.18em] text-brand-navy-light dark:text-brand-grey transition-colors group-hover:text-brand-gold/90 leading-none whitespace-nowrap"
+                    className="absolute w-full flex justify-between text-[7.5px] max-[390px]:text-[6.7px] min-[400px]:text-[8.2px] font-bold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none"
                   >
-                    대한예수교장로회(대신)
+                    {"대한예수교장로회(대신)".split("").map((char, i) => (
+                      <span key={i}>{char}</span>
+                    ))}
                   </motion.div>
                 )}
               </AnimatePresence>
