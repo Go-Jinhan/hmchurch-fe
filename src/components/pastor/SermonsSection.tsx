@@ -77,8 +77,8 @@ export default function SermonsSection() {
         {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
         <div className="w-full rounded-3xl bg-white/40 dark:bg-brand-navy/30 border border-brand-gold/20 shadow-[inset_0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden">
           {/* Inner Scrollable Container */}
-          <div className="w-full max-h-[840px] overflow-y-auto px-6 md:px-8 custom-scrollbar">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 w-full pt-10 pb-16">
+          <div className="w-full max-h-[840px] overflow-y-auto px-4 md:px-8 custom-scrollbar">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-8 sm:gap-y-12 w-full pt-6 pb-12 sm:pt-10 sm:pb-16">
               {PLAYLISTS.filter(p => sermonCategory === "전체" || p.cat === sermonCategory).map((item, idx) => (
                 <motion.div
                   key={item.id}
@@ -92,35 +92,35 @@ export default function SermonsSection() {
                     href={`https://www.youtube.com/playlist?list=${item.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col gap-4 bg-white dark:bg-[#32221A] p-4 rounded-3xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full"
+                    className="flex flex-col gap-2.5 sm:gap-4 bg-white dark:bg-[#32221A] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full"
                   >
                     {/* Thumbnail Image */}
-                    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#20140D] flex-shrink-0 border border-brand-gold/5 shadow-sm">
+                    <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-brand-grey dark:bg-[#20140D] flex-shrink-0 border border-brand-gold/5 shadow-sm">
                       <Image
                         src={`https://img.youtube.com/vi/${item.vid}/hqdefault.jpg`}
                         alt={item.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-102"
                       />
                       <div className="absolute inset-0 bg-brand-navy/30 dark:bg-brand-navy/55 flex items-center justify-center group-hover:bg-brand-navy/20 dark:group-hover:bg-brand-navy/35 transition-colors z-10">
-                        <PlayCircle className="w-12 h-12 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
+                        <PlayCircle className="w-8 h-8 sm:w-12 sm:h-12 text-brand-gold/90 group-hover:text-brand-gold group-hover:scale-110 transition-transform duration-300 drop-shadow-md" />
                       </div>
                     </div>
                     {/* Details */}
-                    <div className="flex flex-col flex-grow justify-between px-0.5">
+                    <div className="flex flex-col flex-grow justify-between px-0.5 min-w-0">
                       <div>
-                        <h4 className="text-base md:text-[17px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors leading-snug line-clamp-2">
-                          <span className="inline-block align-middle mr-2 px-2 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[10px] font-bold rounded tracking-wider">
+                        <h4 className="text-[13px] sm:text-base md:text-[17px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors leading-snug line-clamp-2">
+                          <span className="inline-block align-middle mr-1 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[8.5px] sm:text-[10px] font-bold rounded tracking-wider">
                             {item.cat}
                           </span>
                           <span className="align-middle">{item.title}</span>
                         </h4>
-                        <p className="mt-2 text-[13px] text-brand-navy-light/80 dark:text-brand-grey/70 line-clamp-2 leading-relaxed font-light">
+                        <p className="mt-1 sm:mt-2 text-[10.5px] sm:text-[13px] text-brand-navy-light/80 dark:text-brand-grey/70 line-clamp-2 leading-relaxed font-light">
                           {item.desc}
                         </p>
                       </div>
-                      <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-4 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
+                      <span className="text-[10px] sm:text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-2.5 sm:mt-4 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
                         재생목록 보기 <span className="text-brand-gold">→</span>
                       </span>
                     </div>
