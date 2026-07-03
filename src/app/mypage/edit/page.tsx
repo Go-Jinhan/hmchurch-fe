@@ -6,11 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   CalendarDays,
-  Eye,
-  EyeOff,
-  KeyRound,
   Loader2,
-  Lock,
   Phone,
   UserRound,
 } from "lucide-react";
@@ -18,7 +14,6 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import AlertModal from "@/components/common/AlertModal";
 import {
   USER_GENDER_LABELS,
-  changePassword,
   updateProfile,
   type UserGender,
 } from "@/lib/authApi";
@@ -62,7 +57,7 @@ export default function MyPageEdit() {
             계정 정보 수정
           </h1>
           <p className="mt-2 text-sm text-brand-navy-light/70 dark:text-brand-grey/65">
-            닉네임과 전화번호를 변경하거나 비밀번호를 재설정할 수 있습니다.
+            전화번호를 변경할 수 있습니다. 그 외 정보는 조회만 가능합니다.
           </p>
           {!user.phone && (
             <p className="mt-1 text-sm font-medium text-brand-gold">
@@ -78,8 +73,6 @@ export default function MyPageEdit() {
           initialBirthYear={user.birthYear}
           onUpdated={refresh}
         />
-
-        <PasswordForm />
       </div>
     </main>
   );
@@ -98,10 +91,10 @@ function ProfileForm({
   initialBirthYear: number | null;
   onUpdated: () => Promise<void>;
 }) {
-  const [nickname, setNickname] = useState(initialNickname);
+  const [nickname] = useState(initialNickname);
   const [phone, setPhone] = useState(initialPhone);
-  const [gender, setGender] = useState<UserGender | "">(initialGender || "");
-  const [birthYear, setBirthYear] = useState(
+  const [gender] = useState<UserGender | "">(initialGender || "");
+  const [birthYear] = useState(
     initialBirthYear ? String(initialBirthYear) : "",
   );
   const [error, setError] = useState("");
@@ -110,34 +103,15 @@ function ProfileForm({
     null,
   );
 
-  const dirty =
-    nickname !== initialNickname ||
-    phone !== initialPhone ||
-    gender !== (initialGender || "") ||
-    birthYear !== (initialBirthYear ? String(initialBirthYear) : "");
+  const dirty = phone !== initialPhone;
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
 
-    if (!NICKNAME_PATTERN.test(nickname)) {
-      setError("닉네임은 2~30자의 한글/영문/숫자/_ 만 사용할 수 있습니다.");
-      return;
-    }
     if (!PHONE_PATTERN.test(phone)) {
       setError("전화번호 형식을 확인해주세요. (예: 010-1234-5678)");
       return;
-    }
-    if (birthYear) {
-      const parsedBirthYear = Number(birthYear);
-      if (
-        !Number.isInteger(parsedBirthYear) ||
-        parsedBirthYear < MIN_BIRTH_YEAR ||
-        parsedBirthYear > CURRENT_YEAR
-      ) {
-        setError(`출생연도는 ${MIN_BIRTH_YEAR}년부터 ${CURRENT_YEAR}년 사이여야 합니다.`);
-        return;
-      }
     }
 
     setError("");
@@ -152,13 +126,13 @@ function ProfileForm({
       await onUpdated();
       setModal({
         title: "저장 완료",
-        message: "프로필 정보가 변경되었습니다.",
+        message: "전화번호가 성공적으로 변경되었습니다.",
       });
     } catch (e) {
       setModal({
         title: "저장 실패",
         message:
-          e instanceof Error ? e.message : "프로필 변경에 실패했습니다.",
+          e instanceof Error ? e.message : "전화번호 변경에 실패했습니다.",
       });
     } finally {
       setSubmitting(false);
@@ -169,18 +143,15 @@ function ProfileForm({
     <FormCard
       icon={UserRound}
       title="프로필 정보"
-      description="다른 성도에게 보이는 닉네임과 연락처입니다."
+      description="전화번호를 수정할 수 있습니다. 그 외의 정보는 변경할 수 없습니다."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <FieldLabel label="닉네임" icon={<UserRound size={16} />}>
+        <FieldLabel label="닉네임 (변경 불가)" icon={<UserRound size={16} />}>
           <input
             type="text"
             value={nickname}
-            onChange={(e) => setNickname(e.target.value)}
-            minLength={2}
-            maxLength={30}
-            required
-            className={inputClass}
+            readOnly
+            className={`${inputClass} bg-brand-grey/15 opacity-65 cursor-not-allowed`}
           />
         </FieldLabel>
 
@@ -195,11 +166,11 @@ function ProfileForm({
           />
         </FieldLabel>
 
-        <FieldLabel label="성별" icon={<UserRound size={16} />}>
+        <FieldLabel label="성별 (변경 불가)" icon={<UserRound size={16} />}>
           <select
             value={gender}
-            onChange={(e) => setGender(e.target.value as UserGender | "")}
-            className={inputClass}
+            disabled
+            className={`${inputClass} bg-brand-grey/15 opacity-65 cursor-not-allowed appearance-none`}
           >
             <option value="">선택 안 함</option>
             <option value="MALE">{USER_GENDER_LABELS.MALE}</option>
@@ -207,16 +178,12 @@ function ProfileForm({
           </select>
         </FieldLabel>
 
-        <FieldLabel label="출생연도" icon={<CalendarDays size={16} />}>
+        <FieldLabel label="출생연도 (변경 불가)" icon={<CalendarDays size={16} />}>
           <input
             type="number"
             value={birthYear}
-            onChange={(e) => setBirthYear(e.target.value)}
-            min={MIN_BIRTH_YEAR}
-            max={CURRENT_YEAR}
-            inputMode="numeric"
-            placeholder="예: 1990"
-            className={inputClass}
+            readOnly
+            className={`${inputClass} bg-brand-grey/15 opacity-65 cursor-not-allowed`}
           />
         </FieldLabel>
 
@@ -228,126 +195,7 @@ function ProfileForm({
           className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-gold px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-50 dark:text-brand-navy"
         >
           {submitting && <Loader2 size={16} className="animate-spin" />}
-          {submitting ? "저장 중" : "프로필 저장"}
-        </button>
-      </form>
-
-      <AlertModal
-        isOpen={Boolean(modal)}
-        onClose={() => setModal(null)}
-        title={modal?.title}
-        message={modal?.message || ""}
-      />
-    </FormCard>
-  );
-}
-
-function PasswordForm() {
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [show, setShow] = useState(false);
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [modal, setModal] = useState<{ title: string; message: string } | null>(
-    null,
-  );
-
-  const reset = () => {
-    setCurrentPassword("");
-    setNewPassword("");
-    setConfirmPassword("");
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (submitting) return;
-
-    if (newPassword.length < MIN_PASSWORD_LENGTH) {
-      setError(`새 비밀번호는 ${MIN_PASSWORD_LENGTH}자 이상이어야 합니다.`);
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setError("새 비밀번호가 일치하지 않습니다.");
-      return;
-    }
-    if (newPassword === currentPassword) {
-      setError("새 비밀번호는 현재 비밀번호와 달라야 합니다.");
-      return;
-    }
-
-    setError("");
-    setSubmitting(true);
-    try {
-      await changePassword({ currentPassword, newPassword });
-      reset();
-      setModal({
-        title: "변경 완료",
-        message: "비밀번호가 변경되었습니다.",
-      });
-    } catch (e) {
-      setModal({
-        title: "변경 실패",
-        message:
-          e instanceof Error ? e.message : "비밀번호 변경에 실패했습니다.",
-      });
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  return (
-    <FormCard
-      icon={KeyRound}
-      title="비밀번호 변경"
-      description="안전을 위해 주기적으로 변경해 주세요."
-    >
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <FieldLabel label="현재 비밀번호" icon={<Lock size={16} />}>
-          <input
-            type={show ? "text" : "password"}
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            autoComplete="current-password"
-            required
-            className={`${inputClass} pr-11`}
-          />
-          <PasswordToggle show={show} onToggle={() => setShow((p) => !p)} />
-        </FieldLabel>
-
-        <FieldLabel label="새 비밀번호" icon={<Lock size={16} />}>
-          <input
-            type={show ? "text" : "password"}
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            autoComplete="new-password"
-            minLength={MIN_PASSWORD_LENGTH}
-            required
-            className={inputClass}
-          />
-        </FieldLabel>
-
-        <FieldLabel label="새 비밀번호 확인" icon={<Lock size={16} />}>
-          <input
-            type={show ? "text" : "password"}
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            autoComplete="new-password"
-            minLength={MIN_PASSWORD_LENGTH}
-            required
-            className={inputClass}
-          />
-        </FieldLabel>
-
-        {error && <p className="text-sm font-medium text-red-600">{error}</p>}
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-gold px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-50 dark:text-brand-navy"
-        >
-          {submitting && <Loader2 size={16} className="animate-spin" />}
-          {submitting ? "변경 중" : "비밀번호 변경"}
+          {submitting ? "저장 중" : "전화번호 저장"}
         </button>
       </form>
 
@@ -416,25 +264,5 @@ function FieldLabel({
         {children}
       </span>
     </label>
-  );
-}
-
-function PasswordToggle({
-  show,
-  onToggle,
-}: {
-  show: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-brand-navy-light/50 transition-colors hover:text-brand-gold dark:text-brand-grey/50"
-      aria-label={show ? "비밀번호 숨기기" : "비밀번호 표시"}
-      aria-pressed={show}
-    >
-      {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-    </button>
   );
 }
