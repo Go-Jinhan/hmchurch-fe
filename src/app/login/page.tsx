@@ -6,12 +6,22 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import OAuthLoginButtons from "@/components/auth/OAuthLoginButtons";
+import { setAccessToken } from "@/lib/authApi";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { status } = useAuth();
+  const { status, refresh } = useAuth();
   const next = searchParams.get("next") || "/";
+
+  // 소셜 로그인 후 리다이렉트되어 넘어온 토큰 저장 및 로그인 갱신
+  useEffect(() => {
+    const token = searchParams.get("token");
+    if (token) {
+      setAccessToken(token);
+      void refresh();
+    }
+  }, [searchParams, refresh]);
 
   // 이미 로그인된 상태면 로그인 페이지 접근을 막고 이동시킨다.
   useEffect(() => {
