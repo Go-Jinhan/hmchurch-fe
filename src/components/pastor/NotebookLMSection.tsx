@@ -62,7 +62,7 @@ export default function NotebookLMSection() {
   return (
     <section 
       id="notebook-lm" 
-      className="pt-28 pb-44 px-6 md:px-12 bg-gradient-to-b from-[#EDF2F9] via-[#E5ECF4] to-[#DBE4EE] dark:bg-gradient-to-b dark:from-[#120B07] dark:via-[#1D130E] dark:to-[#0E0906] scroll-mt-28 relative overflow-hidden"
+      className="pt-28 pb-44 px-6 md:px-12 bg-gradient-to-b from-[#EDF2F9] via-[#E5ECF4] to-[#DBE4EE] dark:bg-gradient-to-b dark:from-[#090D16] dark:via-[#0F1626] dark:to-[#05070B] scroll-mt-28 relative overflow-hidden"
     >
       {/* ─── 상단 경계 페이드 블렌딩 (이전 설교 섹션 #EADFC9 / #20140D 과의 자연스러운 연동) ─── */}
       <div className="absolute top-0 left-0 w-full h-20 pointer-events-none z-20 bg-gradient-to-b from-[#EADFC9] to-transparent dark:from-[#20140D] dark:to-transparent" />
