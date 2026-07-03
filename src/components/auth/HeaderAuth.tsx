@@ -29,7 +29,14 @@ export function DesktopAuth() {
   }
 
   if (status !== "authenticated" || !user) {
-    return null;
+    return (
+      <Link
+        href="/login"
+        className="inline-flex cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-white/10 px-4 py-1.5 text-xs font-bold text-brand-navy-light transition-all hover:border-brand-gold hover:bg-brand-gold/10 dark:text-brand-grey dark:hover:bg-brand-gold/10"
+      >
+        로그인
+      </Link>
+    );
   }
 
   const label = user.nickname || user.name || "회원";
@@ -106,7 +113,15 @@ export function MobileAuth({ onNavigate }: { onNavigate?: () => void }) {
   }
 
   if (status !== "authenticated" || !user) {
-    return null;
+    return (
+      <Link
+        href="/login"
+        onClick={onNavigate}
+        className="inline-flex cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-white/10 px-3 py-1.5 text-xs font-bold text-brand-navy transition-all hover:border-brand-gold hover:bg-brand-gold/10 dark:text-brand-grey"
+      >
+        로그인
+      </Link>
+    );
   }
 
   return (

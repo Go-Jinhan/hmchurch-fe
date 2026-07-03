@@ -11,7 +11,7 @@ import { setAccessToken } from "@/lib/authApi";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { status, refresh } = useAuth();
+  const { status, refresh, user } = useAuth();
   const next = searchParams.get("next") || "/";
 
   // 소셜 로그인 후 리다이렉트되어 넘어온 토큰 저장 및 로그인 갱신
@@ -26,9 +26,15 @@ function LoginForm() {
   // 이미 로그인된 상태면 로그인 페이지 접근을 막고 이동시킨다.
   useEffect(() => {
     if (status === "authenticated") {
+      // ⚠️ 만약 next가 어드민 페이지 경로이고, 유저가 ADMIN 권한이 없다면
+      if (next.startsWith("/admin") && user?.role !== "ADMIN") {
+        alert("관리자 권한이 없어 어드민 페이지에 접근할 수 없습니다.");
+        router.replace("/");
+        return;
+      }
       router.replace(next.startsWith("/") ? next : "/");
     }
-  }, [status, next, router]);
+  }, [status, next, router, user]);
 
   if (status === "authenticated") {
     return (
