@@ -6,6 +6,7 @@ import ProfileSection from "@/components/pastor/ProfileSection";
 import IntroVideoSection from "@/components/pastor/IntroVideoSection";
 import BooksSection from "@/components/pastor/BooksSection";
 import SermonsSection from "@/components/pastor/SermonsSection";
+import NotebookLMSection from "@/components/pastor/NotebookLMSection";
 import DetailedProfileModal from "@/components/pastor/DetailedProfileModal";
 
 export default function PastorPage() {
@@ -44,6 +45,9 @@ export default function PastorPage() {
 
       {/* 5. Sermons Section (주요 저서 다음) */}
       <SermonsSection />
+
+      {/* 6. NotebookLM AI Assistant Section */}
+      <NotebookLMSection />
 
       {/* Detailed Profile Modal */}
       <DetailedProfileModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

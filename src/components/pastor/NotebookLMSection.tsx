@@ -1,0 +1,204 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { 
+  BookOpen,
+  AlertTriangle,
+  Sparkles,
+  Cpu,
+  ArrowUpRight
+} from "lucide-react";
+
+const NOTEBOOKS = [
+  {
+    title: "성경강해(구약)",
+    desc: "구약 성경 39권 전체에 대한 신원균 목사님의 강해 설교 자막과 네이버 카페 글을 바탕으로 AI가 구약 성경 구절과 의미에 대해 명쾌하게 답변해 줍니다.",
+    url: "https://notebooklm.google.com/notebook/53db2bb1-7bf7-4c9c-b17b-9c14f95f5f05",
+    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    badge: "구약 전편 학습",
+  },
+  {
+    title: "성경강해(신약)",
+    desc: "신약 성경 27권 전체에 대한 신원균 목사님의 강해 설교 자막과 네이버 카페 글을 바탕으로 AI가 신약 성경 구절과 의미에 대해 명쾌하게 답변해 줍니다.",
+    url: "https://notebooklm.google.com/notebook/1906c021-2f0e-4eee-bdee-d424e36d19ea",
+    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    badge: "신약 전편 학습",
+  },
+  {
+    title: "기독교 강요",
+    desc: "존 칼빈의 기독교 강요 강의 자막과 카페 요약 자료를 바탕으로 AI가 기독교 강요의 원리 및 개혁주의 핵심 가치에 대해 명쾌하게 답변해 줍니다.",
+    url: "https://notebooklm.google.com/notebook/1d4880d3-20dc-49c8-9da7-5eff5b35c59a",
+    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    badge: "존 칼빈 명저",
+  },
+  {
+    title: "교리문답 및 신조",
+    desc: "웨스트민스터 신앙고백서와 하이델베르크 등 정통 교리문답 강해를 바탕으로 AI가 장로교 표준 신조와 교리에 대해 명쾌하게 답변해 줍니다.",
+    url: "https://notebooklm.google.com/notebook/d04e63ef-8a23-49de-a655-a112c207b284",
+    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    badge: "정통 교리 문답",
+  },
+  {
+    title: "개혁주의(기타)",
+    desc: "초대·중세 교회사 및 청교도 선배들의 신앙 역사, 시편 찬송, 그리고 실제 목회적 신앙 상담 자료를 바탕으로 AI가 다양한 신앙생활 고민에 대해 명쾌하게 답변해 줍니다.",
+    url: "https://notebooklm.google.com/notebook/6f585385-87d9-4112-a74b-46f85d33dc16",
+    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    badge: "개혁 신학 자료",
+  },
+  {
+    title: "조직신학",
+    desc: "기독교 7대 교리(성경론, 신론, 인간론, 기독론, 구원론, 교회론, 종말론) 핵심 강의와 조직신학 칼럼을 바탕으로 AI가 기독교의 체계적인 교리 전반에 대해 명쾌하게 답변해 줍니다.",
+    url: "https://notebooklm.google.com/notebook/ebf5a88f-fba5-4482-816b-a0ff56c9282d",
+    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    badge: "조직신학 교리",
+  },
+];
+
+export default function NotebookLMSection() {
+  const handleCardClick = (url: string) => {
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <section 
+      id="notebook-lm" 
+      className="pt-28 pb-44 px-6 md:px-12 bg-gradient-to-b from-[#EDF2F9] via-[#E5ECF4] to-[#DBE4EE] dark:bg-gradient-to-b dark:from-[#090D16] dark:via-[#0F1626] dark:to-[#05070B] scroll-mt-28 relative overflow-hidden"
+    >
+      {/* ─── 상단 경계 페이드 블렌딩 (이전 설교 섹션 #EADFC9 / #20140D 과의 자연스러운 연동) ─── */}
+      <div className="absolute top-0 left-0 w-full h-20 pointer-events-none z-20 bg-gradient-to-b from-[#EADFC9] to-transparent dark:from-[#20140D] dark:to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-[1px] z-20 bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
+
+      {/* ─── 하단 경계 페이드 블렌딩 (다음 푸터 섹션 #D6AF8A / #3F2C20 과의 자연스러운 연동 & 여백 대폭 확장) ─── */}
+      <div className="absolute bottom-0 left-0 w-full h-36 pointer-events-none z-20 bg-gradient-to-t from-[#D6AF8A] to-transparent dark:from-[#3F2C20] dark:to-transparent" />
+      <div className="absolute bottom-0 left-0 w-full h-[1px] z-20 bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
+
+      {/* 초고급 비주얼을 위한 다차원 백그라운드 네온 오라(Aura) - 보라빛 오라 강화 */}
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400/20 blur-[130px] dark:bg-blue-600/10 pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-brand-gold/25 blur-[150px] dark:bg-brand-gold/8 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full bg-purple-500/12 blur-[120px] dark:bg-purple-500/18 dark:blur-[140px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        
+        {/* 상단 타이틀 영역 - 세련된 하이테크 스타일 */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/5 shadow-inner">
+            <Cpu className="h-3.5 w-3.5 animate-spin [animation-duration:8s]" />
+            NotebookLM
+          </span>
+          
+          <h2 className="text-3xl sm:text-4.5xl font-black mt-5 leading-tight tracking-tight text-center">
+            <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A] bg-clip-text text-transparent">
+              NotebookLM으로 질문하기
+            </span>
+          </h2>
+          
+          <div className="h-1 w-16 bg-gradient-to-r from-brand-gold to-blue-500 mx-auto mt-5 rounded-full" />
+          
+          {/* 실증적 데이터 설명 및 극강의 미니멀 한 줄 완성 */}
+          <div className="text-brand-navy-light/95 dark:text-brand-grey/95 text-sm md:text-base mt-5 font-semibold max-w-2xl mx-auto leading-relaxed">
+            본 서재는 분당한마음개혁교회 신원균 목사님의 유튜브 설교 자료와 네이버 카페 글을 바탕으로 학습하여, AI가 각 주제별로 답변을 해줍니다.
+          </div>
+        </motion.div>
+
+        {/* ⚠️ 구글 로그인 필수 주의 문구 (Floating Neon Alert) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-3xl mx-auto mb-16"
+        >
+          <div className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/30 bg-white/70 dark:bg-[#111827]/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
+            <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-gold to-amber-500" />
+            <div className="flex items-start gap-4">
+              <div className="rounded-xl bg-brand-gold/15 dark:bg-brand-gold/10 p-2.5 shrink-0 animate-pulse">
+                <AlertTriangle className="h-5.5 w-5.5 text-brand-gold-dark dark:text-brand-gold" />
+              </div>
+              <div className="text-xs sm:text-sm">
+                <strong className="text-brand-navy dark:text-white font-extrabold text-sm block mb-1">
+                  ⚠️ 필수 권장사항: 구글(Google) 계정 로그인
+                </strong>
+                <span className="text-brand-navy-light/90 dark:text-brand-grey/90 leading-relaxed font-normal">
+                  본 서재 서비스는 <strong>Google NotebookLM</strong>을 직접 활용합니다. 서비스를 정상적으로 탐색하고 AI와 자유롭게 채팅을 나누시려면 <strong>반드시 구글 계정 로그인이 필요합니다.</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* 2열 고해상도 글래스모피즘 카드 그리드 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto">
+          {NOTEBOOKS.map((item, idx) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: idx * 0.08 }}
+              onClick={() => handleCardClick(item.url)}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/80 bg-white/60 p-7 sm:p-9 text-left shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white/95 hover:border-brand-gold/60 hover:shadow-[0_20px_50px_rgba(158,111,72,0.18)] dark:border-slate-700/60 dark:bg-slate-800/80 dark:hover:bg-slate-700/90 dark:hover:border-brand-gold/60 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer"
+            >
+              {/* 뒷배경 네온 글로우 효과 */}
+              <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-all duration-500 pointer-events-none -z-10" />
+
+              <div>
+                {/* 헤더: 아이콘 + 뱃지 + 제목 */}
+                <div className="flex flex-col gap-4 mb-5">
+                  <div className="flex items-center justify-between">
+                    {/* 세련된 아이콘 박스 (호버 시 진한 갈색 반전 완성) */}
+                    <div className="relative rounded-2xl bg-brand-gold/10 p-3 shadow-inner group-hover:bg-brand-gold transition-all duration-500 dark:bg-slate-700/60 group-hover:scale-110">
+                      {item.icon}
+                      {/* LED 브리딩 점 (AI 동작 중인 것 같은 느낌 연출) */}
+                      <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                      </span>
+                    </div>
+
+                    {/* AI 학습 완료 소형 태그 뱃지 */}
+                    <span className="inline-flex items-center gap-1 rounded-full border border-brand-gold/30 bg-brand-gold/5 px-2.5 py-0.5 text-[10px] font-bold text-brand-gold group-hover:bg-brand-gold/25 transition-colors">
+                      <Sparkles className="h-3 w-3 text-brand-gold animate-bounce" />
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  {/* 카드 제목: 호버 시 카드 텍스트와 완벽하게 대칭되는 교차 명암 반전 처리 */}
+                  <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-navy-light dark:text-brand-grey group-hover:text-[#2C1D13] dark:group-hover:text-[#FCFAF7] transition-colors duration-300">
+                    {item.title}
+                  </h3>
+                </div>
+
+                {/* 본문 설명: 호버 시 카드 텍스트와 완벽하게 대칭되는 교차 명암 반전 처리 */}
+                <p className="text-xs sm:text-[13.5px] leading-relaxed text-brand-navy-light/70 dark:text-brand-grey/70 font-medium group-hover:text-[#583F2F] dark:group-hover:text-[#DBCAB9] transition-colors duration-300">
+                  {item.desc}
+                </p>
+              </div>
+
+              {/* 하단 인터랙티브 컨트롤 영역 */}
+              <div className="mt-8 flex items-center justify-between border-t border-brand-gold/15 pt-5 dark:border-slate-700/60">
+                <span className="text-xs sm:text-sm font-extrabold text-brand-navy-light/70 dark:text-brand-grey/70 group-hover:text-[#2C1D13] dark:group-hover:text-[#FCFAF7] transition-colors flex items-center gap-1.5">
+                  AI 서재 입장하기
+                  <span className="text-brand-gold text-sm transition-transform duration-300 group-hover:translate-x-1.5 font-bold">→</span>
+                </span>
+                
+                {/* 다크모드 우측 하단 버튼 텍스트 색상 갈색으로 가독성 대비 수정 */}
+                <span className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark px-3 py-1.5 text-xs font-black text-white dark:text-[#2C1D13] shadow-md transform group-hover:scale-105 transition-all duration-300">
+                  <span className="text-white dark:text-[#2C1D13]">LM 대화</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 font-bold text-white dark:text-[#2C1D13]" />
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
