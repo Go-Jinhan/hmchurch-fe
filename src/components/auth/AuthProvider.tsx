@@ -35,6 +35,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const current = await getCurrentUser();
       setUser(current);
       setStatus("authenticated");
+      
+      // 어드민 롤인 경우 hm_admin_token도 자동으로 동기화하여 연동 무한루프 방지
+      if (current && current.role === "ADMIN") {
+        const token = localStorage.getItem("access_token");
+        if (token) {
+          localStorage.setItem("hm_admin_token", token);
+        }
+      }
     } catch {
       // 401 등 미인증 상태는 정상 흐름으로 간주한다.
       setUser(null);
