@@ -15,7 +15,7 @@ export default function Forbidden() {
       }}
       secondaryAction={{
         label: "관리자 로그인",
-        href: "/admin/login",
+        href: "/login?next=/admin",
         icon: "login",
       }}
       quickLinks={[
@@ -26,7 +26,7 @@ export default function Forbidden() {
         },
         {
           label: "관리자 로그인",
-          href: "/admin/login",
+          href: "/login?next=/admin",
           icon: "login",
         },
         {

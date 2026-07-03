@@ -74,7 +74,7 @@ export function adminLogout() {
     credentials: "include",
   }).catch(() => undefined);
   localStorage.removeItem(TOKEN_KEY);
-  window.location.href = "/admin/login";
+  window.location.href = "/login?next=/admin";
 }
 
 class AdminApiError extends Error {
@@ -99,7 +99,6 @@ async function request<T>(
       return parseResponse<T>(retryRes);
     }
 
-    alert("인증이 만료되었습니다. 다시 로그인해주세요.");
     adminLogout();
     throw new AdminApiError("Unauthorized", 401);
   }

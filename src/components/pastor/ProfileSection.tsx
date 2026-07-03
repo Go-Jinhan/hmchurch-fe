@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Info, Compass } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 const BIO_ITEMS = {
   education: [
@@ -32,17 +33,20 @@ type ProfileSectionProps = {
 
 export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
   const router = useRouter();
-  const [clickCount, setClickCount] = useState(0);
+  const { status } = useAuth();
+  const [imageClickCount, setImageClickCount] = useState(0);
+  const shouldOpenAdmin = imageClickCount >= 3;
+
+  useEffect(() => {
+    if (!shouldOpenAdmin || status === "loading") return;
+
+    router.push(
+      status === "authenticated" ? "/admin" : "/login?next=/admin",
+    );
+  }, [router, shouldOpenAdmin, status]);
 
   const handleImageClick = () => {
-    setClickCount((prev) => {
-      const nextCount = prev + 1;
-      if (nextCount >= 3) {
-        router.push("/admin");
-        return 0;
-      }
-      return nextCount;
-    });
+    setImageClickCount((count) => Math.min(count + 1, 3));
   };
 
   return (

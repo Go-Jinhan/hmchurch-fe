@@ -7,7 +7,7 @@ function NaverIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-3.5 w-3.5 shrink-0"
+      className="h-4.5 w-4.5 shrink-0 transition-transform duration-300 group-hover:scale-110"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -24,9 +24,9 @@ const PROVIDERS: {
 }[] = [
   {
     key: "naver",
-    label: "네이버",
+    label: "네이버 로그인",
     icon: <NaverIcon />,
-    className: "border-[#03C75A] bg-[#03C75A] text-white hover:bg-[#00B352]",
+    className: "bg-[#03C75A] text-white hover:bg-[#02b351] border-[#03C75A] hover:border-[#02b351] shadow-[#03C75A]/20 hover:shadow-[#03C75A]/30",
   },
 ];
 
@@ -38,24 +38,17 @@ export default function OAuthLoginButtons({ next = "/" }: { next?: string }) {
   };
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-3">
-        <div className="h-px flex-1 bg-brand-gold/15" />
-        <span className="text-xs font-semibold text-brand-navy-light/60 dark:text-brand-grey/60">
-          소셜 계정으로 계속
-        </span>
-        <div className="h-px flex-1 bg-brand-gold/15" />
-      </div>
-      <div className="grid gap-2 sm:grid-cols-1">
+    <div className="w-full">
+      <div className="grid gap-3">
         {PROVIDERS.map((provider) => (
           <button
             key={provider.key}
             type="button"
             onClick={() => startOAuth(provider.key)}
-            className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-bold transition-colors ${provider.className}`}
+            className={`group flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border py-3 px-4 text-[15px] font-bold shadow-md transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${provider.className}`}
           >
             {provider.icon}
-            {provider.label}
+            <span>{provider.label}</span>
           </button>
         ))}
       </div>

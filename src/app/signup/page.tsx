@@ -1,5 +1,13 @@
 "use client";
 
+import { notFound } from "next/navigation";
+
+export default function SignUpPage() {
+  notFound();
+  return null;
+}
+
+/*
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -37,7 +45,7 @@ type FieldKey =
   | "accuracyConsent"
   | "ageConsent";
 
-export default function SignUpPage() {
+export function OriginalSignUpPage() {
   const router = useRouter();
   const { status } = useAuth();
 
@@ -205,7 +213,6 @@ export default function SignUpPage() {
       { id: "signup-age", message: fieldErrors.ageConsent },
     ];
 
-    // 클라이언트 검증 실패는 모달 없이 해당 항목으로 포커스만 이동한다.
     const first = issues.find((issue) => issue.message);
     if (!first) return;
 
@@ -241,7 +248,6 @@ export default function SignUpPage() {
       });
       router.replace("/signup/complete");
     } catch (e) {
-      // 이미 가입된 이메일/전화번호/닉네임 등 서버 에러는 모달로 안내한다.
       setModalTitle("회원가입 실패");
       setModalMessage(
         e instanceof Error ? e.message : "회원가입에 실패했습니다.",
@@ -796,4 +802,6 @@ function validateAccuracyConsent(value: boolean) {
 function validateAgeConsent(value: boolean) {
   return value ? "" : "만 14세 이상인지 확인해 주세요.";
 }
+*/
+
 

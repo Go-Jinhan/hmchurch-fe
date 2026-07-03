@@ -18,13 +18,14 @@ export default function AdminAuthGuard({
 
     if (status === "unauthenticated") {
       const redirect = encodeURIComponent(pathname || "/admin");
-      router.replace(`/admin/login?redirect=${redirect}`);
+      router.replace(`/login?next=${redirect}`);
       return;
     }
 
     if (user?.role !== "ADMIN") {
       localStorage.removeItem("hm_admin_token");
-      router.replace("/forbidden");
+      alert("관리자 권한이 없어 어드민 페이지에 접근할 수 없습니다.");
+      router.replace("/");
     }
   }, [pathname, router, status, user?.role]);
 
