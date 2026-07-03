@@ -1,16 +1,51 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import useIsMobile from "@/hooks/useIsMobile";
 import { Car, Bus, Building2, MapPin, Train, Footprints } from "lucide-react";
 
+type ParkingGuideImage = {
+  src: string;
+  alt: string;
+  title: string;
+  width: number;
+  height: number;
+  caption?: string;
+};
+
+const INTERNAL_PARKING_IMAGES: ParkingGuideImage[] = [
+  {
+    src: "/images/contact/parking_internal_route.png",
+    alt: "지하 주차장 뒷길로 가는 길 안내",
+    title: "지하 주차장 뒷길 진입 안내",
+    width: 1448,
+    height: 1086,
+  },
+  {
+    src: "/images/contact/parking_internal_entrance.png",
+    alt: "건물 내 지하 주차장 입구",
+    title: "지하 주차장 입구",
+    width: 1086,
+    height: 1448,
+  },
+];
+
+const EXTERNAL_PARKING_IMAGE: ParkingGuideImage = {
+  src: "/images/contact/parking_external.png",
+  alt: "건물 외 주차 가능 지역 안내도",
+  title: "건물 외 주차 가능 지역 안내도",
+  width: 2556,
+  height: 1179,
+  caption: "출처: 카카오 맵",
+};
+
 export default function TransportSection() {
-  const isMobile = useIsMobile();
   const [isParkingOpen, setIsParkingOpen] = useState(false);
   const [isTransportOpen, setIsTransportOpen] = useState(false);
   const [parkingTab, setParkingTab] = useState<"internal" | "external">("internal");
-  const [isMapModalOpen, setIsMapModalOpen] = useState(false);
+  const [selectedParkingImage, setSelectedParkingImage] =
+    useState<ParkingGuideImage | null>(null);
 
   return (
     <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
@@ -92,14 +127,37 @@ export default function TransportSection() {
                     {/* Active Tab Content */}
                     {parkingTab === "internal" ? (
                       <div className="flex flex-col gap-6 animate-fade-in">
-                        {/* Internal Parking Images Placeholders (2 images) */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                          <div className="flex items-center justify-center p-8 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[120px] text-center">
-                            📷 이미지 첨부 예정 (차량 엘리베이터 입구)
-                          </div>
-                          <div className="flex items-center justify-center p-8 bg-brand-grey/20 dark:bg-[#3F2C20]/20 rounded-2xl border border-dashed border-brand-gold/25 text-xs text-brand-navy-light/60 dark:text-brand-grey/60 min-h-[120px] text-center">
-                            📷 이미지 첨부 예정 (지하 주차장 내부)
-                          </div>
+                        {/* Internal Parking Images */}
+                        <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+                          {INTERNAL_PARKING_IMAGES.map((image) => (
+                            <button
+                              key={image.src}
+                              type="button"
+                              onClick={() => setSelectedParkingImage(image)}
+                              className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-brand-beige/60 text-left shadow-sm transition-all duration-300 hover:border-brand-gold/35 dark:bg-[#3F2C20]/40 cursor-zoom-in"
+                              aria-label={`${image.title} 확대 보기`}
+                            >
+                              <div className="relative aspect-[4/3] w-full overflow-hidden bg-white/65 dark:bg-black/20">
+                                <Image
+                                  src={image.src}
+                                  alt={image.alt}
+                                  fill
+                                  sizes="(max-width: 640px) 100vw, 384px"
+                                  className="object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+                                />
+                                <div className="absolute inset-0 flex items-center justify-center bg-black/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none">
+                                  <span className="rounded-full bg-black/65 px-3 py-1.5 text-[10px] font-medium tracking-wide text-white shadow-md sm:text-xs">
+                                    클릭 시 확대
+                                  </span>
+                                </div>
+                              </div>
+                              <div className="px-4 py-3">
+                                <p className="text-sm font-bold text-brand-navy dark:text-brand-grey">
+                                  {image.title}
+                                </p>
+                              </div>
+                            </button>
+                          ))}
                         </div>
 
                         {/* Internal Parking Description */}
@@ -111,7 +169,7 @@ export default function TransportSection() {
                           <ul className="list-none pl-0 space-y-2.5 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
-                              <span>건물 뒤편 골목으로 진입하시면 지하 주차장으로 연결되는 <strong className="font-medium text-brand-gold">차량용 엘리베이터(카리프트)</strong>가 있습니다. (지하 주차장은 이 엘리베이터를 통해서만 진입이 가능합니다.)</span>
+                              <span>건물 옆문 뒤쪽 골목으로 돌아가면 지하 주차장 입구인 <strong className="font-medium text-brand-gold">차량용 엘리베이터(카리프트)</strong>가 나옵니다.</span>
                             </li>
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
@@ -136,16 +194,19 @@ export default function TransportSection() {
                       <div className="flex flex-col gap-6 animate-fade-in">
                         {/* External Parking Image */}
                         <div 
-                          onClick={() => setIsMapModalOpen(true)}
+                          onClick={() => setSelectedParkingImage(EXTERNAL_PARKING_IMAGE)}
                           className="relative w-full overflow-hidden rounded-2xl border border-brand-gold/10 shadow-sm bg-brand-grey/20 dark:bg-[#3F2C20]/20 flex justify-center cursor-zoom-in group"
                         >
-                          <img 
-                            src="/images/contact/parking_external.png" 
-                            alt="건물 외 주차 가능 지역 안내도" 
+                          <Image 
+                            src={EXTERNAL_PARKING_IMAGE.src} 
+                            alt={EXTERNAL_PARKING_IMAGE.alt}
+                            width={EXTERNAL_PARKING_IMAGE.width}
+                            height={EXTERNAL_PARKING_IMAGE.height}
+                            sizes="(max-width: 896px) 100vw, 896px"
                             className="w-full h-auto object-cover max-h-[500px] transition-transform duration-300 group-hover:scale-[1.015]" 
                           />
                           <span className="absolute bottom-2 right-3 text-[10px] text-black/60 font-light select-none">
-                            출처: 카카오 맵
+                            {EXTERNAL_PARKING_IMAGE.caption}
                           </span>
                           {/* Zoom indicator on hover */}
                           <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
@@ -291,12 +352,12 @@ export default function TransportSection() {
 
       {/* Image Zoom Modal */}
       <AnimatePresence>
-        {isMapModalOpen && (
+        {selectedParkingImage && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setIsMapModalOpen(false)}
+            onClick={() => setSelectedParkingImage(null)}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-xs cursor-zoom-out"
           >
             <motion.div
@@ -307,13 +368,16 @@ export default function TransportSection() {
               className="relative max-w-5xl w-full max-h-[90vh] flex items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src="/images/contact/parking_external.png"
-                alt="건물 외 주차 가능 지역 안내도 확대"
+              <Image
+                src={selectedParkingImage.src}
+                alt={`${selectedParkingImage.alt} 확대`}
+                width={selectedParkingImage.width}
+                height={selectedParkingImage.height}
+                sizes="100vw"
                 className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl"
               />
               <button
-                onClick={() => setIsMapModalOpen(false)}
+                onClick={() => setSelectedParkingImage(null)}
                 className="absolute -top-12 right-0 text-white hover:text-brand-gold transition-colors p-2 cursor-pointer flex items-center gap-1 text-sm font-semibold"
               >
                 <span>닫기</span>
