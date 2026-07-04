@@ -12,7 +12,6 @@ import {
   PRIMARY_ONLINE_LINKS,
 } from "@/data/churchLinks";
 import ChannelIcon from "@/components/ChannelIcon";
-import { DesktopAuth, MobileAuth } from "@/components/auth/HeaderAuth";
 
 const NAV_ITEMS = [
   {
@@ -322,8 +321,6 @@ export default function Header() {
             })}
           </nav>
 
-          <DesktopAuth />
-
           <button
             onClick={toggleTheme}
             className="p-2.5 rounded-full cursor-pointer hover:bg-brand-grey dark:hover:bg-brand-navy-light text-brand-navy dark:text-brand-grey transition-colors focus:outline-none"
@@ -343,7 +340,6 @@ export default function Header() {
 
         {/* Mobile Buttons */}
         <div className="flex items-center gap-2 lg:hidden">
-          <MobileAuth onNavigate={() => setIsMobileMenuOpen(false)} />
 
           {/* Mobile Menu Button */}
           <button

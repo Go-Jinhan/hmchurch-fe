@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, AlertCircle } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/components/auth/AuthProvider";
 import OAuthLoginButtons from "@/components/auth/OAuthLoginButtons";
 import { setAccessToken } from "@/lib/authApi";
@@ -13,6 +14,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const { status, refresh, user } = useAuth();
   const next = searchParams.get("next") || "/";
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // 소셜 로그인 후 리다이렉트되어 넘어온 토큰 저장 및 로그인 갱신
   useEffect(() => {
@@ -22,6 +24,28 @@ function LoginForm() {
       void refresh();
     }
   }, [searchParams, refresh]);
+
+  // OAuth 인증 에러 수신 및 한국어 변환 처리
+  useEffect(() => {
+    const error = searchParams.get("error");
+    if (error) {
+      if (error === "oauth_conflict") {
+        setErrorMsg("이미 일반 이메일 가입 또는 다른 소셜 계정으로 연결된 이메일 주소입니다. 기존에 가입하셨던 방식으로 로그인해 주세요.");
+      } else if (error === "phone_conflict") {
+        setErrorMsg("이미 동일한 전화번호로 등록된 회원 계정이 존재합니다. 가입 경로가 다를 경우 관리자에게 문의해 주세요.");
+      } else if (error === "oauth_failed") {
+        setErrorMsg("네이버 간편 로그인 연동에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+      } else {
+        setErrorMsg("로그인 처리 중 알 수 없는 시스템 오류가 발생했습니다.");
+      }
+
+      // URL 창에서 ?error=... 쿼리 파라미터를 소거하여 새로고침 시 에러가 다시 뜨는 것을 방지
+      const params = new URLSearchParams(searchParams.toString());
+      params.delete("error");
+      const cleanSearch = params.toString();
+      router.replace(`/login${cleanSearch ? `?${cleanSearch}` : ""}`);
+    }
+  }, [searchParams, router]);
 
   // 이미 로그인된 상태면 로그인 페이지 접근을 막고 이동시킨다.
   useEffect(() => {
@@ -71,6 +95,30 @@ function LoginForm() {
             대한예수교장로회(대신)
           </p>
         </div>
+
+        {/* 에러 피드백 배너 (Framer Motion으로 부드러운 노출 및 셰이크 효과) */}
+        <AnimatePresence>
+          {errorMsg && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.95 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                x: [0, -6, 6, -6, 6, 0] // Shake 애니메이션
+              }}
+              exit={{ opacity: 0, y: -10, scale: 0.95 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="mb-6 flex items-start gap-3 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-[13px] font-medium leading-relaxed text-red-800 dark:border-red-500/30 dark:bg-red-500/5 dark:text-red-300"
+            >
+              <AlertCircle className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400 mt-0.5" />
+              <div className="flex-1">
+                <p className="font-bold text-red-900 dark:text-red-200 mb-0.5">로그인 실패</p>
+                <p>{errorMsg}</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* 네이버 소셜 로그인 버튼 */}
         <div className="my-6">
