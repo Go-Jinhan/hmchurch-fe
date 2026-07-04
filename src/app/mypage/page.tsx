@@ -21,19 +21,23 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import UserAvatar from "@/components/auth/UserAvatar";
 import {
   ACCOUNT_STATUS_LABELS,
-  CHURCH_MEMBER_STATUS_LABELS,
+  CHURCH_POSITION_LABELS,
   USER_GENDER_LABELS,
   isRegisteredProfileStatus,
-  type ChurchMemberStatus,
+  type ChurchPosition,
 } from "@/lib/authApi";
 
 
-const MEMBER_STATUS_STYLES: Record<ChurchMemberStatus, string> = {
+const MEMBER_STATUS_STYLES: Record<ChurchPosition, string> = {
   SAINT:
     "border-brand-navy-light/15 bg-brand-navy-light/5 text-brand-navy-light dark:border-brand-grey/15 dark:bg-white/5 dark:text-brand-grey",
   NEWCOMER:
     "border-brand-green/20 bg-brand-green/10 text-brand-green dark:text-brand-green-light",
   REGISTERED_MEMBER:
+    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+  PASTOR:
+    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+  SENIOR_PASTOR:
     "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
 };
 
@@ -86,7 +90,7 @@ export default function MyPage() {
   const birthYearLabel = user.birthYear ? `${user.birthYear}년` : "-";
   const joinedAt = formatJoinDate(user.createdAt);
   const updatedAt = formatShortDate(user.updatedAt);
-  const registeredProfile = isRegisteredProfileStatus(user.churchMemberStatus);
+  const registeredProfile = isRegisteredProfileStatus(user.churchPosition);
   const membershipDescription = registeredProfile
     ? "교회 등록 상태가 확인된 계정입니다."
     : "관리자 확인 전까지 일반 성도 상태로 표시됩니다.";
@@ -151,9 +155,9 @@ export default function MyPage() {
                     <h2 className="truncate text-2xl font-extrabold text-brand-navy dark:text-white sm:text-3xl">
                       {displayName}
                     </h2>
-                    <StatusBadge
-                      label={CHURCH_MEMBER_STATUS_LABELS[user.churchMemberStatus]}
-                      className={MEMBER_STATUS_STYLES[user.churchMemberStatus]}
+                      <StatusBadge
+                      label={CHURCH_POSITION_LABELS[user.churchPosition]}
+                      className={MEMBER_STATUS_STYLES[user.churchPosition]}
                     />
                     {user.role === "ADMIN" && (
                       <StatusBadge
@@ -200,8 +204,8 @@ export default function MyPage() {
                   icon={Sparkles}
                   label="등록교인 여부"
                   value={
-                    user.churchMemberStatus === "REGISTERED_MEMBER"
-                      ? "등록교인"
+                    user.churchPosition === "REGISTERED_MEMBER"
+                      ? CHURCH_POSITION_LABELS.REGISTERED_MEMBER
                       : user.churchMemberClaim
                         ? "확인 중"
                         : "미해당"

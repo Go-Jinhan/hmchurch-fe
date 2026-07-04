@@ -1,11 +1,17 @@
 import {
   PROFILE_AVATAR_IMAGES,
   isRegisteredProfileStatus,
+  type ChurchPosition,
   type CurrentUser,
+  type ProfileAvatar,
 } from "@/lib/authApi";
 
 type UserAvatarProps = {
-  user: Pick<CurrentUser, "profileAvatar" | "churchMemberStatus">;
+  user: {
+    profileAvatar: ProfileAvatar;
+    churchPosition?: ChurchPosition | null;
+    churchMemberStatus?: CurrentUser["churchMemberStatus"] | ChurchPosition | null;
+  };
   /** 아바타 한 변의 픽셀 크기 (기본 40px) */
   size?: number;
   className?: string;
@@ -19,7 +25,7 @@ export default function UserAvatar({
   size = 40,
   className = "",
 }: UserAvatarProps) {
-  const registered = isRegisteredProfileStatus(user.churchMemberStatus);
+  const registered = isRegisteredProfileStatus(user.churchPosition ?? user.churchMemberStatus);
 
   return (
     <div

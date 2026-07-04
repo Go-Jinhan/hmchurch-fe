@@ -97,8 +97,8 @@ export default function AdminDashboardPage() {
   const userStats = useMemo(() => {
     const total = users.length;
     const active = users.filter((u) => u.accountStatus === "ACTIVE").length;
-    const registered = users.filter((u) => u.churchMemberStatus === "REGISTERED_MEMBER").length;
-    const newcomer = users.filter((u) => u.churchMemberStatus === "NEWCOMER").length;
+    const registered = users.filter((u) => u.churchPosition === "REGISTERED_MEMBER").length;
+    const newcomer = users.filter((u) => u.churchPosition === "NEWCOMER").length;
     return { total, active, registered, newcomer };
   }, [users]);
 

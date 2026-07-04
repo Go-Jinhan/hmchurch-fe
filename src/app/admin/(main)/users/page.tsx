@@ -4,9 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Search, ShieldCheck, UserRound } from "lucide-react";
 import {
   ACCOUNT_STATUS_LABELS,
-  CHURCH_MEMBER_STATUS_LABELS,
+  CHURCH_POSITION_LABELS,
   AccountStatus,
-  ChurchMemberStatus,
+  ChurchPosition,
   PROFILE_AVATAR_IMAGES,
   isRegisteredProfileStatus,
 } from "@/lib/authApi";
@@ -15,12 +15,15 @@ import {
   listUsers,
   updateUserAccountStatus,
   updateUserChurchMemberStatus,
+  updateUserChurchPosition,
 } from "@/lib/adminApi";
 
-const STATUS_OPTIONS: ChurchMemberStatus[] = [
-  "SAINT",
+const STATUS_OPTIONS: ChurchPosition[] = [
   "NEWCOMER",
+  "SAINT",
   "REGISTERED_MEMBER",
+  "PASTOR",
+  "SENIOR_PASTOR",
 ];
 const ACCOUNT_STATUS_OPTIONS: AccountStatus[] = [
   "ACTIVE",
@@ -42,7 +45,7 @@ export default function AdminUsersPage() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [churchStatusFilter, setChurchStatusFilter] = useState<
-    ChurchMemberStatus | "ALL"
+    ChurchPosition | "ALL"
   >("ALL");
   const [accountStatusFilter, setAccountStatusFilter] = useState<
     AccountStatus | "ALL"
@@ -72,7 +75,7 @@ export default function AdminUsersPage() {
           .some((value) => value!.toLowerCase().includes(trimmedQuery));
       const matchesStatus =
         churchStatusFilter === "ALL" ||
-        user.churchMemberStatus === churchStatusFilter;
+        user.churchPosition === churchStatusFilter;
       const matchesAccountStatus =
         accountStatusFilter === "ALL" ||
         user.accountStatus === accountStatusFilter;
@@ -82,7 +85,7 @@ export default function AdminUsersPage() {
 
   const handleStatusChange = async (
     user: AdminUser,
-    churchMemberStatus: ChurchMemberStatus,
+    churchMemberStatus: boolean,
   ) => {
     if (savingUserId || user.churchMemberStatus === churchMemberStatus) return;
 
@@ -96,7 +99,29 @@ export default function AdminUsersPage() {
         prev.map((item) => (item.id === updated.id ? updated : item)),
       );
     } catch (e) {
-      alert(e instanceof Error ? e.message : "교인 상태 변경에 실패했습니다.");
+      alert(e instanceof Error ? e.message : "정식교인 상태 변경에 실패했습니다.");
+    } finally {
+      setSavingUserId(null);
+    }
+  };
+
+  const handlePositionChange = async (
+    user: AdminUser,
+    churchPosition: ChurchPosition,
+  ) => {
+    if (savingUserId || user.churchPosition === churchPosition) return;
+
+    setSavingUserId(user.id);
+    try {
+      const updated = await updateUserChurchPosition(
+        user.id,
+        churchPosition,
+      );
+      setUsers((prev) =>
+        prev.map((item) => (item.id === updated.id ? updated : item)),
+      );
+    } catch (e) {
+      alert(e instanceof Error ? e.message : "교인 직분 변경에 실패했습니다.");
     } finally {
       setSavingUserId(null);
     }
@@ -157,14 +182,14 @@ export default function AdminUsersPage() {
         <select
           value={churchStatusFilter}
           onChange={(e) =>
-            setChurchStatusFilter(e.target.value as ChurchMemberStatus | "ALL")
+            setChurchStatusFilter(e.target.value as ChurchPosition | "ALL")
           }
           className="rounded-xl border border-brand-gold/20 bg-brand-beige/40 px-3 py-2 text-sm text-brand-navy focus:border-brand-gold focus:outline-none dark:bg-black/30 dark:text-white"
         >
           <option value="ALL">전체 교인 상태</option>
           {STATUS_OPTIONS.map((status) => (
             <option key={status} value={status}>
-              {CHURCH_MEMBER_STATUS_LABELS[status]}
+              {CHURCH_POSITION_LABELS[status]}
             </option>
           ))}
         </select>
@@ -202,7 +227,7 @@ export default function AdminUsersPage() {
         <div className="space-y-3">
           {filteredUsers.map((user) => {
             const registered = isRegisteredProfileStatus(
-              user.churchMemberStatus,
+              user.churchPosition,
             );
             return (
               <article
@@ -231,8 +256,17 @@ export default function AdminUsersPage() {
                         {user.nickname || user.name || "이름 없음"}
                       </h3>
                       <span className="rounded-full bg-brand-gold/10 px-2 py-0.5 text-xs font-bold text-brand-gold">
-                        {CHURCH_MEMBER_STATUS_LABELS[user.churchMemberStatus]}
+                        {CHURCH_POSITION_LABELS[user.churchPosition]}
                       </span>
+                      {user.churchMemberStatus ? (
+                        <span className="rounded-full bg-brand-green/10 px-2 py-0.5 text-xs font-bold text-brand-green dark:text-brand-green-light">
+                          정식교인
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-brand-navy-light/10 px-2 py-0.5 text-xs font-bold text-brand-navy-light dark:text-brand-grey">
+                          미인증
+                        </span>
+                      )}
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                           ACCOUNT_STATUS_BADGE_CLASS[user.accountStatus]
@@ -269,22 +303,40 @@ export default function AdminUsersPage() {
                   <div className="flex items-center gap-2">
                     <UserRound size={16} className="text-brand-gold" />
                     <select
-                      value={user.churchMemberStatus}
+                      value={user.churchPosition}
                       disabled={savingUserId === user.id}
                       onChange={(e) =>
-                        void handleStatusChange(
+                        void handlePositionChange(
                           user,
-                          e.target.value as ChurchMemberStatus,
+                          e.target.value as ChurchPosition,
                         )
                       }
                       className="w-full cursor-pointer rounded-xl border border-brand-gold/20 bg-brand-beige/40 px-3 py-2 text-sm font-semibold text-brand-navy focus:border-brand-gold focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:bg-black/30 dark:text-white"
                     >
-                      {STATUS_OPTIONS.map((status) => (
-                        <option key={status} value={status}>
-                          {CHURCH_MEMBER_STATUS_LABELS[status]}
+                      {STATUS_OPTIONS.map((position) => (
+                        <option key={position} value={position}>
+                          {CHURCH_POSITION_LABELS[position]}
                         </option>
                       ))}
                     </select>
+                  </div>
+                  <div className="flex items-center gap-2 px-1">
+                    <input
+                      type="checkbox"
+                      id={`cert-${user.id}`}
+                      checked={user.churchMemberStatus}
+                      disabled={savingUserId === user.id}
+                      onChange={(e) =>
+                        void handleStatusChange(user, e.target.checked)
+                      }
+                      className="h-4 w-4 cursor-pointer rounded border-brand-gold/20 text-brand-gold focus:ring-brand-gold"
+                    />
+                    <label
+                      htmlFor={`cert-${user.id}`}
+                      className="text-xs font-semibold text-brand-navy-light/75 dark:text-brand-grey/75 cursor-pointer select-none"
+                    >
+                      정식교인 승인 완료
+                    </label>
                   </div>
                   <select
                     value={user.accountStatus}

@@ -1,7 +1,7 @@
 import { getApiUrl } from "./api";
 import type {
   AccountStatus,
-  ChurchMemberStatus,
+  ChurchPosition,
   ProfileAvatar,
   UserGender,
   UserRole,
@@ -54,7 +54,8 @@ export interface AdminUser {
   accountStatusReason: string | null;
   suspendedUntil: string | null;
   churchMemberClaim: boolean;
-  churchMemberStatus: ChurchMemberStatus;
+  churchMemberStatus: boolean;
+  churchPosition: ChurchPosition;
   profileAvatar: ProfileAvatar;
   createdAt: string;
   updatedAt: string;
@@ -168,11 +169,21 @@ export function listUsers() {
 
 export function updateUserChurchMemberStatus(
   id: string,
-  churchMemberStatus: ChurchMemberStatus,
+  churchMemberStatus: boolean,
 ) {
   return request<AdminUser>(`/admin/users/${id}/church-member-status`, {
     method: "PATCH",
     body: JSON.stringify({ churchMemberStatus }),
+  });
+}
+
+export function updateUserChurchPosition(
+  id: string,
+  churchPosition: ChurchPosition,
+) {
+  return request<AdminUser>(`/admin/users/${id}/church-position`, {
+    method: "PATCH",
+    body: JSON.stringify({ churchPosition }),
   });
 }
 

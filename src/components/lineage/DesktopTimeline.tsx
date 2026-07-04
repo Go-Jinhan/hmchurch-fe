@@ -72,7 +72,10 @@ const pathVariants = {
     },
   },
   dimmed: {
+    pathLength: 0,
+    strokeDasharray: "4 4",
     opacity: 0,
+    strokeWidth: 1.5,
     transition: { duration: 0.3 },
   },
 };
@@ -515,6 +518,9 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 fill="none"
                 stroke={`url(#grad-${index})`}
                 filter={`url(#glow-${index})`}
+                strokeWidth={1.5}
+                opacity={0.15}
+                initial={pathVariants.inactive}
                 variants={pathVariants}
                 animate={
                   hoveredIndex !== null

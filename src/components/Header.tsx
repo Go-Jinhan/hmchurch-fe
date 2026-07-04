@@ -12,6 +12,7 @@ import {
   PRIMARY_ONLINE_LINKS,
 } from "@/data/churchLinks";
 import ChannelIcon from "@/components/ChannelIcon";
+import { DesktopAuth, MobileAuth } from "@/components/auth/HeaderAuth";
 
 const NAV_ITEMS = [
   {
@@ -336,10 +337,12 @@ export default function Header() {
               </svg>
             )}
           </button>
+          <DesktopAuth />
         </div>
 
         {/* Mobile Buttons */}
         <div className="flex items-center gap-2 lg:hidden">
+          <MobileAuth onNavigate={() => setIsMobileMenuOpen(false)} />
 
           {/* Mobile Menu Button */}
           <button

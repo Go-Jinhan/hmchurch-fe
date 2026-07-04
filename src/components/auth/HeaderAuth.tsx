@@ -25,17 +25,28 @@ export function DesktopAuth() {
   };
 
   if (status === "loading") {
-    return <div className="h-9 w-24" aria-hidden="true" />;
+    return <div className="h-11 w-26" aria-hidden="true" />;
   }
 
   if (status !== "authenticated" || !user) {
     return (
-      <Link
-        href="/login"
-        className="inline-flex cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-white/10 px-4 py-1.5 text-xs font-bold text-brand-navy-light transition-all hover:border-brand-gold hover:bg-brand-gold/10 dark:text-brand-grey dark:hover:bg-brand-gold/10"
-      >
-        로그인
-      </Link>
+      <div className="flex items-center gap-3.5">
+        {/* 목사님 프로필 이미지 확인용 아바타 */}
+        <div className="flex items-center gap-2 text-xs font-bold text-brand-navy-light dark:text-brand-grey">
+          <UserAvatar
+            user={{ profileAvatar: "PASTOR", churchPosition: "REGISTERED_MEMBER" }}
+            size={44}
+            className="header-auth-avatar"
+          />
+          <span className="hidden sm:inline-block">목사님 프로필(테스트)</span>
+        </div>
+        <Link
+          href="/login"
+          className="inline-flex cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-white/10 px-4 py-1.5 text-xs font-bold text-brand-navy-light transition-all hover:border-brand-gold hover:bg-brand-gold/10 dark:text-brand-grey dark:hover:bg-brand-gold/10"
+        >
+          로그인
+        </Link>
+      </div>
     );
   }
 
@@ -59,7 +70,11 @@ export function DesktopAuth() {
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        <UserAvatar user={user} size={38} />
+        <UserAvatar
+          user={{ ...user, churchPosition: "REGISTERED_MEMBER" }}
+          size={44}
+          className="header-auth-avatar"
+        />
         <span className="max-w-[120px] truncate">{label}</span>
       </Link>
 
@@ -109,18 +124,26 @@ export function MobileAuth({ onNavigate }: { onNavigate?: () => void }) {
   const { user, status } = useAuth();
 
   if (status === "loading") {
-    return <div className="h-7 w-7" aria-hidden="true" />;
+    return <div className="h-9 w-9" aria-hidden="true" />;
   }
 
   if (status !== "authenticated" || !user) {
     return (
-      <Link
-        href="/login"
-        onClick={onNavigate}
-        className="inline-flex cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-white/10 px-3 py-1.5 text-xs font-bold text-brand-navy transition-all hover:border-brand-gold hover:bg-brand-gold/10 dark:text-brand-grey"
-      >
-        로그인
-      </Link>
+      <div className="flex items-center gap-2">
+        {/* 목사님 프로필 이미지 확인용 아바타 */}
+        <UserAvatar
+          user={{ profileAvatar: "PASTOR", churchPosition: "REGISTERED_MEMBER" }}
+          size={34}
+          className="header-auth-avatar"
+        />
+        <Link
+          href="/login"
+          onClick={onNavigate}
+          className="inline-flex cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-white/10 px-3 py-1.5 text-xs font-bold text-brand-navy transition-all hover:border-brand-gold hover:bg-brand-gold/10 dark:text-brand-grey"
+        >
+          로그인
+        </Link>
+      </div>
     );
   }
 
@@ -131,7 +154,11 @@ export function MobileAuth({ onNavigate }: { onNavigate?: () => void }) {
       aria-label="마이페이지"
       className="rounded-full"
     >
-      <UserAvatar user={user} size={30} />
+      <UserAvatar
+        user={{ ...user, churchPosition: "REGISTERED_MEMBER" }}
+        size={34}
+        className="header-auth-avatar"
+      />
     </Link>
   );
 }

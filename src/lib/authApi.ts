@@ -1,13 +1,15 @@
 import { getApiUrl } from "./api";
 
+export type ChurchPosition = "NEWCOMER" | "SAINT" | "REGISTERED_MEMBER" | "PASTOR" | "SENIOR_PASTOR";
 export type ChurchMemberStatus = "SAINT" | "NEWCOMER" | "REGISTERED_MEMBER";
 export type AccountStatus = "ACTIVE" | "REJECTED" | "SUSPENDED" | "REMOVED";
 export type UserRole = "ADMIN" | "USER";
-export type ProfileAvatar = "DEFAULT";
+export type ProfileAvatar = "DEFAULT" | "PASTOR";
 export type UserGender = "MALE" | "FEMALE";
 
 export const PROFILE_AVATAR_IMAGES: Record<ProfileAvatar, string> = {
   DEFAULT: "/images/avatars/default-avatar.svg",
+  PASTOR: "/images/pastor-profile.png",
 };
 
 export interface CurrentUser {
@@ -23,7 +25,8 @@ export interface CurrentUser {
   accountStatusReason: string | null;
   suspendedUntil: string | null;
   churchMemberClaim: boolean;
-  churchMemberStatus: ChurchMemberStatus;
+  churchMemberStatus: boolean;
+  churchPosition: ChurchPosition;
   profileAvatar: ProfileAvatar;
   createdAt: string;
   updatedAt: string;
@@ -52,6 +55,14 @@ export interface NicknameCheckResponse {
   available: boolean;
 }
 
+export const CHURCH_POSITION_LABELS: Record<ChurchPosition, string> = {
+  NEWCOMER: "새신자",
+  SAINT: "성도",
+  REGISTERED_MEMBER: "등록교인",
+  PASTOR: "목회자",
+  SENIOR_PASTOR: "담임목사님",
+};
+
 export const CHURCH_MEMBER_STATUS_LABELS: Record<ChurchMemberStatus, string> = {
   SAINT: "성도",
   NEWCOMER: "새신자",
@@ -70,8 +81,9 @@ export const USER_GENDER_LABELS: Record<UserGender, string> = {
   FEMALE: "여성",
 };
 
-export function isRegisteredProfileStatus(status: ChurchMemberStatus) {
-  return status === "REGISTERED_MEMBER" || status === "NEWCOMER";
+export function isRegisteredProfileStatus(position: ChurchPosition | ChurchMemberStatus | boolean | null | undefined) {
+  if (typeof position === "boolean") return position;
+  return position === "REGISTERED_MEMBER" || position === "NEWCOMER" || position === "PASTOR" || position === "SENIOR_PASTOR";
 }
 
 const TOKEN_KEY = "access_token";

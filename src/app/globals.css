@@ -98,6 +98,7 @@ body {
 }
 
 .registered-avatar-ring {
+  --registered-avatar-ring-width: 1px;
   position: relative;
   border-radius: 9999px;
 }
@@ -105,23 +106,43 @@ body {
 .registered-avatar-ring::before {
   content: "";
   position: absolute;
-  inset: -4px;
-  z-index: 0;
+  inset: 1px;
+  z-index: 2;
   border-radius: inherit;
+  padding: var(--registered-avatar-ring-width);
   background: conic-gradient(
-    from 0deg,
-    rgba(158, 111, 72, 0.12),
-    #f6d46b,
-    #fff4bb,
-    #b9822f,
-    rgba(158, 111, 72, 0.12)
+    from 210deg,
+    rgba(215, 194, 154, 0.34),
+    rgba(240, 226, 191, 0.34),
+    rgba(158, 183, 160, 0.3),
+    rgba(107, 166, 166, 0.3),
+    rgba(85, 124, 157, 0.3),
+    rgba(114, 110, 151, 0.3),
+    rgba(180, 138, 152, 0.3),
+    rgba(215, 194, 154, 0.34)
   );
-  animation: registered-avatar-spin 2.6s linear infinite;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .registered-avatar-ring > * {
   position: relative;
   z-index: 1;
+}
+
+.header-auth-avatar.registered-avatar-ring {
+  --registered-avatar-ring-width: 1px;
+}
+
+.header-auth-avatar.registered-avatar-ring::before {
+  animation: none !important;
 }
 
 @keyframes registered-avatar-spin {

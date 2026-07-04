@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FaqWidget from "@/components/faq/FaqWidget";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+
+const Header = dynamic(() => import("@/components/Header"), { ssr: false });
 
 /**
  * 공개 사이트 크롬(GNB/Footer/FAQ 위젯)을 렌더링한다.
