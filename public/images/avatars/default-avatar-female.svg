@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">여성 기본 프로필 아바타</title>
+  <desc id="desc">진한 갈색 배경 위에 단순한 여성 사람 형태가 있는 기본 프로필 이미지</desc>
+  <rect width="256" height="256" rx="128" fill="#2C1D13"/>
+  <path fill="#5A3824" d="M72 100c0-39 25-66 56-66s56 27 56 66c0 34 19 49 30 75-20 12-49 17-86 17s-66-5-86-17c11-26 30-41 30-75Z"/>
+  <circle cx="128" cy="92" r="38" fill="#B9845E"/>
+  <path fill="#9E6F48" d="M26 256c13-61 52-96 102-96s89 35 102 96H26Z"/>
+  <path fill="#5A3824" d="M86 82c13-24 35-36 61-32 14 11 23 27 25 47-22-3-49-14-65-31-5 12-12 21-21 28V82Z"/>
+</svg>
