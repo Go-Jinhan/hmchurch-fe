@@ -1,6 +1,6 @@
 import { getApiUrl } from "./api";
 
-export type ChurchPosition = "NEWCOMER" | "SAINT" | "REGISTERED_MEMBER" | "PASTOR" | "SENIOR_PASTOR";
+export type ChurchPosition = "NEWCOMER" | "SAINT" | "REGISTERED_MEMBER" | "DEACON" | "ELDER" | "PASTOR" | "SENIOR_PASTOR";
 export type ChurchMemberStatus = "SAINT" | "NEWCOMER" | "REGISTERED_MEMBER";
 export type AccountStatus = "ACTIVE" | "REJECTED" | "SUSPENDED" | "REMOVED";
 export type UserRole = "ADMIN" | "USER";
@@ -11,6 +11,8 @@ export const PROFILE_AVATAR_IMAGES: Record<ProfileAvatar, string> = {
   DEFAULT: "/images/avatars/default-avatar.svg",
   PASTOR: "/images/pastor-profile.png",
 };
+
+const FEMALE_DEFAULT_AVATAR_IMAGE = "/images/avatars/default-avatar-female.svg";
 
 export interface CurrentUser {
   id: string;
@@ -59,6 +61,8 @@ export const CHURCH_POSITION_LABELS: Record<ChurchPosition, string> = {
   NEWCOMER: "새신자",
   SAINT: "성도",
   REGISTERED_MEMBER: "등록교인",
+  DEACON: "집사님",
+  ELDER: "장로님",
   PASTOR: "목회자",
   SENIOR_PASTOR: "담임목사님",
 };
@@ -81,9 +85,32 @@ export const USER_GENDER_LABELS: Record<UserGender, string> = {
   FEMALE: "여성",
 };
 
+export function getProfileAvatarImage(
+  profileAvatar: ProfileAvatar,
+  gender?: UserGender | null,
+  churchPosition?: ChurchPosition | null,
+) {
+  if (churchPosition === "SENIOR_PASTOR") {
+    return PROFILE_AVATAR_IMAGES.PASTOR;
+  }
+
+  if (gender === "FEMALE" && profileAvatar === "DEFAULT") {
+    return FEMALE_DEFAULT_AVATAR_IMAGE;
+  }
+
+  return PROFILE_AVATAR_IMAGES[profileAvatar];
+}
+
 export function isRegisteredProfileStatus(position: ChurchPosition | ChurchMemberStatus | boolean | null | undefined) {
   if (typeof position === "boolean") return position;
-  return position === "REGISTERED_MEMBER" || position === "NEWCOMER" || position === "PASTOR" || position === "SENIOR_PASTOR";
+  return (
+    position === "REGISTERED_MEMBER" ||
+    position === "NEWCOMER" ||
+    position === "DEACON" ||
+    position === "ELDER" ||
+    position === "PASTOR" ||
+    position === "SENIOR_PASTOR"
+  );
 }
 
 const TOKEN_KEY = "access_token";

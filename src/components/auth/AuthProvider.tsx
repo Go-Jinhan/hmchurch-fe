@@ -31,6 +31,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>("loading");
 
   const refresh = useCallback(async () => {
+    // 개발 모드이고 로컬 스토리지에 우회 플래그가 켜져 있으면 가짜 어드민으로 로그인 처리
+    if (
+      process.env.NODE_ENV === "development" &&
+      typeof window !== "undefined" &&
+      localStorage.getItem("dev_bypass_auth") === "true"
+    ) {
+      setUser({
+        id: "dev-mock-admin-id",
+        email: "admin@reformedchurch.or.kr",
+        nickname: "개발용 관리자",
+        name: "개발용 관리자",
+        phone: "010-0000-0000",
+        gender: "MALE",
+        birthYear: 1990,
+        role: "ADMIN",
+        accountStatus: "ACTIVE",
+        accountStatusReason: null,
+        suspendedUntil: null,
+        churchMemberClaim: true,
+        churchMemberStatus: true,
+        churchPosition: "PASTOR",
+        profileAvatar: "DEFAULT",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      });
+      setStatus("authenticated");
+      localStorage.setItem("hm_admin_token", "dev-mock-token");
+      return;
+    }
+
     try {
       const current = await getCurrentUser();
       setUser(current);
@@ -51,6 +81,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("dev_bypass_auth");
+    }
     try {
       await logoutRequest();
     } catch {

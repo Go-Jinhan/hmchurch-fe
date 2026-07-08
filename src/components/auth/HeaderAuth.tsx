@@ -4,16 +4,22 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { LogOut, UserRound } from "lucide-react";
+import { LogOut, UserRound, Moon, SunMedium } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import UserAvatar from "@/components/auth/UserAvatar";
+
+type DesktopAuthProps = {
+  mounted: boolean;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+};
 
 /**
  * 데스크톱 헤더 우측 인증 영역.
  * - 미인증: 헤더에는 인증 UI를 노출하지 않음
  * - 인증: 아바타 + 닉네임, 호버 시 드롭다운(마이페이지 / 로그아웃) 노출
  */
-export function DesktopAuth() {
+export function DesktopAuth({ mounted, theme, onToggleTheme }: DesktopAuthProps) {
   const { user, status, signOut } = useAuth();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -67,6 +73,33 @@ export function DesktopAuth() {
             role="menu"
           >
             <div className="overflow-hidden rounded-xl border border-brand-gold/15 bg-white/95 py-2 shadow-lg backdrop-blur-md dark:border-brand-gold/10 dark:bg-brand-navy/95">
+              {/* 테마 전환 (보더/배경 없이 심플한 해/달 아이콘만 배치) */}
+              <div className="flex justify-center items-center py-2.5 border-b border-brand-gold/10 dark:border-brand-gold/8 pb-3 mb-1">
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  className="flex cursor-pointer items-center gap-5 p-1 text-brand-navy dark:text-brand-grey transition-colors"
+                  aria-label="테마 전환"
+                >
+                  <SunMedium
+                    aria-hidden="true"
+                    className={`h-5 w-5 transition-all duration-300 ${
+                      mounted && theme === "light"
+                        ? "text-brand-gold scale-110 drop-shadow-[0_0_4px_rgba(158,111,72,0.3)]"
+                        : "text-brand-navy-light/30 dark:text-brand-grey/30 hover:text-brand-gold/60"
+                    }`}
+                  />
+                  <Moon
+                    aria-hidden="true"
+                    className={`h-5 w-5 transition-all duration-300 ${
+                      mounted && theme === "dark"
+                        ? "text-brand-gold scale-110 drop-shadow-[0_0_4px_rgba(234,208,185,0.3)]"
+                        : "text-brand-navy-light/30 dark:text-brand-grey/30 hover:text-brand-gold/60"
+                    }`}
+                  />
+                </button>
+              </div>
+
               <Link
                 href="/mypage"
                 onClick={() => setOpen(false)}

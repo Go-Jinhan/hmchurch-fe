@@ -1,14 +1,15 @@
 import {
-  PROFILE_AVATAR_IMAGES,
-  isRegisteredProfileStatus,
+  getProfileAvatarImage,
   type ChurchPosition,
   type CurrentUser,
   type ProfileAvatar,
+  type UserGender,
 } from "@/lib/authApi";
 
 type UserAvatarProps = {
   user: {
     profileAvatar: ProfileAvatar;
+    gender?: UserGender | null;
     churchPosition?: ChurchPosition | null;
     churchMemberStatus?: CurrentUser["churchMemberStatus"] | ChurchPosition | null;
   };
@@ -25,17 +26,31 @@ export default function UserAvatar({
   size = 40,
   className = "",
 }: UserAvatarProps) {
-  const registered = isRegisteredProfileStatus(user.churchPosition ?? user.churchMemberStatus);
+  const pastorProfile =
+    user.churchPosition === "SENIOR_PASTOR" ||
+    user.churchPosition === "PASTOR" ||
+    user.profileAvatar === "PASTOR";
+  const avatarSrc = getProfileAvatarImage(
+    user.profileAvatar,
+    user.gender,
+    user.churchPosition,
+  );
 
   return (
     <div
-      className={`shrink-0 ${registered ? "registered-avatar-ring" : ""} ${className}`}
+      className={`shrink-0 ${className}`}
       style={{ width: size, height: size }}
     >
-      <div className="h-full w-full overflow-hidden rounded-full border border-brand-gold/20 bg-brand-grey/30 dark:bg-black/20">
+      <div
+        className={`h-full w-full overflow-hidden rounded-full bg-brand-grey/30 dark:bg-black/20 ${
+          pastorProfile
+            ? "senior-pastor-avatar-frame"
+            : "border border-brand-gold/20"
+        }`}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={PROFILE_AVATAR_IMAGES[user.profileAvatar]}
+          src={avatarSrc}
           alt="프로필 아바타"
           className="h-full w-full object-cover"
         />

@@ -35,6 +35,10 @@ const MEMBER_STATUS_STYLES: Record<ChurchPosition, string> = {
     "border-brand-green/20 bg-brand-green/10 text-brand-green dark:text-brand-green-light",
   REGISTERED_MEMBER:
     "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+  DEACON:
+    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+  ELDER:
+    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
   PASTOR:
     "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
   SENIOR_PASTOR:
