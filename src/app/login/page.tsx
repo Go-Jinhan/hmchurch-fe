@@ -16,6 +16,15 @@ function LoginForm() {
   const next = searchParams.get("next") || "/";
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const isDev = process.env.NODE_ENV === "development";
+
+  const handleDevBypass = () => {
+    localStorage.setItem("dev_bypass_auth", "true");
+    void refresh().then(() => {
+      router.replace(next.startsWith("/admin") ? next : "/admin");
+    });
+  };
+
   // 소셜 로그인 후 리다이렉트되어 넘어온 토큰 저장 및 로그인 갱신
   useEffect(() => {
     const token = searchParams.get("token");
@@ -68,7 +77,7 @@ function LoginForm() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-brand-beige px-4 py-16 dark:bg-[#2A1B12] overflow-hidden sm:px-6">
-      {/* 백그라운드 프리미엄 광채 레이어 */}
+      {/* ... */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-brand-gold/10 blur-[100px] dark:bg-brand-gold/5" />
       <div className="absolute bottom-1/4 right-10 w-[250px] h-[250px] rounded-full bg-brand-gold/5 blur-[80px]" />
 
@@ -81,7 +90,7 @@ function LoginForm() {
           <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-brand-gold/15 bg-white p-2.5 shadow-md dark:border-brand-gold/10 dark:bg-[#2A1B12] transition-transform duration-300 hover:scale-105">
             <img
               src="/images/church-logo-img.png"
-              alt="한마음개혁교회 로고"
+              alt="분당한마음개혁교회 로고"
               className="h-full w-full object-contain"
             />
           </div>
@@ -124,6 +133,25 @@ function LoginForm() {
         <div className="my-6">
           <OAuthLoginButtons next={next} />
         </div>
+
+        {/* 개발 환경 전용 우회/테스트 로그인 */}
+        {isDev && (
+          <div className="mt-6 rounded-2xl border border-dashed border-brand-gold/30 bg-brand-gold/5 p-4 text-center">
+            <p className="text-xs font-bold text-brand-gold mb-3 flex items-center justify-center gap-1">
+              🛠️ 로컬 개발자 전용 도구
+            </p>
+            <button
+              type="button"
+              onClick={handleDevBypass}
+              className="w-full cursor-pointer rounded-lg bg-brand-gold/15 hover:bg-brand-gold/25 py-2.5 px-4 text-xs font-bold text-brand-navy dark:text-white transition-all duration-200 active:scale-98"
+            >
+              어드민 페이지 즉시 진입 (Mock)
+            </button>
+            <p className="mt-2 text-[10px] text-brand-navy-light/60 dark:text-brand-grey/60 leading-relaxed text-left">
+              * 로컬 백엔드 서버 없이, 프론트엔드 단독으로 어드민 화면(가상 데이터 기반)을 확인 및 개발할 수 있도록 인증을 우회합니다.
+            </p>
+          </div>
+        )}
 
         {/* 푸터 보조 메뉴 */}
         <div className="mt-8 flex items-center justify-center border-t border-brand-gold/10 pt-5 dark:border-brand-gold/5">
