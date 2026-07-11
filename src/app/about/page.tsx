@@ -5,8 +5,11 @@ import QuickLinksSection from "@/components/home/QuickLinksSection";
 import OnlineChannelsSection from "@/components/home/OnlineChannelsSection";
 import FellowshipGallery from "@/components/FellowshipGallery";
 import ChurchScriptureSection from "@/components/about/ChurchScriptureSection";
+import { fetchAlbumsForServer } from "@/lib/albums";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const initialAlbums = await fetchAlbumsForServer();
+
   return (
     <div className="w-full min-h-screen bg-brand-beige dark:bg-[#2A1B12] pt-28">
       {/* 1. Header Banner */}
@@ -36,7 +39,7 @@ export default function AboutPage() {
       </div>
 
       {/* 8. Fellowship Gallery (성도의 교제) */}
-      <FellowshipGallery />
+      <FellowshipGallery initialAlbums={initialAlbums} />
     </div>
   );
 }

@@ -45,6 +45,7 @@ export default function VisionDetailSection() {
             src="/images/5-solas.png"
             alt="교회 벽면 5대 솔라"
             fill
+            priority
             sizes="(max-width: 1024px) 100vw, 600px"
             className="object-cover object-[22%_0%] md:object-[center_20%] lg:object-[center_5%] filter sepia-[5%] contrast-[105%] brightness-[92%] dark:brightness-[80%] transition-transform duration-700 group-hover:scale-103"
           />

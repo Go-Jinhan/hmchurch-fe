@@ -28,3 +28,15 @@ export function getApiUrl(path: `/${string}`) {
   const baseUrl = resolveApiBaseUrl().replace(/\/+$/, "");
   return `${baseUrl}${path}`;
 }
+
+export function getServerApiUrl(path: `/${string}`) {
+  const configuredUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+  const baseUrl =
+    configuredUrl && !configuredUrl.startsWith("/")
+      ? configuredUrl
+      : process.env.NODE_ENV === "production"
+        ? PROD_API_URL
+        : LOCAL_API_URL;
+
+  return `${baseUrl.replace(/\/+$/, "")}${path}`;
+}

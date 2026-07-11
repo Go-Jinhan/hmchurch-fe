@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -94,8 +95,6 @@ export default function LocationSection() {
   const kakaoMapUrl = `https://map.kakao.com/?q=${encodeURIComponent(searchKeyword)}`;
   const naverMapUrl = `https://map.naver.com/v5/search/${encodeURIComponent(searchKeyword)}`;
   const googleMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(googleMapSearchKeyword)}`;
-  const cafeDirectionsUrl =
-    "https://cafe.naver.com/f-e/cafes/20136214/articles/49368?menuid=53&referrerAllArticles=false";
 
   const copyAddress = async () => {
     if (navigator.clipboard) {
@@ -353,11 +352,16 @@ export default function LocationSection() {
                 }}
                 className="w-full h-full cursor-grab active:cursor-grabbing select-none"
               >
-                <img
-                  src={ENTRANCE_STEPS[activeStep].src}
-                  alt={ENTRANCE_STEPS[activeStep].title}
-                  className="w-full h-full object-cover pointer-events-none"
-                />
+                <div className="relative h-full w-full pointer-events-none">
+                  <Image
+                    src={ENTRANCE_STEPS[activeStep].src}
+                    alt={ENTRANCE_STEPS[activeStep].title}
+                    fill
+                    priority={activeStep === 0}
+                    sizes="(max-width: 768px) 100vw, 640px"
+                    className="object-cover"
+                  />
+                </div>
               </motion.div>
 
               {/* Indicator Dots */}

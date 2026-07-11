@@ -25,7 +25,6 @@ const getJosa = (word: string, josa: '은/는' | '을/를') => {
 };
 
 export default function TheologicalLineageSection() {
-  const [mounted, setMounted] = useState(false);
   const [windowWidth, setWindowWidth] = useState(1280);
 
   const [viewMode, setViewMode] = useState<"timeline" | "gallery">("timeline");
@@ -89,9 +88,6 @@ export default function TheologicalLineageSection() {
   };
 
   useEffect(() => {
-    // 하이드레이션 가드: 서버에서는 로딩 플레이스홀더, 클라이언트 마운트 후 실제 연표 렌더
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
     const updateWidth = () => {
       const width = window.innerWidth;
       setWindowWidth(width);
@@ -116,19 +112,6 @@ export default function TheologicalLineageSection() {
   }, [selectedPersonIndex]);
 
   const isDesktop = windowWidth >= 1250;
-
-  if (!mounted) {
-    return (
-      <section className="overflow-hidden bg-brand-beige px-6 py-24 dark:bg-[#38261B] md:px-12 min-h-screen">
-        <div className="mx-auto max-w-7xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">Theological Lineage</span>
-          <h2 className="mt-2 text-3xl font-bold text-brand-navy dark:text-brand-grey">믿음의 선조들</h2>
-          <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
-          <p className="mt-8 text-sm text-brand-navy-light/60 dark:text-brand-grey/55">역사적 연대기 타임라인을 불러오는 중...</p>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section className="overflow-hidden bg-brand-beige px-6 pt-24 pb-48 dark:bg-[#38261B] md:px-12">
@@ -212,11 +195,7 @@ export default function TheologicalLineageSection() {
           {isDesktop ? (
             <DesktopTimeline copiedProfile={copiedProfile} handleCopyProfileText={handleCopyProfileText} />
           ) : (
-            <MobileTimeline
-              copiedProfile={copiedProfile}
-              handleCopyProfileText={handleCopyProfileText}
-              onPersonClick={(index) => setSelectedPersonIndex(index)}
-            />
+            <MobileTimeline onPersonClick={(index) => setSelectedPersonIndex(index)} />
           )}
         </div>
       </div>
@@ -249,10 +228,13 @@ export default function TheologicalLineageSection() {
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
                       <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
                         {person.portrait && (
-                          <img
-                            src={typeof window !== "undefined" ? `${window.location.origin}${person.portrait}` : person.portrait}
+                          <Image
+                            src={person.portrait}
                             alt={`${person.name} 초상`}
-                            className="w-full h-full object-cover object-top"
+                            fill
+                            priority={index < 4}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
+                            className="object-cover object-top"
                           />
                         )}
                       </div>

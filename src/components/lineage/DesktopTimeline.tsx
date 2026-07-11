@@ -834,6 +834,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                         src={person.portrait}
                         alt={`${person.name} 초상`}
                         fill
+                        priority={index < 4}
                         sizes="(max-width: 768px) 120px, 160px"
                         className="object-cover object-top"
                       />

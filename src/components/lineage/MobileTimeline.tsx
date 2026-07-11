@@ -17,17 +17,6 @@ import {
   type TheologicalLineagePerson,
 } from "./lineageData";
 
-const getJosa = (word: string, josa: '은/는' | '을/를') => {
-  if (!word) return '';
-  const lastChar = word.charCodeAt(word.length - 1);
-  if (lastChar < 0xac00 || lastChar > 0xd7a3) return josa.split('/')[0]; // 한글이 아니면 기본값 반환
-  const hasJongseong = (lastChar - 0xac00) % 28 > 0;
-  
-  if (josa === '은/는') return hasJongseong ? '은' : '는';
-  if (josa === '을/를') return hasJongseong ? '을' : '를';
-  return '';
-};
-
 // 노드의 행(row) 내부 세로 오프셋(px). CSS의 --node-top(72px) / 눈금 top-[18px]과 일치해야 한다.
 const PERSON_NODE_OFFSET_PX = 72;
 const MARK_NODE_OFFSET_PX = 18;
@@ -57,14 +46,10 @@ function PersonRow({
   setRef,
   person,
   personIndex,
-  copiedProfile,
-  handleCopyProfileText,
   onPersonClick,
 }: RowSharedProps & {
   person: TheologicalLineagePerson;
   personIndex: number;
-  copiedProfile: boolean;
-  handleCopyProfileText: (person: TheologicalLineagePerson) => void;
   onPersonClick: (index: number) => void;
 }) {
   return (
@@ -129,7 +114,14 @@ function PersonRow({
           <div className="flex flex-row gap-4 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
             <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-brand-gold/20 bg-[#1F1712] shadow-sm">
               {person.portrait && (
-                <Image src={person.portrait} alt={`${person.name} 초상`} fill sizes="80px" className="object-cover object-top" />
+                <Image
+                  src={person.portrait}
+                  alt={`${person.name} 초상`}
+                  fill
+                  priority={personIndex < 3}
+                  sizes="80px"
+                  className="object-cover object-top"
+                />
               )}
             </div>
             <div className="flex flex-col justify-center select-none">
@@ -224,12 +216,10 @@ function YearMarkRow({ active, setRef, label, note }: RowSharedProps & { label: 
 }
 
 type MobileTimelineProps = {
-  copiedProfile: boolean;
-  handleCopyProfileText: (person: TheologicalLineagePerson) => void;
   onPersonClick: (index: number) => void;
 };
 
-export default function MobileTimeline({ copiedProfile, handleCopyProfileText, onPersonClick }: MobileTimelineProps) {
+export default function MobileTimeline({ onPersonClick }: MobileTimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const metricsRef = useRef<{ trackHeight: number; nodeYs: number[] }>({ trackHeight: 1, nodeYs: [] });
@@ -326,8 +316,6 @@ export default function MobileTimeline({ copiedProfile, handleCopyProfileText, o
             setRef={setRef}
             person={item.person}
             personIndex={item.personIndex}
-            copiedProfile={copiedProfile}
-            handleCopyProfileText={handleCopyProfileText}
             onPersonClick={onPersonClick}
           />
         );

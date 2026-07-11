@@ -1,25 +1,10 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import fallbackAlbums from "@/data/crawled_albums.json";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { getApiUrl } from "@/lib/api";
-
-interface AlbumImage {
-  url: string;
-  caption?: string;
-}
-
-interface Album {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  category: string;
-  thumbnail: string;
-  images: AlbumImage[];
-}
+import type { Album } from "@/lib/albums";
 
 // Data is now fetched dynamically from the backend API
 
@@ -37,15 +22,79 @@ const CATEGORY_MAP: Record<string, string> = {
   EVENT: "교회 소식", // Map any old EVENT data to CHURCH_NEWS
 };
 
-export default function FellowshipGallery() {
-  const [albums, setAlbums] = useState<Album[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+const GRID_SKELETON_COUNT = 6;
+const PRIORITY_THUMBNAIL_COUNT = 6;
+
+function preloadImage(src?: string) {
+  if (typeof window === "undefined" || !src) return;
+
+  const img = new window.Image();
+  img.decoding = "async";
+  img.src = src;
+}
+
+interface FadeInImageProps {
+  src: string;
+  alt: string;
+  sizes: string;
+  className: string;
+  priority?: boolean;
+  skeletonClassName?: string;
+}
+
+function FadeInImage({
+  src,
+  alt,
+  sizes,
+  className,
+  priority = false,
+  skeletonClassName = "",
+}: FadeInImageProps) {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 bg-gradient-to-br from-white/40 via-brand-grey/25 to-brand-navy/10 transition-opacity duration-300 ${
+          isLoaded ? "opacity-0" : "opacity-100 animate-pulse"
+        } ${skeletonClassName}`}
+      />
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        className={`${className} transition-[opacity,transform,filter] duration-500 ${
+          isLoaded ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-[1.02] blur-[2px]"
+        }`}
+        onLoad={() => setIsLoaded(true)}
+      />
+    </>
+  );
+}
+
+type FellowshipGalleryProps = {
+  initialAlbums?: Album[];
+};
+
+export default function FellowshipGallery({
+  initialAlbums = [],
+}: FellowshipGalleryProps) {
+  const [albums, setAlbums] = useState<Album[]>(initialAlbums);
+  const [isLoading, setIsLoading] = useState(initialAlbums.length === 0);
   const [selectedCategory, setSelectedCategory] = useState("전체");
   const [activeAlbum, setActiveAlbum] = useState<Album | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [sortByDate, setSortByDate] = useState<"desc" | "asc">("desc");
 
   useEffect(() => {
+    if (initialAlbums.length > 0) {
+      return;
+    }
+
     const fetchAlbums = async () => {
       try {
         const res = await fetch(getApiUrl("/albums"));
@@ -53,14 +102,21 @@ export default function FellowshipGallery() {
         const data = await res.json();
         setAlbums(data);
       } catch (error) {
-        console.warn("API Server connection failed. Using fallback local albums data. Error:", error);
-        setAlbums(fallbackAlbums as Album[]);
+        console.warn("API Server connection failed. Fellowship gallery will keep current albums. Error:", error);
       } finally {
         setIsLoading(false);
       }
     };
     fetchAlbums();
-  }, []);
+  }, [initialAlbums]);
+
+  useEffect(() => {
+    if (!albums.length) return;
+
+    albums
+      .slice(0, PRIORITY_THUMBNAIL_COUNT)
+      .forEach((album) => preloadImage(album.thumbnail));
+  }, [albums]);
 
   // Filter albums dynamically
   const filteredAlbums = albums.filter((album) => {
@@ -88,6 +144,21 @@ export default function FellowshipGallery() {
       ? dateB.localeCompare(dateA)
       : dateA.localeCompare(dateB);
   });
+
+  useEffect(() => {
+    if (!activeAlbum?.images.length) return;
+
+    const current = activeAlbum.images[currentImageIndex];
+    const next = activeAlbum.images[(currentImageIndex + 1) % activeAlbum.images.length];
+    const prev =
+      activeAlbum.images[
+        (currentImageIndex - 1 + activeAlbum.images.length) % activeAlbum.images.length
+      ];
+
+    preloadImage(current?.url);
+    preloadImage(next?.url);
+    preloadImage(prev?.url);
+  }, [activeAlbum, currentImageIndex]);
 
   const openLightbox = (album: Album, index: number = 0) => {
     setActiveAlbum(album);
@@ -247,68 +318,82 @@ export default function FellowshipGallery() {
           {/* Inner Scrollable Container (No layout animations during filtering) */}
           <div className="w-full max-h-[770px] overflow-y-auto px-6 md:px-8 scrollbar-thin scrollbar-thumb-brand-gold scrollbar-track-transparent">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full pt-8 pb-12 md:pt-10 md:pb-16">
-              {sortedAlbums.map((album) => (
-                <div
-                  key={album.id}
-                  className="group cursor-pointer flex flex-col bg-white dark:bg-[#4A3527] rounded-2xl overflow-hidden border border-brand-gold/15 dark:border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md transition-all duration-300"
-                  onClick={() => openLightbox(album, 0)}
-                >
-                  {/* Thumbnail Area */}
-                  <div className="relative aspect-video w-full overflow-hidden bg-brand-grey/20">
-                    <Image
-                      src={album.thumbnail}
-                      alt={album.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transform transition-transform duration-500 group-hover:scale-105"
-                    />
-                    {/* Overlay on hover */}
-                    <div className="absolute inset-0 bg-brand-navy/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="p-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20 text-white shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                        <svg
-                          className="w-6 h-6"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m4-3H6"
-                          />
-                        </svg>
+              {isLoading
+                ? Array.from({ length: GRID_SKELETON_COUNT }).map((_, index) => (
+                    <div
+                      key={`gallery-skeleton-${index}`}
+                      className="overflow-hidden rounded-2xl border border-brand-gold/10 bg-white dark:bg-[#4A3527]"
+                    >
+                      <div className="aspect-video w-full animate-pulse bg-gradient-to-br from-brand-grey/40 via-white/50 to-brand-gold/20 dark:from-brand-navy/60 dark:via-[#4A3527] dark:to-brand-gold/10" />
+                      <div className="space-y-3 p-5">
+                        <div className="h-3 w-24 animate-pulse rounded bg-brand-gold/20" />
+                        <div className="h-5 w-4/5 animate-pulse rounded bg-brand-navy/10 dark:bg-white/10" />
+                        <div className="h-4 w-28 animate-pulse rounded bg-brand-gold/15" />
                       </div>
                     </div>
-                    {/* Photo Count badge */}
-                    <span className="absolute top-4 right-4 px-2.5 py-1 bg-brand-navy/60 backdrop-blur-sm text-[10px] font-bold text-white rounded-full tracking-wider border border-white/10">
-                      {album.images.length} PHOTOS
-                    </span>
-                    {/* Category badge */}
-                    <span className="absolute bottom-4 left-4 px-2.5 py-1 bg-brand-gold/90 backdrop-blur-sm text-[10px] font-semibold text-white dark:text-brand-navy rounded-md tracking-wider">
-                      {CATEGORY_MAP[album.category] || album.category}
-                    </span>
-                  </div>
+                  ))
+                : sortedAlbums.map((album, index) => (
+                    <div
+                      key={album.id}
+                      className="group cursor-pointer flex flex-col bg-white dark:bg-[#4A3527] rounded-2xl overflow-hidden border border-brand-gold/15 dark:border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md transition-all duration-300"
+                      onClick={() => openLightbox(album, 0)}
+                    >
+                      {/* Thumbnail Area */}
+                      <div className="relative aspect-video w-full overflow-hidden bg-brand-grey/20">
+                        <FadeInImage
+                          src={album.thumbnail}
+                          alt={album.title}
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          priority={index < PRIORITY_THUMBNAIL_COUNT}
+                          className="object-cover transform transition-transform duration-500 group-hover:scale-105"
+                        />
+                        {/* Overlay on hover */}
+                        <div className="absolute inset-0 bg-brand-navy/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                          <div className="p-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20 text-white shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <svg
+                              className="w-6 h-6"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m4-3H6"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                        {/* Photo Count badge */}
+                        <span className="absolute top-4 right-4 px-2.5 py-1 bg-brand-navy/60 backdrop-blur-sm text-[10px] font-bold text-white rounded-full tracking-wider border border-white/10">
+                          {album.images.length} PHOTOS
+                        </span>
+                        {/* Category badge */}
+                        <span className="absolute bottom-4 left-4 px-2.5 py-1 bg-brand-gold/90 backdrop-blur-sm text-[10px] font-semibold text-white dark:text-brand-navy rounded-md tracking-wider">
+                          {CATEGORY_MAP[album.category] || album.category}
+                        </span>
+                      </div>
 
-                  {/* Info Area */}
-                  <div className="p-5 flex-grow flex flex-col justify-between">
-                    <div>
-                      <span className="text-[11px] text-brand-gold font-mono tracking-widest block mb-2">
-                        {album.date || '최근'}
-                      </span>
-                      <h3 className="text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-300 line-clamp-1 break-all">
-                        {album.title}
-                      </h3>
+                      {/* Info Area */}
+                      <div className="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                          <span className="text-[11px] text-brand-gold font-mono tracking-widest block mb-2">
+                            {album.date || "최근"}
+                          </span>
+                          <h3 className="text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-300 line-clamp-1 break-all">
+                            {album.title}
+                          </h3>
+                        </div>
+                        <span className="text-[11px] text-brand-gold font-medium inline-flex items-center gap-1 mt-4 group-hover:gap-2 transition-all duration-300">
+                          사진 앨범 보기
+                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </span>
+                      </div>
                     </div>
-                    <span className="text-[11px] text-brand-gold font-medium inline-flex items-center gap-1 mt-4 group-hover:gap-2 transition-all duration-300">
-                      사진 앨범 보기
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              ))}
+                  ))}
             </div>
           </div>
         </div>
@@ -394,12 +479,13 @@ export default function FellowshipGallery() {
                     className="relative flex items-center justify-center h-full w-full"
                   >
                     {activeAlbum.images[currentImageIndex] ? (
-                      <Image
+                      <FadeInImage
                         src={activeAlbum.images[currentImageIndex].url}
                         alt={activeAlbum.images[currentImageIndex].caption || activeAlbum.title}
-                        fill
                         sizes="100vw"
+                        priority
                         className="object-contain"
+                        skeletonClassName="bg-white/5"
                       />
                     ) : (
                       <div className="text-white text-sm">이미지를 불러오는 중...</div>
@@ -462,12 +548,13 @@ export default function FellowshipGallery() {
                             : "border-white/15 opacity-55 hover:opacity-100"
                         }`}
                       >
-                        <Image
+                        <FadeInImage
                           src={img.url}
                           alt=""
-                          fill
                           sizes="100px"
+                          priority={Math.abs(idx - currentImageIndex) <= 1}
                           className="object-cover"
+                          skeletonClassName="bg-white/10"
                         />
                       </button>
                     );
