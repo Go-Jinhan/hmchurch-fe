@@ -16,8 +16,8 @@ type DesktopAuthProps = {
 
 /**
  * 데스크톱 헤더 우측 인증 영역.
- * - 미인증: 헤더에는 인증 UI를 노출하지 않음
- * - 인증: 아바타 + 닉네임, 호버 시 드롭다운(마이페이지 / 로그아웃) 노출
+ * - 미인증: 헤더 우측에 테마 토글만 노출
+ * - 인증: 아바타 + 닉네임, 호버 시 드롭다운(테마 전환 / 마이페이지 / 로그아웃) 노출
  */
 export function DesktopAuth({ mounted, theme, onToggleTheme }: DesktopAuthProps) {
   const { user, status, signOut } = useAuth();
@@ -31,7 +31,47 @@ export function DesktopAuth({ mounted, theme, onToggleTheme }: DesktopAuthProps)
   };
 
   if (status !== "authenticated" || !user) {
-    return null;
+    return (
+      <button
+        type="button"
+        onClick={onToggleTheme}
+        className="inline-flex cursor-pointer items-center justify-center p-1 text-brand-navy transition-colors hover:text-brand-gold dark:text-brand-grey dark:hover:text-brand-gold"
+        aria-label="테마 전환"
+        aria-pressed={mounted && theme === "dark"}
+      >
+        {mounted && theme === "dark" ? (
+          <svg
+            aria-hidden="true"
+            className="h-5.5 w-5.5 text-brand-gold transition-colors"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            />
+          </svg>
+        ) : (
+          <svg
+            aria-hidden="true"
+            className="h-5.5 w-5.5 text-brand-gold transition-colors"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z"
+            />
+          </svg>
+        )}
+      </button>
+    );
   }
 
   const label = user.nickname || user.name || "회원";
