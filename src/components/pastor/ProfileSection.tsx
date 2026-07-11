@@ -35,6 +35,7 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
   const router = useRouter();
   const { status } = useAuth();
   const [imageClickCount, setImageClickCount] = useState(0);
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
   const shouldOpenAdmin = imageClickCount >= 3;
 
   useEffect(() => {
@@ -62,6 +63,12 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
           className="w-full bg-white dark:bg-[#4A3527] rounded-3xl overflow-hidden border border-brand-gold/10 shadow-md lg:sticky lg:top-32"
         >
           <div className="aspect-square w-full relative overflow-hidden border-b border-brand-gold/10 bg-white dark:bg-[#32221A]">
+            <div
+              aria-hidden="true"
+              className={`absolute inset-0 bg-gradient-to-br from-brand-beige/70 via-white/55 to-brand-gold/20 dark:from-[#3A281D] dark:via-[#4A3527] dark:to-brand-gold/10 transition-opacity duration-500 ${
+                isImageLoaded ? "opacity-0" : "opacity-100 animate-pulse"
+              }`}
+            />
             {/* 은은한 웜톤 보정을 위한 백그라운드 효과 */}
             <div className="absolute inset-0 bg-brand-beige/10 dark:bg-brand-navy-light/5 pointer-events-none z-10" />
 
@@ -70,9 +77,12 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
               alt="신원균 담임목사"
               fill
               sizes="(max-width: 1024px) 100vw, 400px"
-              className="object-cover object-center filter sepia-[15%] contrast-[102%] brightness-[98%] dark:brightness-[90%] dark:contrast-[98%] cursor-pointer"
+              className={`object-cover object-center filter sepia-[15%] contrast-[102%] brightness-[98%] dark:brightness-[90%] dark:contrast-[98%] cursor-pointer transition-[opacity,transform,filter] duration-700 ${
+                isImageLoaded ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-[1.03] blur-[3px]"
+              }`}
               priority
               onClick={handleImageClick}
+              onLoad={() => setIsImageLoaded(true)}
             />
 
             {/* 홈페이지 테마에 맞추어 이미지를 조화롭게 믹스해주는 오버레이 필터 */}
