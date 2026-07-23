@@ -147,7 +147,7 @@ export default function AdminSidebar() {
 
       {/* 모바일 드로어 */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-0 z-50 flex">
+        <div className="md:hidden fixed inset-0 z-50 flex justify-end">
           <div
             className="absolute inset-0 bg-black/50"
             onClick={() => setMobileOpen(false)}

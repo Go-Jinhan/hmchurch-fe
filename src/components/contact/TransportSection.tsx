@@ -66,10 +66,10 @@ export default function TransportSection() {
 
         <div className="flex flex-col gap-6 max-w-4xl mx-auto">
           {/* 1. Parking Accordion */}
-          <div data-glass className="relative rounded-3xl overflow-hidden bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/35">
+          <div data-glass className="relative rounded-3xl overflow-hidden bg-white dark:bg-transparent border border-brand-gold/20 dark:border-white/12 ring-1 ring-inset ring-brand-gold/10 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/35">
             <button
               onClick={() => setIsParkingOpen(!isParkingOpen)}
-              className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors hover:bg-brand-grey/25 dark:hover:bg-[#4A3527]/50"
+              className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors bg-[#F1E5D5] hover:bg-[#EAD0B9] dark:bg-[#4A3527] dark:hover:bg-[#3F2C20]"
               aria-expanded={isParkingOpen}
             >
               <div className="flex items-center gap-4">
@@ -99,7 +99,7 @@ export default function TransportSection() {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                 >
-                  <div className="p-6 md:p-8 border-t border-white/40 dark:border-white/8 bg-white/40 dark:bg-white/[0.04] backdrop-blur-lg flex flex-col gap-8">
+                  <div className="p-6 md:p-8 border-t border-brand-gold/10 dark:border-white/8 bg-white dark:bg-transparent flex flex-col gap-8">
                     {/* Parking Tab Buttons */}
                     <div className="flex gap-2 sm:gap-4 border-b border-brand-gold/10 pb-4">
                       <button
@@ -247,10 +247,10 @@ export default function TransportSection() {
           </div>
 
           {/* 2. Public Transport Accordion */}
-          <div data-glass className="relative rounded-3xl overflow-hidden bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/35">
+          <div data-glass className="relative rounded-3xl overflow-hidden bg-white dark:bg-transparent border border-brand-gold/20 dark:border-white/12 ring-1 ring-inset ring-brand-gold/10 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/35">
             <button
               onClick={() => setIsTransportOpen(!isTransportOpen)}
-              className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors hover:bg-brand-grey/25 dark:hover:bg-[#4A3527]/50"
+              className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors bg-[#F1E5D5] hover:bg-[#EAD0B9] dark:bg-[#4A3527] dark:hover:bg-[#3F2C20]"
               aria-expanded={isTransportOpen}
             >
               <div className="flex items-center gap-4">
@@ -280,7 +280,7 @@ export default function TransportSection() {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                 >
-                  <div className="p-6 md:p-8 border-t border-white/40 dark:border-white/8 bg-white/40 dark:bg-white/[0.04] backdrop-blur-lg flex flex-col gap-6 text-sm md:text-base text-brand-navy-light dark:text-brand-grey leading-relaxed font-normal">
+                  <div className="p-6 md:p-8 border-t border-brand-gold/10 dark:border-white/8 bg-white dark:bg-transparent flex flex-col gap-6 text-sm md:text-base text-brand-navy-light dark:text-brand-grey leading-relaxed font-normal">
                     <p className="mb-2">
                       분당한마음개혁교회는 지하철 및 버스를 이용해 편리하게 오실 수 있습니다.
                     </p>

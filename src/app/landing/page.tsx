@@ -107,7 +107,7 @@ export default function LandingPage() {
   const [selectedFaq, setSelectedFaq] = useState<CafeFaqItem | null>(null);
 
   return (
-    <div className="bg-white dark:bg-[#1a1208] overflow-x-hidden">
+    <div className="bg-white dark:bg-[#1a1208]">
 
       {/* 1. 히어로 */}
       <LandingHero />

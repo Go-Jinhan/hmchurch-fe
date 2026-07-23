@@ -412,86 +412,13 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
-      {/* 2. Gemini Notebook 현황 요약 섹션 */}
-      <section className="space-y-5">
-        <div className="border-b border-brand-gold/10 pb-2 flex items-center justify-between">
-          <div>
-            <h3 className="text-lg font-bold text-brand-navy dark:text-brand-gold flex items-center gap-2">
-              <BookOpen size={20} />
-              Gemini Notebook 현황 요약
-            </h3>
-            <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
-              AI 서재 학습 데이터 및 6개 노트북 운용 상태를 확인합니다.
-            </p>
-          </div>
-          <Link
-            href="/admin/notebooks"
-            className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1"
-          >
-            Gemini Notebook 관리로 이동 <ArrowRight size={12} />
-          </Link>
-        </div>
-
-        {/* 대시보드 하이라이트 요약 뷰 (독립 카드 그리드) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* 가장 최근 업데이트 박스 */}
-          <div data-glass className="bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10 flex flex-col justify-between">
-            <div>
-              <span className="text-[11px] font-bold text-brand-gold uppercase tracking-wider block mb-1">
-                마지막 데이터 업데이트 날짜
-              </span>
-              <div className="text-2.5xl font-black text-brand-navy dark:text-white font-mono">
-                2026.07.22
-              </div>
-              <p className="text-xs text-brand-navy-light/75 dark:text-brand-grey/75 mt-2 leading-relaxed">
-                최신 학습: <span className="font-semibold text-brand-gold">조직신학</span> (학습 문서 39개)
-              </p>
-            </div>
-            <div className="mt-4 pt-2.5 border-t border-brand-gold/10 text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60 font-medium">
-              구글 드라이브 통합 아카이브 연동 중
-            </div>
-          </div>
-
-          {/* 등록된 Gemini Notebook 요약 리스트 */}
-          <div data-glass className="md:col-span-2 bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10 flex flex-col justify-between">
-            <div>
-              <span className="text-xs font-bold text-brand-navy dark:text-white block mb-3">
-                운영 중인 Gemini Notebook 목록 ({GEMINI_NOTEBOOKS_DATA.length}개)
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {GEMINI_NOTEBOOKS_DATA.map((nb) => (
-                  <span
-                    key={nb.id}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-beige/40 dark:bg-[#1C120D]/40 border border-brand-gold/15 text-xs font-semibold text-brand-navy dark:text-brand-grey shadow-2xs"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    <span>{nb.title}</span>
-                    <span className="text-[10px] text-brand-gold font-mono font-bold">({nb.lastUpdated})</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-5 pt-3 border-t border-brand-gold/10 flex items-center justify-between text-xs text-brand-navy-light/70 dark:text-brand-grey/70">
-              <span>학습 자료 원본 구글 드라이브 아카이브 연동</span>
-              <Link
-                href="/admin/notebooks"
-                className="text-brand-gold hover:underline font-bold text-[11px]"
-              >
-                관리 페이지에서 드라이브 링크 & 개별 바로가기 확인 →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. 앨범 및 콘텐츠 현황 섹션 */}
+      {/* 2. 앨범 현황 섹션 */}
       <section className="space-y-5">
         <div className="border-b border-brand-gold/10 pb-2 flex items-center justify-between">
           <div>
             <h3 className="text-lg font-bold text-brand-navy dark:text-brand-gold flex items-center gap-2">
               <Images size={20} />
-              앨범 및 콘텐츠 현황
+              앨범 현황
             </h3>
             <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
               등록된 사진 앨범 및 카테고리별 현황을 분석합니다.
@@ -672,6 +599,79 @@ export default function AdminDashboardPage() {
         </section>
       </section>
 
+      {/* 3. Gemini Notebook 현황 요약 섹션 */}
+      <section className="space-y-5">
+        <div className="border-b border-brand-gold/10 pb-2 flex items-center justify-between">
+          <div>
+            <h3 className="text-lg font-bold text-brand-navy dark:text-brand-gold flex items-center gap-2">
+              <BookOpen size={20} />
+              Gemini Notebook 현황 요약
+            </h3>
+            <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
+              AI 서재 학습 데이터 및 6개 노트북 운용 상태를 확인합니다.
+            </p>
+          </div>
+          <Link
+            href="/admin/notebooks"
+            className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1"
+          >
+            Gemini Notebook 관리로 이동 <ArrowRight size={12} />
+          </Link>
+        </div>
+
+        {/* 대시보드 하이라이트 요약 뷰 (독립 카드 그리드) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* 가장 최근 업데이트 박스 */}
+          <div data-glass className="bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10 flex flex-col justify-between">
+            <div>
+              <span className="text-[11px] font-bold text-brand-gold uppercase tracking-wider block mb-1">
+                마지막 데이터 업데이트 날짜
+              </span>
+              <div className="text-2.5xl font-black text-brand-navy dark:text-white font-mono">
+                2026.07.22
+              </div>
+              <p className="text-xs text-brand-navy-light/75 dark:text-brand-grey/75 mt-2 leading-relaxed">
+                최신 학습: <span className="font-semibold text-brand-gold">조직신학</span> (학습 문서 39개)
+              </p>
+            </div>
+            <div className="mt-4 pt-2.5 border-t border-brand-gold/10 text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60 font-medium">
+              구글 드라이브 통합 아카이브 연동 중
+            </div>
+          </div>
+
+          {/* 등록된 Gemini Notebook 요약 리스트 */}
+          <div data-glass className="md:col-span-2 bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10 flex flex-col justify-between">
+            <div>
+              <span className="text-xs font-bold text-brand-navy dark:text-white block mb-3">
+                운영 중인 Gemini Notebook 목록 ({GEMINI_NOTEBOOKS_DATA.length}개)
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {GEMINI_NOTEBOOKS_DATA.map((nb) => (
+                  <span
+                    key={nb.id}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-beige/40 dark:bg-[#1C120D]/40 border border-brand-gold/15 text-xs font-semibold text-brand-navy dark:text-brand-grey shadow-2xs"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span>{nb.title}</span>
+                    <span className="text-[10px] text-brand-gold font-mono font-bold">({nb.lastUpdated})</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-5 pt-3 border-t border-brand-gold/10 flex items-center justify-between text-xs text-brand-navy-light/70 dark:text-brand-grey/70">
+              <span>학습 자료 원본 구글 드라이브 아카이브 연동</span>
+              <Link
+                href="/admin/notebooks"
+                className="text-brand-gold hover:underline font-bold text-[11px]"
+              >
+                관리 페이지에서 드라이브 링크 & 개별 바로가기 확인 →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4. 홈페이지 운영 인프라 섹션 */}
       <section data-glass className="bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-gold/10">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-5">
@@ -688,7 +688,7 @@ export default function AdminDashboardPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-4">
           {infrastructureItems.map((item) => {
             const Icon = item.icon;
             return (
