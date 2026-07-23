@@ -69,20 +69,25 @@ export default function AdminSidebar() {
         {NAV_ITEMS.map((item) => {
           const active = isActive(item.href, item.exact);
           const Icon = item.icon;
+          const isDashboard = item.href === "/admin";
           return (
-            <Link
+            <div
               key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                active
-                  ? "bg-brand-gold text-white dark:text-brand-navy shadow-sm shadow-brand-gold/20"
-                  : "text-brand-grey hover:bg-white/5 hover:text-white"
-              }`}
+              className={isDashboard ? "border-b border-dashed border-brand-gold/30 pb-2 mb-2" : ""}
             >
-              <Icon size={18} />
-              {item.label}
-            </Link>
+              <Link
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors ${
+                  active
+                    ? "bg-brand-gold text-[#2C1D13] shadow-sm shadow-brand-gold/20"
+                    : "text-brand-grey hover:bg-white/5 hover:text-white font-semibold"
+                }`}
+              >
+                <Icon size={18} />
+                {item.label}
+              </Link>
+            </div>
           );
         })}
       </nav>

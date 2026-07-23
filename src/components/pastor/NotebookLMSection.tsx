@@ -62,14 +62,14 @@ export default function NotebookLMSection() {
   return (
     <section 
       id="notebook-lm" 
-      className="pt-28 pb-44 px-6 md:px-12 bg-gradient-to-b from-[#EDF2F9] via-[#E5ECF4] to-[#DBE4EE] dark:bg-gradient-to-b dark:from-[#090D16] dark:via-[#0F1626] dark:to-[#05070B] scroll-mt-28 relative overflow-hidden"
+      className="pt-36 pb-64 md:pt-48 md:pb-80 lg:pb-96 px-6 md:px-12 bg-gradient-to-b from-[#EDF2F9] via-[#E5ECF4] to-[#DBE4EE] dark:bg-gradient-to-b dark:from-[#090D16] dark:via-[#0F1626] dark:to-[#05070B] scroll-mt-28 relative overflow-hidden"
     >
       {/* ─── 상단 경계 페이드 블렌딩 (이전 설교 섹션 #EADFC9 / #20140D 과의 자연스러운 연동) ─── */}
-      <div className="absolute top-0 left-0 w-full h-20 pointer-events-none z-20 bg-gradient-to-b from-[#EADFC9] to-transparent dark:from-[#20140D] dark:to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-24 pointer-events-none z-20 bg-gradient-to-b from-[#EADFC9] to-transparent dark:from-[#20140D] dark:to-transparent" />
       <div className="absolute top-0 left-0 w-full h-[1px] z-20 bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
 
       {/* ─── 하단 경계 페이드 블렌딩 (다음 푸터 섹션 #D6AF8A / #3F2C20 과의 자연스러운 연동 & 여백 대폭 확장) ─── */}
-      <div className="absolute bottom-0 left-0 w-full h-36 pointer-events-none z-20 bg-gradient-to-t from-[#D6AF8A] to-transparent dark:from-[#3F2C20] dark:to-transparent" />
+      <div className="absolute bottom-0 left-0 w-full h-48 pointer-events-none z-20 bg-gradient-to-t from-[#D6AF8A] to-transparent dark:from-[#3F2C20] dark:to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-[1px] z-20 bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
 
       {/* 초고급 비주얼을 위한 다차원 백그라운드 네온 오라(Aura) - 보라빛 오라 강화 */}

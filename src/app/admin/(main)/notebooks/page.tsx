@@ -63,10 +63,10 @@ export default function AdminNotebooksPage() {
                 </span>
               </div>
               <h2 className="text-lg sm:text-xl font-bold text-brand-navy dark:text-white mt-1">
-                Gemini Notebook 학습 자료 구글 드라이브
+                Gemini Notebook 학습 자료 아카이빙
               </h2>
               <p className="text-xs sm:text-sm text-brand-navy-light/80 dark:text-brand-grey/80 mt-1 leading-relaxed max-w-2xl">
-                신원균 목사님의 설교 자막, 네이버 카페 요약 글, 조직신학 교리 정리 문서 등 AI가 학습하는 모든 원본 데이터 파일이 저장된 통합 구글 드라이브 아카이브입니다.
+                신원균 목사님의 유튜브 설교 자막과 네이버 카페 글이 저장된 통합 구글 드라이브 아카이브입니다.
               </p>
             </div>
           </div>
@@ -76,10 +76,10 @@ export default function AdminNotebooksPage() {
               href={GOOGLE_DRIVE_FOLDER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-white font-bold text-xs sm:text-sm shadow-md transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-[#2C1D13] font-extrabold text-xs sm:text-sm shadow-md transition-all duration-200 cursor-pointer"
             >
               <span>구글 드라이브 열기</span>
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4 text-[#2C1D13]" />
             </a>
             <button
               onClick={copyDriveLink}
@@ -89,38 +89,6 @@ export default function AdminNotebooksPage() {
               <span>{copied ? "복사됨!" : "링크 복사"}</span>
             </button>
           </div>
-        </div>
-      </section>
-
-      {/* 3. Quick Access Mini Box Buttons Bar */}
-      <section className="space-y-3">
-        <h3 className="text-sm font-bold text-brand-navy dark:text-white flex items-center gap-2">
-          <span>빠른 노트북 연결 (미니 박스)</span>
-          <span className="text-[11px] font-normal text-brand-gold">클릭 시 바로 이동</span>
-        </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-          {GEMINI_NOTEBOOKS_DATA.map((nb) => (
-            <a
-              key={nb.id}
-              href={nb.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col p-3 rounded-xl border border-brand-gold/20 bg-white dark:bg-[#251A13] hover:border-brand-gold hover:bg-brand-gold/10 transition-all cursor-pointer shadow-xs"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-brand-gold group-hover:underline">
-                  {nb.badge}
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-brand-gold opacity-60 group-hover:opacity-100 transition-opacity" />
-              </div>
-              <span className="text-xs font-bold text-brand-navy dark:text-white truncate mt-1">
-                {nb.title}
-              </span>
-              <span className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/60 font-mono mt-0.5">
-                {nb.lastUpdated}
-              </span>
-            </a>
-          ))}
         </div>
       </section>
 
