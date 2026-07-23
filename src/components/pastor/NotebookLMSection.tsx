@@ -89,12 +89,12 @@ export default function NotebookLMSection() {
         >
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/5 shadow-inner">
             <Cpu className="h-3.5 w-3.5 animate-spin [animation-duration:8s]" />
-            NotebookLM
+            Gemini Notebook
           </span>
           
           <h2 className="text-3xl sm:text-4.5xl font-black mt-5 leading-tight tracking-tight text-center">
             <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A] bg-clip-text text-transparent">
-              NotebookLM으로 질문하기
+              Gemini Notebook으로 질문하기
             </span>
           </h2>
           
@@ -125,7 +125,7 @@ export default function NotebookLMSection() {
                   ⚠️ 필수 권장사항: 구글(Google) 계정 로그인
                 </strong>
                 <span className="text-brand-navy-light/90 dark:text-brand-grey/90 leading-relaxed font-normal">
-                  본 서재 서비스는 <strong>Google NotebookLM</strong>을 직접 활용합니다. 서비스를 정상적으로 탐색하고 AI와 자유롭게 채팅을 나누시려면 <strong>반드시 구글 계정 로그인이 필요합니다.</strong>
+                  본 서재 서비스는 <strong>Google Gemini Notebook</strong>을 직접 활용합니다. 서비스를 정상적으로 탐색하고 AI와 자유롭게 채팅을 나누시려면 <strong>반드시 구글 계정 로그인이 필요합니다.</strong>
                 </span>
               </div>
             </div>
@@ -154,10 +154,10 @@ export default function NotebookLMSection() {
                     {/* 세련된 아이콘 박스 (호버 시 진한 갈색 반전 완성) */}
                     <div className="relative rounded-2xl bg-brand-gold/10 p-3 shadow-inner group-hover:bg-brand-gold transition-all duration-500 dark:bg-slate-700/60 group-hover:scale-110">
                       {item.icon}
-                      {/* LED 브리딩 점 (AI 동작 중인 것 같은 느낌 연출) */}
-                      <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                      {/* 3D 글로시 LED 렌즈 인디케이터 (입체적인 에메랄드 구체 - 화이트/다크모드 경계 링 적용) */}
+                      <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500/25 dark:bg-emerald-400/40 opacity-75"></span>
+                        <span className="relative flex h-3.5 w-3.5 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 dark:from-emerald-300 dark:via-emerald-500 dark:to-teal-800 shadow-md ring-1 ring-white dark:ring-slate-800 overflow-hidden" />
                       </span>
                     </div>
 
@@ -189,7 +189,7 @@ export default function NotebookLMSection() {
                 
                 {/* 다크모드 우측 하단 버튼 텍스트 색상 갈색으로 가독성 대비 수정 */}
                 <span className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark px-3 py-1.5 text-xs font-black text-white dark:text-[#2C1D13] shadow-md transform group-hover:scale-105 transition-all duration-300">
-                  <span className="text-white dark:text-[#2C1D13]">LM 대화</span>
+                  <span className="text-white dark:text-[#2C1D13]">Gemini 대화</span>
                   <ArrowUpRight className="h-3.5 w-3.5 font-bold text-white dark:text-[#2C1D13]" />
                 </span>
               </div>

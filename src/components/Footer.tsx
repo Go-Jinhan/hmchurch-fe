@@ -39,7 +39,7 @@ const FOOTER_SITEMAP = [
       { name: "안내 영상", href: "/pastor#intro-video" },
       { name: "주요 저서", href: "/pastor#books" },
       { name: "설교 및 강의", href: "/pastor#sermons" },
-      { name: "NotebookLM", href: "/pastor#notebook-lm" },
+      { name: "Gemini Notebook", href: "/pastor#notebook-lm" },
     ]
   },
   {

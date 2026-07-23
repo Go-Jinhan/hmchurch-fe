@@ -12,6 +12,7 @@ import {
   X,
   Sun,
   Moon,
+  BookOpen,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { adminLogout } from "@/lib/adminApi";
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { href: "/admin", label: "대시보드", icon: LayoutDashboard, exact: true },
   { href: "/admin/users", label: "사용자 관리", icon: Users, exact: false },
   { href: "/admin/albums", label: "앨범 관리", icon: Images, exact: false },
+  { href: "/admin/notebooks", label: "Gemini Notebook", icon: BookOpen, exact: false },
 ];
 
 export default function AdminSidebar() {

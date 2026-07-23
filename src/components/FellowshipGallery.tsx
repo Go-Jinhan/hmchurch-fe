@@ -54,12 +54,27 @@ function FadeInImage({
 
   return (
     <>
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 bg-gradient-to-br from-white/40 via-brand-grey/25 to-brand-navy/10 transition-opacity duration-300 ${
-          isLoaded ? "opacity-0" : "opacity-100 animate-pulse"
-        } ${skeletonClassName}`}
-      />
+      {!isLoaded && (
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-black/90 flex items-center justify-center text-white/25 select-none z-[1] ${skeletonClassName}`}
+        >
+          <svg
+            className="w-6 h-6 md:w-8 md:h-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3 9a2 2 0 012-2h3l2-2h4l2 2h3a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+            />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+        </div>
+      )}
       <Image
         src={src}
         alt={alt}
@@ -67,8 +82,8 @@ function FadeInImage({
         sizes={sizes}
         priority={priority}
         loading={priority ? "eager" : "lazy"}
-        className={`${className} transition-[opacity,transform,filter] duration-500 ${
-          isLoaded ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-[1.02] blur-[2px]"
+        className={`${className} ${
+          isLoaded ? "opacity-100" : "opacity-0"
         }`}
         onLoad={() => setIsLoaded(true)}
       />
@@ -322,13 +337,13 @@ export default function FellowshipGallery({
                 ? Array.from({ length: GRID_SKELETON_COUNT }).map((_, index) => (
                     <div
                       key={`gallery-skeleton-${index}`}
-                      className="overflow-hidden rounded-2xl border border-brand-gold/10 bg-white dark:bg-[#4A3527]"
+                      className="overflow-hidden rounded-2xl border border-brand-gold/10 bg-black"
                     >
-                      <div className="aspect-video w-full animate-pulse bg-gradient-to-br from-brand-grey/40 via-white/50 to-brand-gold/20 dark:from-brand-navy/60 dark:via-[#4A3527] dark:to-brand-gold/10" />
-                      <div className="space-y-3 p-5">
-                        <div className="h-3 w-24 animate-pulse rounded bg-brand-gold/20" />
-                        <div className="h-5 w-4/5 animate-pulse rounded bg-brand-navy/10 dark:bg-white/10" />
-                        <div className="h-4 w-28 animate-pulse rounded bg-brand-gold/15" />
+                      <div className="aspect-video w-full bg-black" />
+                      <div className="space-y-3 p-5 bg-black">
+                        <div className="h-3 w-24 rounded bg-white/10" />
+                        <div className="h-5 w-4/5 rounded bg-white/10" />
+                        <div className="h-4 w-28 rounded bg-white/10" />
                       </div>
                     </div>
                   ))
@@ -472,10 +487,10 @@ export default function FellowshipGallery({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${activeAlbum.id}-${currentImageIndex}`}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.3 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
                     className="relative flex items-center justify-center h-full w-full"
                   >
                     {activeAlbum.images[currentImageIndex] ? (

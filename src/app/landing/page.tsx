@@ -2,6 +2,8 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import LandingHero from "@/components/landing/LandingHero";
+import LightLineageSection from "@/components/landing/LightLineageSection";
 import TheologicalLineageSection from "@/components/lineage/TheologicalLineageSection";
 import ConfessionTimelineSection from "@/components/landing/ConfessionTimelineSection";
 import SevenDoctrinesSection from "@/components/landing/SevenDoctrinesSection";
@@ -29,25 +31,6 @@ const DOCTRINE_VERSES = [
   {
     ref: "디도서 2장 1절",
     text: "오직 너는 바른 교훈에 합당한 것을 말하여",
-  },
-];
-
-// ─── 계보 단계 데이터 (실존적 속사도 인물 포함) ───────────────────────────────────
-const LINEAGE_STEPS = [
-  {
-    label: "예수 그리스도",
-    sub: "복음의 유일한 근원이시며 교회의 영원한 머리",
-    icon: "✝️",
-  },
-  {
-    label: "12사도",
-    sub: "주께서 친히 부르시고 세우신 복음의 친필 증인들",
-    icon: "🕊️",
-  },
-  {
-    label: "사도들의 제자들 (속사도)",
-    sub: "폴리카프·이그나티우스·이레니우스 등 사도로부터 가르침을 직접 받아 계승한 1~2세기 신앙의 수호자들",
-    icon: "📜",
   },
 ];
 
@@ -89,14 +72,6 @@ const fadeUp = {
   }),
 };
 
-const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    transition: { duration: 0.9, delay, ease: "easeOut" as const },
-  }),
-};
-
 // ─── 내러티브 구분선 (전환 문구) ─────────────────────────────────────────
 function NarrativeBridge({ text, subText }: { text: string; subText?: string }) {
   return (
@@ -134,71 +109,11 @@ export default function LandingPage() {
   return (
     <div className="bg-white dark:bg-[#1a1208] overflow-x-hidden">
 
-      <section className="h-screen bg-brand-navy" aria-label="hero" />
+      {/* 1. 히어로 */}
+      <LandingHero />
 
-      {/* 2. 계보 흐름 */}
-      <section className="py-32 px-6 bg-white dark:bg-[#1a1208]">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            custom={0}
-            viewport={{ once: true, margin: "-80px" }}
-            className="text-center mb-20"
-          >
-            <span className="text-brand-gold text-xs font-bold tracking-widest uppercase">
-              The Lineage
-            </span>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
-              장로교 개혁주의란 무엇인가요?
-            </h2>
-            <p className="mt-5 text-base md:text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-              이 신앙은 역사적 뿌리 없이 갑자기 고립되어 생겨난 것이 아닙니다. <br className="hidden md:block" />
-              예수 그리스도로부터 시작된 가르침이 역사 속에서 사도와 그 제자들을 통해 면면히 이어져 내려온 것입니다.
-            </p>
-          </motion.div>
-
-          <div className="flex flex-col items-center gap-0">
-            {LINEAGE_STEPS.map((step, i) => (
-              <div key={step.label} className="flex flex-col items-center w-full max-w-xl">
-                <motion.div
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  custom={i * 0.18}
-                  viewport={{ once: true, margin: "-60px" }}
-                  className="w-full bg-white dark:bg-[#261a0d] border border-brand-gold/20 rounded-3xl px-8 py-7 shadow-sm hover:shadow-md hover:border-brand-gold/50 transition-all duration-300 text-center"
-                >
-                  <span className="text-4xl block mb-3">{step.icon}</span>
-                  <h3 className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
-                    {step.label}
-                  </h3>
-                  <p className="mt-3 text-sm md:text-base text-gray-500 dark:text-gray-400 leading-relaxed">
-                    {step.sub}
-                  </p>
-                </motion.div>
-
-                {i < LINEAGE_STEPS.length - 1 && (
-                  <motion.div
-                    variants={fadeIn}
-                    initial="hidden"
-                    whileInView="visible"
-                    custom={i * 0.18 + 0.2}
-                    viewport={{ once: true }}
-                    className="flex flex-col items-center gap-1 py-4"
-                  >
-                    <div className="w-px h-8 bg-brand-gold/40" />
-                    <svg className="w-4 h-4 text-brand-gold/60" fill="currentColor" viewBox="0 0 16 16">
-                      <path d="M8 12L2 6h12z" />
-                    </svg>
-                  </motion.div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. 빛과 계보 — 도입부 (예수 → 12사도 → 속사도) */}
+      <LightLineageSection />
 
       {/* 3. 교훈(Doctrine) — 가르침의 본질 */}
       <section className="py-28 px-6 bg-brand-navy text-white relative overflow-hidden">

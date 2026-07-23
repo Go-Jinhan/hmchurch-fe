@@ -46,7 +46,7 @@ export default function PastorPage() {
       {/* 5. Sermons Section (주요 저서 다음) */}
       <SermonsSection />
 
-      {/* 6. NotebookLM AI Assistant Section */}
+      {/* 6. Gemini Notebook AI Assistant Section */}
       <NotebookLMSection />
 
       {/* Detailed Profile Modal */}

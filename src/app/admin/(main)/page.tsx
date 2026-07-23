@@ -20,8 +20,10 @@ import {
   MonitorSmartphone,
   Database,
   Cloud,
+  BookOpen,
 } from "lucide-react";
 import { listAlbums, crawlAlbums, listUsers, AdminAlbum, AdminUser } from "@/lib/adminApi";
+import { GEMINI_NOTEBOOKS_DATA } from "@/lib/geminiNotebooksData";
 import {
   ALBUM_CATEGORIES,
   categoryLabel,
@@ -196,7 +198,7 @@ export default function AdminDashboardPage() {
       name: "reformedchurch.or.kr",
       provider: "Hosting.kr",
       description: "홈페이지 주소 구매 및 DNS 연결 관리",
-      badge: "구매/관리 중",
+      badge: "구매 완료",
       icon: Globe2,
       accent: "text-amber-700 dark:text-amber-300",
       surface: "border-amber-300 dark:border-amber-800/70",
@@ -218,7 +220,7 @@ export default function AdminDashboardPage() {
       name: "Railway",
       provider: "hmchurch-be.up.railway.app",
       description: "관리 기능과 데이터 처리를 담당하는 서버",
-      badge: "무료 티어",
+      badge: "유료 티어",
       icon: ServerCog,
       accent: "text-sky-600 dark:text-sky-300",
       surface: "border-sky-300 dark:border-sky-800/70",
@@ -457,6 +459,86 @@ export default function AdminDashboardPage() {
             )}
           </section>
 
+          {/* Gemini Notebook 현황 요약 섹션 */}
+          <section className="bg-white dark:bg-[#32221A] rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-gold/15 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-gold/10 pb-4">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-[11px] font-bold text-brand-gold uppercase tracking-wider">
+                    AI Knowledge Status
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                    총 6개 노트북
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-brand-navy dark:text-white flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-brand-gold" />
+                  Gemini Notebook 현황 요약
+                </h3>
+              </div>
+              
+              <Link
+                href="/admin/notebooks"
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-gold hover:text-brand-navy dark:hover:text-white transition-colors"
+              >
+                <span>Gemini Notebook 관리 페이지로 이동</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* 대시보드 하이라이트 요약 뷰 */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* 가장 최근 업데이트 박스 */}
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 flex flex-col justify-between">
+                <div>
+                  <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 block mb-1">
+                    마지막 데이터 업데이트 날짜
+                  </span>
+                  <div className="text-2xl font-black text-brand-navy dark:text-white font-mono">
+                    2026.07.22
+                  </div>
+                  <p className="text-xs text-brand-navy-light/75 dark:text-brand-grey/75 mt-1">
+                    최신 학습: <span className="font-semibold text-brand-gold">조직신학</span> (학습 문서 39개)
+                  </p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-amber-500/20 text-[11px] text-amber-800 dark:text-amber-200 font-medium">
+                  구글 드라이브 통합 아카이브 연동 중
+                </div>
+              </div>
+
+              {/* 등록된 Gemini Notebook 요약 리스트 */}
+              <div className="md:col-span-2 p-4 rounded-xl bg-brand-beige/40 dark:bg-[#1C120D]/35 border border-brand-gold/15 flex flex-col justify-between">
+                <div>
+                  <span className="text-xs font-bold text-brand-navy dark:text-white block mb-2">
+                    운영 중인 Gemini Notebook 목록 ({GEMINI_NOTEBOOKS_DATA.length}개)
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {GEMINI_NOTEBOOKS_DATA.map((nb) => (
+                      <span
+                        key={nb.id}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white dark:bg-[#2A1B12] border border-brand-gold/20 text-xs font-semibold text-brand-navy dark:text-brand-grey shadow-2xs"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span>{nb.title}</span>
+                        <span className="text-[10px] text-brand-gold font-mono">({nb.lastUpdated})</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-brand-gold/10 flex items-center justify-between text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
+                  <span>학습 자료 원본 구글 드라이브 아카이브 연동</span>
+                  <Link
+                    href="/admin/notebooks"
+                    className="text-brand-gold hover:underline font-bold text-[11px]"
+                  >
+                    관리 페이지에서 드라이브 링크 & 개별 바로가기 확인 →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* 최근 앨범 */}
           <section className="bg-white dark:bg-[#32221A] rounded-2xl p-6 shadow-sm border border-brand-gold/10">
             <div className="flex items-center justify-between mb-5">
@@ -618,7 +700,7 @@ export default function AdminDashboardPage() {
             </h3>
           </div>
           <p className="text-xs sm:text-right text-brand-navy-light/60 dark:text-brand-grey/60">
-            각 서비스가 맡는 역할과 무료 티어 여부만 간단히 정리했습니다.
+            각 서비스가 맡는 역할과 플랜/티어 상태를 간단히 정리했습니다.
           </p>
         </div>
 

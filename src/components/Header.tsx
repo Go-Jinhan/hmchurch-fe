@@ -34,7 +34,7 @@ const NAV_ITEMS = [
       { name: "안내 영상", id: "intro-video" },
       { name: "주요 저서", id: "books" },
       { name: "설교 및 강의", id: "sermons" },
-      { name: "NotebookLM", id: "notebook-lm" },
+      { name: "Gemini Notebook", id: "notebook-lm" },
     ],
   },
   {
