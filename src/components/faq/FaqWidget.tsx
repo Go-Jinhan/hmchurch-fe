@@ -86,18 +86,19 @@ export default function FaqWidget() {
               aria-modal="true"
               aria-label="자주 묻는 질문"
               drag="x"
-              dragConstraints={{ left: 0, right: 300 }}
-              dragElastic={{ left: 0.05, right: 0.85 }}
-              onDragEnd={(event, info) => {
-                // 오른쪽으로 100px 이상 밀었거나 밀어내는 속도가 빠를 때 드로어 닫기
-                if (info.offset.x > 100 || info.velocity.x > 400) {
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={{ left: 0.02, right: 1 }}
+              dragSnapToOrigin
+              onDragEnd={(_event, info) => {
+                // 오른쪽으로 60px 이상 밀었거나 스와이프 속도가 빠를 때 드로어 완전 닫기
+                if (info.offset.x > 60 || info.velocity.x > 200) {
                   setIsOpen(false);
                 }
               }}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 320, damping: 34 }}
+              transition={{ type: "spring", stiffness: 350, damping: 32 }}
               className="fixed right-0 top-0 z-[56] flex h-full w-full max-w-md flex-col bg-brand-beige shadow-2xl md:max-w-lg lg:max-w-xl dark:bg-[#20140D] touch-pan-y"
             >
               {/* 드로어 헤더 */}
