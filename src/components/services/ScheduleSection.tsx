@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import SectionFade from "@/components/common/SectionFade";
 
 const MAIN_SERVICES = [
   { name: "주일 오전 예배", time: "오전 11:00", place: "본당", target: "전교인 및 방문자" },
@@ -12,7 +13,8 @@ const MAIN_SERVICES = [
 
 export default function ScheduleSection() {
   return (
-    <section className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+    <section className="relative pt-44 pb-24 md:pt-52 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+      <SectionFade light="234 223 201" dark="63 44 32" position="bottom" />
       {/* Plus button and tooltip removed */}
 
       <div className="max-w-7xl mx-auto flex flex-col gap-12">

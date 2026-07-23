@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import MissionDetailModal from "./MissionDetailModal";
 import type { MissionCategory } from "./MissionDetailModal";
+import SectionFade from "@/components/common/SectionFade";
 
 /* ───────────────────────────────────────────
    데이터: 원본 텍스트를 기반으로 보강된 버전
@@ -468,8 +469,9 @@ export default function PublicMissionSection() {
   return (
     <section
       id="vision"
-      className="scroll-mt-28 bg-brand-grey/20 px-6 py-24 dark:bg-[#38261B] md:px-12"
+      className="relative scroll-mt-28 bg-brand-grey/20 px-6 pt-24 pb-48 dark:bg-[#38261B] md:px-12 md:pb-56"
     >
+      <SectionFade light="230 213 188" dark="56 38 27" position="top" />
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <motion.div

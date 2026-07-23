@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Car, Bus, Building2, MapPin, Train, Footprints } from "lucide-react";
+import SectionFade from "@/components/common/SectionFade";
 
 type ParkingGuideImage = {
   src: string;
@@ -48,7 +49,8 @@ export default function TransportSection() {
     useState<ParkingGuideImage | null>(null);
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
+    <section className="relative pt-24 pb-56 md:pb-72 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
+      <SectionFade light="255 255 255" dark="42 27 18" position="top" />
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

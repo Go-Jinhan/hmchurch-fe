@@ -133,7 +133,7 @@ export default function LocationSection() {
   };
 
   return (
-    <section className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+    <section className="relative pt-60 pb-48 md:pt-72 md:pb-56 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
       <ContentTodoTooltip 
         content={
           "* 교회 위치 이미지 안내\n" +

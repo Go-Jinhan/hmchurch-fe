@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import useIsMobile from "@/hooks/useIsMobile";
+import SectionFade from "@/components/common/SectionFade";
 
 const CURRICULUM_ITEMS = [
   { num: "01", name: "웨스트민스터 소요리문답", desc: "성경의 핵심 교리를 쉽고 체계적으로 학습" },
@@ -16,7 +17,8 @@ export default function CurriculumSection() {
   const isMobile = useIsMobile();
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#38261B]">
+    <section className="relative pt-24 pb-52 md:pb-64 px-6 md:px-12 bg-brand-beige dark:bg-[#38261B]">
+      <SectionFade light="234 223 201" dark="56 38 27" position="top" />
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { getApiUrl } from "@/lib/api";
 import type { Album } from "@/lib/albums";
+import SectionFade from "@/components/common/SectionFade";
 
 // Data is now fetched dynamically from the backend API
 
@@ -253,7 +254,8 @@ export default function FellowshipGallery({
   }, [activeAlbum]);
 
   return (
-    <section id="fellowship" className="py-24 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] border-t border-black/[0.02] dark:border-white/[0.04] scroll-mt-28">
+    <section id="fellowship" className="relative pt-24 pb-56 md:pb-72 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] scroll-mt-28">
+      <SectionFade light="230 213 188" dark="56 38 27" position="top" />
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         {/* Section Header */}
         <motion.div

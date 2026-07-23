@@ -18,7 +18,7 @@ export default function ChurchScriptureSection() {
   };
 
   return (
-    <section id="church-scripture" className="py-24 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] text-center relative overflow-hidden scroll-mt-28">
+    <section id="church-scripture" className="pt-40 pb-40 md:pt-48 md:pb-48 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] text-center relative overflow-hidden scroll-mt-28">
       <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#966b43_1px,transparent_1px)] [background-size:16px_16px] dark:opacity-[0.02]" />
 
       <div className="max-w-5xl mx-auto relative z-10">

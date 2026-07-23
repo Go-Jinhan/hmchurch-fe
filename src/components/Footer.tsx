@@ -130,7 +130,22 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/90 py-10 px-6 md:px-12 border-t border-brand-gold/10">
+    <footer className="relative z-30 bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/90 pt-24 pb-24 md:pt-32 md:pb-28 px-6 md:px-12">
+      {/*
+        상단 페이드 존: 위 섹션 위로 겹쳐 올라가서 "투명 → 푸터색"으로 번지게 한다.
+        덕분에 이전 섹션 배경색이 무엇이든 색 경계선 없이 자연스럽게 이어진다.
+      */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-full h-32 md:h-40 pointer-events-none bg-[linear-gradient(to_bottom,rgba(214,175,138,0)_0%,rgba(214,175,138,0.55)_55%,rgba(214,175,138,1)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(63,44,32,0)_0%,rgba(63,44,32,0.55)_55%,rgba(63,44,32,1)_100%)]"
+      />
+
+      {/* 상단 골드 헤어라인 — Gemini Notebook 섹션과 동일한 경계 처리 */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-[1px] pointer-events-none bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent"
+      />
+
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-8 justify-between">
         {/* Left Column: Brand and Slogan */}
         <Link href="/" className="flex items-start gap-3 lg:max-w-xs xl:max-w-sm shrink-0 group">
@@ -179,7 +194,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-brand-gold/15 flex flex-col xl:flex-row xl:items-center justify-between gap-6 text-xs text-brand-navy-light/80 dark:text-brand-grey/50">
+      <div className="max-w-7xl mx-auto mt-14 pt-8 border-t border-brand-gold/15 flex flex-col xl:flex-row xl:items-center justify-between gap-6 text-xs text-brand-navy-light/80 dark:text-brand-grey/50">
         <div className="order-last flex flex-wrap items-center gap-x-3 gap-y-1 xl:order-first">
           <p className="whitespace-nowrap">
             © {currentYear} 분당한마음개혁교회. All rights reserved.

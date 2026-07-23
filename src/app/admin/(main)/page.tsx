@@ -650,7 +650,7 @@ export default function AdminDashboardPage() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/admin/albums/new"
-                className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-[#2C1D13] font-bold text-xs sm:text-sm transition-all shadow-sm"
+                className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
               >
                 <Plus size={16} />
                 새 앨범 작성

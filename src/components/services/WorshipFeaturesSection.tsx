@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import SectionFade from "@/components/common/SectionFade";
 
 const PSALTER_PURCHASE_LINKS = [
   {
@@ -333,7 +334,8 @@ export default function WorshipFeaturesSection() {
   };
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] border-t border-brand-gold/10">
+    <section className="relative pt-24 pb-52 md:pb-64 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
+      <SectionFade light="255 255 255" dark="42 27 18" position="top" />
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

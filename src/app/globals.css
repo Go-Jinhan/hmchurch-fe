@@ -414,3 +414,84 @@ body {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   섹션 경계 페이드 (SectionFade 컴포넌트 전용)
+   섹션 바깥으로 겹쳐 나가 "투명 → 섹션색"으로 번지게 하여 색 경계선을 없앤다.
+   --fade-l / --fade-d 는 컴포넌트에서 인라인으로 주입한다 (공백 구분 RGB).
+------------------------------------------------------------------ */
+.section-fade {
+  --fade-color: var(--fade-l);
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7rem;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dark .section-fade {
+  --fade-color: var(--fade-d);
+}
+
+@media (min-width: 768px) {
+  .section-fade {
+    height: 9rem;
+  }
+}
+
+.section-fade[data-pos="top"] {
+  bottom: 100%;
+  background: linear-gradient(
+    to top,
+    rgb(var(--fade-color)) 0%,
+    rgb(var(--fade-color) / 0.94) 10%,
+    rgb(var(--fade-color) / 0.82) 20%,
+    rgb(var(--fade-color) / 0.64) 32%,
+    rgb(var(--fade-color) / 0.45) 45%,
+    rgb(var(--fade-color) / 0.28) 58%,
+    rgb(var(--fade-color) / 0.15) 71%,
+    rgb(var(--fade-color) / 0.06) 84%,
+    rgb(var(--fade-color) / 0) 100%
+  );
+}
+
+.section-fade[data-pos="bottom"] {
+  top: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--fade-color)) 0%,
+    rgb(var(--fade-color) / 0.94) 10%,
+    rgb(var(--fade-color) / 0.82) 20%,
+    rgb(var(--fade-color) / 0.64) 32%,
+    rgb(var(--fade-color) / 0.45) 45%,
+    rgb(var(--fade-color) / 0.28) 58%,
+    rgb(var(--fade-color) / 0.15) 71%,
+    rgb(var(--fade-color) / 0.06) 84%,
+    rgb(var(--fade-color) / 0) 100%
+  );
+}
+
+/* 경계 지점에 은은하게 남기는 골드 헤어라인 */
+.section-hairline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    color-mix(in srgb, var(--brand-gold) 30%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+.section-hairline[data-pos="top"] {
+  top: 0;
+}
+
+.section-hairline[data-pos="bottom"] {
+  bottom: 0;
+}

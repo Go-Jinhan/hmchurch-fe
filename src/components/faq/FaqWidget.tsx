@@ -61,9 +61,15 @@ export default function FaqWidget() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.96 }}
         transition={{ type: "tween", ease: "easeOut", duration: 0.1 }}
-        className="cursor-pointer fixed bottom-6 right-6 z-40 flex h-12 w-12 lg:h-[68px] lg:w-[68px] items-center justify-center rounded-full bg-brand-gold shadow-md transition-all duration-75 hover:bg-[#8A6240] dark:bg-[#EAD0B9] dark:hover:bg-[#B58E6D]"
+        className="group cursor-pointer fixed bottom-6 right-6 z-40 flex h-12 w-12 lg:h-[68px] lg:w-[68px] items-center justify-center rounded-full bg-brand-gold shadow-md overflow-hidden transition-all duration-300 hover:bg-[#8A6240] dark:bg-[#EAD0B9] dark:hover:bg-[#B58E6D]"
       >
-        <span className="select-none text-xl lg:text-3xl font-bold leading-none text-white dark:text-[#2C1D13]">
+        {/* 물방울(유리구슬) 상단 하이라이트 반사광 - 은은하게 */}
+        <div className="absolute inset-x-[15%] top-[4%] h-[35%] rounded-[50%] bg-gradient-to-b from-white/35 to-transparent pointer-events-none transition-opacity duration-300 group-hover:from-white/50" />
+        
+        {/* 물방울 하단 은은한 굴절 반사광 - 눈에 띌 듯 말 듯 */}
+        <div className="absolute inset-x-[25%] bottom-[4%] h-[25%] rounded-[50%] bg-gradient-to-t from-white/10 to-transparent pointer-events-none" />
+
+        <span className="relative z-10 select-none text-xl lg:text-3xl font-bold leading-none text-white dark:text-[#2C1D13] drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]">
           ?
         </span>
       </motion.button>

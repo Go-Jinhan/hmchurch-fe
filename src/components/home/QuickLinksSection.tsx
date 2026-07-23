@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import SectionFade from "@/components/common/SectionFade";
 
 type CardLink = {
   title: string;
@@ -51,7 +52,9 @@ const CARD_LINKS: CardLink[] = [
 
 export default function QuickLinksSection() {
   return (
-    <section id="quick-links" className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] scroll-mt-28">
+    <section id="quick-links" className="relative py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12] scroll-mt-28">
+      <SectionFade light="255 255 255" dark="42 27 18" position="top" />
+      <SectionFade light="255 255 255" dark="42 27 18" position="bottom" />
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

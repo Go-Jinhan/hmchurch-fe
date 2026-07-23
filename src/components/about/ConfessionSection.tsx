@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import useIsMobile from "@/hooks/useIsMobile";
+import SectionFade from "@/components/common/SectionFade";
 
 const CONFESSION_DOCUMENTS = [
   { name: "성경", desc: "하나님의 말씀, 신앙과 생활의 유일한 최종 권위" },
@@ -20,7 +21,9 @@ export default function ConfessionSection() {
   const isMobile = useIsMobile();
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
+    <section className="relative py-24 px-6 md:px-12 bg-white dark:bg-[#2A1B12]">
+      <SectionFade light="255 255 255" dark="42 27 18" position="top" />
+      <SectionFade light="255 255 255" dark="42 27 18" position="bottom" />
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

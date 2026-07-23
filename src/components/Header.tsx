@@ -537,11 +537,18 @@ export default function Header() {
                       aria-label="교회 주소 복사"
                     >
                       <span className="font-extrabold text-brand-gold dark:text-[#EAD0B9] mr-1.5">주소</span>
-                      <span className="font-semibold text-brand-navy dark:text-brand-grey group-hover/addr:text-brand-gold">{CHURCH_ADDRESS}</span>
-                      <span className="block text-[10px] text-brand-navy-light/65 dark:text-brand-grey/60 pl-8">
-                        ({CHURCH_LOT_ADDRESS})
-                        <span className="text-brand-gold font-bold ml-1 text-[9.5px]">
-                          {isAddressCopied ? " · 복사됨" : " · 복사"}
+                      <span className="font-semibold text-brand-navy dark:text-brand-grey group-hover/addr:text-brand-gold">
+                        경기 성남시 분당구 야탑로 243, 부건프라자
+                      </span>{" "}
+                      <span className="inline-block">
+                        <span className="font-semibold text-brand-navy dark:text-brand-grey group-hover/addr:text-brand-gold">
+                          501호
+                        </span>
+                        <span className="text-[10px] text-brand-navy-light/65 dark:text-brand-grey/60 ml-1">
+                          ({CHURCH_LOT_ADDRESS})
+                          <span className="text-brand-gold font-bold ml-1 text-[9.5px]">
+                            {isAddressCopied ? " · 복사됨" : " · 복사"}
+                          </span>
                         </span>
                       </span>
                     </button>

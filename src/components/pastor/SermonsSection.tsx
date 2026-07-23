@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { PlayCircle } from "lucide-react";
+import SectionFade from "@/components/common/SectionFade";
 
 const PLAYLISTS = [
   { title: "주일 오전설교 말씀", id: "PLF06YeqU21uiNlujh7f3ItA37w2v93rS7", vid: "wrLz5_eSr14", cat: "주일예배", desc: "매주 선포되는 주일 오전 예배 설교 모음입니다. 오직 성경을 중심으로 참된 복음을 전합니다." },
@@ -50,7 +51,8 @@ export default function SermonsSection() {
   );
 
   return (
-    <section id="sermons" className="py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#20140D] border-t border-brand-gold/10 scroll-mt-28">
+    <section id="sermons" className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#20140D] scroll-mt-28">
+      <SectionFade light="234 223 201" dark="32 20 13" position="top" />
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

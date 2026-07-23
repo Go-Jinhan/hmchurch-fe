@@ -98,7 +98,7 @@ const PRIVACY_SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-brand-beige px-6 pt-36 pb-20 dark:bg-[#2A1B12]">
+    <main className="min-h-screen bg-brand-beige px-6 pt-36 pb-52 dark:bg-[#2A1B12] md:pb-64">
       <section className="mx-auto max-w-3xl">
         <div className="mb-8">
           <span className="text-xs font-bold uppercase tracking-widest text-brand-gold">

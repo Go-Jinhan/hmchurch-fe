@@ -114,7 +114,7 @@ export default function TheologicalLineageSection() {
   const isDesktop = windowWidth >= 1250;
 
   return (
-    <section className="overflow-hidden bg-brand-beige px-6 pt-24 pb-48 dark:bg-[#38261B] md:px-12">
+    <section className="overflow-hidden bg-brand-beige px-6 pt-24 pb-64 dark:bg-[#38261B] md:px-12 md:pb-72">
       <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

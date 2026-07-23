@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function VisionDetailSection() {
   return (
-    <section className="relative py-24 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+    <section className="relative pt-44 pb-24 md:pt-52 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <motion.div
