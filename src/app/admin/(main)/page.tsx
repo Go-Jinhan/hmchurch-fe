@@ -291,7 +291,7 @@ export default function AdminDashboardPage() {
       </header>
 
       {/* 1. 사용자 및 교인 현황 섹션 (상단 핵심 가시성 박스) */}
-      <section className="relative overflow-hidden rounded-3xl border-2 border-brand-gold/40 dark:border-brand-gold/30 bg-gradient-to-br from-white via-[#FAF7F2] to-amber-50/40 dark:from-[#38261B] dark:via-[#2F1F16] dark:to-[#261811] p-6 sm:p-7 shadow-md space-y-6">
+      <section data-glass className="relative overflow-hidden rounded-3xl border-2 border-brand-gold/40 dark:border-brand-gold/30 bg-gradient-to-br from-white/80 via-[#FAF7F2]/75 to-amber-50/30 dark:from-[#38261B]/85 dark:via-[#2F1F16]/85 dark:to-[#261811]/85 backdrop-blur-xl backdrop-saturate-150 p-6 sm:p-7 shadow-md space-y-6">
         <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-gold via-amber-400 to-brand-gold-dark" />
 
         <div className="border-b border-brand-gold/20 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -330,7 +330,7 @@ export default function AdminDashboardPage() {
             return (
               <div
                 key={kpi.label}
-                className="bg-white/90 dark:bg-[#1E130D]/70 rounded-2xl p-5 shadow-xs border border-brand-gold/20"
+                data-glass className="bg-[#FBF5E9]/70 dark:bg-[#1E130D]/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-xs border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-brand-navy-light/70 dark:text-brand-grey/70">
@@ -347,7 +347,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* 최근 가입 사용자 리스트 */}
-        <div className="bg-white/90 dark:bg-[#1E130D]/70 rounded-2xl p-6 shadow-xs border border-brand-gold/20">
+        <div data-glass className="bg-[#FBF5E9]/70 dark:bg-[#1E130D]/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-xs border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8">
           <div className="flex items-center justify-between mb-5">
             <h4 className="font-bold text-brand-navy dark:text-white flex items-center gap-2">
               <CalendarDays size={18} className="text-brand-gold" />
@@ -650,7 +650,7 @@ export default function AdminDashboardPage() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/admin/albums/new"
-                className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
+                className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-white dark:text-[#2C1D13] font-bold text-xs sm:text-sm transition-all shadow-sm"
               >
                 <Plus size={16} />
                 새 앨범 작성

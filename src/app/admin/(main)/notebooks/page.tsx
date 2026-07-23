@@ -47,10 +47,10 @@ export default function AdminNotebooksPage() {
       </div>
 
       {/* 2. Google Drive Data Archive Box */}
-      <section className="relative overflow-hidden rounded-2xl border-2 border-brand-gold/30 bg-gradient-to-br from-white via-amber-50/40 to-amber-100/30 dark:from-[#261B14] dark:via-[#20150F] dark:to-[#1A110B] p-6 shadow-sm">
+      <section data-glass className="relative overflow-hidden rounded-2xl border-2 border-brand-gold/30 bg-gradient-to-br from-white/80 via-amber-50/30 to-amber-100/25 dark:from-[#261B14]/85 dark:via-[#20150F]/85 dark:to-[#1A110B]/85 backdrop-blur-xl backdrop-saturate-150 p-6 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0 border border-amber-500/20">
+            <div data-glass className="relative p-3 rounded-2xl bg-amber-500/10 backdrop-blur-md text-amber-700 dark:text-amber-400 shrink-0 border border-amber-500/25">
               <FolderLock className="w-8 h-8" />
             </div>
             <div>
@@ -83,7 +83,7 @@ export default function AdminNotebooksPage() {
             </a>
             <button
               onClick={copyDriveLink}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-brand-gold/30 bg-white/80 dark:bg-white/5 hover:bg-white text-brand-navy dark:text-brand-grey font-semibold text-xs transition-all cursor-pointer"
+              data-glass className="relative inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-white/50 dark:border-white/12 ring-1 ring-inset ring-white/30 dark:ring-white/8 bg-white/45 dark:bg-white/[0.06] backdrop-blur-md hover:bg-white/65 text-brand-navy dark:text-brand-grey font-semibold text-xs transition-all cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? "복사됨!" : "링크 복사"}</span>
