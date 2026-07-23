@@ -102,7 +102,7 @@ export default function LandingHero() {
             initial={{ opacity: 0, y: 40 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.2, delay: 1.0 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight"
+            className="text-2xl md:text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight"
           >
             분당<br />
             <span className="text-[#9E6F48] dark:text-[#9E6F48]">

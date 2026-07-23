@@ -27,7 +27,7 @@ export default function ChurchMarksSection() {
           <span className="text-brand-gold text-xs font-extrabold tracking-widest uppercase bg-brand-gold/10 px-4 py-1.5 rounded-full dark:bg-brand-gold/20">
             The Three Marks of a True Church
           </span>
-          <h2 className="text-4xl md:text-6xl font-extrabold text-brand-navy dark:text-brand-grey mt-6 leading-tight tracking-tight">
+          <h2 className="text-2xl md:text-4xl md:text-6xl font-extrabold text-brand-navy dark:text-brand-grey mt-6 leading-tight tracking-tight">
             참된 교회의 <span className="text-brand-gold">3대 표지</span>
           </h2>
           <div className="h-1.5 w-16 bg-brand-gold mx-auto mt-6 mb-8 rounded-full"></div>

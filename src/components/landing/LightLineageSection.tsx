@@ -56,7 +56,7 @@ function LineageStep({
         style={{ opacity, y, scale }}
         className="w-full rounded-3xl px-8 py-7 text-center border border-brand-gold/25 bg-white/[0.04] backdrop-blur-sm shadow-[0_0_40px_-12px_rgba(234,208,185,0.35)]"
       >
-        <span className="text-4xl block mb-3">{step.icon}</span>
+        <span className="text-2xl md:text-4xl block mb-3">{step.icon}</span>
         <h3 className="text-xl md:text-2xl font-bold text-white">
           {step.label}
         </h3>

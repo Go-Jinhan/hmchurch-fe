@@ -112,6 +112,12 @@ export default function LandingPage() {
       {/* 1. 히어로 */}
       <LandingHero />
 
+      {/* 1-5. 전환 멘트 → 문제 제기 훅 */}
+      <NarrativeBridge
+        text="가장 성경적인 신앙이 무엇인지 아시나요?"
+        subText="그 답은, 2천 년의 역사가 이미 증명해왔습니다."
+      />
+
       {/* 2. 빛과 계보 — 도입부 (예수 → 12사도 → 속사도) */}
       <LightLineageSection />
 

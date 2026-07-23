@@ -149,7 +149,7 @@ export default function StatusPage({
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-brand-gold">
               {eyebrow}
             </p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-brand-navy dark:text-brand-grey md:text-6xl">
+            <h1 className="mt-4 text-2xl md:text-4xl font-extrabold leading-tight tracking-tight text-brand-navy dark:text-brand-grey md:text-6xl">
               {title}
             </h1>
           </div>

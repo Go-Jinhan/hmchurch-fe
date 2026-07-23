@@ -332,7 +332,7 @@ export default function AdminDashboardPage() {
                 key={kpi.label}
                 data-glass className="bg-[#FBF5E9]/70 dark:bg-[#1E130D]/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-xs border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span className="text-sm font-medium text-brand-navy-light/70 dark:text-brand-grey/70">
                     {kpi.label}
                   </span>
@@ -348,14 +348,14 @@ export default function AdminDashboardPage() {
 
         {/* 최근 가입 사용자 리스트 */}
         <div data-glass className="bg-[#FBF5E9]/70 dark:bg-[#1E130D]/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-xs border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8">
-          <div className="flex items-center justify-between mb-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-5 gap-3">
             <h4 className="font-bold text-brand-navy dark:text-white flex items-center gap-2">
-              <CalendarDays size={18} className="text-brand-gold" />
+              <CalendarDays size={18} className="text-brand-gold shrink-0" />
               최근 가입 사용자
             </h4>
             <Link
               href="/admin/users"
-              className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1 self-start sm:self-auto"
             >
               사용자 관리로 이동 <ArrowRight size={12} />
             </Link>
@@ -367,7 +367,7 @@ export default function AdminDashboardPage() {
             <p className="text-sm text-brand-navy-light/50">가입한 유저가 없습니다.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full min-w-[500px] text-left border-collapse text-sm whitespace-nowrap">
                 <thead>
                   <tr className="border-b border-brand-gold/10 text-brand-navy-light/70 dark:text-brand-grey/70 font-semibold">
                     <th className="py-2.5">이름 (닉네임)</th>
@@ -414,10 +414,10 @@ export default function AdminDashboardPage() {
 
       {/* 2. 앨범 현황 섹션 */}
       <section className="space-y-5">
-        <div className="border-b border-brand-gold/10 pb-2 flex items-center justify-between">
+        <div className="border-b border-brand-gold/10 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-brand-navy dark:text-brand-gold flex items-center gap-2">
-              <Images size={20} />
+              <Images size={20} className="shrink-0" />
               앨범 현황
             </h3>
             <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
@@ -426,7 +426,7 @@ export default function AdminDashboardPage() {
           </div>
           <Link
             href="/admin/albums"
-            className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1"
+            className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1 self-start sm:self-auto"
           >
             앨범 관리로 이동 <ArrowRight size={12} />
           </Link>
@@ -447,7 +447,7 @@ export default function AdminDashboardPage() {
                 key={kpi.label}
                 data-glass className="bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span className="text-sm font-medium text-brand-navy-light/70 dark:text-brand-grey/70">
                     {kpi.label}
                   </span>
@@ -465,7 +465,7 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* 카테고리 분포 */}
           <section data-glass className="bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10">
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div className="flex items-center gap-2">
                 <BarChart3 size={18} className="text-brand-gold" />
                 <h3 className="font-bold text-brand-navy dark:text-white">
@@ -506,9 +506,9 @@ export default function AdminDashboardPage() {
 
           {/* 최근 앨범 */}
           <section data-glass className="bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10">
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div className="flex items-center gap-2">
-                <CalendarDays size={18} className="text-brand-gold" />
+                <CalendarDays size={18} className="text-brand-gold shrink-0" />
                 <h3 className="font-bold text-brand-navy dark:text-white">
                   최근 추가된 앨범
                 </h3>
@@ -556,7 +556,7 @@ export default function AdminDashboardPage() {
         {/* 빠른 작업 및 수동 작업 */}
         <section className="space-y-4 pt-2">
           <div data-glass className="bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10">
-            <div className="flex items-center justify-between mb-4 border-b border-brand-gold/10 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-brand-gold/10 pb-3">
               <div>
                 <h4 className="font-bold text-brand-navy dark:text-white flex items-center gap-2">
                   <Images size={18} className="text-brand-gold" />
@@ -601,10 +601,10 @@ export default function AdminDashboardPage() {
 
       {/* 3. Gemini Notebook 현황 요약 섹션 */}
       <section className="space-y-5">
-        <div className="border-b border-brand-gold/10 pb-2 flex items-center justify-between">
+        <div className="border-b border-brand-gold/10 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-brand-navy dark:text-brand-gold flex items-center gap-2">
-              <BookOpen size={20} />
+              <BookOpen size={20} className="shrink-0" />
               Gemini Notebook 현황 요약
             </h3>
             <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
@@ -613,7 +613,7 @@ export default function AdminDashboardPage() {
           </div>
           <Link
             href="/admin/notebooks"
-            className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1"
+            className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1 self-start sm:self-auto"
           >
             Gemini Notebook 관리로 이동 <ArrowRight size={12} />
           </Link>
@@ -627,7 +627,7 @@ export default function AdminDashboardPage() {
               <span className="text-[11px] font-bold text-brand-gold uppercase tracking-wider block mb-1">
                 마지막 데이터 업데이트 날짜
               </span>
-              <div className="text-2.5xl font-black text-brand-navy dark:text-white font-mono">
+              <div className="text-3xl font-black text-brand-navy dark:text-white font-mono">
                 2026.07.22
               </div>
               <p className="text-xs text-brand-navy-light/75 dark:text-brand-grey/75 mt-2 leading-relaxed">
@@ -659,11 +659,11 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-brand-gold/10 flex items-center justify-between text-xs text-brand-navy-light/70 dark:text-brand-grey/70">
+            <div className="mt-5 pt-3 border-t border-brand-gold/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-brand-navy-light/70 dark:text-brand-grey/70">
               <span>학습 자료 원본 구글 드라이브 아카이브 연동</span>
               <Link
                 href="/admin/notebooks"
-                className="text-brand-gold hover:underline font-bold text-[11px]"
+                className="text-brand-gold hover:underline font-bold text-[11px] self-start sm:self-auto"
               >
                 관리 페이지에서 드라이브 링크 & 개별 바로가기 확인 →
               </Link>
@@ -696,7 +696,7 @@ export default function AdminDashboardPage() {
                 key={item.label}
                 className={`rounded-xl border bg-brand-beige/40 dark:bg-[#1C120D]/35 p-4 ${item.surface}`}
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${item.iconSurface}`}

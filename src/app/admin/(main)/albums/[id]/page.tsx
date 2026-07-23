@@ -292,7 +292,7 @@ export default function AlbumEditPage() {
 
         {/* 이미지 관리 */}
         <section data-glass className="lg:col-span-2 bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10 space-y-5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h3 className="font-bold text-brand-navy dark:text-white">
               사진 관리{" "}
               <span className="text-sm font-normal text-brand-navy-light/60">

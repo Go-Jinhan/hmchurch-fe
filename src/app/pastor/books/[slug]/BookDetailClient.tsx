@@ -89,7 +89,7 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.65, ease: "easeOut" }}
-              className="mt-3 text-4xl font-bold leading-tight tracking-tight text-brand-navy dark:text-[#2C1D13] md:text-5xl"
+              className="mt-3 text-2xl md:text-4xl font-bold leading-tight tracking-tight text-brand-navy dark:text-[#2C1D13] md:text-5xl"
             >
               {book.title}
             </motion.h1>

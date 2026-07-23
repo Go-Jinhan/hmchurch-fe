@@ -61,7 +61,7 @@ export default function NotFound() {
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-brand-gold">
               Page Not Found
             </p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-brand-navy dark:text-brand-grey md:text-6xl">
+            <h1 className="mt-4 text-2xl md:text-4xl font-extrabold leading-tight tracking-tight text-brand-navy dark:text-brand-grey md:text-6xl">
               찾으시는 페이지가
               <br />
               존재하지 않습니다.
