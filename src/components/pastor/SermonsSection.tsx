@@ -129,12 +129,12 @@ export default function SermonsSection() {
                       </div>
                       {/* Details */}
                       <div className="flex flex-col px-0.5 min-w-0">
-                        {/* 뱃지와 타이틀 한 줄 배치 */}
-                        <div className="flex items-center gap-1.5 min-w-0 w-full">
-                          <span className="shrink-0 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[8px] sm:text-[9.5px] font-bold rounded tracking-wider">
+                        {/* 데스크톱: 뱃지와 타이틀 한 줄 / 모바일: 타이틀 전체 표시 */}
+                        <div className="flex items-start sm:items-center gap-1.5 min-w-0 w-full flex-col sm:flex-row">
+                          <span className="hidden sm:inline-flex shrink-0 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[9.5px] font-bold rounded tracking-wider">
                             {item.cat}
                           </span>
-                          <h4 className="text-[11.5px] sm:text-[14px] md:text-[15px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors truncate leading-none min-w-0 flex-1">
+                          <h4 className="text-[12px] sm:text-[14px] md:text-[15px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors leading-snug sm:leading-none sm:truncate break-keep min-w-0 flex-1">
                             {item.title}
                           </h4>
                         </div>
@@ -157,9 +157,16 @@ export default function SermonsSection() {
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] sm:text-xs text-brand-navy-light/60 dark:text-brand-grey/50 mt-2.5 sm:mt-4 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
-                      재생목록 보기 <span className="text-brand-gold">→</span>
-                    </span>
+                    {/* 하단 재생목록 링크 영역 */}
+                    <div className="flex items-center justify-between mt-2.5 sm:mt-4">
+                      <span className="text-[10px] sm:text-xs text-brand-navy-light/60 dark:text-brand-grey/50 font-mono flex items-center gap-1 group-hover:text-brand-navy dark:group-hover:text-white transition-colors">
+                        재생목록 보기 <span className="text-brand-gold">→</span>
+                      </span>
+                      {/* 모바일에서 제목 대신 하단으로 이동한 뱃지 */}
+                      <span className="sm:hidden shrink-0 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[8.5px] font-bold rounded tracking-wider">
+                        {item.cat}
+                      </span>
+                    </div>
                   </a>
                 </motion.div>
               ))}
