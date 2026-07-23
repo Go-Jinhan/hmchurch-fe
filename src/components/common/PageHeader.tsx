@@ -39,7 +39,7 @@ export default function PageHeader({
       />
 
       <section className="py-20 px-6 md:px-12 bg-brand-grey dark:bg-[#DBCAB9] text-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 dark:opacity-20 bg-[radial-gradient(var(--brand-gold)_2px,transparent_2px)] dark:bg-[radial-gradient(#7A5333_2px,transparent_2px)] [background-size:28px_28px]" />
+        <div className="absolute inset-0 opacity-20 dark:opacity-20 bg-[radial-gradient(var(--brand-navy-light)_2px,transparent_2px)] dark:bg-[radial-gradient(#7A5333_2px,transparent_2px)] [background-size:28px_28px]" />
 
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col gap-4">
           <motion.span

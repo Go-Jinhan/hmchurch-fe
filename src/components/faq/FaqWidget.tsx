@@ -61,15 +61,16 @@ export default function FaqWidget() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.96 }}
         transition={{ type: "tween", ease: "easeOut", duration: 0.1 }}
-        className="group cursor-pointer fixed bottom-6 right-6 z-40 flex h-12 w-12 lg:h-[68px] lg:w-[68px] items-center justify-center rounded-full bg-brand-gold shadow-md overflow-hidden transition-all duration-300 hover:bg-[#8A6240] dark:bg-[#EAD0B9] dark:hover:bg-[#B58E6D]"
+        data-glass className="group cursor-pointer fixed bottom-6 right-6 z-40 flex h-12 w-12 lg:h-[68px] lg:w-[68px] items-center justify-center rounded-full bg-brand-gold/95 backdrop-blur-md border border-white/20 shadow-[0_5px_14px_rgba(0,0,0,0.18)] ring-1 ring-inset ring-white/12 overflow-hidden transition-all duration-300 hover:bg-brand-gold dark:bg-[#EAD0B9]/95 dark:border-white/12 dark:ring-white/8 dark:hover:bg-[#EAD0B9]"
       >
-        {/* 물방울(유리구슬) 상단 하이라이트 반사광 - 은은하게 */}
-        <div className="absolute inset-x-[15%] top-[4%] h-[35%] rounded-[50%] bg-gradient-to-b from-white/35 to-transparent pointer-events-none transition-opacity duration-300 group-hover:from-white/50" />
-        
-        {/* 물방울 하단 은은한 굴절 반사광 - 눈에 띌 듯 말 듯 */}
-        <div className="absolute inset-x-[25%] bottom-[4%] h-[25%] rounded-[50%] bg-gradient-to-t from-white/10 to-transparent pointer-events-none" />
+        {/* 유리 표면 하이라이트 */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/28 via-transparent to-black/8 dark:from-white/22"
+        />
 
-        <span className="relative z-10 select-none text-xl lg:text-3xl font-bold leading-none text-white dark:text-[#2C1D13] drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]">
+        {/* 입체감을 살짝 준 물음표 */}
+        <span className="relative z-10 select-none text-xl lg:text-3xl font-bold leading-none text-white dark:text-[#2C1D13] drop-shadow-[0_1px_1.5px_rgba(0,0,0,0.28)] dark:drop-shadow-[0_1px_1px_rgba(255,255,255,0.35)]">
           ?
         </span>
       </motion.button>

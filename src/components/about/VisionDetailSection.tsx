@@ -38,7 +38,7 @@ export default function VisionDetailSection() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative h-[300px] md:h-[480px] lg:h-[420px] xl:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end px-6 pb-4 pt-8 md:py-8 xl:p-8 text-white group"
+          data-glass className="relative h-[300px] md:h-[480px] lg:h-[420px] xl:h-[400px] w-full rounded-3xl overflow-hidden bg-brand-grey dark:bg-[#4A3527] shadow-lg border border-brand-gold/10 flex flex-col justify-end px-6 pb-4 pt-8 md:py-8 xl:p-8 text-white group"
         >
           {/* Background Image: 5-solas.png */}
           <Image

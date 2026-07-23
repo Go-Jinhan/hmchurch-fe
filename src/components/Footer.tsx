@@ -306,10 +306,19 @@ export default function Footer() {
                     href={channel.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center w-6 h-6 flex-shrink-0 opacity-75 dark:opacity-60 hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                    data-glass className="relative flex items-center justify-center w-6 h-6 flex-shrink-0 rounded-[6px] overflow-hidden opacity-90 dark:opacity-80 shadow-[0_2px_6px_rgba(0,0,0,0.28)] hover:opacity-100 hover:scale-110 hover:-translate-y-0.5 hover:shadow-[0_5px_12px_rgba(0,0,0,0.35)] transition-all duration-300"
                     title={`${channel.label} 바로가기`}
                   >
                     <ChannelIcon name={channel.name as ChannelIconName} className="w-full h-full rounded-[6px]" />
+                    {/* 유리 광택 — 상단 하이라이트 + 하단 음영으로 입체감 */}
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 rounded-[6px] bg-gradient-to-b from-white/45 via-white/8 to-black/20"
+                    />
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 rounded-[6px] ring-1 ring-inset ring-white/12"
+                    />
                   </a>
                 </div>
               ))}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
+import GlassGlowProvider from "@/components/common/GlassGlowProvider";
 
 const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],
@@ -46,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className="h-full antialiased" suppressHydrationWarning>
       <body className={`${notoSansKr.className} min-h-full flex flex-col`} suppressHydrationWarning>
+        <GlassGlowProvider />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

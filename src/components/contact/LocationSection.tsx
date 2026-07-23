@@ -133,8 +133,8 @@ export default function LocationSection() {
   };
 
   return (
-    <section className="relative pt-60 pb-48 md:pt-72 md:pb-56 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
-      <ContentTodoTooltip 
+    <section className="relative pt-60 pb-36 md:pt-72 md:pb-44 px-6 md:px-12 bg-brand-beige dark:bg-[#3F2C20]">
+      <ContentTodoTooltip
         content={
           "* 교회 위치 이미지 안내\n" +
           "* 주차 가능 여부와 주차 안내 문구\n" +
@@ -162,7 +162,7 @@ export default function LocationSection() {
 
           <div className="flex flex-col gap-6 text-brand-navy-light/80 dark:text-brand-grey/80 text-sm leading-relaxed">
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-brand-grey dark:bg-[#4A3527] text-brand-gold rounded-xl">
+              <div data-glass className="relative p-3 bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] backdrop-blur-md border border-white/60 dark:border-white/15 ring-1 ring-inset ring-white/45 dark:ring-white/10 text-brand-gold rounded-xl shadow-[0_4px_12px_rgba(88,63,47,0.16)] transition-all duration-300">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -204,7 +204,7 @@ export default function LocationSection() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-brand-grey dark:bg-[#4A3527] text-brand-gold rounded-xl">
+              <div data-glass className="relative p-3 bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] backdrop-blur-md border border-white/60 dark:border-white/15 ring-1 ring-inset ring-white/45 dark:ring-white/10 text-brand-gold rounded-xl shadow-[0_4px_12px_rgba(88,63,47,0.16)] transition-all duration-300">
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
@@ -247,7 +247,7 @@ export default function LocationSection() {
               href={kakaoMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 px-6 py-3 bg-[#FFD43B] hover:bg-[#F4C928] text-[#2C1D13] font-semibold rounded-2xl border border-[#D9B400] shadow-[0_3px_10px_rgba(120,91,0,0.14)] transition-all text-sm"
+              data-glass className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#FFD43B]/80 hover:bg-[#FFD43B] backdrop-blur-md text-[#2C1D13] font-semibold rounded-2xl border border-white/45 ring-1 ring-inset ring-white/35 shadow-[0_6px_16px_rgba(120,91,0,0.2)] transition-all duration-300 text-sm"
             >
               <MapPlatformIcon platform="kakao" />
               카카오맵 길찾기
@@ -256,7 +256,7 @@ export default function LocationSection() {
               href={naverMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 px-6 py-3 bg-[#00B956] hover:bg-[#00A84E] text-white font-semibold rounded-2xl border border-[#009B48] shadow-[0_3px_10px_rgba(0,98,45,0.18)] transition-all text-sm"
+              data-glass className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#00B956]/80 hover:bg-[#00B956] backdrop-blur-md text-white font-semibold rounded-2xl border border-white/40 ring-1 ring-inset ring-white/30 shadow-[0_6px_16px_rgba(0,98,45,0.24)] transition-all duration-300 text-sm"
             >
               <MapPlatformIcon platform="naver" />
               네이버 지도 길찾기
@@ -265,7 +265,7 @@ export default function LocationSection() {
               href={googleMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 px-6 py-3 bg-[#3B78E7] hover:bg-[#326ACF] text-white font-semibold rounded-2xl border border-[#2D62C4] shadow-[0_3px_10px_rgba(26,79,170,0.2)] transition-all text-sm dark:bg-[#3B78E7] dark:hover:bg-[#4A86ED]"
+              data-glass className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#3B78E7]/80 hover:bg-[#3B78E7] backdrop-blur-md text-white font-semibold rounded-2xl border border-white/40 ring-1 ring-inset ring-white/30 shadow-[0_6px_16px_rgba(26,79,170,0.26)] transition-all duration-300 text-sm"
             >
               <MapPlatformIcon platform="google" />
               구글 지도 길찾기
@@ -284,8 +284,14 @@ export default function LocationSection() {
           }}
           className="w-full self-stretch transform-gpu will-change-transform animate-fade-in"
         >
-          <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-brand-gold/15 bg-white shadow-md transition-all duration-300 hover:border-brand-gold/30 dark:bg-[#4A3527] p-6 md:p-8">
-            <div className="flex flex-col gap-4">
+          <div data-glass className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/60 bg-white/70 backdrop-blur-xl backdrop-saturate-150 ring-1 ring-inset ring-white/40 shadow-[0_14px_40px_rgba(88,63,47,0.16)] transition-all duration-300 hover:bg-white/85 hover:border-brand-gold/40 dark:border-white/18 dark:bg-[#4A3527]/70 dark:ring-white/12 dark:hover:bg-[#4A3527]/85 p-6 md:p-8">
+            {/* 유리 표면 광택 */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-white/45 to-transparent dark:from-white/12"
+            />
+
+            <div className="relative flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">
                   Entrance Guide
@@ -306,7 +312,7 @@ export default function LocationSection() {
               <div className="absolute inset-0 flex items-center justify-between z-10 px-3 pointer-events-none">
                 <button
                   onClick={prevStep}
-                  className="p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer pointer-events-auto shadow-md"
+                  className="p-2.5 rounded-full bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/30 ring-1 ring-inset ring-white/15 text-white transition-all duration-300 cursor-pointer pointer-events-auto shadow-[0_4px_12px_rgba(0,0,0,0.25)]"
                   aria-label="이전 단계"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -315,7 +321,7 @@ export default function LocationSection() {
                 </button>
                 <button
                   onClick={nextStep}
-                  className="p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer pointer-events-auto shadow-md"
+                  className="p-2.5 rounded-full bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/30 ring-1 ring-inset ring-white/15 text-white transition-all duration-300 cursor-pointer pointer-events-auto shadow-[0_4px_12px_rgba(0,0,0,0.25)]"
                   aria-label="다음 단계"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -380,7 +386,7 @@ export default function LocationSection() {
             </div>
 
             {/* Slider text */}
-            <div className="flex flex-col gap-4">
+            <div className="relative flex flex-col gap-4">
               <div className="min-h-[70px]">
                 <h4 className="font-bold text-brand-navy dark:text-brand-grey text-base">
                   {ENTRANCE_STEPS[activeStep].title}

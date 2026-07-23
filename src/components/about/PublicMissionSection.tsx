@@ -440,12 +440,12 @@ const MISSION_CATEGORIES: MissionCategory[] = [
    ─────────────────────────────────────────── */
 
 const TONE_CLASS: Record<MissionCategory["tone"], string> = {
-  gold: "border-brand-gold/35 bg-brand-gold/10 text-brand-gold dark:bg-brand-gold/15",
+  gold: "border-brand-gold/55 bg-brand-gold/10 text-brand-gold dark:border-brand-gold/25 dark:bg-brand-gold/15",
   green:
-    "border-brand-green/25 bg-brand-green/10 text-brand-green dark:bg-brand-green/15",
+    "border-brand-green/45 bg-brand-green/10 text-brand-green dark:border-brand-green/30 dark:bg-brand-green/15",
   burgundy:
-    "border-brand-burgundy/25 bg-brand-burgundy/10 text-brand-burgundy dark:bg-brand-burgundy/15",
-  navy: "border-brand-navy/10 bg-brand-navy/5 text-brand-navy dark:border-brand-gold/15 dark:bg-white/5 dark:text-brand-gold",
+    "border-brand-burgundy/45 bg-brand-burgundy/10 text-brand-burgundy dark:border-brand-burgundy/30 dark:bg-brand-burgundy/15",
+  navy: "border-brand-navy/30 bg-brand-navy/5 text-brand-navy dark:border-brand-gold/20 dark:bg-white/5 dark:text-brand-gold",
 };
 
 /* ───────────────────────────────────────────
@@ -492,7 +492,7 @@ export default function PublicMissionSection() {
               onClick={() => setIsExpanded((current) => !current)}
               aria-expanded={isExpanded}
               aria-controls="public-mission-content"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand-gold/25 bg-white/75 px-4 py-2 text-xs font-semibold text-brand-navy shadow-sm transition-colors hover:border-brand-gold/45 hover:bg-white dark:bg-white/5 dark:text-brand-grey dark:hover:bg-white/10"
+              data-glass className="relative mt-6 inline-flex items-center gap-2 rounded-full border border-white/50 dark:border-white/12 ring-1 ring-inset ring-white/30 dark:ring-white/8 bg-white/45 backdrop-blur-md px-4 py-2 text-xs font-semibold text-brand-navy shadow-sm transition-all duration-300 hover:border-brand-gold/45 hover:bg-white/65 dark:bg-white/[0.07] dark:text-brand-grey dark:hover:bg-white/[0.12]"
             >
               {isExpanded ? "접기" : "펼치기"}
               <ChevronDown
@@ -545,14 +545,16 @@ export default function PublicMissionSection() {
                       type="button"
                       onClick={() => setActiveId(category.id)}
                       aria-pressed={selected}
-                      className={`group flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center transition-all duration-300 lg:flex-row lg:items-center lg:gap-4 lg:rounded-2xl lg:px-4 lg:py-4 lg:text-left ${
+                      data-glass
+                      className={`group relative overflow-hidden flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center backdrop-blur-md transition-all duration-300 lg:flex-row lg:items-center lg:gap-4 lg:rounded-2xl lg:px-4 lg:py-4 lg:text-left ${
                         selected
-                          ? "border-brand-gold/60 bg-brand-beige shadow-md dark:bg-[#4A3527]"
-                          : "border-brand-gold/25 bg-[#F8F1E6] hover:border-brand-gold/45 hover:bg-white dark:bg-[#3F2C20] dark:hover:bg-[#4A3527]"
+                          ? "border-brand-gold/60 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/80 shadow-md"
+                          : "border-white/50 dark:border-white/12 ring-1 ring-inset ring-white/30 dark:ring-white/8 bg-white/45 hover:border-brand-gold/45 hover:bg-white/65 dark:bg-white/[0.07] dark:hover:bg-white/[0.12]"
                       }`}
                     >
                       <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border lg:h-12 lg:w-12 ${TONE_CLASS[category.tone]}`}
+                        data-glass
+                        className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border backdrop-blur-md lg:h-12 lg:w-12 ${TONE_CLASS[category.tone]}`}
                       >
                         <CategoryIcon
                           className="h-3.5 w-3.5 lg:h-5 lg:w-5"
@@ -590,7 +592,8 @@ export default function PublicMissionSection() {
                 {/* 카테고리 헤더 */}
                 <div className="flex items-start gap-4">
                   <span
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASS[activeCategory.tone]}`}
+                    data-glass
+                    className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border backdrop-blur-md ${TONE_CLASS[activeCategory.tone]}`}
                   >
                     <ActiveIcon className="h-6 w-6" aria-hidden="true" />
                   </span>
@@ -614,7 +617,7 @@ export default function PublicMissionSection() {
                     <article
                       key={goal.title}
                       onClick={() => setModalGoalIndex(index)}
-                      className="group cursor-pointer rounded-2xl border border-brand-gold/10 bg-white/80 p-5 shadow-sm transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-0.5 dark:bg-[#4A3527] dark:hover:bg-[#553F31]"
+                      data-glass className="group relative cursor-pointer rounded-2xl p-5 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-0.5"
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {

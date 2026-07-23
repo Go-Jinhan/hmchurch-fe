@@ -81,10 +81,11 @@ export default function SermonsSection() {
             <button
               key={category}
               onClick={() => handleCategoryChange(category)}
-              className={`cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
+              data-glass
+              className={`relative overflow-hidden cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
                 sermonCategory === category
                   ? "bg-brand-gold text-white dark:text-[#38261B] shadow-sm"
-                  : "bg-white/60 text-brand-navy-light hover:bg-white dark:bg-[#32221A] dark:text-brand-grey dark:hover:bg-[#4A3527]"
+                  : "bg-white/45 backdrop-blur-md border border-white/50 ring-1 ring-inset ring-white/30 text-brand-navy-light hover:bg-white/70 dark:bg-white/10 dark:border-white/12 dark:ring-white/8 dark:text-brand-grey dark:hover:bg-white/[0.16]"
               }`}
             >
               {category}
@@ -93,7 +94,7 @@ export default function SermonsSection() {
         </motion.div>
 
         {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
-        <div className="w-full rounded-3xl bg-white/40 dark:bg-brand-navy/30 border border-brand-gold/20 shadow-[inset_0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden">
+        <div data-glass className="relative w-full rounded-3xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden">
           {/* Inner Scrollable Container (모바일은 2줄 높이인 h-[460px], 데스크톱은 2줄 높이인 lg:h-[780px]로 고정) */}
           <div className="w-full h-[460px] sm:h-[500px] lg:h-[780px] overflow-y-auto px-4 md:px-8 custom-scrollbar">
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-8 sm:gap-y-12 w-full pt-6 pb-8 sm:pt-10 sm:pb-12">
@@ -110,7 +111,7 @@ export default function SermonsSection() {
                     href={`https://www.youtube.com/playlist?list=${item.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col gap-2.5 sm:gap-4 bg-white dark:bg-[#32221A] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border border-brand-gold/10 hover:border-brand-gold/30 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
+                    data-glass className="relative flex flex-col gap-2.5 sm:gap-4 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
                   >
                     <div className="flex flex-col gap-2.5 sm:gap-4 min-w-0">
                       {/* Thumbnail Image */}

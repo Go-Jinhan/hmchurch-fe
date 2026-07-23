@@ -49,7 +49,7 @@ export default function CurriculumSection() {
               }}
               className="h-full transform-gpu will-change-transform"
             >
-              <div className="flex h-full items-start gap-6 rounded-3xl border border-brand-gold/10 bg-white p-8 shadow-sm transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md dark:bg-[#4A3527]">
+              <div data-glass className="relative flex h-full items-start gap-6 rounded-3xl p-8 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md">
                 <div className="text-3xl font-bold text-brand-gold">{item.num}</div>
                 <div className="flex flex-col gap-2">
                   <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey">{item.name}</h3>

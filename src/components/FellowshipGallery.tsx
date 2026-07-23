@@ -254,7 +254,7 @@ export default function FellowshipGallery({
   }, [activeAlbum]);
 
   return (
-    <section id="fellowship" className="relative pt-24 pb-56 md:pb-72 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] scroll-mt-28">
+    <section id="fellowship" className="relative pt-24 pb-44 md:pb-56 px-6 md:px-12 bg-brand-grey/20 dark:bg-[#38261B] scroll-mt-28">
       <SectionFade light="230 213 188" dark="56 38 27" position="top" />
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         {/* Section Header */}
@@ -292,10 +292,11 @@ export default function FellowshipGallery({
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
+                data-glass
+                className={`relative overflow-hidden cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
                   isActive
                     ? "bg-brand-gold text-white dark:bg-brand-gold-dark dark:text-[#38261B] shadow-sm"
-                    : "bg-white/60 text-brand-navy-light hover:bg-white dark:bg-[#4A3527]/50 dark:text-brand-grey dark:hover:bg-[#4A3527]"
+                    : "bg-white/45 backdrop-blur-md border border-white/50 ring-1 ring-inset ring-white/30 text-brand-navy-light hover:bg-white/70 dark:bg-white/10 dark:border-white/12 dark:ring-white/8 dark:text-brand-grey dark:hover:bg-white/[0.16]"
                 }`}
               >
                 {category}
@@ -331,7 +332,7 @@ export default function FellowshipGallery({
         </div>
 
         {/* Albums Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
-        <div className="w-full rounded-3xl bg-[#decfa6]/70 dark:bg-brand-navy/45 border-2 border-brand-gold/50 dark:border-brand-gold/30 shadow-[inset_0_6px_16px_rgba(0,0,0,0.12)] dark:shadow-[inset_0_8px_24px_rgba(0,0,0,0.5)] overflow-hidden">
+        <div data-glass className="relative w-full rounded-3xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden">
           {/* Inner Scrollable Container (No layout animations during filtering) */}
           <div className="w-full max-h-[770px] overflow-y-auto px-6 md:px-8 scrollbar-thin scrollbar-thumb-brand-gold scrollbar-track-transparent">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full pt-8 pb-12 md:pt-10 md:pb-16">

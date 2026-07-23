@@ -199,7 +199,7 @@ export default function AlbumEditPage() {
         {/* 앨범 정보 폼 */}
         <form
           onSubmit={handleSave}
-          className="lg:col-span-1 bg-white dark:bg-[#32221A] rounded-2xl p-6 shadow-sm border border-brand-gold/10 space-y-4 h-fit lg:sticky lg:top-6"
+          data-glass className="lg:col-span-1 bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10 space-y-4 h-fit lg:sticky lg:top-6"
         >
           <h3 className="font-bold text-brand-navy dark:text-white">앨범 정보</h3>
 
@@ -291,7 +291,7 @@ export default function AlbumEditPage() {
         </form>
 
         {/* 이미지 관리 */}
-        <section className="lg:col-span-2 bg-white dark:bg-[#32221A] rounded-2xl p-6 shadow-sm border border-brand-gold/10 space-y-5">
+        <section data-glass className="lg:col-span-2 bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10 space-y-5">
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-brand-navy dark:text-white">
               사진 관리{" "}

@@ -87,7 +87,7 @@ export default function NotebookLMSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/5 shadow-inner">
+          <span data-glass className="relative inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 backdrop-blur-md px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/5 shadow-inner">
             <Cpu className="h-3.5 w-3.5 animate-spin [animation-duration:8s]" />
             Gemini Notebook
           </span>
@@ -114,7 +114,7 @@ export default function NotebookLMSection() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mx-auto mb-16"
         >
-          <div className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/30 bg-white/70 dark:bg-[#111827]/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
+          <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/30 bg-white/70 dark:bg-[#111827]/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
             <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-gold to-amber-500" />
             <div className="flex items-start gap-4">
               <div className="rounded-xl bg-brand-gold/15 dark:bg-brand-gold/10 p-2.5 shrink-0 animate-pulse">
@@ -142,7 +142,7 @@ export default function NotebookLMSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: idx * 0.08 }}
               onClick={() => handleCardClick(item.url)}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/80 bg-white/60 p-7 sm:p-9 text-left shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white/95 hover:border-brand-gold/60 hover:shadow-[0_20px_50px_rgba(158,111,72,0.18)] dark:border-slate-700/60 dark:bg-slate-800/80 dark:hover:bg-slate-700/90 dark:hover:border-brand-gold/60 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer"
+              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/80 bg-white/60 backdrop-blur-md p-7 sm:p-9 text-left shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white/95 hover:border-brand-gold/60 hover:shadow-[0_20px_50px_rgba(158,111,72,0.18)] dark:border-slate-700/60 dark:bg-slate-800/80 dark:hover:bg-slate-700/90 dark:hover:border-brand-gold/60 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer"
             >
               {/* 뒷배경 네온 글로우 효과 */}
               <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-all duration-500 pointer-events-none -z-10" />
@@ -152,7 +152,7 @@ export default function NotebookLMSection() {
                 <div className="flex flex-col gap-4 mb-5">
                   <div className="flex items-center justify-between">
                     {/* 세련된 아이콘 박스 (호버 시 진한 갈색 반전 완성) */}
-                    <div className="relative rounded-2xl bg-brand-gold/10 p-3 shadow-inner group-hover:bg-brand-gold transition-all duration-500 dark:bg-slate-700/60 group-hover:scale-110">
+                    <div data-glass className="relative rounded-2xl bg-brand-gold/10 backdrop-blur-md p-3 shadow-inner group-hover:bg-brand-gold transition-all duration-500 dark:bg-slate-700/60 group-hover:scale-110">
                       {item.icon}
                       {/* 3D 글로시 LED 렌즈 인디케이터 (입체적인 에메랄드 구체 - 화이트/다크모드 경계 링 적용) */}
                       <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center">
@@ -162,7 +162,7 @@ export default function NotebookLMSection() {
                     </div>
 
                     {/* AI 학습 완료 소형 태그 뱃지 */}
-                    <span className="inline-flex items-center gap-1 rounded-full border border-brand-gold/30 bg-brand-gold/5 px-2.5 py-0.5 text-[10px] font-bold text-brand-gold group-hover:bg-brand-gold/25 transition-colors">
+                    <span data-glass className="relative inline-flex items-center gap-1 rounded-full border border-brand-gold/30 bg-brand-gold/5 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold text-brand-gold group-hover:bg-brand-gold/25 transition-colors">
                       <Sparkles className="h-3 w-3 text-brand-gold animate-bounce" />
                       {item.badge}
                     </span>
@@ -188,7 +188,7 @@ export default function NotebookLMSection() {
                 </span>
                 
                 {/* 다크모드 우측 하단 버튼 텍스트 색상 갈색으로 가독성 대비 수정 */}
-                <span className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark px-3 py-1.5 text-xs font-black text-white dark:text-[#2C1D13] shadow-md transform group-hover:scale-105 transition-all duration-300">
+                <span data-glass className="relative overflow-hidden inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark px-3 py-1.5 text-xs font-black text-white dark:text-[#2C1D13] shadow-md transform group-hover:scale-105 transition-all duration-300">
                   <span className="text-white dark:text-[#2C1D13]">Gemini 대화</span>
                   <ArrowUpRight className="h-3.5 w-3.5 font-bold text-white dark:text-[#2C1D13]" />
                 </span>

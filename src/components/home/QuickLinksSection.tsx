@@ -71,7 +71,7 @@ export default function QuickLinksSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {CARD_LINKS.map((card, index) => {
-            const cardClassName = `block h-full p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 ${card.bg} ${card.accent} shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 group`;
+            const cardClassName = `relative block h-full p-8 rounded-2xl border border-brand-gold/25 dark:border-brand-gold/10 backdrop-blur-md ${card.bg} ${card.accent} shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 group`;
             const cardContent = (
               <>
                 <h3 className={`text-lg font-semibold text-brand-navy dark:text-brand-grey mb-2 transition-colors ${card.textHover}`}>
@@ -101,12 +101,12 @@ export default function QuickLinksSection() {
                   <button
                     type="button"
                     onClick={() => window.dispatchEvent(new CustomEvent("open-faq"))}
-                    className={`w-full text-left cursor-pointer ${cardClassName}`}
+                    data-glass className={`w-full text-left cursor-pointer ${cardClassName}`}
                   >
                     {cardContent}
                   </button>
                 ) : (
-                  <Link href={card.href!} className={cardClassName}>
+                  <Link href={card.href!} data-glass className={cardClassName}>
                     {cardContent}
                   </Link>
                 )}

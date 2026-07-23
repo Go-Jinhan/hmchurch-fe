@@ -66,14 +66,14 @@ export default function TransportSection() {
 
         <div className="flex flex-col gap-6 max-w-4xl mx-auto">
           {/* 1. Parking Accordion */}
-          <div className="border border-brand-gold/15 dark:border-brand-gold/10 rounded-3xl overflow-hidden bg-brand-grey/10 dark:bg-[#3F2C20]/40 shadow-sm transition-all duration-300 hover:border-brand-gold/35">
+          <div data-glass className="relative rounded-3xl overflow-hidden bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/35">
             <button
               onClick={() => setIsParkingOpen(!isParkingOpen)}
               className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors hover:bg-brand-grey/25 dark:hover:bg-[#4A3527]/50"
               aria-expanded={isParkingOpen}
             >
               <div className="flex items-center gap-4">
-                <span className="bg-white dark:bg-[#2A1B12] rounded-2xl shadow-sm shrink-0 flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
+                <span data-glass className="relative bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] backdrop-blur-md border border-white/60 dark:border-white/15 ring-1 ring-inset ring-white/45 dark:ring-white/10 rounded-2xl shadow-[0_4px_12px_rgba(88,63,47,0.16)] shrink-0 flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
                   <Car className="w-6 h-6 md:w-7 md:h-7 text-brand-gold" />
                 </span>
                 <span className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
@@ -99,7 +99,7 @@ export default function TransportSection() {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                 >
-                  <div className="p-6 md:p-8 border-t border-brand-gold/10 bg-white/60 dark:bg-[#3F2C20]/20 flex flex-col gap-8">
+                  <div className="p-6 md:p-8 border-t border-white/40 dark:border-white/8 bg-white/40 dark:bg-white/[0.04] backdrop-blur-lg flex flex-col gap-8">
                     {/* Parking Tab Buttons */}
                     <div className="flex gap-2 sm:gap-4 border-b border-brand-gold/10 pb-4">
                       <button
@@ -163,12 +163,12 @@ export default function TransportSection() {
                         </div>
 
                         {/* Internal Parking Description */}
-                        <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5 flex flex-col gap-2">
-                          <h4 className="font-bold text-brand-navy dark:text-white text-base flex items-center gap-2">
+                        <div className="p-5 bg-brand-grey/25 dark:bg-[#241710]/85 rounded-2xl border border-brand-gold/5 dark:border-brand-gold/15 flex flex-col gap-2">
+                          <h4 className="font-bold text-brand-navy dark:text-white text-base md:text-lg flex items-center gap-2">
                             <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
                             건물 내 지하 주차장 안내
                           </h4>
-                          <ul className="list-none pl-0 space-y-2.5 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
+                          <ul className="list-none pl-0 space-y-2.5 text-xs md:text-sm font-normal text-brand-navy-light/85 dark:text-brand-grey/95">
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
                               <span>건물 옆문 뒤쪽 골목으로 돌아가면 지하 주차장 입구인 <strong className="font-medium text-brand-gold">차량용 엘리베이터(카리프트)</strong>가 나옵니다.</span>
@@ -222,12 +222,12 @@ export default function TransportSection() {
                         </div>
 
                         {/* External Parking Description */}
-                        <div className="p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5 flex flex-col gap-2">
-                          <h4 className="font-bold text-brand-navy dark:text-white text-base flex items-center gap-2">
+                        <div className="p-5 bg-brand-grey/25 dark:bg-[#241710]/85 rounded-2xl border border-brand-gold/5 dark:border-brand-gold/15 flex flex-col gap-2">
+                          <h4 className="font-bold text-brand-navy dark:text-white text-base md:text-lg flex items-center gap-2">
                             <span className="w-1.5 h-4 bg-brand-gold rounded-full inline-block"></span>
                             건물 외 주차 가능 지역 안내
                           </h4>
-                          <ul className="list-none pl-0 space-y-2 text-xs font-light text-brand-navy-light/80 dark:text-brand-grey/80">
+                          <ul className="list-none pl-0 space-y-2 text-xs md:text-sm font-normal text-brand-navy-light/85 dark:text-brand-grey/95">
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
                               <span>건물 지하 주차장이 만차이거나 혼잡할 경우 인근 주차 구역을 이용하실 수 있습니다.</span>
@@ -247,14 +247,14 @@ export default function TransportSection() {
           </div>
 
           {/* 2. Public Transport Accordion */}
-          <div className="border border-brand-gold/15 dark:border-brand-gold/10 rounded-3xl overflow-hidden bg-brand-grey/10 dark:bg-[#3F2C20]/40 shadow-sm transition-all duration-300 hover:border-brand-gold/35">
+          <div data-glass className="relative rounded-3xl overflow-hidden bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/35">
             <button
               onClick={() => setIsTransportOpen(!isTransportOpen)}
               className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors hover:bg-brand-grey/25 dark:hover:bg-[#4A3527]/50"
               aria-expanded={isTransportOpen}
             >
               <div className="flex items-center gap-4">
-                <span className="bg-white dark:bg-[#2A1B12] rounded-2xl shadow-sm shrink-0 flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
+                <span data-glass className="relative bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] backdrop-blur-md border border-white/60 dark:border-white/15 ring-1 ring-inset ring-white/45 dark:ring-white/10 rounded-2xl shadow-[0_4px_12px_rgba(88,63,47,0.16)] shrink-0 flex items-center justify-center w-12 h-12 md:w-14 md:h-14">
                   <Bus className="w-6 h-6 md:w-7 md:h-7 text-brand-gold" />
                 </span>
                 <span className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
@@ -280,37 +280,37 @@ export default function TransportSection() {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                 >
-                  <div className="p-6 md:p-8 border-t border-brand-gold/10 bg-white/60 dark:bg-[#3F2C20]/20 flex flex-col gap-6 text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed font-normal">
+                  <div className="p-6 md:p-8 border-t border-white/40 dark:border-white/8 bg-white/40 dark:bg-white/[0.04] backdrop-blur-lg flex flex-col gap-6 text-sm md:text-base text-brand-navy-light dark:text-brand-grey leading-relaxed font-normal">
                     <p className="mb-2">
                       분당한마음개혁교회는 지하철 및 버스를 이용해 편리하게 오실 수 있습니다.
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Subway Info */}
-                      <div className="flex flex-col gap-3 p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
-                        <h4 className="font-bold text-[#3B78E7] dark:text-brand-gold text-base flex items-center gap-2">
-                          <Train className="w-5 h-5 shrink-0" />
+                      <div className="flex flex-col gap-3 p-5 bg-brand-grey/25 dark:bg-[#241710]/85 rounded-2xl border border-brand-gold/5 dark:border-brand-gold/15">
+                        <h4 className="font-bold text-[#3B78E7] dark:text-brand-gold text-base md:text-lg flex items-center gap-2">
+                          <span className="inline-flex items-center justify-center shrink-0 rounded-lg p-1 bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] border border-white/60 dark:border-white/12 ring-1 ring-inset ring-white/40 dark:ring-white/8 shadow-[0_2px_6px_rgba(88,63,47,0.14)]"><Train className="w-5 h-5" /></span>
                           지하철 이용 시 (야탑역 하차)
                         </h4>
-                        <div className="flex flex-col gap-3 pl-1 text-xs text-brand-navy-light/80 dark:text-brand-grey/80 leading-relaxed font-light">
-                          <span className="font-semibold text-brand-navy dark:text-white block text-sm">수인분당선 야탑역에서 하차하여 오실 수 있습니다.</span>
+                        <div className="flex flex-col gap-3 pl-1 text-xs md:text-sm text-brand-navy-light/85 dark:text-brand-grey/95 leading-relaxed font-normal">
+                          <span className="font-semibold text-brand-navy dark:text-white block text-sm md:text-base">수인분당선 야탑역에서 하차하여 오실 수 있습니다.</span>
                           
-                          <div className="flex flex-col gap-1.5 bg-white/40 dark:bg-black/20 p-4 rounded-xl">
-                            <span className="font-semibold text-brand-navy dark:text-white flex items-center gap-1.5 text-xs">
-                              <Footprints className="w-4 h-4 text-brand-gold shrink-0" />
+                          <div className="flex flex-col gap-1.5 bg-white/40 dark:bg-black/45 dark:border dark:border-white/8 p-4 rounded-xl">
+                            <span className="font-semibold text-brand-navy dark:text-white flex items-center gap-1.5 text-xs md:text-sm">
+                              <span className="inline-flex items-center justify-center shrink-0 rounded-md p-1 bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] border border-white/60 dark:border-white/12 ring-1 ring-inset ring-white/40 dark:ring-white/8 shadow-[0_2px_5px_rgba(88,63,47,0.12)] text-brand-gold"><Footprints className="w-4 h-4" /></span>
                               1. 도보로 이동 시 (약 10분 소요)
                             </span>
-                            <p className="pl-5 text-[11px] text-brand-navy-light/90 dark:text-brand-grey/90">
+                            <p className="pl-5 text-[11px] md:text-[13px] text-brand-navy-light/90 dark:text-brand-grey/95">
                               야탑역 4번 출구에서 야탑로를 따라 약 600m 직진 후, 성남금융고교 사거리에서 우회전하여 조금만 걸어오시면 됩니다.
                             </p>
                           </div>
 
-                          <div className="flex flex-col gap-1.5 bg-white/40 dark:bg-black/20 p-4 rounded-xl">
-                            <span className="font-semibold text-brand-navy dark:text-white flex items-center gap-1.5 text-xs">
-                              <Bus className="w-4 h-4 text-brand-gold shrink-0" />
+                          <div className="flex flex-col gap-1.5 bg-white/40 dark:bg-black/45 dark:border dark:border-white/8 p-4 rounded-xl">
+                            <span className="font-semibold text-brand-navy dark:text-white flex items-center gap-1.5 text-xs md:text-sm">
+                              <span className="inline-flex items-center justify-center shrink-0 rounded-md p-1 bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] border border-white/60 dark:border-white/12 ring-1 ring-inset ring-white/40 dark:ring-white/8 shadow-[0_2px_5px_rgba(88,63,47,0.12)] text-brand-gold"><Bus className="w-4 h-4" /></span>
                               2. 버스로 환승 시 (약 5분 소요)
                             </span>
-                            <p className="pl-5 text-[11px] text-brand-navy-light/90 dark:text-brand-grey/90">
+                            <p className="pl-5 text-[11px] md:text-[13px] text-brand-navy-light/90 dark:text-brand-grey/95">
                               야탑역 3번 또는 4번 출구 앞 정류장에서 버스로 환승하여 오시는 길은 우측의 <strong className="font-medium text-brand-gold">‘야탑역에서 버스로 교회 오시는 길’</strong> 가이드를 참고해 주세요.
                             </p>
                           </div>
@@ -318,12 +318,12 @@ export default function TransportSection() {
                       </div>
 
                       {/* Bus Info */}
-                      <div className="flex flex-col gap-3 p-5 bg-brand-grey/25 dark:bg-[#4A3527]/40 rounded-2xl border border-brand-gold/5">
-                        <h4 className="font-bold text-[#00B956] dark:text-brand-gold text-base flex items-center gap-2">
-                          <Bus className="w-5 h-5 shrink-0" />
+                      <div className="flex flex-col gap-3 p-5 bg-brand-grey/25 dark:bg-[#241710]/85 rounded-2xl border border-brand-gold/5 dark:border-brand-gold/15">
+                        <h4 className="font-bold text-[#00B956] dark:text-brand-gold text-base md:text-lg flex items-center gap-2">
+                          <span className="inline-flex items-center justify-center shrink-0 rounded-lg p-1 bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] border border-white/60 dark:border-white/12 ring-1 ring-inset ring-white/40 dark:ring-white/8 shadow-[0_2px_6px_rgba(88,63,47,0.14)]"><Bus className="w-5 h-5" /></span>
                           야탑역에서 버스로 교회 오시는 길
                         </h4>
-                        <div className="flex flex-col gap-3 pl-1 text-xs text-brand-navy-light/80 dark:text-brand-grey/80 leading-relaxed font-light">
+                        <div className="flex flex-col gap-3 pl-1 text-xs md:text-sm text-brand-navy-light/85 dark:text-brand-grey/95 leading-relaxed font-normal">
                           <ol className="list-decimal list-inside space-y-2.5">
                             <li>
                               <span className="font-medium text-brand-navy dark:text-white">야탑역 3번 또는 4번 출구</span> 앞 버스 정류장으로 이동합니다.
@@ -338,7 +338,7 @@ export default function TransportSection() {
                               정류장에서 내려 길 건너편을 보시면 바로 맞은편 건물 5층에 교회가 보입니다. (도보 1분 소요)
                             </li>
                           </ol>
-                          <div className="text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60 border-t border-brand-gold/10 pt-2">
+                          <div className="text-[11px] md:text-[13px] text-brand-navy-light/70 dark:text-brand-grey/75 border-t border-brand-gold/10 pt-2">
                             * 기타 성남금융고등학교 정류장(200, 250, 340, 382번)이나 야탑역/종합버스터미널 정류장에서 내려서 도보로 걸어오실 수도 있습니다.
                           </div>
                         </div>

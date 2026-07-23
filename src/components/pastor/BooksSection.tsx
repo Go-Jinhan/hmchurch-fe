@@ -35,7 +35,7 @@ export default function BooksSection() {
             >
               <Link
                 href={`/pastor/books/${book.slug}`}
-                className="bg-brand-grey/30 dark:bg-[#4A3527] rounded-2xl md:rounded-3xl border border-brand-gold/10 p-3 md:p-6 shadow-sm hover:shadow-md transition-all duration-300 flex h-full flex-col md:flex-row gap-3 md:gap-6 items-center group hover:border-brand-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                data-glass className="relative rounded-2xl md:rounded-3xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-3 md:p-6 hover:shadow-md transition-all duration-300 flex h-full flex-col md:flex-row gap-3 md:gap-6 items-center group hover:border-brand-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
               >
                 {/* Book Cover Image */}
                 <div className="w-full max-w-[92px] aspect-[8/11] md:w-32 md:h-44 md:max-w-none md:aspect-auto rounded-lg shadow-md relative overflow-hidden flex-shrink-0 select-none group-hover:scale-105 transition-transform duration-300 bg-brand-grey dark:bg-[#32221A] border border-brand-gold/10">

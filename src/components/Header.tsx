@@ -303,13 +303,13 @@ export default function Header() {
 
                   {isDesktopSubmenuOpen && item.sections.length > 0 && (
                     <div className="absolute left-1/2 top-full w-44 -translate-x-1/2 pt-3">
-                      <div className="overflow-hidden rounded-xl border border-brand-gold/15 bg-white/95 py-2 shadow-lg backdrop-blur-md dark:bg-brand-navy/95 dark:border-brand-gold/10">
+                      <div data-glass className="relative overflow-hidden rounded-xl border border-brand-gold/15 bg-white/95 py-2 shadow-[0_12px_28px_-6px_rgba(88,63,47,0.28),0_4px_10px_-2px_rgba(88,63,47,0.16)] ring-1 ring-inset ring-white/60 backdrop-blur-md dark:bg-brand-navy/95 dark:border-brand-gold/10 dark:ring-white/10 dark:shadow-[0_14px_32px_-6px_rgba(0,0,0,0.55),0_4px_10px_-2px_rgba(0,0,0,0.4)]">
                         {item.sections.map((section) => (
                           <Link
                             key={section.id}
                             href={`${item.href}#${section.id}`}
                             onClick={() => setActiveDesktopNavHref(null)}
-                            className="block px-4 py-2.5 text-sm font-semibold text-brand-navy-light transition-colors hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey dark:hover:text-brand-gold"
+                            className="block px-4 py-2.5 text-sm font-semibold text-brand-navy-light transition-colors hover:text-brand-gold dark:text-brand-grey dark:hover:text-white"
                           >
                             {section.name}
                           </Link>
@@ -379,7 +379,7 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige dark:bg-brand-navy z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-brand-gold/10 dark:border-brand-gold/5"
+              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige/85 dark:bg-brand-navy/85 backdrop-blur-2xl backdrop-saturate-150 z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-white/25 dark:border-white/10"
             >
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
@@ -390,7 +390,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="inline-flex cursor-pointer items-center gap-3 rounded-full border border-brand-gold/20 bg-white/35 px-4 py-2 text-brand-navy transition-colors hover:border-brand-gold hover:bg-white/55 dark:bg-black/15 dark:text-brand-grey dark:hover:bg-black/25"
+                  data-glass className="relative inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] backdrop-blur-md ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
                   aria-label="테마 전환"
                   aria-pressed={mounted && theme === "dark"}
                 >

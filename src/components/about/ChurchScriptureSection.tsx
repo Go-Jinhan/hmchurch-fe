@@ -31,7 +31,7 @@ export default function ChurchScriptureSection() {
         >
           <button
             onClick={handleCopy}
-            className="p-2.5 bg-white dark:bg-brand-navy-light rounded-full text-brand-gold shadow-sm hover:bg-brand-gold/10 dark:hover:bg-brand-gold/20 transition-all hover:scale-105 active:scale-95 cursor-pointer relative group focus:outline-none"
+            data-glass className="relative p-2.5 rounded-full bg-gradient-to-br from-white/80 via-white/45 to-white/20 dark:from-white/18 dark:via-white/8 dark:to-white/[0.03] backdrop-blur-md border border-white/60 dark:border-white/15 ring-1 ring-inset ring-white/45 dark:ring-white/10 text-brand-gold shadow-[0_4px_12px_rgba(88,63,47,0.16)] transition-all hover:scale-105 active:scale-95 cursor-pointer group focus:outline-none"
             title="말씀 복사하기"
             aria-label="말씀 복사하기"
           >
@@ -46,7 +46,7 @@ export default function ChurchScriptureSection() {
             )}
 
             {/* 툴팁 말풍선 */}
-            <span className={`absolute -top-11 left-1/2 -translate-x-1/2 px-2.5 py-1 text-xs font-medium text-white bg-brand-navy dark:bg-brand-gold rounded shadow-md transition-all duration-200 whitespace-nowrap pointer-events-none ${
+            <span className={`absolute -top-11 left-1/2 -translate-x-1/2 px-2.5 py-1 text-xs font-medium text-white dark:text-[#2C1D13] bg-brand-navy dark:bg-brand-gold rounded shadow-md transition-all duration-200 whitespace-nowrap pointer-events-none ${
               copied
                 ? "opacity-100 scale-100 translate-y-0"
                 : "opacity-0 scale-95 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0"
