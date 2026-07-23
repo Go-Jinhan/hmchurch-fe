@@ -62,7 +62,7 @@ export default function LandingHero() {
             document.body로 포털 렌더하여 sticky 컨테이너의 stacking
             context를 탈출 → 로딩 시 모든 fixed 요소(헤더/FAQ 버튼) 위에 표시
            ======================================================== */}
-        {mounted &&
+        {false && mounted &&
           createPortal(
             <>
               {/* 왼쪽 문 */}
