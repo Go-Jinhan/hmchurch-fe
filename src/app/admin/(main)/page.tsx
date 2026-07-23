@@ -124,14 +124,22 @@ export default function AdminDashboardPage() {
     const countsMap = new Map<string, number>();
 
     albums.forEach((a) => {
-      countsMap.set(a.category, (countsMap.get(a.category) || 0) + 1);
+      if (a.categoryCode) {
+        countsMap.set(a.categoryCode, (countsMap.get(a.categoryCode) || 0) + 1);
+      }
+      if (a.category) {
+        countsMap.set(a.category, (countsMap.get(a.category) || 0) + 1);
+      }
     });
 
-    const counts = ALBUM_CATEGORIES.map((c) => ({
-      code: c.code,
-      label: c.label,
-      count: countsMap.get(c.code) || 0,
-    })).filter((c) => c.count > 0);
+    const counts = ALBUM_CATEGORIES.map((c) => {
+      const cnt = (countsMap.get(c.code) || 0) + (countsMap.get(c.label) || 0);
+      return {
+        code: c.code,
+        label: c.label,
+        count: cnt,
+      };
+    }).filter((c) => c.count > 0);
 
     const max = Math.max(...counts.map((c) => c.count), 1);
     return { counts, max };
@@ -404,55 +412,48 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
-      {/* 2. Gemini Notebook 현황 요약 독립 섹션 */}
-      <section className="bg-white dark:bg-[#32221A] rounded-2xl p-6 shadow-sm border-2 border-brand-gold/20 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-gold/10 pb-4">
+      {/* 2. Gemini Notebook 현황 요약 섹션 */}
+      <section className="space-y-5">
+        <div className="border-b border-brand-gold/10 pb-2 flex items-center justify-between">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-[11px] font-bold text-brand-gold uppercase tracking-wider">
-                AI Knowledge Status
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">
-                총 6개 노트북
-              </span>
-            </div>
-            <h3 className="text-xl font-bold text-brand-navy dark:text-white flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-brand-gold" />
+            <h3 className="text-lg font-bold text-brand-navy dark:text-brand-gold flex items-center gap-2">
+              <BookOpen size={20} />
               Gemini Notebook 현황 요약
             </h3>
+            <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-0.5">
+              AI 서재 학습 데이터 및 6개 노트북 운용 상태를 확인합니다.
+            </p>
           </div>
-          
           <Link
             href="/admin/notebooks"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-[#2C1D13] text-xs font-extrabold shadow-sm transition-all cursor-pointer"
+            className="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1"
           >
-            <span>Gemini Notebook 관리 페이지로 이동</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#2C1D13]" />
+            Gemini Notebook 관리로 이동 <ArrowRight size={12} />
           </Link>
         </div>
 
-        {/* 대시보드 하이라이트 요약 뷰 */}
+        {/* 대시보드 하이라이트 요약 뷰 (독립 카드 그리드) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* 가장 최근 업데이트 박스 */}
-          <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex flex-col justify-between">
+          <div className="bg-white dark:bg-[#32221A] rounded-2xl p-5 shadow-sm border border-brand-gold/10 flex flex-col justify-between">
             <div>
-              <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 block mb-1">
+              <span className="text-[11px] font-bold text-brand-gold uppercase tracking-wider block mb-1">
                 마지막 데이터 업데이트 날짜
               </span>
               <div className="text-2.5xl font-black text-brand-navy dark:text-white font-mono">
                 2026.07.22
               </div>
-              <p className="text-xs text-brand-navy-light/75 dark:text-brand-grey/75 mt-1.5 leading-relaxed">
+              <p className="text-xs text-brand-navy-light/75 dark:text-brand-grey/75 mt-2 leading-relaxed">
                 최신 학습: <span className="font-semibold text-brand-gold">조직신학</span> (학습 문서 39개)
               </p>
             </div>
-            <div className="mt-4 pt-2.5 border-t border-amber-500/20 text-[11px] text-amber-800 dark:text-amber-200 font-medium">
+            <div className="mt-4 pt-2.5 border-t border-brand-gold/10 text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60 font-medium">
               구글 드라이브 통합 아카이브 연동 중
             </div>
           </div>
 
           {/* 등록된 Gemini Notebook 요약 리스트 */}
-          <div className="md:col-span-2 p-5 rounded-xl bg-brand-beige/40 dark:bg-[#1C120D]/35 border border-brand-gold/15 flex flex-col justify-between">
+          <div className="md:col-span-2 bg-white dark:bg-[#32221A] rounded-2xl p-5 shadow-sm border border-brand-gold/10 flex flex-col justify-between">
             <div>
               <span className="text-xs font-bold text-brand-navy dark:text-white block mb-3">
                 운영 중인 Gemini Notebook 목록 ({GEMINI_NOTEBOOKS_DATA.length}개)
@@ -461,7 +462,7 @@ export default function AdminDashboardPage() {
                 {GEMINI_NOTEBOOKS_DATA.map((nb) => (
                   <span
                     key={nb.id}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#2A1B12] border border-brand-gold/25 text-xs font-semibold text-brand-navy dark:text-brand-grey shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-beige/40 dark:bg-[#1C120D]/40 border border-brand-gold/15 text-xs font-semibold text-brand-navy dark:text-brand-grey shadow-2xs"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     <span>{nb.title}</span>

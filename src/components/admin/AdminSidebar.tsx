@@ -80,7 +80,7 @@ export default function AdminSidebar() {
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors ${
                   active
-                    ? "bg-brand-gold text-[#2C1D13] shadow-sm shadow-brand-gold/20"
+                    ? "bg-brand-gold text-[#2C1D13] dark:text-white shadow-sm shadow-brand-gold/20"
                     : "text-brand-grey hover:bg-white/5 hover:text-white font-semibold"
                 }`}
               >
