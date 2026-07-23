@@ -76,10 +76,10 @@ export default function AdminNotebooksPage() {
               href={GOOGLE_DRIVE_FOLDER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-white font-extrabold text-xs sm:text-sm shadow-md transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-white dark:text-[#2C1D13] font-extrabold text-xs sm:text-sm shadow-md transition-all duration-200 cursor-pointer"
             >
               <span>구글 드라이브 열기</span>
-              <ExternalLink className="w-4 h-4 text-white" />
+              <ExternalLink className="w-4 h-4 text-white dark:text-[#2C1D13]" />
             </a>
             <button
               onClick={copyDriveLink}
