@@ -65,11 +65,11 @@ export default function GlassGlowProvider() {
       if (!frame) frame = requestAnimationFrame(flush);
     };
 
-    document.addEventListener("pointermove", handlePointerMove, { passive: true });
+    document.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true });
     window.addEventListener("blur", clearActive);
 
     return () => {
-      document.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("pointermove", handlePointerMove, { capture: true });
       window.removeEventListener("blur", clearActive);
       if (frame) cancelAnimationFrame(frame);
       clearActive();
