@@ -371,7 +371,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
       )}
       <div
         aria-hidden="true"
-        className={`absolute z-0 w-1.5 rounded-full bg-brand-gold/10 shadow-[0_0_0_8px_rgba(158,111,72,0.05)] ${
+        className={`absolute z-0 w-2 rounded-full bg-brand-gold/15 backdrop-blur-sm border border-white/20 shadow-[0_0_15px_rgba(212,175,55,0.15)] ${
           isDesktop ? "left-1/2 -translate-x-1/2" : "left-6 -translate-x-1/2"
         }`}
         style={{ top: "0px", height: `${timelineMaxHeight}px` }}
@@ -379,12 +379,12 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
       <motion.div
         aria-hidden="true"
         style={{ height: timelineHeight }}
-        className={`absolute z-0 w-1.5 origin-top rounded-full transition-[background-color,box-shadow] duration-500 ${
+        className={`absolute z-0 w-2.5 origin-top rounded-full backdrop-blur-md border border-white/70 dark:border-white/30 transition-[background-color,box-shadow] duration-500 ${
           isDesktop ? "left-1/2 -translate-x-1/2" : "left-6 -translate-x-1/2"
         } ${
           hoveredIndex !== null
-            ? "bg-brand-gold/30 shadow-none"
-            : "bg-brand-gold shadow-[0_0_15px_rgba(212,175,55,0.8),0_0_30px_rgba(212,175,55,0.4)]"
+            ? "bg-gradient-to-b from-brand-gold/60 via-white/80 to-brand-gold/60 shadow-[0_0_20px_rgba(212,175,55,0.4)]"
+            : "bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)]"
         }`}
       />
 
@@ -504,12 +504,11 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               <path
                 d={absolutePath}
                 fill="none"
-                stroke="rgba(158, 111, 72, 0.28)"
-                strokeWidth={1.5}
-                strokeDasharray="4 4"
-                className="transition-all duration-300"
+                stroke="rgba(212, 175, 55, 0.45)"
+                strokeWidth={2}
+                className="transition-all duration-300 drop-shadow-[0_0_8px_rgba(212,175,55,0.3)]"
                 style={{
-                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0) : 1,
+                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.2) : 0.75,
                 }}
               />
 
@@ -559,7 +558,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   variants={breakVariants}
                   onMouseEnter={() => setIsBreakHovered(true)}
                   onMouseLeave={() => setIsBreakHovered(false)}
-                  data-glass className="relative z-10 bg-brand-beige/80 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/30 dark:ring-white/8 backdrop-blur-md px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                  data-glass="sm" className="relative z-10 bg-white/55 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/40 dark:ring-white/12 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border border-white/70 dark:border-white/20 rounded-full flex items-center gap-1.5 shadow-md pointer-events-auto transition-all duration-300 cursor-pointer text-brand-navy dark:text-brand-grey"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   A.D. 500 - 1500 중세 암흑기
@@ -586,7 +585,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   variants={breakVariants}
                   onMouseEnter={() => setIsReformationHovered(true)}
                   onMouseLeave={() => setIsReformationHovered(false)}
-                  data-glass className="relative z-10 bg-brand-beige/80 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/30 dark:ring-white/8 backdrop-blur-md px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                  data-glass="sm" className="relative z-10 bg-white/55 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/40 dark:ring-white/12 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border border-white/70 dark:border-white/20 rounded-full flex items-center gap-1.5 shadow-md pointer-events-auto transition-all duration-300 cursor-pointer text-brand-navy dark:text-brand-grey"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   A.D. 1517 종교개혁
@@ -609,7 +608,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   variants={breakVariants}
                   onMouseEnter={() => setIsGwangbokHovered(true)}
                   onMouseLeave={() => setIsGwangbokHovered(false)}
-                  data-glass className="relative z-10 bg-brand-beige/80 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/30 dark:ring-white/8 backdrop-blur-md w-[140px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
+                  data-glass="sm" className="relative z-10 bg-white/55 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/40 dark:ring-white/12 backdrop-blur-xl backdrop-saturate-150 w-[140px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border border-white/70 dark:border-white/20 rounded-full flex items-center justify-center gap-1.5 shadow-md pointer-events-auto transition-all duration-300 cursor-pointer text-center text-brand-navy dark:text-brand-grey"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   A.D. 1945 광복
@@ -632,7 +631,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   variants={breakVariants}
                   onMouseEnter={() => setIsFoundationHovered(true)}
                   onMouseLeave={() => setIsFoundationHovered(false)}
-                  data-glass className="relative z-10 bg-brand-beige/80 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/30 dark:ring-white/8 backdrop-blur-md w-[180px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
+                  data-glass="sm" className="relative z-10 bg-white/55 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/40 dark:ring-white/12 backdrop-blur-xl backdrop-saturate-150 w-[180px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border border-white/70 dark:border-white/20 rounded-full flex items-center justify-center gap-1.5 shadow-md pointer-events-auto transition-all duration-300 cursor-pointer text-center text-brand-navy dark:text-brand-grey"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   A.D. 1948 대한민국 건국
@@ -650,10 +649,10 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
             }`}
             style={{ top: `${y}px` }}
           >
-            <div className="w-3 h-3 rounded-full border-2 border-brand-gold bg-brand-beige dark:bg-[#38261B] flex items-center justify-center shadow-sm">
-              <div className="w-1 h-1 rounded-full bg-brand-gold" />
+            <div className="w-3.5 h-3.5 rounded-full border-2 border-white/70 dark:border-white/30 bg-brand-gold backdrop-blur-sm flex items-center justify-center shadow-md">
+              <div className="w-1 h-1 rounded-full bg-white animate-ping" />
             </div>
-            <span className="absolute left-6 font-semibold text-xs tracking-wide text-brand-navy-light/70 dark:text-brand-grey/65 whitespace-nowrap bg-brand-beige/85 px-2 py-0.5 rounded dark:bg-[#38261B]/85">
+            <span data-glass="sm" className="absolute left-6 font-semibold text-xs tracking-wide text-brand-navy dark:text-brand-grey whitespace-nowrap bg-white/60 dark:bg-[#38261B]/85 px-2.5 py-1 rounded-full backdrop-blur-md border border-white/50 dark:border-white/20 shadow-sm">
               A.D. {year === 2026 ? "2026 (현재)" : year}
             </span>
           </div>
