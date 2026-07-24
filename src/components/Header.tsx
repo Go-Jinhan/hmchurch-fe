@@ -601,12 +601,15 @@ export default function Header() {
                         : "message";
 
                     return (
+                      // 메뉴 패널이 이미 backdrop-blur-2xl 이므로 중첩 블러 없이
+                      // 반투명 배경 + 흰 보더/링으로 유리감을 낸다 (isolate 는 ::before 광택용)
                       <a
                         key={link.href}
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full flex items-center justify-center gap-1.5 py-2.5 bg-[#D6AF8A] dark:bg-[#4A3527] border border-brand-gold/20 hover:border-brand-gold text-brand-navy dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold font-semibold rounded-full text-[11px] tracking-wider transition-all shadow-xs"
+                        data-glass
+                        className="relative isolate overflow-hidden w-full flex items-center justify-center gap-1.5 py-2.5 bg-[#D6AF8A]/75 dark:bg-[#4A3527]/70 border border-white/50 dark:border-white/12 hover:border-brand-gold/60 ring-1 ring-inset ring-white/30 dark:ring-white/8 text-brand-navy dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold font-semibold rounded-full text-[11px] tracking-wider transition-all shadow-[0_2px_6px_rgba(88,63,47,0.12)]"
                       >
                         <ChannelIcon name={iconName} className="h-3.5 w-3.5 rounded-[4px] flex-shrink-0" />
                         <span>{link.shortLabel}</span>

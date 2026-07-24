@@ -42,10 +42,11 @@ export default function UserAvatar({
       style={{ width: size, height: size }}
     >
       <div
-        className={`h-full w-full overflow-hidden rounded-full bg-brand-grey/30 dark:bg-black/20 ${
+        data-glass
+        className={`relative h-full w-full overflow-hidden rounded-full bg-brand-grey/30 dark:bg-black/20 ${
           pastorProfile
             ? "senior-pastor-avatar-frame"
-            : "border border-brand-gold/20"
+            : "border border-white/45 dark:border-white/15"
         }`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -53,6 +54,14 @@ export default function UserAvatar({
           src={avatarSrc}
           alt="프로필 아바타"
           className="h-full w-full object-cover"
+        />
+        {/*
+          아바타는 이미지가 콘텐츠라 ::before 광택이 가려진다.
+          이미지 위에 덮는 오버레이로 유리 표면감을 준다 (data-glass 의 커서 빛은 ::after 라 정상 동작).
+        */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/28 via-transparent to-black/10 ring-1 ring-inset ring-white/30 dark:from-white/12 dark:ring-white/10"
         />
       </div>
     </div>

@@ -154,7 +154,10 @@ export default function MyPage() {
                 <div className="relative shrink-0">
                   <UserAvatar user={user} size={112} />
                   {registeredProfile && (
-                    <span className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full border-4 border-white bg-brand-gold text-white shadow-sm dark:border-[#32221A] dark:text-[#2A1B12]">
+                    <span
+                      data-glass
+                      className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-4 border-white/70 bg-brand-gold/90 text-white shadow-[0_2px_8px_rgba(88,63,47,0.22)] ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-[#32221A]/80 dark:text-[#2A1B12] dark:ring-white/10"
+                    >
                       <CheckCircle2 size={18} />
                     </span>
                   )}
