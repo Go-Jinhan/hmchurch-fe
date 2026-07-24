@@ -161,7 +161,7 @@ export default function DecalogueSection() {
             whileInView="visible"
             custom={0.1}
             viewport={{ once: true, margin: "-60px" }}
-            data-glass className="bg-[#FBF5E9]/70 dark:bg-[#261a0d]/70 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
+            data-glass className="bg-[#F1E4D3] dark:bg-[#261a0d]/70 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
           >
             {/* 돌판 장식 아치 라인 */}
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-gold/10 via-brand-gold/40 to-brand-gold/10" />
@@ -245,7 +245,7 @@ export default function DecalogueSection() {
             whileInView="visible"
             custom={0.2}
             viewport={{ once: true, margin: "-60px" }}
-            data-glass className="bg-[#FBF5E9]/70 dark:bg-[#261a0d]/70 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
+            data-glass className="bg-[#F1E4D3] dark:bg-[#261a0d]/70 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
           >
             {/* 돌판 장식 아치 라인 */}
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-gold/10 via-brand-gold/40 to-brand-gold/10" />

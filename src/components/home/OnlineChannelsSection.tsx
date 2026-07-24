@@ -127,7 +127,7 @@ export default function OnlineChannelsSection() {
                 rel="noopener noreferrer"
                 data-glass className={`group relative flex h-full flex-row items-center gap-3 rounded-2xl p-4 text-left bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/30 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_4px_20px_rgba(88,63,47,0.12)] transition-all duration-300 hover:shadow-md hover:border-brand-gold/60 sm:flex-col sm:items-start md:gap-4 md:p-8 ${item.accent}`}
               >
-                <div data-glass className="relative flex h-10 w-10 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg md:rounded-xl border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/12 dark:via-white/6 dark:to-white/[0.03] backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
+                <div data-glass className="relative flex h-10 w-10 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg md:rounded-xl border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/12 dark:via-white/6 dark:to-white/[0.03] backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
                   <ChannelIcon
                     name={item.icon}
                     className="h-6 w-6 md:h-8 md:w-8"

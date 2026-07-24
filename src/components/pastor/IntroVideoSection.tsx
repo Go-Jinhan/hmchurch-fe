@@ -616,7 +616,7 @@ export default function IntroVideoSection() {
           >
             <div
               ref={transcriptContainerRef}
-              data-glass className="relative h-[420px] lg:h-[500px] overflow-y-auto rounded-2xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-3 custom-scrollbar"
+              data-glass className="relative h-[420px] lg:h-[500px] overflow-y-auto rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-3 custom-scrollbar"
             >
               <div className="flex flex-col gap-2">
                 {transcript.map((cue, index) => {

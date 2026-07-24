@@ -117,7 +117,7 @@ function AccountCopyBlock() {
   };
 
   return (
-    <div data-glass className="relative flex flex-col gap-5 p-4 md:p-5 rounded-xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] mt-1 text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed font-normal w-full">
+    <div data-glass className="relative flex flex-col gap-5 p-4 md:p-5 rounded-xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] mt-1 text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed font-normal w-full">
       <p className="font-semibold text-brand-navy dark:text-brand-grey text-base">
         개혁교회와 신학자를 섬기고, 개혁주의 증진을 위한 사업에 사용되는 후원금입니다.
       </p>
@@ -166,7 +166,7 @@ function AccountCopyBlock() {
           <span className="italic font-medium opacity-80 block">&quot;우리는 그리스도의 몸이며, 하나의 공교회입니다.&quot;</span>
         </p>
         
-        <div data-glass className="relative mt-1.5 rounded-xl p-4 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-200 md:hidden">
+        <div data-glass className="relative mt-1.5 rounded-xl p-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-200 md:hidden">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold text-brand-gold dark:text-[#EAD0B9]">우리은행 계좌번호</span>
             <button
@@ -192,7 +192,7 @@ function AccountCopyBlock() {
         <button
           type="button"
           onClick={copyAccount}
-          data-glass className="relative hidden cursor-pointer text-left mt-1.5 p-4 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] hover:border-brand-gold/45 rounded-xl md:flex items-center justify-between transition-all duration-200 group w-full"
+          data-glass className="relative hidden cursor-pointer text-left mt-1.5 p-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] hover:border-brand-gold/45 rounded-xl md:flex items-center justify-between transition-all duration-200 group w-full"
         >
           <div className="flex flex-col gap-1.5">
             <span className="text-sm md:text-base font-bold text-brand-navy dark:text-brand-grey">우리은행 1005-002-316262</span>
@@ -382,7 +382,7 @@ export default function WorshipFeaturesSection() {
                     <AccountCopyBlock />
                   ) : (
                     <div className="flex flex-col gap-2 mt-1">
-                      <p data-glass className="relative text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed p-4 md:p-5 rounded-xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)]">
+                      <p data-glass className="relative text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed p-4 md:p-5 rounded-xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)]">
                         {item.desc}
                       </p>
                       {item.id === 3 && (

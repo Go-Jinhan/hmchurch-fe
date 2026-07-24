@@ -548,7 +548,7 @@ export default function PublicMissionSection() {
                       data-glass
                       className={`group relative overflow-hidden flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center backdrop-blur-md transition-all duration-300 lg:flex-row lg:items-center lg:gap-4 lg:rounded-2xl lg:px-4 lg:py-4 lg:text-left ${
                         selected
-                          ? "border-brand-gold/60 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/80 shadow-md"
+                          ? "border-brand-gold/60 bg-[#F1E4D3] dark:bg-[#4A3527]/80 shadow-md"
                           : "border-white/50 dark:border-white/12 ring-1 ring-inset ring-white/30 dark:ring-white/8 bg-white/45 hover:border-brand-gold/45 hover:bg-white/65 dark:bg-white/[0.07] dark:hover:bg-white/[0.12]"
                       }`}
                     >
@@ -617,7 +617,7 @@ export default function PublicMissionSection() {
                     <article
                       key={goal.title}
                       onClick={() => setModalGoalIndex(index)}
-                      data-glass className="group relative cursor-pointer rounded-2xl p-5 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-0.5"
+                      data-glass className="group relative cursor-pointer rounded-2xl p-5 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-0.5"
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {

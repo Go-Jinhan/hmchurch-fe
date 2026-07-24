@@ -132,7 +132,7 @@ export default function TheologicalLineageSection() {
                   onClick={handleCopyImage}
                   disabled={copyStatus === "loading"}
                   data-glass
-                  className="relative inline-flex items-center gap-1.5 rounded-full border border-white/55 bg-brand-gold/12 px-4 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white cursor-pointer disabled:opacity-50 dark:border-white/12 dark:ring-white/8"
+                  className="relative inline-flex items-center gap-1.5 rounded-full border border-brand-gold/35 bg-brand-gold/12 px-4 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white cursor-pointer disabled:opacity-50 dark:border-white/12 dark:ring-white/8"
                 >
                   {copyStatus === "loading" ? (
                     <>
@@ -166,7 +166,7 @@ export default function TheologicalLineageSection() {
               <button
                 onClick={() => setViewMode(viewMode === "timeline" ? "gallery" : "timeline")}
                 data-glass
-                className="relative inline-flex items-center gap-2 rounded-full border border-white/55 bg-brand-gold/12 px-5 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white dark:border-white/12 dark:bg-brand-navy-light/25 dark:ring-white/8 cursor-pointer"
+                className="relative inline-flex items-center gap-2 rounded-full border border-brand-gold/35 bg-brand-gold/12 px-5 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white dark:border-white/12 dark:bg-brand-navy-light/25 dark:ring-white/8 cursor-pointer"
               >
                 {viewMode === "timeline" ? (
                   <>
@@ -336,14 +336,14 @@ export default function TheologicalLineageSection() {
                           <div className="flex items-center justify-between w-full gap-3 flex-wrap">
                             <span
                               data-glass
-                              className="relative rounded-full bg-brand-gold/15 border border-white/55 ring-1 ring-inset ring-white/30 backdrop-blur-md px-4 py-2 text-xs font-bold text-brand-gold tracking-wider dark:border-white/12 dark:ring-white/8"
+                              className="relative rounded-full bg-brand-gold/15 border border-brand-gold/35 ring-1 ring-inset ring-white/30 backdrop-blur-md px-4 py-2 text-xs font-bold text-brand-gold tracking-wider dark:border-white/12 dark:ring-white/8"
                             >
                               {person.stream}
                             </span>
                             <button
                               onClick={() => handleCopyProfileText(person)}
                               data-glass
-                              className="relative flex items-center gap-1 rounded-full bg-brand-gold/12 border border-white/55 ring-1 ring-inset ring-white/30 backdrop-blur-md px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/85 hover:text-white cursor-pointer shadow-[0_2px_6px_rgba(88,63,47,0.10)] dark:border-white/12 dark:ring-white/8"
+                              className="relative flex items-center gap-1 rounded-full bg-brand-gold/12 border border-brand-gold/35 ring-1 ring-inset ring-white/30 backdrop-blur-md px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/85 hover:text-white cursor-pointer shadow-[0_2px_6px_rgba(88,63,47,0.10)] dark:border-white/12 dark:ring-white/8"
                             >
                               {copiedProfile ? (
                                 <>

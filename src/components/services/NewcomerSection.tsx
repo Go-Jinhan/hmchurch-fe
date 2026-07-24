@@ -83,7 +83,7 @@ export default function NewcomerSection() {
               }}
               className="h-full transform-gpu will-change-transform"
             >
-              <div data-glass className="relative flex h-full flex-col gap-4 rounded-3xl p-8 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md">
+              <div data-glass className="relative flex h-full flex-col gap-4 rounded-3xl p-8 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md">
                 <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey text-left flex items-start gap-2">
                   <span className="w-1.5 h-4 bg-brand-gold rounded mt-1.5 shrink-0" />
                   {msg.title}
@@ -119,7 +119,7 @@ export default function NewcomerSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            data-glass className="relative flex flex-col sm:flex-row gap-6 rounded-3xl p-6 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md transform-gpu will-change-transform"
+            data-glass className="relative flex flex-col sm:flex-row gap-6 rounded-3xl p-6 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md transform-gpu will-change-transform"
           >
             {/* 도서 표지 이미지 */}
             <div className="relative w-full sm:w-36 h-48 sm:h-full shrink-0 flex items-center justify-center bg-brand-beige/20 dark:bg-black/10 rounded-2xl p-2">
@@ -168,7 +168,7 @@ export default function NewcomerSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            data-glass className="relative flex flex-col sm:flex-row gap-6 rounded-3xl p-6 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md transform-gpu will-change-transform"
+            data-glass className="relative flex flex-col sm:flex-row gap-6 rounded-3xl p-6 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md transform-gpu will-change-transform"
           >
             {/* 유튜브 썸네일 */}
             <div className="relative w-full sm:w-52 h-44 sm:h-full shrink-0 rounded-2xl overflow-hidden group">
@@ -236,7 +236,7 @@ export default function NewcomerSection() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-glass className="group relative flex flex-col justify-between p-6 rounded-2xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md"
+                data-glass className="group relative flex flex-col justify-between p-6 rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md"
               >
                 <div>
                   <h5 className="text-base font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors flex items-center justify-between mb-2">
@@ -273,7 +273,7 @@ export default function NewcomerSection() {
             href={CAFE_GUIDE_LINKS.onlineRegistration.href}
             target="_blank"
             rel="noopener noreferrer"
-            data-glass className="relative flex w-full flex-col gap-3 rounded-2xl p-8 text-left bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+            data-glass className="relative flex w-full flex-col gap-3 rounded-2xl p-8 text-left bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex flex-col gap-2">
               <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">

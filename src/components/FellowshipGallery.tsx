@@ -332,7 +332,7 @@ export default function FellowshipGallery({
         </div>
 
         {/* Albums Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
-        <div data-glass className="relative w-full rounded-3xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden">
+        <div data-glass className="relative w-full rounded-3xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden">
           {/* Inner Scrollable Container (No layout animations during filtering) */}
           <div className="w-full max-h-[770px] overflow-y-auto px-6 md:px-8 scrollbar-thin scrollbar-thumb-brand-gold scrollbar-track-transparent">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full pt-8 pb-12 md:pt-10 md:pb-16">

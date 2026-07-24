@@ -101,7 +101,7 @@ export default function AdminNotebooksPage() {
           {GEMINI_NOTEBOOKS_DATA.map((item) => (
             <div
               key={item.id}
-              data-glass className="flex flex-col justify-between p-5 rounded-2xl border border-brand-gold/15 bg-[#FBF5E9]/80 dark:bg-[#251A13]/80 backdrop-blur-xl backdrop-saturate-150 shadow-xs hover:border-brand-gold/40 transition-all"
+              data-glass className="flex flex-col justify-between p-5 rounded-2xl border border-brand-gold/15 bg-[#F1E4D3] dark:bg-[#251A13]/80 backdrop-blur-xl backdrop-saturate-150 shadow-xs hover:border-brand-gold/40 transition-all"
             >
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

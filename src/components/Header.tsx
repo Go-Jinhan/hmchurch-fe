@@ -415,7 +415,7 @@ export default function Header() {
                   type="button"
                   onClick={toggleTheme}
                   data-glass
-                  className="relative isolate overflow-hidden inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
+                  className="relative isolate overflow-hidden inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
                   aria-label="테마 전환"
                   aria-pressed={mounted && theme === "dark"}
                 >

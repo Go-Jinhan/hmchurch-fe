@@ -118,7 +118,7 @@ export default function PrivacyPage() {
           {PRIVACY_SECTIONS.map((section) => (
             <section
               key={section.title}
-              data-glass className="relative rounded-2xl bg-[#FBF5E9]/70 p-5 shadow-sm border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#32221A]/70"
+              data-glass className="relative rounded-2xl bg-[#F1E4D3] p-5 shadow-sm border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#32221A]/70"
             >
               <h2 className="text-base font-bold text-brand-navy dark:text-white">
                 {section.title}
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
           ))}
         </div>
 
-        <div data-glass className="relative mt-8 rounded-2xl bg-white/45 p-5 text-sm leading-relaxed text-brand-navy-light/80 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#32221A]/70 dark:text-brand-grey/75">
+        <div data-glass className="relative mt-8 rounded-2xl bg-white/45 p-5 text-sm leading-relaxed text-brand-navy-light/80 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#32221A]/70 dark:text-brand-grey/75">
           <p>본 방침은 {EFFECTIVE_DATE}부터 적용됩니다.</p>
         </div>
       </section>

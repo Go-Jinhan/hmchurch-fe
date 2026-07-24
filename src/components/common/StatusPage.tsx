@@ -118,7 +118,7 @@ export default function StatusPage({
       <div className="absolute inset-x-0 top-0 -z-10 h-64 bg-gradient-to-b from-brand-grey/70 to-transparent dark:from-[#3F2C20]/80" />
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-        <div data-glass className="order-2 relative overflow-hidden rounded-[2rem] bg-[#FBF5E9]/70 p-6 shadow-2xl shadow-brand-navy/10 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#3F2C20]/75 dark:shadow-black/20 sm:p-8 lg:order-1">
+        <div data-glass className="order-2 relative overflow-hidden rounded-[2rem] bg-[#F1E4D3] p-6 shadow-2xl shadow-brand-navy/10 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#3F2C20]/75 dark:shadow-black/20 sm:p-8 lg:order-1">
           <div data-glass className="absolute right-6 top-6 rounded-full bg-white/40 px-3 py-1 text-xs font-bold tracking-[0.24em] text-brand-gold border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 dark:bg-white/[0.06]">
             {status}
           </div>
@@ -174,7 +174,7 @@ export default function StatusPage({
                   <Link
                     key={`${item.href}-${item.label}`}
                     href={item.href ?? "/"}
-                    data-glass className="group relative rounded-2xl bg-white/45 p-5 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 transition hover:-translate-y-1 hover:border-brand-gold/50 hover:bg-white/70 hover:shadow-lg hover:shadow-brand-navy/5 dark:bg-[#3F2C20]/55 dark:hover:bg-[#4A3527]/70"
+                    data-glass className="group relative rounded-2xl bg-white/45 p-5 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 transition hover:-translate-y-1 hover:border-brand-gold/50 hover:bg-white/70 hover:shadow-lg hover:shadow-brand-navy/5 dark:bg-[#3F2C20]/55 dark:hover:bg-[#4A3527]/70"
                   >
                     <span data-glass className="relative flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/12 text-brand-gold border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 transition group-hover:bg-brand-gold group-hover:text-white">
                       <Icon className="h-5 w-5" aria-hidden="true" />

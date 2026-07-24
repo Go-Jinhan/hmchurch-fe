@@ -73,7 +73,7 @@ export default function ChristianConservatismSection() {
               whileInView="visible"
               custom={i * 0.1}
               viewport={{ once: true, margin: "-60px" }}
-              data-glass className="relative bg-[#FBF5E9]/70 dark:bg-[#20150d]/70 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 flex flex-col md:flex-row gap-5 items-start"
+              data-glass className="relative bg-[#F1E4D3] dark:bg-[#20150d]/70 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 flex flex-col md:flex-row gap-5 items-start"
             >
               {/* 왼쪽: 심플 번호 각인 */}
               <div data-glass className="relative shrink-0 w-10 h-10 rounded-xl bg-brand-gold/12 text-brand-gold flex items-center justify-center font-mono font-black text-xs border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">

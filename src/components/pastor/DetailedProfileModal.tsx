@@ -106,7 +106,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
               </h2>
               <button
                 onClick={onClose}
-                data-glass className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full border border-white/55 bg-white/45 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8"
+                data-glass className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full border border-brand-gold/35 bg-white/45 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8"
               >
                 <X size={24} />
               </button>
@@ -146,7 +146,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  data-glass className="relative bg-white/45 dark:bg-[#32221A]/55 p-6 md:p-8 rounded-2xl border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
+                  data-glass className="relative bg-white/45 dark:bg-[#32221A]/55 p-6 md:p-8 rounded-2xl border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
                 >
                   {activeTab === "career" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">

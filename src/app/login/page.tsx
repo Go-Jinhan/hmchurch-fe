@@ -83,7 +83,7 @@ function LoginForm() {
 
       <div
         data-glass
-        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/55 bg-[#FBF5E9]/70 p-6 shadow-2xl ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/75 dark:ring-white/8 sm:p-9 animate-fade-in"
+        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-brand-gold/35 bg-[#F1E4D3] p-6 shadow-2xl ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/75 dark:ring-white/8 sm:p-9 animate-fade-in"
       >
         {/* 상단 장식 라인 */}
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand-gold/20 via-brand-gold to-brand-gold/20" />
@@ -92,7 +92,7 @@ function LoginForm() {
         <div className="mb-8 flex flex-col items-center text-center">
           <div
             data-glass
-            className="relative mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/55 bg-white/55 p-2.5 shadow-md ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/70 dark:ring-white/8 transition-transform duration-300 hover:scale-105"
+            className="relative mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-brand-gold/35 bg-white/55 p-2.5 shadow-md ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/70 dark:ring-white/8 transition-transform duration-300 hover:scale-105"
           >
             <img
               src="/images/church-logo-img.png"

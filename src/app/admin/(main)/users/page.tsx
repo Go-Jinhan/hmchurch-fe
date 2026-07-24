@@ -145,7 +145,7 @@ export default function AdminUsersPage() {
         </div>
       </div>
 
-      <div data-glass className="flex flex-col gap-3 rounded-2xl border border-brand-gold/10 bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 p-4 shadow-sm lg:flex-row">
+      <div data-glass className="flex flex-col gap-3 rounded-2xl border border-brand-gold/10 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 p-4 shadow-sm lg:flex-row">
         <div className="relative flex-1">
           <Search
             size={16}
@@ -209,7 +209,7 @@ export default function AdminUsersPage() {
             return (
               <article
                 key={user.id}
-                data-glass className="flex flex-col gap-4 rounded-2xl border border-brand-gold/10 bg-[#FBF5E9]/80 dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 p-4 shadow-sm lg:flex-row lg:items-center"
+                data-glass className="flex flex-col gap-4 rounded-2xl border border-brand-gold/10 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 p-4 shadow-sm lg:flex-row lg:items-center"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-4">
                   <div className="h-14 w-14 shrink-0">

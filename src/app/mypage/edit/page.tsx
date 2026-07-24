@@ -211,7 +211,7 @@ function ProfileForm({
 }
 
 const inputClass =
-  "w-full rounded-xl border border-white/55 bg-white/45 py-3 pl-10 pr-4 text-brand-navy outline-none backdrop-blur-md transition focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/15 dark:border-white/12 dark:bg-black/25 dark:text-white";
+  "w-full rounded-xl border border-brand-gold/35 bg-white/45 py-3 pl-10 pr-4 text-brand-navy outline-none backdrop-blur-md transition focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/15 dark:border-white/12 dark:bg-black/25 dark:text-white";
 
 function FormCard({
   icon: Icon,
@@ -227,7 +227,7 @@ function FormCard({
   return (
     <section
       data-glass
-      className="relative rounded-3xl border border-white/55 bg-[#FBF5E9]/70 p-6 shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8 sm:p-7"
+      className="relative rounded-3xl border border-brand-gold/35 bg-[#F1E4D3] p-6 shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8 sm:p-7"
     >
       <div className="mb-5 flex items-center gap-3">
         <span

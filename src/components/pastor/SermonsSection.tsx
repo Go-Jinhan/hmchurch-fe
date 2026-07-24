@@ -94,7 +94,7 @@ export default function SermonsSection() {
         </motion.div>
 
         {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
-        <div data-glass className="relative w-full rounded-3xl bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden">
+        <div data-glass className="relative w-full rounded-3xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden">
           {/* Inner Scrollable Container (모바일은 2줄 높이인 h-[460px], 데스크톱은 2줄 높이인 lg:h-[780px]로 고정) */}
           <div className="w-full h-[460px] sm:h-[500px] lg:h-[780px] overflow-y-auto px-4 md:px-8 custom-scrollbar">
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-8 sm:gap-y-12 w-full pt-6 pb-8 sm:pt-10 sm:pb-12">
@@ -111,7 +111,7 @@ export default function SermonsSection() {
                     href={`https://www.youtube.com/playlist?list=${item.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-glass className="relative flex flex-col gap-2.5 sm:gap-4 bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
+                    data-glass className="relative flex flex-col gap-2.5 sm:gap-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
                   >
                     <div className="flex flex-col gap-2.5 sm:gap-4 min-w-0">
                       {/* Thumbnail Image */}
