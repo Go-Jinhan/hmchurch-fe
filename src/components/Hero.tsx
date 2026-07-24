@@ -21,19 +21,19 @@ export default function Hero() {
   // 윈도우 스크롤 픽셀 위치를 추적하여 패럴랙스 효과 연동
   const { scrollY } = useScroll();
 
-  // 텍스트 위치: 스크롤 0~450px에 걸쳐 40px 아래에서 중앙으로 서서히 안착
-  const yText = useTransform(scrollY, [0, 450], ["40px", "0px"]);
-  
-  // 텍스트 투명도: 스크롤 전(0px)에는 완전히 투명(0)하여 오직 교회 이미지만 웅장하게 보이고, 스크롤 0~450px 동안 서서히 페이드인
-  const opacityText = useTransform(scrollY, [0, 450], [0, 1]);
+  // 텍스트 위치: 스크롤 0~260px에 걸쳐 40px 아래에서 중앙으로 서서히 안착
+  const yText = useTransform(scrollY, [0, 260], ["40px", "0px"]);
 
-  // 반투명 흰색 오버레이 투명도: 스크롤 0~450px 동안 0.05에서 0.85로 서서히 덮여 텍스트 가독성 확보
-  const overlayOpacity = useTransform(scrollY, [0, 450], [0.05, 0.85]);
+  // 텍스트 투명도: 스크롤 전(0px)에는 완전히 투명(0)하여 오직 교회 이미지만 웅장하게 보이고, 스크롤 0~260px 동안 서서히 페이드인
+  const opacityText = useTransform(scrollY, [0, 260], [0, 1]);
+
+  // 반투명 흰색 오버레이 투명도: 스크롤 0~260px 동안 0.05에서 0.85로 서서히 덮여 텍스트 가독성 확보
+  const overlayOpacity = useTransform(scrollY, [0, 260], [0.05, 0.85]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[150vh] bg-white"
+      className="relative w-full h-[128vh] bg-white"
     >
       {/* 콘텐츠를 고정하기 위한 Sticky 뷰포트 컨테이너 */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
