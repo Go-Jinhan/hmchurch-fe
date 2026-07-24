@@ -525,58 +525,54 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       strokeLinecap="round"
                     />
 
-                    {/* 1. ⭐ [화이트 모드 전용] 활성화/선택 시 강력하게 피어나는 앰버-골드 발광 오라 (Radiant Ambient Glow Aura) */}
+                    {/* 1. ⭐ [오직 선택/호버 활성화 될 때만 켜지는] 앰버-골드 빛 아우라 발광 레이어 */}
                     <path
                       d={absolutePath}
                       fill="none"
-                      strokeWidth={isThisSelected || isThisHovered ? 9.5 : 7.0}
+                      strokeWidth={8.5}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-[#F0B058] drop-shadow-[0_0_24px_rgba(240,176,88,1)] dark:stroke-[#D49A58]/50 dark:drop-shadow-[0_0_8px_rgba(212,154,88,0.5)]"
+                      className="transition-all duration-300 stroke-[#F0B058] dark:stroke-[#F5D089] drop-shadow-[0_0_18px_rgba(240,176,88,0.9)] dark:drop-shadow-[0_0_16px_rgba(245,208,137,0.8)]"
                       style={{
-                        opacity: isAnySelected
-                          ? (isThisSelected ? 1.0 : 0.02)
-                          : (isThisHovered ? 1.0 : (isActive ? 0.75 : 0.04)),
+                        opacity: (isThisSelected || isThisHovered) ? 1.0 : 0,
                       }}
                     />
 
-                    {/* 2. 외곽 맑은 샴페인 림 관 (Outer Glass Rim - 5.5px) */}
+                    {/* 2. 외곽 맑은 샴페인 백색 림 관 (Outer Glass Rim - 이미지 31768.png 원본 림) */}
                     <path
                       d={absolutePath}
                       fill="none"
                       strokeWidth={5.5}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-white/95 dark:stroke-white/70 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
+                      className="transition-all duration-300 stroke-white/90 dark:stroke-white/70 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
                       style={{
                         opacity: baseOpacity,
                       }}
                     />
 
-                    {/* 3. 중심 영롱한 카라멜 앰버 코어 (Caramel Amber Core - 3.8px) */}
+                    {/* 3. 중심 영롱한 카라멜 앰버 코어 (Caramel Amber Core - 이미지 31768.png 세로축과 100% 동일 원본 코어!) */}
                     <path
                       d={absolutePath}
                       fill="none"
                       strokeWidth={3.8}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-[#B87B4B] dark:stroke-[#D4A05D] drop-shadow-[0_0_6px_rgba(184,123,75,0.5)]"
+                      className="transition-all duration-300 stroke-[#B87B4B] dark:stroke-[#D4A05D] drop-shadow-[0_0_4px_rgba(184,123,75,0.4)]"
                       style={{
                         opacity: isAnySelected
                           ? (isThisSelected ? 1.0 : 0.03)
-                          : (isThisHovered ? 1.0 : (isActive ? 0.95 : 0.08)),
+                          : (isThisHovered ? 1.0 : (isActive ? 0.9 : 0.08)),
                       }}
                     />
 
-                    {/* 4. ⭐ [화이트 모드 전용] 활성화 시 백그라운드가 어두워질 때 쨍하게 켜지는 정중앙 퓨어 화이트 코어 빔 */}
+                    {/* 4. ⭐ [오직 선택/호버 활성화 될 때만 켜지는] 정중앙 퓨어 화이트 코어 빔 */}
                     <path
                       d={absolutePath}
                       fill="none"
                       stroke="#FFFFFF"
-                      strokeWidth={2.4}
+                      strokeWidth={2.2}
                       strokeLinecap="round"
-                      className="transition-all duration-300 drop-shadow-[0_0_12px_rgba(255,255,255,1)] dark:hidden"
+                      className="transition-all duration-300 drop-shadow-[0_0_10px_rgba(255,255,255,1)]"
                       style={{
-                        opacity: isAnySelected
-                          ? (isThisSelected ? 1.0 : 0)
-                          : (isThisHovered ? 1.0 : (isActive ? 0.85 : 0)),
+                        opacity: (isThisSelected || isThisHovered) ? 1.0 : 0,
                       }}
                     />
                   </>
