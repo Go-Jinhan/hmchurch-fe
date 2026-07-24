@@ -776,8 +776,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                     style={{
                       left: `${startX}px`,
                       top: `${nodeY}px`,
-                      width: isDesktop ? "24px" : "18px",
-                      height: isDesktop ? "24px" : "18px",
+                      width: isDesktop ? "16px" : "13px",
+                      height: isDesktop ? "16px" : "13px",
                       opacity: isAnySelected ? (isThisSelected ? 1 : 0.08) : (isThisHovered ? 1 : (isActive ? 1 : 0.35)),
                       zIndex: isThisSelected ? 40 : 10,
                     }}
@@ -848,8 +848,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   style={{
                     left: `${startX}px`,
                     top: `${getYearY(person.deathYear, totalHeight)}px`,
-                    width: isDesktop ? "18px" : "14px",
-                    height: isDesktop ? "18px" : "14px",
+                    width: isDesktop ? "14px" : "11px",
+                    height: isDesktop ? "14px" : "11px",
                   }}
                 >
                   <div className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,1)]" />
