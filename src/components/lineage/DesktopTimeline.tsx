@@ -510,7 +510,11 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 strokeLinecap="round"
                 className="transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)]"
                 style={{
-                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : 0.75,
+                  opacity: (hoveredIndex === index || mouseOverIndex === index)
+                    ? 1
+                    : isActive
+                    ? 0.7
+                    : 0.08,
                 }}
               />
 
@@ -523,7 +527,11 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 strokeLinecap="round"
                 className="transition-all duration-300 drop-shadow-[0_0_12px_rgba(212,160,93,0.7)]"
                 style={{
-                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.25) : 0.85,
+                  opacity: (hoveredIndex === index || mouseOverIndex === index)
+                    ? 1
+                    : isActive
+                    ? 0.8
+                    : 0.1,
                 }}
               />
 
@@ -536,7 +544,11 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 strokeLinecap="round"
                 className="transition-all duration-300 drop-shadow-[0_0_8px_rgba(255,255,255,1)]"
                 style={{
-                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.3) : 0.9,
+                  opacity: (hoveredIndex === index || mouseOverIndex === index)
+                    ? 1
+                    : isActive
+                    ? 0.85
+                    : 0.05,
                 }}
               />
 
@@ -729,19 +741,27 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   : "inactive"
               }
               onClick={(e) => handleClick(index, e)}
-              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_20px_rgba(212,175,55,0.85),0_0_35px_rgba(255,255,255,0.5)] pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300"
+              className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300 ${
+                isActive || hoveredIndex === index || mouseOverIndex === index
+                  ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_22px_rgba(212,175,55,0.9),0_0_35px_rgba(255,255,255,0.6)] opacity-100 scale-100"
+                  : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-40 scale-90"
+              }`}
               style={{
                 left: `${startX}px`,
                 top: `${nodeY}px`,
                 width: isDesktop ? "24px" : "18px",
                 height: isDesktop ? "24px" : "18px",
-                opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : 1,
+                opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : (isActive || mouseOverIndex === index ? 1 : 0.45),
                 zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 40 : 10) : (mouseOverIndex === index ? 40 : 30),
               }}
               title={`${person.name} 탄생 (${person.birthYear}년)`}
             >
-              {/* 눈부시게 활성화된 퓨어 화이트 펄 도트 */}
-              <div className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,1)]" />
+              {/* 활성화 시에만 퓨어 화이트 펄 도트 온 / 비활성화 시 앰버 오프 도트 */}
+              <div className={`rounded-full transition-all duration-300 ${
+                isActive || hoveredIndex === index || mouseOverIndex === index
+                  ? "w-2 h-2 bg-white shadow-[0_0_8px_rgba(255,255,255,1)]"
+                  : "w-1.5 h-1.5 bg-brand-gold/60"
+              }`} />
             </motion.div>
 
             {/* 호버 시 생애 기간(Life Span) 빛나는 라인 */}
