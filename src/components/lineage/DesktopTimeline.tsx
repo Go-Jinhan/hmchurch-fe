@@ -901,7 +901,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   left: isLeft ? "64%" : "0%",
                 }}
               >
-                <div className="rounded-2xl border-2 border-brand-gold/45 bg-white/97 dark:bg-[#4A3527]/97 p-7 md:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-md relative">
+                <div data-glass className="rounded-2xl border-2 border-brand-gold/45 bg-white/97 dark:bg-[#4A3527]/97 p-7 md:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.5)] dark:shadow-black/60 backdrop-blur-2xl relative overflow-hidden">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
