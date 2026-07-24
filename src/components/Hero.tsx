@@ -113,21 +113,21 @@ export default function Hero() {
             <a
               href="/about"
               data-glass
-              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#9E6F48]/85 hover:bg-[#7A5333] text-white rounded-full font-bold border-2 border-white/70 ring-1 ring-inset ring-white/30 backdrop-blur-xl shadow-[0_8px_25px_rgba(158,111,72,0.25)] hover:shadow-brand-gold/30 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#9E6F48] hover:bg-[#7A5333] text-white rounded-full font-bold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               교회 소개
             </a>
             <a
               href="/services"
               data-glass
-              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 border-2 border-white/75 hover:border-white text-[#2C1D13] bg-[#EADFC9]/75 hover:bg-[#EADFC9]/95 ring-1 ring-inset ring-white/40 backdrop-blur-xl rounded-full font-bold shadow-[0_8px_25px_rgba(0,0,0,0.06)] hover:shadow-brand-gold/25 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 border border-[#9E6F48]/40 hover:border-[#2C1D13] text-[#2C1D13] bg-[#EADFC9] hover:bg-[#DBCAB9] rounded-full font-bold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               예배 안내
             </a>
             <a
               href="/contact"
               data-glass
-              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#2C1D13]/85 hover:bg-[#453123] text-white rounded-full font-bold border-2 border-white/50 ring-1 ring-inset ring-white/20 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.2)] hover:shadow-black/25 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#2C1D13] hover:bg-[#453123] text-white rounded-full font-bold shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               찾아오시는 길
             </a>

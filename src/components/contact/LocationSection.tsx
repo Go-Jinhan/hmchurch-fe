@@ -249,7 +249,7 @@ export default function LocationSection() {
               rel="noopener noreferrer"
               data-glass
               style={{ "--glass-glow-rgb": "255, 215, 0" } as React.CSSProperties}
-              className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#FFD43B]/85 hover:bg-[#FFD43B] backdrop-blur-md text-[#2C1D13] font-bold rounded-2xl border-2 border-white/60 ring-1 ring-inset ring-amber-400/50 shadow-[0_6px_16px_rgba(120,91,0,0.2)] transition-all duration-300 text-sm"
+              className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#FFD43B] hover:bg-[#FCC419] text-[#2C1D13] font-bold rounded-2xl border border-amber-400/60 shadow-[0_6px_16px_rgba(120,91,0,0.25)] transition-all duration-300 text-sm"
             >
               <MapPlatformIcon platform="kakao" />
               카카오맵 길찾기
@@ -260,7 +260,7 @@ export default function LocationSection() {
               rel="noopener noreferrer"
               data-glass
               style={{ "--glass-glow-rgb": "0, 230, 118" } as React.CSSProperties}
-              className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#00B956]/85 hover:bg-[#00B956] backdrop-blur-md text-white font-bold rounded-2xl border-2 border-white/60 ring-1 ring-inset ring-emerald-300/40 shadow-[0_6px_16px_rgba(0,98,45,0.24)] transition-all duration-300 text-sm"
+              className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#00B956] hover:bg-[#009E49] text-white font-bold rounded-2xl border border-emerald-400/50 shadow-[0_6px_16px_rgba(0,98,45,0.28)] transition-all duration-300 text-sm"
             >
               <MapPlatformIcon platform="naver" />
               네이버 지도 길찾기
@@ -271,7 +271,7 @@ export default function LocationSection() {
               rel="noopener noreferrer"
               data-glass
               style={{ "--glass-glow-rgb": "66, 133, 244" } as React.CSSProperties}
-              className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#3B78E7]/85 hover:bg-[#3B78E7] backdrop-blur-md text-white font-bold rounded-2xl border-2 border-white/60 ring-1 ring-inset ring-blue-300/40 shadow-[0_6px_16px_rgba(26,79,170,0.26)] transition-all duration-300 text-sm"
+              className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#3B78E7] hover:bg-[#2B66D5] text-white font-bold rounded-2xl border border-blue-400/50 shadow-[0_6px_16px_rgba(26,79,170,0.3)] transition-all duration-300 text-sm"
             >
               <MapPlatformIcon platform="google" />
               구글 지도 길찾기
