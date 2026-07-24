@@ -18,22 +18,28 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, []);
 
-  // 윈도우 스크롤 픽셀 위치를 추적하여 패럴랙스 효과 연동
-  const { scrollY } = useScroll();
+  // 스틱키 고정 구간(런웨이)의 진행도를 0~1 로 추적한다.
+  // 픽셀이 아닌 진행도 기준이라 화면 높이와 무관하게 항상 동일한 타이밍으로 동작한다.
+  // (컨테이너 높이 - 뷰포트 높이 = 런웨이. offset 을 start/end 로 잡으면 이 구간이 0~1 로 매핑된다)
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
 
-  // 텍스트 위치: 스크롤 0~260px에 걸쳐 40px 아래에서 중앙으로 서서히 안착
-  const yText = useTransform(scrollY, [0, 260], ["40px", "0px"]);
+  // 텍스트 위치: 고정된 채 진행도 0~0.7 동안 40px 아래에서 중앙으로 서서히 안착
+  const yText = useTransform(scrollYProgress, [0, 0.7], ["40px", "0px"]);
 
-  // 텍스트 투명도: 스크롤 전(0px)에는 완전히 투명(0)하여 오직 교회 이미지만 웅장하게 보이고, 스크롤 0~260px 동안 서서히 페이드인
-  const opacityText = useTransform(scrollY, [0, 260], [0, 1]);
+  // 텍스트 투명도: 진행도 0(교회 이미지만) → 0.7 에서 완전히 페이드인.
+  // 이후 0.7~1.0 구간은 텍스트/버튼이 그대로 고정 유지되다가 다음 섹션으로 릴리즈된다.
+  const opacityText = useTransform(scrollYProgress, [0, 0.7], [0, 1]);
 
-  // 반투명 흰색 오버레이 투명도: 스크롤 0~260px 동안 0.05에서 0.85로 서서히 덮여 텍스트 가독성 확보
-  const overlayOpacity = useTransform(scrollY, [0, 260], [0.05, 0.85]);
+  // 반투명 흰색 오버레이 투명도: 진행도 0~0.7 동안 0.05에서 0.85로 서서히 덮여 텍스트 가독성 확보
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.7], [0.05, 0.85]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[128vh] bg-white"
+      className="relative w-full h-[175vh] bg-white"
     >
       {/* 콘텐츠를 고정하기 위한 Sticky 뷰포트 컨테이너 */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
