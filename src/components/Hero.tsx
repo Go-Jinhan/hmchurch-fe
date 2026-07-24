@@ -26,15 +26,16 @@ export default function Hero() {
     offset: ["start start", "end end"],
   });
 
-  // 텍스트 위치: 고정된 채 진행도 0~0.7 동안 40px 아래에서 중앙으로 서서히 안착
-  const yText = useTransform(scrollYProgress, [0, 0.7], ["40px", "0px"]);
+  // 텍스트 위치: 고정된 채 진행도 0~0.5 동안 40px 아래에서 중앙으로 안착, 이후 유지
+  const yText = useTransform(scrollYProgress, [0, 0.5, 1], ["40px", "0px", "0px"]);
 
-  // 텍스트 투명도: 진행도 0(교회 이미지만) → 0.7 에서 완전히 페이드인.
-  // 이후 0.7~1.0 구간은 텍스트/버튼이 그대로 고정 유지되다가 다음 섹션으로 릴리즈된다.
-  const opacityText = useTransform(scrollYProgress, [0, 0.7], [0, 1]);
+  // 텍스트 투명도: 진행도 0(교회 이미지만) → 0.5 에서 완전히 페이드인 →
+  // 0.5~1.0 구간은 1 로 "고정 유지"(세 번째 지점을 1 로 명시해 다시 사라지지 않게 한다).
+  // 그 상태 그대로 다음 섹션으로 릴리즈된다.
+  const opacityText = useTransform(scrollYProgress, [0, 0.5, 1], [0, 1, 1]);
 
-  // 반투명 흰색 오버레이 투명도: 진행도 0~0.7 동안 0.05에서 0.85로 서서히 덮여 텍스트 가독성 확보
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.7], [0.05, 0.85]);
+  // 반투명 흰색 오버레이 투명도: 0~0.5 동안 0.05→0.85 로 덮은 뒤 그대로 유지
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.05, 0.85, 0.85]);
 
   return (
     <div

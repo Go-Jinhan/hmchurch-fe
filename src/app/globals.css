@@ -569,18 +569,18 @@ body {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease;
-  z-index: 20;
-  /* 커서를 따라오는 보더 림 빛 (커스텀 RGB 변수 --glass-glow-rgb 지원) */
+  transition: opacity 0.25s ease;
+  z-index: 30;
+  /* 커서를 따라오는 선명한 보더 림 조명 (반경 260px의 극적인 radial-gradient) */
   background: radial-gradient(
-    circle at var(--glass-x, 50%) var(--glass-y, 50%),
-    rgba(var(--glass-glow-rgb, 212, 160, 93), 0.95) 0%,
-    rgba(var(--glass-glow-rgb, 212, 160, 93), 0.6) 28%,
-    rgba(255, 255, 255, 0.35) 48%,
-    transparent 65%
+    circle 260px at var(--glass-x, 50%) var(--glass-y, 50%),
+    rgba(var(--glass-glow-rgb, 220, 165, 95), 1) 0%,
+    rgba(var(--glass-glow-rgb, 220, 165, 95), 0.75) 30%,
+    rgba(255, 255, 255, 0.45) 55%,
+    transparent 75%
   );
-  /* 테두리(약 2px 링)에만 빛이 또렷이 보이도록 안쪽을 도려낸다 */
-  padding: 2px;
+  /* 테두리(약 3px 링)에만 빛이 눈부시게 박히도록 안쪽을 도려낸다 */
+  padding: 3px;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -588,18 +588,20 @@ body {
   mask-composite: exclude;
 }
 
+/* 마우스가 요소 위에 호버하거나 포인터 트래킹 활성화 시 빛번짐 100% 노출 */
+[data-glass]:hover::after,
 [data-glass][data-glass-active]::after {
   opacity: 1;
 }
 
 .dark [data-glass]::after {
-  /* 다크모드: 사이트 전역 맑고 깨끗한 퓨어 화이트 & 은빛 보더 림 하이라이트 */
+  /* 다크모드: 눈부시게 밝고 시원한 퓨어 화이트 & 네온 실버 림 하이라이트 */
   background: radial-gradient(
-    circle at var(--glass-x, 50%) var(--glass-y, 50%),
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(255, 255, 255, 0.35) 28%,
-    rgba(255, 255, 255, 0.12) 48%,
-    transparent 65%
+    circle 260px at var(--glass-x, 50%) var(--glass-y, 50%),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.55) 30%,
+    rgba(255, 255, 255, 0.2) 55%,
+    transparent 75%
   );
 }
 
