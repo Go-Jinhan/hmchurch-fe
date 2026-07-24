@@ -435,7 +435,6 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
 
           if (person.name === "조석만 박사") {
             // 조석만 박사님 선만 유독 가로로 너무 길게 나가는 것을 방지하기 위해 일찍 세로로 꺾이도록 예외 처리
-            // (기존 0.35에서 0.45로 조금 더 연장)
             baseMidX = startX + (endX - startX) * 0.45;
             minSafeDist = isDesktop ? 90 : 12;
           }
@@ -450,7 +449,6 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
             const toMidDir = midX > startX ? 1 : -1;
             const toEndDir = endX > midX ? 1 : -1;
 
-            // Ensure the bending point is safely past the text
             let safeMidX = midX;
             if (isLeft && startX - safeMidX < minSafeDist) {
               safeMidX = startX - minSafeDist;
@@ -473,7 +471,6 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
             if (Math.abs(targetY - nodeY) < 1) {
               absolutePath = `M ${startX} ${nodeY} H ${endX} l 0 0.01`;
             } else {
-              // Add a safe straight horizontal line before starting the C curve
               const minSafeDist = isDesktop ? 140 : 12;
               const curveStartX = isLeft ? startX - minSafeDist : startX + minSafeDist;
               const curveMidX = isLeft ? Math.min(midX, curveStartX - 10) : Math.max(midX, curveStartX + 10);
@@ -485,7 +482,13 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
           const isActive = activeLineage[index] || false;
 
           return (
-            <g key={`path-group-${person.name}`}>
+            <g
+              key={`path-group-${person.name}`}
+              className="pointer-events-auto cursor-pointer"
+              onMouseEnter={() => setMouseOverIndex(index)}
+              onMouseLeave={() => setMouseOverIndex(null)}
+              onClick={(e) => handleClick(index, e)}
+            >
               {/* 클릭/선택 모드 조건부 투명도 계산 */}
               {(() => {
                 const isAnySelected = hoveredIndex !== null;
@@ -495,35 +498,42 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 // 클릭되어 있을 때는 오직 내 라인만 1.0, 타 라인은 0.04 소등
                 const baseOpacity = isAnySelected
                   ? (isThisSelected ? 1.0 : 0.04)
-                  : (isThisHovered ? 1.0 : (isActive ? 0.6 : 0.06));
+                  : (isThisHovered ? 1.0 : (isActive ? 0.7 : 0.12));
 
                 return (
                   <>
-                    {/* 1. 외곽 베이스 파이프 튜브 (Base Tube - 5.0px) */}
+                    {/* 0. 투명 클릭/호버 팽창 히트박스 영역 (Hitbox - 24px) */}
                     <path
                       d={absolutePath}
                       fill="none"
-                      stroke="rgba(212, 160, 93, 0.85)"
-                      strokeWidth={5.0}
+                      stroke="transparent"
+                      strokeWidth={24}
                       strokeLinecap="round"
-                      className="transition-all duration-300"
+                    />
+
+                    {/* 1. 외곽 베이스 파이프 튜브 (Base Tube - 라이트모드 짙은 앰버 브라운 / 다크모드 골드) */}
+                    <path
+                      d={absolutePath}
+                      fill="none"
+                      strokeWidth={5.5}
+                      strokeLinecap="round"
+                      className="transition-all duration-300 stroke-[#A26D3E] dark:stroke-[#D4A05D]"
                       style={{
                         opacity: baseOpacity,
                       }}
                     />
 
-                    {/* 2. ⭐ 라인 정중앙의 정갈하고 도톰한 퓨어 화이트 심선 (Pure White Core Line - 2.0px) */}
+                    {/* 2. ⭐ 라인 정중앙의 정갈한 심선 (라이트모드 짙은 딥 브라운 #543118 / 다크모드 퓨어 화이트 #FFFFFF) */}
                     <path
                       d={absolutePath}
                       fill="none"
-                      stroke="#FFFFFF"
-                      strokeWidth={2.0}
+                      strokeWidth={2.2}
                       strokeLinecap="round"
-                      className="transition-all duration-300 drop-shadow-[0_0_4px_rgba(255,255,255,0.9)]"
+                      className="transition-all duration-300 stroke-[#543118] dark:stroke-[#FFFFFF] drop-shadow-[0_0_4px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_0_4px_rgba(255,255,255,0.9)]"
                       style={{
                         opacity: isAnySelected
                           ? (isThisSelected ? 1.0 : 0.03)
-                          : (isThisHovered ? 1.0 : (isActive ? 0.75 : 0.05)),
+                          : (isThisHovered ? 1.0 : (isActive ? 0.85 : 0.08)),
                       }}
                     />
                   </>
