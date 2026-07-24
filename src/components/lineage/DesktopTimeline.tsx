@@ -666,8 +666,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
             }`}
             style={{ top: `${y}px` }}
           >
-            <div data-glass="sm" className="w-4 h-4 rounded-full border border-white/40 dark:border-white/20 bg-gradient-to-br from-black/85 via-[#2A1B12] to-black/90 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.6)] flex items-center justify-center">
-              <div className="w-1.5 h-1.5 rounded-full bg-brand-gold shadow-[0_0_6px_rgba(212,160,93,0.9)] animate-pulse" />
+            <div className="w-3.5 h-3.5 rounded-full border border-brand-gold/60 dark:border-brand-gold/40 bg-[#2A1B12] dark:bg-[#1A110B] backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.35)] flex items-center justify-center">
+              <div className="w-1.5 h-1.5 rounded-full bg-brand-gold shadow-[0_0_6px_rgba(212,160,93,0.85)]" />
             </div>
             <span data-glass="sm" className="absolute left-6 font-semibold text-xs tracking-wide text-brand-navy dark:text-brand-grey whitespace-nowrap bg-white/60 dark:bg-[#38261B]/85 px-2.5 py-1 rounded-full backdrop-blur-md border border-white/50 dark:border-white/20 shadow-sm">
               A.D. {year === 2026 ? "2026 (현재)" : year}
@@ -716,8 +716,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   : "inactive"
               }
               onClick={(e) => handleClick(index, e)}
-              data-glass="sm"
-              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/85 via-amber-200/60 to-brand-gold/40 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_18px_rgba(212,175,55,0.7),inset_0_1px_3px_rgba(255,255,255,0.8)] pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300"
+              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_20px_rgba(212,175,55,0.85),0_0_35px_rgba(255,255,255,0.5)] pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300"
               style={{
                 left: `${startX}px`,
                 top: `${nodeY}px`,
@@ -728,8 +727,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               }}
               title={`${person.name} 탄생 (${person.birthYear}년)`}
             >
-              {/* 검정색 글래스 도트 (Black Obsidian Center Point) */}
-              <div className="w-2 h-2 rounded-full bg-gradient-to-br from-black/90 to-[#2A1B12] border border-white/40 shadow-[0_0_4px_rgba(0,0,0,0.8)]" />
+              {/* 눈부시게 활성화된 퓨어 화이트 펄 도트 */}
+              <div className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,1)]" />
             </motion.div>
 
             {/* 호버 시 생애 기간(Life Span) 빛나는 라인 */}
