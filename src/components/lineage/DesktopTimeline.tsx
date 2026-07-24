@@ -666,8 +666,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
             }`}
             style={{ top: `${y}px` }}
           >
-            <div className="w-3.5 h-3.5 rounded-full border-2 border-white/70 dark:border-white/30 bg-brand-gold backdrop-blur-sm flex items-center justify-center shadow-md">
-              <div className="w-1 h-1 rounded-full bg-white animate-ping" />
+            <div data-glass="sm" className="w-4 h-4 rounded-full border border-white/40 dark:border-white/20 bg-gradient-to-br from-black/85 via-[#2A1B12] to-black/90 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.6)] flex items-center justify-center">
+              <div className="w-1.5 h-1.5 rounded-full bg-brand-gold shadow-[0_0_6px_rgba(212,160,93,0.9)] animate-pulse" />
             </div>
             <span data-glass="sm" className="absolute left-6 font-semibold text-xs tracking-wide text-brand-navy dark:text-brand-grey whitespace-nowrap bg-white/60 dark:bg-[#38261B]/85 px-2.5 py-1 rounded-full backdrop-blur-md border border-white/50 dark:border-white/20 shadow-sm">
               A.D. {year === 2026 ? "2026 (현재)" : year}
@@ -716,18 +716,20 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   : "inactive"
               }
               onClick={(e) => handleClick(index, e)}
-              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border bg-[#071326] pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300"
+              data-glass="sm"
+              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/85 via-amber-200/60 to-brand-gold/40 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_18px_rgba(212,175,55,0.7),inset_0_1px_3px_rgba(255,255,255,0.8)] pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300"
               style={{
                 left: `${startX}px`,
                 top: `${nodeY}px`,
-                width: isDesktop ? "22px" : "16px",
-                height: isDesktop ? "22px" : "16px",
+                width: isDesktop ? "24px" : "18px",
+                height: isDesktop ? "24px" : "18px",
                 opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : 1,
                 zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 40 : 10) : (mouseOverIndex === index ? 40 : 30),
               }}
               title={`${person.name} 탄생 (${person.birthYear}년)`}
             >
-              <div className="w-1.5 h-1.5 rounded-full bg-white" />
+              {/* 검정색 글래스 도트 (Black Obsidian Center Point) */}
+              <div className="w-2 h-2 rounded-full bg-gradient-to-br from-black/90 to-[#2A1B12] border border-white/40 shadow-[0_0_4px_rgba(0,0,0,0.8)]" />
             </motion.div>
 
             {/* 호버 시 생애 기간(Life Span) 빛나는 라인 */}
