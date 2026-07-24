@@ -73,7 +73,8 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
           <motion.div variants={fadeUp} transition={{ duration: 0.5, ease: "easeOut" }}>
             <Link
               href="/pastor#books"
-              className="text-xs font-bold uppercase tracking-widest text-brand-gold dark:text-[#7A5333] transition-colors hover:text-brand-gold-dark dark:hover:text-black"
+              data-glass
+              className="relative inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-brand-gold/40 bg-white/80 dark:bg-[#4A3527]/80 backdrop-blur-md text-xs font-bold uppercase tracking-widest text-brand-gold dark:text-brand-gold transition-all hover:bg-white dark:hover:bg-[#4A3527] shadow-sm overflow-hidden"
             >
               ← 목사님 주요 저서
             </Link>
@@ -114,7 +115,7 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
             }}
             transition={{ duration: 0.75, ease: "easeOut", delay: 0.1 }}
           >
-            <div className="rounded-3xl border border-brand-gold/40 bg-white p-5 shadow-lg dark:bg-[#4A3527]">
+            <div data-glass className="relative rounded-3xl border-2 border-brand-gold/40 bg-white/85 dark:bg-[#4A3527]/85 backdrop-blur-xl p-5 shadow-lg overflow-hidden">
               <motion.div
                 className="relative mx-auto aspect-[3/4.25] w-full max-w-[340px] overflow-hidden rounded-2xl border border-brand-gold/40 bg-brand-grey shadow-md dark:bg-[#32221A] cursor-zoom-in group/image"
                 initial={{ opacity: 0, y: 18, rotate: -1.5, scale: 0.94 }}
@@ -153,7 +154,8 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="rounded-3xl border border-brand-gold/35 bg-white p-8 shadow-sm dark:bg-[#4A3527] md:p-10"
+              data-glass
+              className="relative rounded-3xl border-2 border-brand-gold/40 bg-white/85 dark:bg-[#4A3527]/85 backdrop-blur-xl p-8 shadow-sm md:p-10 overflow-hidden"
             >
               <span className="text-xs font-bold uppercase tracking-widest text-brand-gold">
                 About This Book
@@ -180,7 +182,8 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="rounded-3xl border border-brand-gold/35 bg-white p-8 shadow-sm dark:bg-[#4A3527] md:p-10"
+              data-glass
+              className="relative rounded-3xl border-2 border-brand-gold/40 bg-white/85 dark:bg-[#4A3527]/85 backdrop-blur-xl p-8 shadow-sm md:p-10 overflow-hidden"
             >
               <span className="text-xs font-bold uppercase tracking-widest text-brand-gold">
                 Keywords
@@ -197,7 +200,8 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
                       show: { opacity: 1, y: 0, scale: 1 },
                     }}
                     transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="rounded-full border border-brand-gold/55 bg-brand-grey/20 px-4 py-2 text-xs font-bold text-brand-navy-light dark:bg-[#32221A] dark:text-brand-grey"
+                    data-glass
+                    className="relative rounded-full border border-brand-gold/55 bg-brand-grey/40 dark:bg-[#32221A]/80 backdrop-blur-md px-4 py-2 text-xs font-bold text-brand-navy-light dark:text-brand-grey overflow-hidden"
                   >
                     {topic}
                   </motion.span>
@@ -208,7 +212,8 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="rounded-3xl border border-brand-gold/40 bg-brand-grey/70 p-8 shadow-sm dark:bg-[#20140D] md:p-10"
+              data-glass
+              className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-grey/70 dark:bg-[#20140D]/85 backdrop-blur-xl p-8 shadow-sm md:p-10 overflow-hidden"
             >
               <span className="text-xs font-bold uppercase tracking-widest text-brand-gold">
                 Purchase
@@ -228,7 +233,8 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold py-2.5 pl-3 pr-5 text-sm font-bold text-white transition-colors hover:bg-brand-gold-dark dark:bg-[#7A5333] hover:dark:bg-[#9E6F48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:focus-visible:ring-[#7A5333]"
+                    data-glass
+                    className="relative inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold py-2.5 pl-3 pr-5 text-sm font-bold text-white transition-all hover:bg-brand-gold-dark dark:bg-[#7A5333] hover:dark:bg-[#9E6F48] border border-white/35 backdrop-blur-md shadow-md overflow-hidden"
                   >
                     <PlatformIcon label={link.label} />
                     {link.label}
@@ -279,7 +285,8 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
               >
                 <Link
                   href={`/pastor/books/${item.slug}`}
-                  className="group block h-full rounded-2xl border border-brand-gold/35 bg-brand-grey/30 p-5 transition-all duration-300 hover:border-brand-gold/55 hover:shadow-md dark:bg-[#4A3527]"
+                  data-glass
+                  className="group block h-full rounded-2xl border-2 border-brand-gold/40 bg-white/80 dark:bg-[#4A3527]/80 backdrop-blur-md p-5 transition-all duration-300 hover:border-brand-gold/70 hover:shadow-lg overflow-hidden"
                 >
                   <div className="flex h-full gap-4">
                     <div className="relative h-28 w-20 flex-shrink-0 overflow-hidden rounded-lg border border-brand-gold/35 bg-brand-grey shadow-sm dark:bg-[#32221A]">
@@ -369,7 +376,8 @@ function BookInfo({ label, value }: { label: string; value: string }) {
     <motion.div
       variants={fadeUp}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      className="rounded-2xl bg-brand-grey/20 p-4 dark:bg-[#32221A]"
+      data-glass
+      className="relative rounded-2xl border border-brand-gold/30 bg-brand-grey/40 dark:bg-[#32221A]/80 backdrop-blur-md p-4 overflow-hidden"
     >
       <span className="block text-[10px] font-bold uppercase tracking-widest text-brand-gold">
         {label}
@@ -423,7 +431,8 @@ function DetailPanel({ title, items }: { title: string; items: readonly string[]
     <motion.div
       variants={fadeUp}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="rounded-3xl border border-brand-gold/35 bg-white p-8 shadow-sm dark:bg-[#4A3527]"
+      data-glass
+      className="relative rounded-3xl border-2 border-brand-gold/40 bg-white/85 dark:bg-[#4A3527]/85 backdrop-blur-xl p-8 shadow-sm overflow-hidden"
     >
       <h2 className="text-xl font-bold text-brand-navy dark:text-brand-grey">
         {title}
