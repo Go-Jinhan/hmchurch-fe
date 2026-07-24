@@ -525,17 +525,17 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       strokeLinecap="round"
                     />
 
-                    {/* 1. ⭐ 영롱하게 피어나는 은은한 금빛 아우라 발광 레이어 (Ambient Glow Aura - 7.5px) */}
+                    {/* 1. ⭐ [화이트 모드 전용] 활성화/선택 시 강력하게 피어나는 앰버-골드 발광 오라 (Radiant Ambient Glow Aura) */}
                     <path
                       d={absolutePath}
                       fill="none"
-                      strokeWidth={7.5}
+                      strokeWidth={isThisSelected || isThisHovered ? 9.5 : 7.0}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-[#D49A58]/60 dark:stroke-[#F5D089]/75 drop-shadow-[0_0_10px_rgba(212,154,88,0.75)] dark:drop-shadow-[0_0_14px_rgba(245,208,137,0.85)]"
+                      className="transition-all duration-300 stroke-[#F0B058] drop-shadow-[0_0_24px_rgba(240,176,88,1)] dark:stroke-[#D49A58]/50 dark:drop-shadow-[0_0_8px_rgba(212,154,88,0.5)]"
                       style={{
                         opacity: isAnySelected
-                          ? (isThisSelected ? 0.95 : 0.02)
-                          : (isThisHovered ? 0.95 : (isActive ? 0.65 : 0.05)),
+                          ? (isThisSelected ? 1.0 : 0.02)
+                          : (isThisHovered ? 1.0 : (isActive ? 0.75 : 0.04)),
                       }}
                     />
 
@@ -545,7 +545,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       fill="none"
                       strokeWidth={5.5}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-white/90 dark:stroke-white/70 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
+                      className="transition-all duration-300 stroke-white/95 dark:stroke-white/70 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
                       style={{
                         opacity: baseOpacity,
                       }}
@@ -562,6 +562,21 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                         opacity: isAnySelected
                           ? (isThisSelected ? 1.0 : 0.03)
                           : (isThisHovered ? 1.0 : (isActive ? 0.95 : 0.08)),
+                      }}
+                    />
+
+                    {/* 4. ⭐ [화이트 모드 전용] 활성화 시 백그라운드가 어두워질 때 쨍하게 켜지는 정중앙 퓨어 화이트 코어 빔 */}
+                    <path
+                      d={absolutePath}
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth={2.4}
+                      strokeLinecap="round"
+                      className="transition-all duration-300 drop-shadow-[0_0_12px_rgba(255,255,255,1)] dark:hidden"
+                      style={{
+                        opacity: isAnySelected
+                          ? (isThisSelected ? 1.0 : 0)
+                          : (isThisHovered ? 1.0 : (isActive ? 0.85 : 0)),
                       }}
                     />
                   </>
