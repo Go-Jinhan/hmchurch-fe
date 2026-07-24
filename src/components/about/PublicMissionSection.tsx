@@ -469,9 +469,9 @@ export default function PublicMissionSection() {
   return (
     <section
       id="vision"
-      className="relative scroll-mt-28 bg-brand-grey/20 px-6 pt-24 pb-48 dark:bg-[#38261B] md:px-12 md:pb-56"
+      className="relative scroll-mt-28 bg-white px-6 pt-24 pb-48 dark:bg-[#2A1B12] md:px-12 md:pb-56"
     >
-      <SectionFade light="230 213 188" dark="56 38 27" position="top" />
+      <SectionFade light="255 255 255" dark="42 27 18" position="top" />
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <motion.div
