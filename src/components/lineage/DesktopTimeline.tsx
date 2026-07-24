@@ -392,13 +392,16 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
       />
       <motion.div
         aria-hidden="true"
-        style={{ height: timelineHeight }}
-        className={`absolute z-0 w-2.5 origin-top rounded-full backdrop-blur-md border border-white/70 dark:border-white/30 transition-[background-color,box-shadow] duration-500 ${
+        style={{
+          height: timelineHeight,
+          zIndex: hoveredIndex !== null ? 70 : 0,
+        }}
+        className={`absolute origin-top rounded-full backdrop-blur-md transition-all duration-300 ${
           isDesktop ? "left-1/2 -translate-x-1/2" : "left-6 -translate-x-1/2"
         } ${
           hoveredIndex !== null
-            ? "bg-gradient-to-b from-brand-gold/60 via-white/80 to-brand-gold/60 shadow-[0_0_20px_rgba(212,175,55,0.4)]"
-            : "bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)]"
+            ? "w-3 bg-gradient-to-b from-[#FFA834] via-[#FFFFFF] to-[#FFA834] border-2 border-white shadow-[0_0_30px_rgba(255,168,52,1),0_0_50px_rgba(255,255,255,0.95)]"
+            : "w-2.5 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold border border-white/70 dark:border-white/30 shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)]"
         }`}
       />
 
@@ -525,13 +528,13 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       strokeLinecap="round"
                     />
 
-                    {/* 1. ⭐ [오직 선택/호버 활성화 될 때만 켜지는] 앰버-골드 빛 아우라 발광 레이어 */}
+                    {/* 1. ⭐ [오직 선택/호버 활성화 될 때만 켜지는] 앰버-골드 빛 아우라 발광 레이어 (Radiant Glow) */}
                     <path
                       d={absolutePath}
                       fill="none"
-                      strokeWidth={8.5}
+                      strokeWidth={9.5}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-[#F0B058] dark:stroke-[#F5D089] drop-shadow-[0_0_18px_rgba(240,176,88,0.9)] dark:drop-shadow-[0_0_16px_rgba(245,208,137,0.8)]"
+                      className="transition-all duration-300 stroke-[#FFA834] dark:stroke-[#F5D089] drop-shadow-[0_0_24px_rgba(255,168,52,1)] dark:drop-shadow-[0_0_18px_rgba(245,208,137,0.85)]"
                       style={{
                         opacity: (isThisSelected || isThisHovered) ? 1.0 : 0,
                       }}
@@ -543,7 +546,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       fill="none"
                       strokeWidth={5.5}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-white/90 dark:stroke-white/70 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
+                      className="transition-all duration-300 stroke-white/95 dark:stroke-white/70 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
                       style={{
                         opacity: baseOpacity,
                       }}
@@ -555,7 +558,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       fill="none"
                       strokeWidth={3.8}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-[#B87B4B] dark:stroke-[#D4A05D] drop-shadow-[0_0_4px_rgba(184,123,75,0.4)]"
+                      className="transition-all duration-300 stroke-[#B87B4B] dark:stroke-[#D4A05D] drop-shadow-[0_0_8px_rgba(184,123,75,0.6)]"
                       style={{
                         opacity: isAnySelected
                           ? (isThisSelected ? 1.0 : 0.03)
@@ -563,14 +566,14 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       }}
                     />
 
-                    {/* 4. ⭐ [오직 선택/호버 활성화 될 때만 켜지는] 정중앙 퓨어 화이트 코어 빔 */}
+                    {/* 4. ⭐ [오직 선택/호버 활성화 될 때만 켜지는] 정중앙 퓨어 화이트 코어 빔 (White Core Beam) */}
                     <path
                       d={absolutePath}
                       fill="none"
                       stroke="#FFFFFF"
-                      strokeWidth={2.2}
+                      strokeWidth={2.4}
                       strokeLinecap="round"
-                      className="transition-all duration-300 drop-shadow-[0_0_10px_rgba(255,255,255,1)]"
+                      className="transition-all duration-300 drop-shadow-[0_0_12px_rgba(255,255,255,1)]"
                       style={{
                         opacity: (isThisSelected || isThisHovered) ? 1.0 : 0,
                       }}
