@@ -21,7 +21,6 @@ const NAV_ITEMS = [
     sections: [
       { name: "교회 정체성", id: "identity" },
       { name: "핵심 비전", id: "vision" },
-      { name: "주요 링크", id: "quick-links" },
       { name: "온라인 채널", id: "online-channels" },
       { name: "성도의 교제", id: "fellowship" },
     ],

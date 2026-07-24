@@ -1,7 +1,6 @@
 import PageHeader from "@/components/common/PageHeader";
 import VisionDetailSection from "@/components/about/VisionDetailSection";
 import PublicMissionSection from "@/components/about/PublicMissionSection";
-import QuickLinksSection from "@/components/home/QuickLinksSection";
 import OnlineChannelsSection from "@/components/home/OnlineChannelsSection";
 import FellowshipGallery from "@/components/FellowshipGallery";
 import ChurchScriptureSection from "@/components/about/ChurchScriptureSection";
@@ -27,10 +26,7 @@ export default async function AboutPage() {
       {/* 3. Vision */}
       <PublicMissionSection />
 
-      {/* 5. 교회 안내 및 주요 링크 */}
-      <QuickLinksSection />
-
-      {/* 6. Church Scripture Section */}
+      {/* 4. Church Scripture Section */}
       <ChurchScriptureSection />
 
       {/* 7. Online Channel Section */}
