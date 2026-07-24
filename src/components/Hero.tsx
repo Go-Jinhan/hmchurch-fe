@@ -8,9 +8,12 @@ import HeroCursorGlow from "@/components/hero/HeroCursorGlow";
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  // 문을 document.body로 포털 렌더하기 위한 마운트 플래그 (SSR 안전)
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // 포털 렌더를 위한 1회성 클라이언트 마운트 플래그
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     const timer = setTimeout(() => {
       setIsLoaded(true);
@@ -18,22 +21,22 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, []);
 
-  // 윈도우 스크롤 픽셀 위치를 추적하여 패럴랙스 효과 연동
+  // 윈도우 스크롤 픽셀 위치를 직접 추적 (바운딩 박스 계산 오류 예방)
   const { scrollY } = useScroll();
 
-  // 텍스트 위치: 스크롤 0~450px에 걸쳐 40px 아래에서 중앙으로 서서히 안착
+  // 텍스트 위치: 스크롤 시작 후 450px에 걸쳐 서서히 중앙으로 이동
   const yText = useTransform(scrollY, [0, 450], ["40px", "0px"]);
   
-  // 텍스트 투명도: 스크롤 전(0px)에는 완전히 투명(0)하여 오직 교회 이미지만 웅장하게 보이고, 스크롤 0~450px 동안 서서히 페이드인
+  // 텍스트 투명도: 스크롤 0~450px 동안 서서히 페이드인되어 계속 노출됨
   const opacityText = useTransform(scrollY, [0, 450], [0, 1]);
 
-  // 반투명 흰색 오버레이 투명도: 스크롤 0~450px 동안 0.05에서 0.85로 서서히 덮여 텍스트 가독성 확보
+  // 밝은 흰색 오버레이 투명도: 스크롤 0~450px 동안 서서히 반투명한 흰색(0.85)이 되어 배경을 덮고 유지됨
   const overlayOpacity = useTransform(scrollY, [0, 450], [0.05, 0.85]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[150vh] bg-white"
+      className="relative w-full h-[180vh] bg-white"
     >
       {/* 콘텐츠를 고정하기 위한 Sticky 뷰포트 컨테이너 */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
@@ -48,7 +51,7 @@ export default function Hero() {
         {/* 커서를 따라다니는 은은한 흰 빛 */}
         <HeroCursorGlow className="absolute inset-0 z-[5] overflow-hidden pointer-events-none" />
 
-        {/* 스크롤 시 서서히 은은하게 깔리는 동적 반투명 오버레이 */}
+        {/* 아이보리/어두운 갈색 동적 오버레이 -> 다크모드에서도 흰색(bg-white)으로 통일 */}
         <motion.div
           style={{ opacity: overlayOpacity }}
           className="absolute inset-0 bg-white dark:bg-white z-[6]"
@@ -81,61 +84,78 @@ export default function Hero() {
             document.body
           )}
 
-        {/* 히어로 콘텐츠 (스크롤을 내릴 때 비로소 서서히 페이드인되어 올라옴) */}
+        {/* 히어로 콘텐츠 */}
         <motion.div
           style={{ y: yText, opacity: opacityText }}
           className="relative z-10 text-center px-6 max-w-4xl flex flex-col items-center gap-6"
         >
-          <span className="text-[#9E6F48] dark:text-[#9E6F48] font-bold tracking-widest text-sm md:text-base uppercase">
+          <motion.span
+            initial={{ opacity: 0, y: 30 }}
+            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="text-[#9E6F48] dark:text-[#9E6F48] font-bold tracking-widest text-sm md:text-base uppercase"
+          >
             성경을 배우고, 성경대로 예배하는 교회
-          </span>
+          </motion.span>
           
-          <h1 className="text-2xl md:text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight">
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1.2, delay: 1.0 }}
+            className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight"
+          >
             분당<br />
             <span className="text-[#9E6F48] dark:text-[#9E6F48]">
               한마음개혁교회
             </span>
-          </h1>
+          </motion.h1>
 
-          <p className="text-[#583F2F] dark:text-[#583F2F] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2">
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="text-[#583F2F] dark:text-[#583F2F] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2"
+          >
             우리 교회는 신구약 성경 66권을 신앙과 생활의 최종 권위로 믿으며,<br />
             웨스트민스터 신앙고백서와 대소요리문답을 따르는 <strong className="font-bold">개혁주의 장로교회</strong>입니다.
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex flex-row gap-2 sm:gap-4 justify-center items-center w-full">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={isLoaded ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.6, delay: 1.4 }}
+            className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
             <a
               href="/about"
-              data-glass
-              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#9E6F48]/88 hover:bg-[#7A5333]/92 text-white rounded-full font-semibold border border-white/35 ring-1 ring-inset ring-white/25 backdrop-blur-md shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap"
+              className="px-8 py-3.5 bg-[#9E6F48] dark:bg-[#9E6F48] hover:bg-[#7A5333] dark:hover:bg-[#7A5333] text-white rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
             >
               교회 소개
             </a>
             <a
               href="/services"
-              data-glass
-              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 border border-white/55 hover:border-white/75 text-[#2C1D13] bg-[#EADFC9]/65 hover:bg-[#EADFC9]/85 ring-1 ring-inset ring-white/35 backdrop-blur-md rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap"
+              className="px-8 py-3.5 border border-[#9E6F48]/30 dark:border-[#9E6F48]/30 hover:border-[#2C1D13] dark:hover:border-[#2C1D13] text-[#2C1D13] dark:text-[#2C1D13] bg-[#EADFC9]/80 hover:bg-[#EADFC9] dark:bg-[#EADFC9]/80 dark:hover:bg-[#EADFC9] rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
             >
               예배 안내
             </a>
             <a
               href="/contact"
-              data-glass
-              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#2C1D13]/85 hover:bg-[#453123]/90 text-white rounded-full font-semibold border border-white/25 ring-1 ring-inset ring-white/15 backdrop-blur-md shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap"
+              className="px-8 py-3.5 bg-[#2C1D13] hover:bg-[#453123] dark:bg-[#2C1D13] dark:hover:bg-[#453123] text-white dark:text-white rounded-full font-semibold shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-sm border border-transparent dark:border-[#9E6F48]/25"
             >
               찾아오시는 길
             </a>
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* 하단 스크롤 표시기 */}
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
+          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
           onClick={() => {
-            window.scrollTo({
-              top: 450,
+            document.getElementById("vision-section")?.scrollIntoView({
               behavior: "smooth",
+              block: "start",
             });
           }}
         >
