@@ -205,6 +205,20 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
     }
   }, [activeLineage, hoveredIndex]);
 
+  // 활성화(클릭/선택)된 상태에서 사용자가 스크롤하면 활성화 자동 해제
+  useEffect(() => {
+    if (hoveredIndex === null) return;
+
+    const handleScroll = () => {
+      // 클릭 시 수행되는 자동 포커스 스크롤 애니메이션 중일 때는 해제되지 않도록 보호
+      if (isAutoScrolling.current) return;
+      setHoveredIndex(null);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [hoveredIndex]);
+
   useEffect(() => {
     if (!containerRef.current) return;
     const updateWidth = () => {
