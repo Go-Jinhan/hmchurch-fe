@@ -113,7 +113,7 @@ function PersonRow({
         >
           {/* 상단 이미지 및 기본 정보 */}
           <div className="flex flex-row gap-4 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
-            <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-brand-gold/20 bg-[#1F1712] shadow-sm">
+            <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-brand-gold/55 bg-[#1F1712] shadow-sm">
               {person.portrait && (
                 <Image
                   src={person.portrait}
@@ -149,7 +149,7 @@ function EraRow({ active, setRef, label }: RowSharedProps & { label: string }) {
       {/* 전체 폭 점선 구분선 (뱃지 뒤) */}
       <div
         className={`absolute left-[var(--rail)] right-0 top-[18px] -translate-y-1/2 border-t border-dashed transition-colors duration-500 ${
-          active ? "border-brand-gold/55" : "border-brand-gold/25"
+          active ? "border-brand-gold/55" : "border-brand-gold/55"
         }`}
       />
 

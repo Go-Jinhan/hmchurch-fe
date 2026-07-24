@@ -145,7 +145,7 @@ export default function AdminUsersPage() {
         </div>
       </div>
 
-      <div data-glass className="flex flex-col gap-3 rounded-2xl border border-brand-gold/10 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 p-4 shadow-sm lg:flex-row">
+      <div data-glass className="flex flex-col gap-3 rounded-2xl border border-brand-gold/35 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 p-4 shadow-sm lg:flex-row">
         <div className="relative flex-1">
           <Search
             size={16}
@@ -156,7 +156,7 @@ export default function AdminUsersPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="닉네임, 이름, 전화번호, 이메일 검색"
-            className="w-full rounded-xl border border-brand-gold/20 bg-brand-beige/40 py-2 pl-9 pr-4 text-sm text-brand-navy focus:border-brand-gold focus:outline-none dark:bg-black/30 dark:text-white"
+            className="w-full rounded-xl border border-brand-gold/55 bg-brand-beige/40 py-2 pl-9 pr-4 text-sm text-brand-navy focus:border-brand-gold focus:outline-none dark:bg-black/30 dark:text-white"
           />
         </div>
         <select
@@ -164,7 +164,7 @@ export default function AdminUsersPage() {
           onChange={(e) =>
             setChurchStatusFilter(e.target.value as ChurchPosition | "ALL")
           }
-          className="rounded-xl border border-brand-gold/20 bg-brand-beige/40 px-3 py-2 text-sm text-brand-navy focus:border-brand-gold focus:outline-none dark:bg-black/30 dark:text-white"
+          className="rounded-xl border border-brand-gold/55 bg-brand-beige/40 px-3 py-2 text-sm text-brand-navy focus:border-brand-gold focus:outline-none dark:bg-black/30 dark:text-white"
         >
           <option value="ALL">전체 교인 상태</option>
           {STATUS_OPTIONS.map((status) => (
@@ -178,7 +178,7 @@ export default function AdminUsersPage() {
           onChange={(e) =>
             setAccountStatusFilter(e.target.value as AccountStatus | "ALL")
           }
-          className="rounded-xl border border-brand-gold/20 bg-brand-beige/40 px-3 py-2 text-sm text-brand-navy focus:border-brand-gold focus:outline-none dark:bg-black/30 dark:text-white"
+          className="rounded-xl border border-brand-gold/55 bg-brand-beige/40 px-3 py-2 text-sm text-brand-navy focus:border-brand-gold focus:outline-none dark:bg-black/30 dark:text-white"
         >
           <option value="ALL">전체 계정 상태</option>
           {ACCOUNT_STATUS_OPTIONS.map((status) => (
@@ -200,7 +200,7 @@ export default function AdminUsersPage() {
           <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-brand-gold" />
         </div>
       ) : filteredUsers.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-brand-gold/30 bg-white/50 py-16 text-center text-brand-navy-light/50 dark:bg-[#32221A]/50">
+        <div className="rounded-2xl border border-dashed border-brand-gold/55 bg-white/50 py-16 text-center text-brand-navy-light/50 dark:bg-[#32221A]/50">
           조건에 맞는 사용자가 없습니다.
         </div>
       ) : (
@@ -209,11 +209,11 @@ export default function AdminUsersPage() {
             return (
               <article
                 key={user.id}
-                data-glass className="flex flex-col gap-4 rounded-2xl border border-brand-gold/10 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 p-4 shadow-sm lg:flex-row lg:items-center"
+                data-glass className="flex flex-col gap-4 rounded-2xl border border-brand-gold/35 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 p-4 shadow-sm lg:flex-row lg:items-center"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-4">
                   <div className="h-14 w-14 shrink-0">
-                    <div className="h-full w-full overflow-hidden rounded-full border border-brand-gold/20 bg-brand-grey/30 dark:bg-black/20">
+                    <div className="h-full w-full overflow-hidden rounded-full border border-brand-gold/55 bg-brand-grey/30 dark:bg-black/20">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={getProfileAvatarImage(
@@ -282,7 +282,7 @@ export default function AdminUsersPage() {
                         e.target.value as ChurchPosition,
                       )
                     }
-                    className="w-full cursor-pointer rounded-xl border border-brand-gold/20 bg-brand-beige/40 px-3 py-2 text-sm font-semibold text-brand-navy focus:border-brand-gold focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:bg-black/30 dark:text-white"
+                    className="w-full cursor-pointer rounded-xl border border-brand-gold/55 bg-brand-beige/40 px-3 py-2 text-sm font-semibold text-brand-navy focus:border-brand-gold focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:bg-black/30 dark:text-white"
                   >
                     {STATUS_OPTIONS.map((position) => (
                       <option key={position} value={position}>
@@ -300,7 +300,7 @@ export default function AdminUsersPage() {
                         e.target.value as AccountStatus,
                       )
                     }
-                    className="w-full cursor-pointer rounded-xl border border-brand-gold/20 bg-brand-beige/40 px-3 py-2 text-sm font-semibold text-brand-navy focus:border-brand-gold focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:bg-black/30 dark:text-white"
+                    className="w-full cursor-pointer rounded-xl border border-brand-gold/55 bg-brand-beige/40 px-3 py-2 text-sm font-semibold text-brand-navy focus:border-brand-gold focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:bg-black/30 dark:text-white"
                   >
                     {ACCOUNT_STATUS_OPTIONS.map((status) => (
                       <option key={status} value={status}>

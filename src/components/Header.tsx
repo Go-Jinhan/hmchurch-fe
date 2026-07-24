@@ -321,7 +321,7 @@ export default function Header() {
 
                   {isDesktopSubmenuOpen && item.sections.length > 0 && (
                     <div className="absolute left-1/2 top-full w-44 -translate-x-1/2 pt-3">
-                      <div data-glass className="relative overflow-hidden rounded-xl border border-brand-gold/15 bg-white/95 py-2 shadow-[0_12px_28px_-6px_rgba(88,63,47,0.28),0_4px_10px_-2px_rgba(88,63,47,0.16)] ring-1 ring-inset ring-white/60 backdrop-blur-md dark:bg-brand-navy/95 dark:border-brand-gold/10 dark:ring-white/10 dark:shadow-[0_14px_32px_-6px_rgba(0,0,0,0.55),0_4px_10px_-2px_rgba(0,0,0,0.4)]">
+                      <div data-glass className="relative overflow-hidden rounded-xl border border-brand-gold/40 bg-white/95 py-2 shadow-[0_12px_28px_-6px_rgba(88,63,47,0.28),0_4px_10px_-2px_rgba(88,63,47,0.16)] ring-1 ring-inset ring-white/60 backdrop-blur-md dark:bg-brand-navy/95 dark:border-brand-gold/10 dark:ring-white/10 dark:shadow-[0_14px_32px_-6px_rgba(0,0,0,0.55),0_4px_10px_-2px_rgba(0,0,0,0.4)]">
                         {item.sections.map((section) => (
                           <Link
                             key={section.id}
@@ -415,7 +415,7 @@ export default function Header() {
                   type="button"
                   onClick={toggleTheme}
                   data-glass
-                  className="relative isolate overflow-hidden inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
+                  className="relative isolate overflow-hidden inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
                   aria-label="테마 전환"
                   aria-pressed={mounted && theme === "dark"}
                 >
@@ -532,7 +532,7 @@ export default function Header() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="flex flex-col gap-5 border-t border-brand-gold/20 dark:border-brand-gold/10 pt-6 mt-auto"
+                className="flex flex-col gap-5 border-t border-brand-gold/55 dark:border-brand-gold/10 pt-6 mt-auto"
               >
                 {/* 로고 이미지 추가 및 한글 교단명을 교회명 하단에 배치 */}
                 <div className="flex items-center gap-2.5">

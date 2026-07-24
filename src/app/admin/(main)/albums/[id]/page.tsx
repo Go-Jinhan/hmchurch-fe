@@ -199,7 +199,7 @@ export default function AlbumEditPage() {
         {/* 앨범 정보 폼 */}
         <form
           onSubmit={handleSave}
-          data-glass className="lg:col-span-1 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10 space-y-4 h-fit lg:sticky lg:top-6"
+          data-glass className="lg:col-span-1 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/35 space-y-4 h-fit lg:sticky lg:top-6"
         >
           <h3 className="font-bold text-brand-navy dark:text-white">앨범 정보</h3>
 
@@ -212,7 +212,7 @@ export default function AlbumEditPage() {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
+              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/55 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
             />
           </div>
 
@@ -224,7 +224,7 @@ export default function AlbumEditPage() {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
+              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/55 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
             />
           </div>
 
@@ -235,7 +235,7 @@ export default function AlbumEditPage() {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
+              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/55 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
             >
               {ALBUM_CATEGORIES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -252,7 +252,7 @@ export default function AlbumEditPage() {
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
+              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/55 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
             >
               {ALBUM_STATUSES.map((s) => (
                 <option key={s.code} value={s.code}>
@@ -273,7 +273,7 @@ export default function AlbumEditPage() {
               type="number"
               value={sortOrder}
               onChange={(e) => setSortOrder(Number(e.target.value))}
-              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
+              className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/55 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
             />
             <p className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60 mt-1">
               숫자가 작을수록 먼저 표시됩니다.
@@ -291,7 +291,7 @@ export default function AlbumEditPage() {
         </form>
 
         {/* 이미지 관리 */}
-        <section data-glass className="lg:col-span-2 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10 space-y-5">
+        <section data-glass className="lg:col-span-2 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/35 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h3 className="font-bold text-brand-navy dark:text-white">
               사진 관리{" "}
@@ -324,7 +324,7 @@ export default function AlbumEditPage() {
           {images.length === 0 ? (
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="w-full cursor-pointer py-16 flex flex-col items-center justify-center gap-2 text-brand-navy-light/50 bg-brand-beige/30 dark:bg-black/20 rounded-2xl border border-dashed border-brand-gold/30 hover:border-brand-gold/60 transition-colors"
+              className="w-full cursor-pointer py-16 flex flex-col items-center justify-center gap-2 text-brand-navy-light/50 bg-brand-beige/30 dark:bg-black/20 rounded-2xl border border-dashed border-brand-gold/55 hover:border-brand-gold/60 transition-colors"
             >
               <ImageIcon size={36} />
               <span className="text-sm">
@@ -341,7 +341,7 @@ export default function AlbumEditPage() {
                     className={`group relative rounded-xl overflow-hidden border-2 transition-colors ${
                       isThumb
                         ? "border-brand-gold"
-                        : "border-transparent hover:border-brand-gold/30"
+                        : "border-transparent hover:border-brand-gold/55"
                     }`}
                   >
                     <div className="aspect-square bg-brand-grey/20">

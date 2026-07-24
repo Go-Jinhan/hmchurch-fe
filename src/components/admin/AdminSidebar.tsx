@@ -90,7 +90,7 @@ export default function AdminSidebar() {
           return (
             <div
               key={item.href}
-              className={isDashboard ? "border-b border-dashed border-brand-gold/30 pb-2 mb-2" : ""}
+              className={isDashboard ? "border-b border-dashed border-brand-gold/55 pb-2 mb-2" : ""}
             >
               <Link
                 href={item.href}

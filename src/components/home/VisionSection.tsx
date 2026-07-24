@@ -102,7 +102,7 @@ export default function VisionSection() {
             >
               <div
                 data-glass
-                className="group relative flex h-full flex-col items-center gap-4 rounded-2xl border border-brand-gold/35 bg-[#F1E4D3] p-8 text-center shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 transition-all duration-350 hover:border-brand-gold/40 hover:shadow-lg dark:border-white/12 dark:bg-[#4A3527]/70 dark:ring-white/8"
+                className="group relative flex h-full flex-col items-center gap-4 rounded-2xl border border-brand-gold/55 bg-[#F1E4D3] p-8 text-center shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 transition-all duration-350 hover:border-brand-gold/40 hover:shadow-lg dark:border-white/12 dark:bg-[#4A3527]/70 dark:ring-white/8"
               >
                 <div
                   data-glass

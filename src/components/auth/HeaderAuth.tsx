@@ -112,7 +112,7 @@ export function DesktopAuth({ mounted, theme, onToggleTheme }: DesktopAuthProps)
             className="absolute left-1/2 top-full w-44 -translate-x-1/2 pt-3"
             role="menu"
           >
-            <div data-glass className="relative overflow-hidden rounded-xl border border-brand-gold/15 bg-white/95 py-2 shadow-[0_12px_28px_-6px_rgba(88,63,47,0.28),0_4px_10px_-2px_rgba(88,63,47,0.16)] ring-1 ring-inset ring-white/60 backdrop-blur-md dark:bg-brand-navy/95 dark:border-brand-gold/10 dark:ring-white/10 dark:shadow-[0_14px_32px_-6px_rgba(0,0,0,0.55),0_4px_10px_-2px_rgba(0,0,0,0.4)]">
+            <div data-glass className="relative overflow-hidden rounded-xl border border-brand-gold/40 bg-white/95 py-2 shadow-[0_12px_28px_-6px_rgba(88,63,47,0.28),0_4px_10px_-2px_rgba(88,63,47,0.16)] ring-1 ring-inset ring-white/60 backdrop-blur-md dark:bg-brand-navy/95 dark:border-brand-gold/10 dark:ring-white/10 dark:shadow-[0_14px_32px_-6px_rgba(0,0,0,0.55),0_4px_10px_-2px_rgba(0,0,0,0.4)]">
               {/* 테마 전환 (보더/배경 없이 심플한 해/달 아이콘만 배치) */}
               <div className="flex justify-center items-center py-2.5 border-b border-brand-gold/10 dark:border-brand-gold/8 pb-3 mb-1">
                 <button

@@ -117,7 +117,7 @@ function AccountCopyBlock() {
   };
 
   return (
-    <div data-glass className="relative flex flex-col gap-5 p-4 md:p-5 rounded-xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] mt-1 text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed font-normal w-full">
+    <div data-glass className="relative flex flex-col gap-5 p-4 md:p-5 rounded-xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] mt-1 text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed font-normal w-full">
       <p className="font-semibold text-brand-navy dark:text-brand-grey text-base">
         개혁교회와 신학자를 섬기고, 개혁주의 증진을 위한 사업에 사용되는 후원금입니다.
       </p>
@@ -166,13 +166,13 @@ function AccountCopyBlock() {
           <span className="italic font-medium opacity-80 block">&quot;우리는 그리스도의 몸이며, 하나의 공교회입니다.&quot;</span>
         </p>
         
-        <div data-glass className="relative mt-1.5 rounded-xl p-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-200 md:hidden">
+        <div data-glass className="relative mt-1.5 rounded-xl p-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-200 md:hidden">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold text-brand-gold dark:text-[#EAD0B9]">우리은행 계좌번호</span>
             <button
               type="button"
               onClick={copyAccount}
-              className="cursor-pointer shrink-0 rounded-lg border border-brand-gold/25 bg-brand-gold/10 px-3 py-1.5 text-[11px] font-bold text-brand-gold transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:text-[#EAD0B9] dark:hover:text-[#2A1B12]"
+              className="cursor-pointer shrink-0 rounded-lg border border-brand-gold/55 bg-brand-gold/10 px-3 py-1.5 text-[11px] font-bold text-brand-gold transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:text-[#EAD0B9] dark:hover:text-[#2A1B12]"
             >
               {copied ? "계좌번호 복사됨" : "계좌번호 복사"}
             </button>
@@ -192,7 +192,7 @@ function AccountCopyBlock() {
         <button
           type="button"
           onClick={copyAccount}
-          data-glass className="relative hidden cursor-pointer text-left mt-1.5 p-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] hover:border-brand-gold/45 rounded-xl md:flex items-center justify-between transition-all duration-200 group w-full"
+          data-glass className="relative hidden cursor-pointer text-left mt-1.5 p-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] hover:border-brand-gold/45 rounded-xl md:flex items-center justify-between transition-all duration-200 group w-full"
         >
           <div className="flex flex-col gap-1.5">
             <span className="text-sm md:text-base font-bold text-brand-navy dark:text-brand-grey">우리은행 1005-002-316262</span>
@@ -235,7 +235,7 @@ function PsalterPurchasePopover() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 18 }}
             transition={{ type: "spring", duration: 0.45 }}
-            className="relative z-10 flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-brand-gold/20 bg-white p-5 text-left shadow-2xl dark:bg-[#3F2C20]"
+            className="relative z-10 flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-brand-gold/55 bg-white p-5 text-left shadow-2xl dark:bg-[#3F2C20]"
           >
             <div className="flex items-start justify-between gap-4 border-b border-brand-gold/15 pb-4">
               <div>
@@ -299,9 +299,9 @@ function PsalterPurchasePopover() {
         </button>
         <span
           id="psalter-purchase-links"
-          className="invisible absolute left-1/2 top-full z-30 mt-3 w-64 -translate-x-1/2 rounded-xl border border-brand-gold/20 bg-white p-3 text-left opacity-0 shadow-[0_18px_60px_rgba(44,29,19,0.18)] transition-all duration-200 group-hover/psalter:visible group-hover/psalter:opacity-100 group-focus-within/psalter:visible group-focus-within/psalter:opacity-100 dark:bg-[#3F2C20]"
+          className="invisible absolute left-1/2 top-full z-30 mt-3 w-64 -translate-x-1/2 rounded-xl border border-brand-gold/55 bg-white p-3 text-left opacity-0 shadow-[0_18px_60px_rgba(44,29,19,0.18)] transition-all duration-200 group-hover/psalter:visible group-hover/psalter:opacity-100 group-focus-within/psalter:visible group-focus-within/psalter:opacity-100 dark:bg-[#3F2C20]"
         >
-          <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-brand-gold/20 bg-white dark:bg-[#3F2C20]" />
+          <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-brand-gold/55 bg-white dark:bg-[#3F2C20]" />
           <span className="relative block text-[11px] font-bold uppercase tracking-widest text-brand-gold">구매처 바로가기</span>
           <span className="relative mt-2 grid gap-2">
             {PSALTER_PURCHASE_LINKS.map((link) => (
@@ -382,7 +382,7 @@ export default function WorshipFeaturesSection() {
                     <AccountCopyBlock />
                   ) : (
                     <div className="flex flex-col gap-2 mt-1">
-                      <p data-glass className="relative text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed p-4 md:p-5 rounded-xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)]">
+                      <p data-glass className="relative text-sm md:text-base text-brand-navy-light/80 dark:text-brand-grey/70 leading-relaxed p-4 md:p-5 rounded-xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)]">
                         {item.desc}
                       </p>
                       {item.id === 3 && (
@@ -390,7 +390,7 @@ export default function WorshipFeaturesSection() {
                           <button
                             type="button"
                             onClick={() => setIsApostlesModalOpen(true)}
-                            className="cursor-pointer px-3 py-1.5 bg-brand-gold/10 hover:bg-brand-gold/25 border border-brand-gold/20 hover:border-brand-gold/45 text-brand-gold dark:text-[#EAD0B9] text-xs font-bold rounded-lg transition-all"
+                            className="cursor-pointer px-3 py-1.5 bg-brand-gold/10 hover:bg-brand-gold/25 border border-brand-gold/55 hover:border-brand-gold/45 text-brand-gold dark:text-[#EAD0B9] text-xs font-bold rounded-lg transition-all"
                           >
                             원문 전체 보기
                           </button>
@@ -422,7 +422,7 @@ export default function WorshipFeaturesSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.5 }}
-              className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-[#3F2C20] rounded-3xl border border-brand-gold/20 shadow-2xl p-6 md:p-8 w-full max-w-4xl z-10 flex flex-col gap-5"
+              className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-[#3F2C20] rounded-3xl border border-brand-gold/55 shadow-2xl p-6 md:p-8 w-full max-w-4xl z-10 flex flex-col gap-5"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-brand-gold/15 pb-4">
@@ -442,7 +442,7 @@ export default function WorshipFeaturesSection() {
               </div>
 
               {/* Content Box */}
-              <div className="overflow-x-hidden md:overflow-x-auto bg-brand-beige/45 dark:bg-[#2A1B12]/80 p-5 rounded-2xl border border-brand-gold/10 font-normal leading-relaxed text-sm md:text-base text-brand-navy/90 dark:text-brand-grey select-all">
+              <div className="overflow-x-hidden md:overflow-x-auto bg-brand-beige/45 dark:bg-[#2A1B12]/80 p-5 rounded-2xl border border-brand-gold/35 font-normal leading-relaxed text-sm md:text-base text-brand-navy/90 dark:text-brand-grey select-all">
                 {APOSTLES_CREED_LINES.map((line) => {
                   const [beforeHighlight, afterHighlight] = line.split(APOSTLES_CREED_HIGHLIGHT);
 
@@ -478,7 +478,7 @@ export default function WorshipFeaturesSection() {
                 <button
                   type="button"
                   onClick={() => setIsApostlesModalOpen(false)}
-                  className="cursor-pointer px-5 py-3.5 bg-brand-grey dark:bg-[#2A1B12] hover:bg-brand-grey-dark dark:hover:bg-[#2A1B12]/60 text-brand-navy-light dark:text-brand-grey/80 font-bold rounded-xl border border-brand-gold/10 transition-colors text-sm"
+                  className="cursor-pointer px-5 py-3.5 bg-brand-grey dark:bg-[#2A1B12] hover:bg-brand-grey-dark dark:hover:bg-[#2A1B12]/60 text-brand-navy-light dark:text-brand-grey/80 font-bold rounded-xl border border-brand-gold/35 transition-colors text-sm"
                 >
                   닫기
                 </button>

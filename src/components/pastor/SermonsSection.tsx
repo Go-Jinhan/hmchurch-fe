@@ -94,7 +94,7 @@ export default function SermonsSection() {
         </motion.div>
 
         {/* Playlists Grid Outer Wrapper (Handles border-radius masking & Inset shadow) */}
-        <div data-glass className="relative w-full rounded-3xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden">
+        <div data-glass className="relative w-full rounded-3xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden">
           {/* Inner Scrollable Container (모바일은 2줄 높이인 h-[460px], 데스크톱은 2줄 높이인 lg:h-[780px]로 고정) */}
           <div className="w-full h-[460px] sm:h-[500px] lg:h-[780px] overflow-y-auto px-4 md:px-8 custom-scrollbar">
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-8 sm:gap-y-12 w-full pt-6 pb-8 sm:pt-10 sm:pb-12">
@@ -111,7 +111,7 @@ export default function SermonsSection() {
                     href={`https://www.youtube.com/playlist?list=${item.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-glass className="relative flex flex-col gap-2.5 sm:gap-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
+                    data-glass className="relative flex flex-col gap-2.5 sm:gap-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl hover:border-brand-gold/55 hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
                   >
                     <div className="flex flex-col gap-2.5 sm:gap-4 min-w-0">
                       {/* Thumbnail Image */}
@@ -131,7 +131,7 @@ export default function SermonsSection() {
                       <div className="flex flex-col px-0.5 min-w-0">
                         {/* 데스크톱: 뱃지와 타이틀 한 줄 / 모바일: 타이틀 전체 표시 */}
                         <div className="flex items-start sm:items-center gap-1.5 min-w-0 w-full flex-col sm:flex-row">
-                          <span className="hidden sm:inline-flex shrink-0 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[9.5px] font-bold rounded tracking-wider">
+                          <span className="hidden sm:inline-flex shrink-0 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/35 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[9.5px] font-bold rounded tracking-wider">
                             {item.cat}
                           </span>
                           <h4 className="text-[12px] sm:text-[14px] md:text-[15px] font-bold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors leading-snug sm:leading-none sm:truncate break-keep min-w-0 flex-1">
@@ -163,7 +163,7 @@ export default function SermonsSection() {
                         재생목록 보기 <span className="text-brand-gold">→</span>
                       </span>
                       {/* 모바일에서 제목 대신 하단으로 이동한 뱃지 */}
-                      <span className="sm:hidden shrink-0 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/10 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[8.5px] font-bold rounded tracking-wider">
+                      <span className="sm:hidden shrink-0 px-1.5 py-0.5 bg-brand-gold/15 dark:bg-[#EAD0B9]/15 border border-brand-gold/35 dark:border-[#EAD0B9]/30 text-brand-gold dark:text-[#EAD0B9] text-[8.5px] font-bold rounded tracking-wider">
                         {item.cat}
                       </span>
                     </div>

@@ -26,7 +26,7 @@ export default function ScheduleSection() {
           className="flex flex-col gap-10"
         >
           {/* 예배 철학 및 안내 카드 */}
-          <div data-glass className="relative overflow-hidden p-8 md:p-10 rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] flex flex-col gap-4">
+          <div data-glass className="relative overflow-hidden p-8 md:p-10 rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] flex flex-col gap-4">
             {/* 배경 은은한 데코레이션 */}
             <div className="absolute right-0 bottom-0 translate-x-1/4 translate-y-1/4 w-60 h-60 bg-brand-gold/5 dark:bg-[#EAD0B9]/5 rounded-full blur-3xl pointer-events-none" />
             
@@ -56,7 +56,7 @@ export default function ScheduleSection() {
 
           {/* 테이블과 하단 영역을 묶는 컴팩트 컨테이너 추가 (부모 gap-10 영향에서 분리) */}
           <div className="flex flex-col gap-3.5 w-full">
-            <div data-glass className="relative w-full overflow-hidden rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)]">
+            <div data-glass className="relative w-full overflow-hidden rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)]">
               <table className="w-full text-left border-collapse min-w-0 text-[11.5px] sm:text-sm">
                 <thead>
                   <tr className="bg-brand-grey dark:bg-[#38261B] text-brand-navy dark:text-brand-grey font-bold border-b border-brand-gold/15">

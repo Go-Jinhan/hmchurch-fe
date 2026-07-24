@@ -121,10 +121,10 @@ export default function ChurchConfessionSection() {
                   delay: isMobile ? index * 0.018 : index * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex min-h-52 flex-col rounded-2xl border border-brand-gold/10 bg-white/70 p-6 shadow-sm dark:bg-[#4A3527]"
+                className="flex min-h-52 flex-col rounded-2xl border border-brand-gold/35 bg-white/70 p-6 shadow-sm dark:bg-[#4A3527]"
               >
                 <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-brand-gold/20 bg-brand-gold/10 text-brand-gold dark:bg-brand-gold/15">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-brand-gold/55 bg-brand-gold/10 text-brand-gold dark:bg-brand-gold/15">
                     <ItemIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>

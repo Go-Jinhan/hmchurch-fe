@@ -336,7 +336,7 @@ export default function ConfessionTimelineSection() {
                   animate={isActive ? "active" : "inactive"}
                   className={`rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 dark:bg-[#2C1D13] md:p-6 ${
                     isActive
-                      ? "border-brand-gold/20 hover:border-brand-gold/40 hover:shadow-md cursor-pointer"
+                      ? "border-brand-gold/55 hover:border-brand-gold/40 hover:shadow-md cursor-pointer"
                       : "border-brand-navy-light/8 dark:border-brand-grey/8"
                   }`}
                   onClick={() =>
@@ -349,7 +349,7 @@ export default function ConfessionTimelineSection() {
                       <span
                         className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase mb-2 transition-colors duration-300 ${
                           isActive
-                            ? "bg-brand-gold/10 border border-brand-gold/25 text-brand-gold dark:bg-[#4A3527] dark:text-[#E5D5C5]"
+                            ? "bg-brand-gold/10 border border-brand-gold/55 text-brand-gold dark:bg-[#4A3527] dark:text-[#E5D5C5]"
                             : "bg-brand-navy-light/5 border border-brand-navy-light/10 text-brand-navy-light/50 dark:text-brand-grey/40"
                         }`}
                       >

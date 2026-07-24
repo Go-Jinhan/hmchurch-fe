@@ -189,7 +189,7 @@ function AlbumsPageInner() {
         <button
           onClick={handleCrawl}
           disabled={isCrawling}
-          data-glass className="text-left cursor-pointer flex items-center gap-4 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10 hover:shadow-md hover:border-brand-gold/30 transition-all group disabled:opacity-70 disabled:cursor-wait"
+          data-glass className="text-left cursor-pointer flex items-center gap-4 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/35 hover:shadow-md hover:border-brand-gold/55 transition-all group disabled:opacity-70 disabled:cursor-wait"
         >
           <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
             {isCrawling ? (
@@ -219,7 +219,7 @@ function AlbumsPageInner() {
         {/* 수동 앨범 추가 */}
         <button
           onClick={() => setIsCreateOpen(true)}
-          data-glass className="text-left cursor-pointer flex items-center gap-4 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10 hover:shadow-md hover:border-brand-gold/30 transition-all group"
+          data-glass className="text-left cursor-pointer flex items-center gap-4 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/35 hover:shadow-md hover:border-brand-gold/55 transition-all group"
         >
           <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
             <Plus size={22} />
@@ -240,7 +240,7 @@ function AlbumsPageInner() {
       </div>
 
       {/* 검색/필터/정렬 바 */}
-      <div data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-4 shadow-sm border border-brand-gold/10 flex flex-col lg:flex-row gap-3">
+      <div data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-4 shadow-sm border border-brand-gold/35 flex flex-col lg:flex-row gap-3">
         <div className="relative flex-1">
           <Search
             size={16}
@@ -251,14 +251,14 @@ function AlbumsPageInner() {
             placeholder="제목으로 검색..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-brand-beige/40 dark:bg-black/30 border border-brand-gold/20 rounded-xl text-sm focus:outline-none focus:border-brand-gold dark:text-white"
+            className="w-full pl-9 pr-4 py-2 bg-brand-beige/40 dark:bg-black/30 border border-brand-gold/55 rounded-xl text-sm focus:outline-none focus:border-brand-gold dark:text-white"
           />
         </div>
         <div className="flex flex-wrap gap-3">
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 bg-brand-beige/40 dark:bg-black/30 border border-brand-gold/20 rounded-xl text-sm focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
+            className="px-3 py-2 bg-brand-beige/40 dark:bg-black/30 border border-brand-gold/55 rounded-xl text-sm focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
           >
             <option value="ALL">전체 카테고리</option>
             {ALBUM_CATEGORIES.map((c) => (
@@ -270,7 +270,7 @@ function AlbumsPageInner() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 bg-brand-beige/40 dark:bg-black/30 border border-brand-gold/20 rounded-xl text-sm focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
+            className="px-3 py-2 bg-brand-beige/40 dark:bg-black/30 border border-brand-gold/55 rounded-xl text-sm focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
           >
             <option value="ALL">전체 상태</option>
             {ALBUM_STATUSES.map((s) => (
@@ -287,7 +287,7 @@ function AlbumsPageInner() {
             <select
               value={sortKey}
               onChange={(e) => setSortKey(e.target.value as SortKey)}
-              className="pl-8 pr-3 py-2 bg-brand-beige/40 dark:bg-black/30 border border-brand-gold/20 rounded-xl text-sm focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
+              className="pl-8 pr-3 py-2 bg-brand-beige/40 dark:bg-black/30 border border-brand-gold/55 rounded-xl text-sm focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
             >
               {SORT_OPTIONS.map((o) => (
                 <option key={o.key} value={o.key}>
@@ -311,7 +311,7 @@ function AlbumsPageInner() {
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-gold" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-16 text-center text-brand-navy-light/50 bg-white/50 dark:bg-[#32221A]/50 rounded-2xl border border-dashed border-brand-gold/30">
+        <div className="py-16 text-center text-brand-navy-light/50 bg-white/50 dark:bg-[#32221A]/50 rounded-2xl border border-dashed border-brand-gold/55">
           {albums.length === 0
             ? "등록된 앨범이 없습니다. 새 앨범을 추가해보세요."
             : "조건에 맞는 앨범이 없습니다."}
@@ -322,7 +322,7 @@ function AlbumsPageInner() {
             <div
               key={album.id}
               onClick={() => router.push(`/admin/albums/${album.id}`)}
-              data-glass className="group cursor-pointer flex items-center gap-4 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-3 sm:p-4 shadow-sm border border-brand-gold/10 hover:shadow-md hover:border-brand-gold/30 transition-all"
+              data-glass className="group cursor-pointer flex items-center gap-4 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-3 sm:p-4 shadow-sm border border-brand-gold/35 hover:shadow-md hover:border-brand-gold/55 transition-all"
             >
               {/* 정보 영역 */}
               <div className="min-w-0 flex-1">
@@ -385,7 +385,7 @@ function AlbumsPageInner() {
       {/* 새 앨범 모달 */}
       {isCreateOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-brand-gold/20">
+          <div data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-brand-gold/55">
             <div className="px-6 py-4 border-b border-brand-gold/10 bg-brand-beige/30 dark:bg-black/20 flex justify-between items-center">
               <h3 className="text-lg font-bold text-brand-navy dark:text-white">
                 새 앨범 추가
@@ -408,7 +408,7 @@ function AlbumsPageInner() {
                   autoFocus
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
+                  className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/55 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
                 />
               </div>
               <div>
@@ -419,7 +419,7 @@ function AlbumsPageInner() {
                   type="date"
                   value={newDate}
                   onChange={(e) => setNewDate(e.target.value)}
-                  className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
+                  className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/55 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white"
                 />
               </div>
               <div>
@@ -429,7 +429,7 @@ function AlbumsPageInner() {
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
-                  className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/20 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
+                  className="w-full px-4 py-2 bg-white dark:bg-black/30 border border-brand-gold/55 rounded-xl focus:outline-none focus:border-brand-gold dark:text-white cursor-pointer"
                 >
                   {ALBUM_CATEGORIES.map((c) => (
                     <option key={c.code} value={c.code}>

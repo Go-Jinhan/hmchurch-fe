@@ -106,7 +106,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
               </h2>
               <button
                 onClick={onClose}
-                data-glass className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full border border-brand-gold/35 bg-white/45 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8"
+                data-glass className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full border border-brand-gold/55 bg-white/45 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8"
               >
                 <X size={24} />
               </button>
@@ -115,7 +115,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
             {/* Modal Body */}
             <div className="overflow-y-auto p-6 md:p-10 custom-scrollbar">
               {/* Tab Headers */}
-              <div className="flex flex-wrap justify-center border-b border-brand-gold/20 dark:border-brand-gold/10 mb-10 max-w-2xl mx-auto gap-2">
+              <div className="flex flex-wrap justify-center border-b border-brand-gold/55 dark:border-brand-gold/10 mb-10 max-w-2xl mx-auto gap-2">
                 {PROFILE_TABS.map((tab) => (
                   <button
                     key={tab.id}
@@ -146,7 +146,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  data-glass className="relative bg-white/45 dark:bg-[#32221A]/55 p-6 md:p-8 rounded-2xl border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
+                  data-glass className="relative bg-white/45 dark:bg-[#32221A]/55 p-6 md:p-8 rounded-2xl border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
                 >
                   {activeTab === "career" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">

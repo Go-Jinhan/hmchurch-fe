@@ -114,7 +114,7 @@ export default function NotebookLMSection() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mx-auto mb-16"
         >
-          <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/30 bg-white/70 dark:bg-[#111827]/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
+          <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/55 bg-white/70 dark:bg-[#111827]/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
             <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-gold to-amber-500" />
             <div className="flex items-start gap-4">
               <div className="rounded-xl bg-brand-gold/15 dark:bg-brand-gold/10 p-2.5 shrink-0 animate-pulse">
@@ -162,7 +162,7 @@ export default function NotebookLMSection() {
                     </div>
 
                     {/* AI 학습 완료 소형 태그 뱃지 */}
-                    <span data-glass className="relative inline-flex items-center gap-1 rounded-full border border-brand-gold/30 bg-brand-gold/5 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold text-brand-gold group-hover:bg-brand-gold/25 transition-colors">
+                    <span data-glass className="relative inline-flex items-center gap-1 rounded-full border border-brand-gold/55 bg-brand-gold/5 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold text-brand-gold group-hover:bg-brand-gold/25 transition-colors">
                       <Sparkles className="h-3 w-3 text-brand-gold animate-bounce" />
                       {item.badge}
                     </span>

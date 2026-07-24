@@ -267,7 +267,7 @@ export function OriginalSignUpPage() {
     <div className="min-h-screen bg-brand-beige px-4 pt-28 pb-16 dark:bg-[#2A1B12] sm:px-6 sm:pt-36 sm:pb-20">
       <div
         data-glass
-        className="relative mx-auto w-full max-w-lg rounded-2xl border border-brand-gold/35 bg-[#F1E4D3] p-5 shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8 sm:p-7"
+        className="relative mx-auto w-full max-w-lg rounded-2xl border border-brand-gold/55 bg-[#F1E4D3] p-5 shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8 sm:p-7"
       >
         <div className="mb-6 sm:mb-7">
           <span className="text-[11px] font-bold uppercase tracking-widest text-brand-gold sm:text-xs">
@@ -411,7 +411,7 @@ export function OriginalSignUpPage() {
 
           <fieldset
             data-glass
-            className="relative rounded-xl border border-brand-gold/35 bg-white/40 p-4 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md dark:border-white/12 dark:bg-black/25 dark:ring-white/8"
+            className="relative rounded-xl border border-brand-gold/55 bg-white/40 p-4 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:bg-black/25 dark:ring-white/8"
           >
             <legend className="px-1 text-sm font-semibold text-brand-navy dark:text-brand-grey">
               한마음개혁교회 등록 교인 여부
@@ -445,7 +445,7 @@ export function OriginalSignUpPage() {
             className={`rounded-xl border p-4 transition ${
               visibleError("privacyConsent")
                 ? "border-red-500 bg-red-50 dark:bg-red-950/20"
-                : "border-brand-gold/20 bg-brand-beige/30 dark:bg-black/20"
+                : "border-brand-gold/55 bg-brand-beige/30 dark:bg-black/20"
             }`}
           >
             <label className="flex cursor-pointer items-start gap-3">
@@ -607,7 +607,7 @@ function MemberOption({
       className={`relative flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold transition ${
         selected
           ? "border-white/35 bg-brand-gold/88 text-white ring-1 ring-inset ring-white/25 backdrop-blur-md dark:text-brand-navy"
-          : "border-brand-gold/35 bg-white/45 text-brand-navy ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md hover:border-brand-gold/50 dark:border-white/12 dark:bg-black/25 dark:text-brand-grey dark:ring-white/8"
+          : "border-brand-gold/55 bg-white/45 text-brand-navy ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md hover:border-brand-gold/50 dark:border-white/12 dark:bg-black/25 dark:text-brand-grey dark:ring-white/8"
       }`}
     >
       <input
@@ -619,7 +619,7 @@ function MemberOption({
       />
       <span
         className={`flex h-5 w-5 items-center justify-center rounded-full border ${
-          selected ? "border-current bg-white/20" : "border-brand-gold/30"
+          selected ? "border-current bg-white/20" : "border-brand-gold/55"
         }`}
       >
         {selected && <Check size={14} strokeWidth={3} />}
@@ -654,7 +654,7 @@ function ConsentBox({
       className={`relative rounded-xl border p-4 ring-1 ring-inset backdrop-blur-md transition ${
         invalid
           ? "border-red-500/60 bg-red-500/10 ring-white/25 dark:bg-red-950/25"
-          : "border-brand-gold/35 bg-white/40 ring-brand-gold/20 dark:border-white/12 dark:bg-black/25 dark:ring-white/8"
+          : "border-brand-gold/55 bg-white/40 ring-brand-gold/35 dark:border-white/12 dark:bg-black/25 dark:ring-white/8"
       }`}
     >
       <label className="flex cursor-pointer items-start gap-3">

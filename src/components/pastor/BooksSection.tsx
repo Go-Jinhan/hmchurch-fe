@@ -35,10 +35,10 @@ export default function BooksSection() {
             >
               <Link
                 href={`/pastor/books/${book.slug}`}
-                data-glass className="relative rounded-2xl md:rounded-3xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-3 md:p-6 hover:shadow-md transition-all duration-300 flex h-full flex-col md:flex-row gap-3 md:gap-6 items-center group hover:border-brand-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                data-glass className="relative rounded-2xl md:rounded-3xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-3 md:p-6 hover:shadow-md transition-all duration-300 flex h-full flex-col md:flex-row gap-3 md:gap-6 items-center group hover:border-brand-gold/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
               >
                 {/* Book Cover Image */}
-                <div className="w-full max-w-[92px] aspect-[8/11] md:w-32 md:h-44 md:max-w-none md:aspect-auto rounded-lg shadow-md relative overflow-hidden flex-shrink-0 select-none group-hover:scale-105 transition-transform duration-300 bg-brand-grey dark:bg-[#32221A] border border-brand-gold/10">
+                <div className="w-full max-w-[92px] aspect-[8/11] md:w-32 md:h-44 md:max-w-none md:aspect-auto rounded-lg shadow-md relative overflow-hidden flex-shrink-0 select-none group-hover:scale-105 transition-transform duration-300 bg-brand-grey dark:bg-[#32221A] border border-brand-gold/35">
                   <Image
                     src={book.image}
                     alt={book.title}

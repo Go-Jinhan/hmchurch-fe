@@ -99,7 +99,7 @@ const PILLARS = [
 
 export default function PolitySection() {
   return (
-    <section className="py-24 px-6 bg-brand-beige/10 dark:bg-[#120b05] border-t border-brand-gold/20">
+    <section className="py-24 px-6 bg-brand-beige/10 dark:bg-[#120b05] border-t border-brand-gold/55">
       <div className="max-w-5xl mx-auto">
         
         {/* ─── 섹션 헤더 ────────────────────────────────────────────────── */}
@@ -176,7 +176,7 @@ export default function PolitySection() {
             {COURTS.map((court, i) => (
               <div 
                 key={court.level}
-                data-glass className="relative bg-[#F1E4D3] dark:bg-[#1a1208]/70 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-6 rounded-2xl flex flex-col md:flex-row gap-4 md:gap-8 items-start md:items-center"
+                data-glass className="relative bg-[#F1E4D3] dark:bg-[#1a1208]/70 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-6 rounded-2xl flex flex-col md:flex-row gap-4 md:gap-8 items-start md:items-center"
               >
                 {/* 1심/2심/3심 구분 뱃지 */}
                 <div data-glass className="relative w-12 h-12 shrink-0 rounded-xl bg-brand-gold/12 text-brand-gold flex items-center justify-center font-mono font-black text-xs border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 shadow-inner">
@@ -191,11 +191,11 @@ export default function PolitySection() {
 
                 {/* 상세 설명 표 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 text-xs md:text-sm text-left">
-                  <div className="pl-4 border-l-2 border-brand-gold/20">
+                  <div className="pl-4 border-l-2 border-brand-gold/55">
                     <span className="font-semibold text-brand-navy dark:text-brand-gold block mb-1">👥 조직 대표 구성</span>
                     <p className="text-gray-500 dark:text-gray-400 font-light leading-relaxed">{court.composition}</p>
                   </div>
-                  <div className="pl-4 border-l-2 border-brand-gold/20">
+                  <div className="pl-4 border-l-2 border-brand-gold/55">
                     <span className="font-semibold text-brand-navy dark:text-brand-gold block mb-1">🎯 주요 사역 및 권한</span>
                     <p className="text-gray-500 dark:text-gray-400 font-light leading-relaxed">{court.duty}</p>
                   </div>
@@ -215,7 +215,7 @@ export default function PolitySection() {
             {PILLARS.map((pillar, i) => (
               <div 
                 key={pillar.num}
-                data-glass className="relative bg-[#F1E4D3] dark:bg-[#1a1208]/60 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-5 rounded-xl text-center flex flex-col justify-between"
+                data-glass className="relative bg-[#F1E4D3] dark:bg-[#1a1208]/60 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-5 rounded-xl text-center flex flex-col justify-between"
               >
                 <div>
                   <div data-glass className="relative w-8 h-8 rounded-full bg-brand-gold/10 text-brand-gold text-xs font-mono font-bold mx-auto mb-3.5 flex items-center justify-center border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">

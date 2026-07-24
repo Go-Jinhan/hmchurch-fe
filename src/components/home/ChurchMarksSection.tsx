@@ -79,7 +79,7 @@ export default function ChurchMarksSection() {
               transition={{ duration: 0.8, delay: 0.1 }}
               className="lg:col-span-7 space-y-6"
             >
-              <div data-glass className="relative border border-brand-gold/35 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300">
+              <div data-glass className="relative border border-brand-gold/55 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300">
                 <h4 className="text-lg font-bold text-brand-gold mb-3 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
                   Lectio Continua (연속강해설교)
@@ -89,7 +89,7 @@ export default function ChurchMarksSection() {
                 </p>
               </div>
 
-              <div data-glass className="relative border border-brand-gold/35 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300">
+              <div data-glass className="relative border border-brand-gold/55 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300">
                 <h4 className="text-lg font-bold text-brand-gold mb-3 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
                   설교 선포의 신적 실재성
@@ -144,7 +144,7 @@ export default function ChurchMarksSection() {
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Baptism Card */}
-                <div data-glass className="relative border border-brand-gold/35 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 rounded-3xl p-6 shadow-sm hover:shadow-md hover:border-brand-burgundy/30 transition-all duration-300">
+                <div data-glass className="relative border border-brand-gold/55 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 rounded-3xl p-6 shadow-sm hover:shadow-md hover:border-brand-burgundy/30 transition-all duration-300">
                   <div data-glass className="relative w-10 h-10 rounded-xl bg-brand-burgundy/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-brand-burgundy mb-4 font-bold text-sm">세례</div>
                   <h4 className="text-base font-bold text-brand-navy dark:text-brand-grey mb-2">그리스도와의 신비적 접붙임</h4>
                   <p className="text-xs text-brand-navy-light dark:text-brand-grey/80 leading-relaxed">
@@ -153,7 +153,7 @@ export default function ChurchMarksSection() {
                 </div>
 
                 {/* Holy Supper Card */}
-                <div data-glass className="relative border border-brand-gold/35 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 rounded-3xl p-6 shadow-sm hover:shadow-md hover:border-brand-green/30 transition-all duration-300">
+                <div data-glass className="relative border border-brand-gold/55 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 rounded-3xl p-6 shadow-sm hover:shadow-md hover:border-brand-green/30 transition-all duration-300">
                   <div data-glass className="relative w-10 h-10 rounded-xl bg-brand-green/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-brand-green mb-4 font-bold text-sm">성찬</div>
                   <h4 className="text-base font-bold text-brand-navy dark:text-brand-grey mb-2">성령을 통한 실제적 은혜 교제</h4>
                   <p className="text-xs text-brand-navy-light dark:text-brand-grey/80 leading-relaxed">
@@ -212,7 +212,7 @@ export default function ChurchMarksSection() {
 
               <div className="space-y-4">
                 {/* Purpose 1 */}
-                <div data-glass className="relative flex gap-4 items-start border border-brand-gold/35 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 p-5 rounded-2xl hover:border-brand-gold/40 transition-all duration-300">
+                <div data-glass className="relative flex gap-4 items-start border border-brand-gold/55 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 p-5 rounded-2xl hover:border-brand-gold/40 transition-all duration-300">
                   <span data-glass className="relative p-2 bg-brand-gold/12 text-brand-gold rounded-lg border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 font-bold text-xs shrink-0">목적 1</span>
                   <div>
                     <h5 className="font-bold text-brand-navy dark:text-brand-grey text-sm md:text-base">삼위 하나님의 영광 수호 (Sol Deo Gloria)</h5>
@@ -223,7 +223,7 @@ export default function ChurchMarksSection() {
                 </div>
 
                 {/* Purpose 2 */}
-                <div data-glass className="relative flex gap-4 items-start border border-brand-gold/35 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 p-5 rounded-2xl hover:border-brand-gold/40 transition-all duration-300">
+                <div data-glass className="relative flex gap-4 items-start border border-brand-gold/55 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 p-5 rounded-2xl hover:border-brand-gold/40 transition-all duration-300">
                   <span data-glass className="relative p-2 bg-brand-gold/12 text-brand-gold rounded-lg border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 font-bold text-xs shrink-0">목적 2</span>
                   <div>
                     <h5 className="font-bold text-brand-navy dark:text-brand-grey text-sm md:text-base">그리스도의 몸인 공동체의 거룩성 보존</h5>
@@ -234,7 +234,7 @@ export default function ChurchMarksSection() {
                 </div>
 
                 {/* Purpose 3 */}
-                <div data-glass className="relative flex gap-4 items-start border border-brand-gold/35 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 p-5 rounded-2xl hover:border-brand-gold/40 transition-all duration-300">
+                <div data-glass className="relative flex gap-4 items-start border border-brand-gold/55 bg-[#F1E4D3] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#261A12]/70 dark:ring-white/8 p-5 rounded-2xl hover:border-brand-gold/40 transition-all duration-300">
                   <span data-glass className="relative p-2 bg-brand-gold/12 text-brand-gold rounded-lg border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 font-bold text-xs shrink-0">목적 3</span>
                   <div>
                     <h5 className="font-bold text-brand-navy dark:text-brand-grey text-sm md:text-base">범죄한 형제의 회개와 영혼의 구원 (회복)</h5>

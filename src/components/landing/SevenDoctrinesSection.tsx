@@ -129,7 +129,7 @@ export default function SevenDoctrinesSection() {
               whileInView="visible"
               custom={i * 0.08}
               viewport={{ once: true, margin: "-40px" }}
-              className="bg-white border border-brand-gold/15 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-md hover:border-brand-gold/45 transition-all duration-300 flex flex-col justify-between"
+              className="bg-white border border-brand-gold/40 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-md hover:border-brand-gold/45 transition-all duration-300 flex flex-col justify-between"
             >
               <div className="space-y-5">
                 {/* 카드 상단 헤더 */}
@@ -145,7 +145,7 @@ export default function SevenDoctrinesSection() {
                       </h3>
                     </div>
                   </div>
-                  <div className="px-2.5 py-0.5 bg-brand-gold/10 border border-brand-gold/15 rounded-full">
+                  <div className="px-2.5 py-0.5 bg-brand-gold/10 border border-brand-gold/40 rounded-full">
                     <span className="text-[10px] font-bold text-brand-gold tracking-wide">
                       {doc.tagline}
                     </span>
@@ -158,7 +158,7 @@ export default function SevenDoctrinesSection() {
                 </p>
 
                 {/* 요약 */}
-                <p className="text-sm md:text-base font-serif font-semibold italic text-brand-navy leading-relaxed border-l-2 border-brand-gold/30 pl-3">
+                <p className="text-sm md:text-base font-serif font-semibold italic text-brand-navy leading-relaxed border-l-2 border-brand-gold/55 pl-3">
                   &ldquo;{doc.summary}&rdquo;
                 </p>
 

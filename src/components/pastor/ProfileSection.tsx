@@ -60,7 +60,7 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          data-glass className="relative w-full rounded-3xl overflow-hidden bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] lg:sticky lg:top-32"
+          data-glass className="relative w-full rounded-3xl overflow-hidden bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] lg:sticky lg:top-32"
         >
           <div className="aspect-square w-full relative overflow-hidden border-b border-brand-gold/10 bg-white dark:bg-[#32221A]">
             <div
@@ -94,7 +94,7 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
               <h3 className="text-[21px] md:text-[25px] lg:text-xl font-bold text-brand-navy dark:text-brand-grey">신원균 담임목사</h3>
               <button
                 onClick={onOpenModal}
-                className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-gold/25 hover:border-brand-gold dark:border-brand-gold/15 dark:hover:border-brand-gold bg-brand-gold/5 dark:bg-brand-gold/5 hover:bg-brand-gold/10 dark:hover:bg-brand-gold/10 text-brand-gold dark:text-[#EAD0B9] dark:hover:text-white transition-all duration-300 text-xs font-bold tracking-wider shadow-sm hover:shadow"
+                className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-gold/55 hover:border-brand-gold dark:border-brand-gold/15 dark:hover:border-brand-gold bg-brand-gold/5 dark:bg-brand-gold/5 hover:bg-brand-gold/10 dark:hover:bg-brand-gold/10 text-brand-gold dark:text-[#EAD0B9] dark:hover:text-white transition-all duration-300 text-xs font-bold tracking-wider shadow-sm hover:shadow"
                 aria-label="상세 이력 보기"
               >
                 <Info size={13} className="shrink-0" />
@@ -175,7 +175,7 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            data-glass className="mt-12 p-8 md:p-10 rounded-2xl relative bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)]"
+            data-glass className="mt-12 p-8 md:p-10 rounded-2xl relative bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)]"
           >
             <div className="absolute top-0 left-0 w-1.5 h-full bg-brand-gold rounded-l-2xl"></div>
             <h3 className="text-lg md:text-xl font-bold text-brand-navy dark:text-brand-gold mb-5 flex items-center gap-2">

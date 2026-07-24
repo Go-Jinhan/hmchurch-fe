@@ -821,7 +821,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               {/* 데스크탑용 작은 카드 */}
               <div
                 data-glass="glow"
-                className="group relative grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]"
+                className="group relative grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/40 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]"
               >
                 <div className="relative overflow-hidden bg-[#1F1712]">
                   <motion.div
@@ -907,7 +907,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       e.stopPropagation();
                       handleCopyProfileText(person);
                     }}
-                    className="absolute right-3.5 top-3.5 flex items-center gap-1.5 rounded-full bg-brand-gold/15 px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/30 hover:text-brand-navy dark:hover:text-white cursor-pointer border border-brand-gold/30 shadow-sm"
+                    className="absolute right-3.5 top-3.5 flex items-center gap-1.5 rounded-full bg-brand-gold/15 px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/30 hover:text-brand-navy dark:hover:text-white cursor-pointer border border-brand-gold/55 shadow-sm"
                     title="프로필 복사"
                   >
                     {copiedProfile ? (
@@ -931,7 +931,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   <p className="mt-2.5 text-sm leading-relaxed text-brand-navy dark:text-brand-grey font-medium break-keep">
                     <strong>{person.name}</strong>{getJosa(person.name, '은/는')} {person.influence}{getJosa(person.influence, '을/를')} 정초하여 후대에 지대한 공헌을 하였으며, 신학적 흐름상 <strong>{person.relation}</strong>의 밀접한 계보를 이루고 있습니다.
                   </p>
-                  <div className="mt-4 pt-4 border-t border-brand-gold/20">
+                  <div className="mt-4 pt-4 border-t border-brand-gold/55">
                     <span className="text-xs font-black uppercase tracking-wider text-brand-gold">주요 저서 (BOOKS)</span>
                     <div className="mt-1.5 flex items-start gap-2">
                       <span className="mt-0.5 text-xs text-brand-gold">📖</span>

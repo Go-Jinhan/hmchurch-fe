@@ -26,7 +26,7 @@ export default function SignUpCompletePage() {
 
   return (
     <main className="min-h-screen bg-brand-beige px-6 pt-36 pb-20 dark:bg-[#2A1B12]">
-      <section data-glass className="relative mx-auto w-full max-w-lg rounded-2xl bg-[#F1E4D3] p-7 text-center shadow-sm border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#32221A]/70">
+      <section data-glass className="relative mx-auto w-full max-w-lg rounded-2xl bg-[#F1E4D3] p-7 text-center shadow-sm border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#32221A]/70">
         <div data-glass className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-gold/12 text-brand-gold border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
           <CheckCircle2 size={30} />
         </div>

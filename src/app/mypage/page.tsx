@@ -34,15 +34,15 @@ const MEMBER_STATUS_STYLES: Record<ChurchPosition, string> = {
   NEWCOMER:
     "border-brand-green/20 bg-brand-green/10 text-brand-green dark:text-brand-green-light",
   REGISTERED_MEMBER:
-    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+    "border-brand-gold/55 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
   DEACON:
-    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+    "border-brand-gold/55 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
   ELDER:
-    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+    "border-brand-gold/55 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
   PASTOR:
-    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+    "border-brand-gold/55 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
   SENIOR_PASTOR:
-    "border-brand-gold/25 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
+    "border-brand-gold/55 bg-brand-gold/15 text-brand-gold dark:text-brand-gold-dark",
 };
 
 function formatJoinDate(value: string) {
@@ -104,7 +104,7 @@ export default function MyPage() {
       <div className="mx-auto w-full max-w-6xl">
         <section
           data-glass
-          className="relative overflow-hidden rounded-[1.75rem] border border-brand-gold/35 bg-[#F1E4D3] shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8"
+          className="relative overflow-hidden rounded-[1.75rem] border border-brand-gold/55 bg-[#F1E4D3] shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8"
         >
           <div className="border-b border-white/40 bg-white/35 px-6 py-5 backdrop-blur-md dark:border-white/10 dark:bg-[#3A281E]/60 sm:px-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -121,7 +121,7 @@ export default function MyPage() {
                 <Link
                   href="/mypage/edit"
                   data-glass
-                  className="relative inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-gold/35 bg-white/45 px-4 text-sm font-bold text-brand-navy ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md transition hover:border-brand-gold/50 hover:text-brand-gold dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey dark:ring-white/8"
+                  className="relative inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-gold/55 bg-white/45 px-4 text-sm font-bold text-brand-navy ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md transition hover:border-brand-gold/50 hover:text-brand-gold dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey dark:ring-white/8"
                 >
                   <Settings size={16} />
                   정보 수정
@@ -130,7 +130,7 @@ export default function MyPage() {
                   <Link
                     href="/admin"
                     data-glass
-                  className="relative inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-gold/35 bg-white/45 px-4 text-sm font-bold text-brand-navy ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md transition hover:border-brand-gold/50 hover:text-brand-gold dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey dark:ring-white/8"
+                  className="relative inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-gold/55 bg-white/45 px-4 text-sm font-bold text-brand-navy ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md transition hover:border-brand-gold/50 hover:text-brand-gold dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey dark:ring-white/8"
                   >
                     <ShieldCheck size={16} />
                     관리자
@@ -277,7 +277,7 @@ function SummaryTile({
   return (
     <div
       data-glass
-      className="relative rounded-2xl border border-brand-gold/35 bg-white/45 p-4 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/45 dark:ring-white/8"
+      className="relative rounded-2xl border border-brand-gold/55 bg-white/45 p-4 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/45 dark:ring-white/8"
     >
       <div className="flex items-center gap-2 text-brand-gold">
         <Icon size={15} />
@@ -304,7 +304,7 @@ function InfoItem({
   return (
     <div
       data-glass
-      className="relative flex min-w-0 items-center gap-3 rounded-2xl border border-brand-gold/35 bg-white/45 px-4 py-3.5 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/45 dark:ring-white/8"
+      className="relative flex min-w-0 items-center gap-3 rounded-2xl border border-brand-gold/55 bg-white/45 px-4 py-3.5 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/45 dark:ring-white/8"
     >
       <span
         data-glass
@@ -324,7 +324,7 @@ function InfoItem({
         {trailingValue && (
           <span
             data-glass
-            className="relative shrink-0 rounded-full border border-brand-gold/35 bg-brand-gold/12 px-2.5 py-1 text-xs font-extrabold text-brand-gold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
+            className="relative shrink-0 rounded-full border border-brand-gold/55 bg-brand-gold/12 px-2.5 py-1 text-xs font-extrabold text-brand-gold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
           >
             {trailingValue}
           </span>

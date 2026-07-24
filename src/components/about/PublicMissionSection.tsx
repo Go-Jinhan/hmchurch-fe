@@ -440,12 +440,12 @@ const MISSION_CATEGORIES: MissionCategory[] = [
    ─────────────────────────────────────────── */
 
 const TONE_CLASS: Record<MissionCategory["tone"], string> = {
-  gold: "border-brand-gold/55 bg-brand-gold/10 text-brand-gold dark:border-brand-gold/25 dark:bg-brand-gold/15",
+  gold: "border-brand-gold/55 bg-brand-gold/10 text-brand-gold dark:border-brand-gold/55 dark:bg-brand-gold/15",
   green:
     "border-brand-green/45 bg-brand-green/10 text-brand-green dark:border-brand-green/30 dark:bg-brand-green/15",
   burgundy:
     "border-brand-burgundy/45 bg-brand-burgundy/10 text-brand-burgundy dark:border-brand-burgundy/30 dark:bg-brand-burgundy/15",
-  navy: "border-brand-navy/30 bg-brand-navy/5 text-brand-navy dark:border-brand-gold/20 dark:bg-white/5 dark:text-brand-gold",
+  navy: "border-brand-navy/30 bg-brand-navy/5 text-brand-navy dark:border-brand-gold/55 dark:bg-white/5 dark:text-brand-gold",
 };
 
 /* ───────────────────────────────────────────
@@ -617,7 +617,7 @@ export default function PublicMissionSection() {
                     <article
                       key={goal.title}
                       onClick={() => setModalGoalIndex(index)}
-                      data-glass className="group relative cursor-pointer rounded-2xl p-5 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md hover:-translate-y-0.5"
+                      data-glass className="group relative cursor-pointer rounded-2xl p-5 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/55 hover:shadow-md hover:-translate-y-0.5"
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
@@ -655,7 +655,7 @@ export default function PublicMissionSection() {
                           {goal.tags.slice(0, 3).map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-full border border-brand-gold/15 bg-white/60 px-2.5 py-0.5 text-[10px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
+                              className="rounded-full border border-brand-gold/40 bg-white/60 px-2.5 py-0.5 text-[10px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
                             >
                               {tag}
                             </span>

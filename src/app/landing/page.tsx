@@ -216,7 +216,7 @@ export default function LandingPage() {
             whileInView="visible"
             custom={0.15}
             viewport={{ once: true, margin: "-60px" }}
-            className="bg-white dark:bg-[#1a1208] rounded-3xl p-8 md:p-12 border border-brand-gold/15 shadow-sm mb-16"
+            className="bg-white dark:bg-[#1a1208] rounded-3xl p-8 md:p-12 border border-brand-gold/40 shadow-sm mb-16"
           >
             <div className="flex items-start gap-5 mb-8 pb-8 border-b border-brand-gold/15">
               <div className="shrink-0 w-14 h-14 rounded-2xl bg-brand-gold/10 flex items-center justify-center">
@@ -265,7 +265,7 @@ export default function LandingPage() {
                 whileInView="visible"
                 custom={idx * 0.12}
                 viewport={{ once: true, margin: "-50px" }}
-                className="bg-white dark:bg-[#1a1208] border border-brand-gold/15 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300"
+                className="bg-white dark:bg-[#1a1208] border border-brand-gold/40 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300"
               >
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center text-2xl shrink-0">
@@ -371,7 +371,7 @@ export default function LandingPage() {
                 <div
                   key={item.id}
                   onClick={() => setSelectedFaq(item)}
-                  className="w-48 h-48 md:w-56 md:h-56 min-w-[192px] md:min-w-[224px] shrink-0 bg-white dark:bg-[#261a0d] border border-brand-gold/15 hover:border-brand-gold/50 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between group"
+                  className="w-48 h-48 md:w-56 md:h-56 min-w-[192px] md:min-w-[224px] shrink-0 bg-white dark:bg-[#261a0d] border border-brand-gold/40 hover:border-brand-gold/50 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-3">
@@ -415,7 +415,7 @@ export default function LandingPage() {
               exit={{ scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.4 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl bg-white dark:bg-[#1a1208] border border-brand-gold/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]"
+              className="w-full max-w-2xl bg-white dark:bg-[#1a1208] border border-brand-gold/55 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]"
             >
               {/* 모달 헤더 */}
               <div className="p-6 md:p-8 border-b border-brand-gold/10 flex justify-between items-start gap-4">

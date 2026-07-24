@@ -132,7 +132,7 @@ export default function TheologicalLineageSection() {
                   onClick={handleCopyImage}
                   disabled={copyStatus === "loading"}
                   data-glass
-                  className="relative inline-flex items-center gap-1.5 rounded-full border border-brand-gold/35 bg-brand-gold/12 px-4 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white cursor-pointer disabled:opacity-50 dark:border-white/12 dark:ring-white/8"
+                  className="relative inline-flex items-center gap-1.5 rounded-full border border-brand-gold/55 bg-brand-gold/12 px-4 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white cursor-pointer disabled:opacity-50 dark:border-white/12 dark:ring-white/8"
                 >
                   {copyStatus === "loading" ? (
                     <>
@@ -166,7 +166,7 @@ export default function TheologicalLineageSection() {
               <button
                 onClick={() => setViewMode(viewMode === "timeline" ? "gallery" : "timeline")}
                 data-glass
-                className="relative inline-flex items-center gap-2 rounded-full border border-brand-gold/35 bg-brand-gold/12 px-5 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white dark:border-white/12 dark:bg-brand-navy-light/25 dark:ring-white/8 cursor-pointer"
+                className="relative inline-flex items-center gap-2 rounded-full border border-brand-gold/55 bg-brand-gold/12 px-5 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white dark:border-white/12 dark:bg-brand-navy-light/25 dark:ring-white/8 cursor-pointer"
               >
                 {viewMode === "timeline" ? (
                   <>
@@ -225,7 +225,7 @@ export default function TheologicalLineageSection() {
                     key={person.name}
                     onClick={() => setSelectedPersonIndex(index)}
                     data-glass="glow"
-                    className="group relative overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
+                    className="group relative overflow-hidden rounded-2xl border border-brand-gold/35 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/55 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
                   >
                     {/* 이미지 */}
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
@@ -254,7 +254,7 @@ export default function TheologicalLineageSection() {
                           <h4 className="text-2xl sm:text-lg font-extrabold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
                             {person.name}
                           </h4>
-                          <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-3 py-1 sm:px-2.5 sm:py-1 text-sm sm:text-xs font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
+                          <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/55 px-3 py-1 sm:px-2.5 sm:py-1 text-sm sm:text-xs font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/55">
                             {person.stream}
                           </span>
                         </div>
@@ -336,14 +336,14 @@ export default function TheologicalLineageSection() {
                           <div className="flex items-center justify-between w-full gap-3 flex-wrap">
                             <span
                               data-glass
-                              className="relative rounded-full bg-brand-gold/15 border border-brand-gold/35 ring-1 ring-inset ring-white/30 backdrop-blur-md px-4 py-2 text-xs font-bold text-brand-gold tracking-wider dark:border-white/12 dark:ring-white/8"
+                              className="relative rounded-full bg-brand-gold/15 border border-brand-gold/55 ring-1 ring-inset ring-white/30 backdrop-blur-md px-4 py-2 text-xs font-bold text-brand-gold tracking-wider dark:border-white/12 dark:ring-white/8"
                             >
                               {person.stream}
                             </span>
                             <button
                               onClick={() => handleCopyProfileText(person)}
                               data-glass
-                              className="relative flex items-center gap-1 rounded-full bg-brand-gold/12 border border-brand-gold/35 ring-1 ring-inset ring-white/30 backdrop-blur-md px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/85 hover:text-white cursor-pointer shadow-[0_2px_6px_rgba(88,63,47,0.10)] dark:border-white/12 dark:ring-white/8"
+                              className="relative flex items-center gap-1 rounded-full bg-brand-gold/12 border border-brand-gold/55 ring-1 ring-inset ring-white/30 backdrop-blur-md px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/85 hover:text-white cursor-pointer shadow-[0_2px_6px_rgba(88,63,47,0.10)] dark:border-white/12 dark:ring-white/8"
                             >
                               {copiedProfile ? (
                                 <>

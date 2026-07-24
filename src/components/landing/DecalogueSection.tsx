@@ -161,7 +161,7 @@ export default function DecalogueSection() {
             whileInView="visible"
             custom={0.1}
             viewport={{ once: true, margin: "-60px" }}
-            data-glass className="bg-[#F1E4D3] dark:bg-[#261a0d]/70 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
+            data-glass className="bg-[#F1E4D3] dark:bg-[#261a0d]/70 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
           >
             {/* 돌판 장식 아치 라인 */}
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-gold/10 via-brand-gold/40 to-brand-gold/10" />
@@ -218,7 +218,7 @@ export default function DecalogueSection() {
                     {/* ✨ 호버 시 자연스럽게 아래로 슬라이딩되어 노출되는 목사님 및 개혁주의 실천지침 영역 */}
                     <div
                       className={`transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden pl-1 sm:pl-9 ${
-                        isHovered ? "max-h-[300px] opacity-100 mt-4 pt-4 border-t border-brand-gold/20" : "max-h-0 opacity-0"
+                        isHovered ? "max-h-[300px] opacity-100 mt-4 pt-4 border-t border-brand-gold/55" : "max-h-0 opacity-0"
                       }`}
                     >
                       <h5 className="text-xs font-bold text-brand-gold flex items-center gap-1.5 mb-2.5">
@@ -245,7 +245,7 @@ export default function DecalogueSection() {
             whileInView="visible"
             custom={0.2}
             viewport={{ once: true, margin: "-60px" }}
-            data-glass className="bg-[#F1E4D3] dark:bg-[#261a0d]/70 border border-brand-gold/35 ring-1 ring-inset ring-brand-gold/20 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
+            data-glass className="bg-[#F1E4D3] dark:bg-[#261a0d]/70 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
           >
             {/* 돌판 장식 아치 라인 */}
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-gold/10 via-brand-gold/40 to-brand-gold/10" />
@@ -302,7 +302,7 @@ export default function DecalogueSection() {
                     {/* ✨ 호버 시 자연스럽게 아래로 슬라이딩되어 노출되는 목사님 및 개혁주의 실천지침 영역 */}
                     <div
                       className={`transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden pl-1 sm:pl-9 ${
-                        isHovered ? "max-h-[300px] opacity-100 mt-4 pt-4 border-t border-brand-gold/20" : "max-h-0 opacity-0"
+                        isHovered ? "max-h-[300px] opacity-100 mt-4 pt-4 border-t border-brand-gold/55" : "max-h-0 opacity-0"
                       }`}
                     >
                       <h5 className="text-xs font-bold text-brand-gold flex items-center gap-1.5 mb-2.5">

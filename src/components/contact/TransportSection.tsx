@@ -66,7 +66,7 @@ export default function TransportSection() {
 
         <div className="flex flex-col gap-6 max-w-4xl mx-auto">
           {/* 1. Parking Accordion */}
-          <div data-glass className="relative rounded-3xl overflow-hidden bg-white dark:bg-transparent border border-brand-gold/20 dark:border-white/12 ring-1 ring-inset ring-brand-gold/10 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/35">
+          <div data-glass className="relative rounded-3xl overflow-hidden bg-white dark:bg-transparent border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/10 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/55">
             <button
               onClick={() => setIsParkingOpen(!isParkingOpen)}
               className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors bg-[#F1E5D5] hover:bg-[#EAD0B9] dark:bg-[#4A3527] dark:hover:bg-[#3F2C20]"
@@ -136,7 +136,7 @@ export default function TransportSection() {
                               key={image.src}
                               type="button"
                               onClick={() => setSelectedParkingImage(image)}
-                              className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-brand-beige/60 text-left shadow-sm transition-all duration-300 hover:border-brand-gold/35 dark:bg-[#3F2C20]/40 cursor-zoom-in"
+                              className="group overflow-hidden rounded-2xl border border-brand-gold/35 bg-brand-beige/60 text-left shadow-sm transition-all duration-300 hover:border-brand-gold/55 dark:bg-[#3F2C20]/40 cursor-zoom-in"
                               aria-label={`${image.title} 확대 보기`}
                             >
                               <div className="relative aspect-[4/3] w-full overflow-hidden bg-white/65 dark:bg-black/20">
@@ -197,7 +197,7 @@ export default function TransportSection() {
                         {/* External Parking Image */}
                         <div 
                           onClick={() => setSelectedParkingImage(EXTERNAL_PARKING_IMAGE)}
-                          className="relative w-full overflow-hidden rounded-2xl border border-brand-gold/10 shadow-sm bg-brand-grey/20 dark:bg-[#3F2C20]/20 flex justify-center cursor-zoom-in group"
+                          className="relative w-full overflow-hidden rounded-2xl border border-brand-gold/35 shadow-sm bg-brand-grey/20 dark:bg-[#3F2C20]/20 flex justify-center cursor-zoom-in group"
                         >
                           <Image 
                             src={EXTERNAL_PARKING_IMAGE.src} 
@@ -247,7 +247,7 @@ export default function TransportSection() {
           </div>
 
           {/* 2. Public Transport Accordion */}
-          <div data-glass className="relative rounded-3xl overflow-hidden bg-white dark:bg-transparent border border-brand-gold/20 dark:border-white/12 ring-1 ring-inset ring-brand-gold/10 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/35">
+          <div data-glass className="relative rounded-3xl overflow-hidden bg-white dark:bg-transparent border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/10 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/55">
             <button
               onClick={() => setIsTransportOpen(!isTransportOpen)}
               className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer transition-colors bg-[#F1E5D5] hover:bg-[#EAD0B9] dark:bg-[#4A3527] dark:hover:bg-[#3F2C20]"

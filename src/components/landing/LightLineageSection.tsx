@@ -85,7 +85,7 @@ function LineageStep({
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           style={{ rotateX: springTiltX, rotateY: springTiltY, transformStyle: "preserve-3d" }}
-          className="w-full rounded-3xl px-8 py-7 text-center border border-brand-gold/25 bg-white/[0.04] backdrop-blur-sm shadow-[0_0_40px_-12px_rgba(234,208,185,0.35)] transition-shadow duration-300 hover:shadow-[0_0_60px_-10px_rgba(234,208,185,0.55)] hover:border-brand-gold/50"
+          className="w-full rounded-3xl px-8 py-7 text-center border border-brand-gold/55 bg-white/[0.04] backdrop-blur-sm shadow-[0_0_40px_-12px_rgba(234,208,185,0.35)] transition-shadow duration-300 hover:shadow-[0_0_60px_-10px_rgba(234,208,185,0.55)] hover:border-brand-gold/50"
         >
           <span className="text-2xl md:text-4xl block mb-3" style={{ transform: "translateZ(30px)" }}>
             {step.icon}

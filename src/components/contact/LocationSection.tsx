@@ -247,7 +247,7 @@ export default function LocationSection() {
               href={kakaoMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              data-glass className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#FFD43B]/80 hover:bg-[#FFD43B] backdrop-blur-md text-[#2C1D13] font-semibold rounded-2xl border border-white/45 ring-1 ring-inset ring-brand-gold/20 shadow-[0_6px_16px_rgba(120,91,0,0.2)] transition-all duration-300 text-sm"
+              data-glass className="relative overflow-hidden flex items-center justify-center gap-2.5 px-6 py-3 bg-[#FFD43B]/80 hover:bg-[#FFD43B] backdrop-blur-md text-[#2C1D13] font-semibold rounded-2xl border border-white/45 ring-1 ring-inset ring-brand-gold/35 shadow-[0_6px_16px_rgba(120,91,0,0.2)] transition-all duration-300 text-sm"
             >
               <MapPlatformIcon platform="kakao" />
               카카오맵 길찾기

@@ -395,14 +395,14 @@ export default function IntroVideoSection() {
   }
 
   const controlButtonClass =
-    "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-brand-gold/25 bg-white/80 text-brand-navy shadow-sm transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-[#32221A] dark:text-brand-grey dark:hover:bg-brand-gold dark:hover:text-brand-navy";
+    "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-brand-gold/55 bg-white/80 text-brand-navy shadow-sm transition-colors hover:bg-brand-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-[#32221A] dark:text-brand-grey dark:hover:bg-brand-gold dark:hover:text-brand-navy";
   const playButtonClass =
-    "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/20 text-[#4A2B1B] shadow-sm transition-colors hover:bg-brand-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-brand-gold/20 dark:text-[#D8B98A] dark:hover:bg-brand-gold/30";
+    "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-brand-gold/55 bg-brand-gold/20 text-[#4A2B1B] shadow-sm transition-colors hover:bg-brand-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold dark:bg-brand-gold/20 dark:text-[#D8B98A] dark:hover:bg-brand-gold/30";
 
   function renderVideoControls(className = "", isOverlay = false, isMobile = false) {
     const controlsContainerClass = isOverlay
       ? "rounded-xl border border-white/15 bg-black/70 p-2.5 shadow-lg backdrop-blur-md"
-      : "rounded-2xl border border-brand-gold/15 bg-brand-beige/70 p-4 shadow-sm dark:bg-[#20140D]";
+      : "rounded-2xl border border-brand-gold/40 bg-brand-beige/70 p-4 shadow-sm dark:bg-[#20140D]";
     const timeTextClass = isOverlay
       ? "text-white/75"
       : "text-brand-navy-light/70 dark:text-brand-grey/70";
@@ -410,7 +410,7 @@ export default function IntroVideoSection() {
       ? "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/15 text-white shadow-sm transition-colors hover:bg-brand-gold hover:text-[#4A2B1B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
       : controlButtonClass;
     const primaryButtonClass = isOverlay
-      ? "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/30 text-[#F1D7B0] shadow-sm transition-colors hover:bg-brand-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+      ? "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-brand-gold/55 bg-brand-gold/30 text-[#F1D7B0] shadow-sm transition-colors hover:bg-brand-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
       : playButtonClass;
     const iconSize = isOverlay ? 15 : 17;
     const playIconSize = isOverlay ? 16 : 18;
@@ -578,7 +578,7 @@ export default function IntroVideoSection() {
               <video
                 ref={videoRef}
                 onClick={togglePlayback}
-                className="w-full aspect-[9/16] cursor-pointer rounded-2xl bg-black object-cover shadow-lg border border-brand-gold/15"
+                className="w-full aspect-[9/16] cursor-pointer rounded-2xl bg-black object-cover shadow-lg border border-brand-gold/40"
                 crossOrigin="anonymous"
                 playsInline
                 preload="metadata"
@@ -616,7 +616,7 @@ export default function IntroVideoSection() {
           >
             <div
               ref={transcriptContainerRef}
-              data-glass className="relative h-[420px] lg:h-[500px] overflow-y-auto rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-3 custom-scrollbar"
+              data-glass className="relative h-[420px] lg:h-[500px] overflow-y-auto rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-3 custom-scrollbar"
             >
               <div className="flex flex-col gap-2">
                 {transcript.map((cue, index) => {

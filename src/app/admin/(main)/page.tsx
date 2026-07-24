@@ -291,10 +291,10 @@ export default function AdminDashboardPage() {
       </header>
 
       {/* 1. 사용자 및 교인 현황 섹션 (상단 핵심 가시성 박스) */}
-      <section data-glass className="relative overflow-hidden rounded-3xl border-2 border-brand-gold/40 dark:border-brand-gold/30 bg-gradient-to-br from-white/80 via-[#FAF7F2]/75 to-amber-50/30 dark:from-[#38261B]/85 dark:via-[#2F1F16]/85 dark:to-[#261811]/85 backdrop-blur-xl backdrop-saturate-150 p-6 sm:p-7 shadow-md space-y-6">
+      <section data-glass className="relative overflow-hidden rounded-3xl border-2 border-brand-gold/40 dark:border-brand-gold/55 bg-gradient-to-br from-white/80 via-[#FAF7F2]/75 to-amber-50/30 dark:from-[#38261B]/85 dark:via-[#2F1F16]/85 dark:to-[#261811]/85 backdrop-blur-xl backdrop-saturate-150 p-6 sm:p-7 shadow-md space-y-6">
         <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-gold via-amber-400 to-brand-gold-dark" />
 
-        <div className="border-b border-brand-gold/20 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="border-b border-brand-gold/55 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-brand-gold/20 text-brand-gold dark:text-brand-gold mb-1.5">
               <Users size={13} />
@@ -330,7 +330,7 @@ export default function AdminDashboardPage() {
             return (
               <div
                 key={kpi.label}
-                data-glass className="bg-[#F1E4D3] dark:bg-[#1E130D]/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-xs border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8"
+                data-glass className="bg-[#F1E4D3] dark:bg-[#1E130D]/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-xs border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span className="text-sm font-medium text-brand-navy-light/70 dark:text-brand-grey/70">
@@ -347,7 +347,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* 최근 가입 사용자 리스트 */}
-        <div data-glass className="bg-[#F1E4D3] dark:bg-[#1E130D]/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-xs border border-brand-gold/35 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8">
+        <div data-glass className="bg-[#F1E4D3] dark:bg-[#1E130D]/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-xs border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-5 gap-3">
             <h4 className="font-bold text-brand-navy dark:text-white flex items-center gap-2">
               <CalendarDays size={18} className="text-brand-gold shrink-0" />
@@ -445,7 +445,7 @@ export default function AdminDashboardPage() {
             return (
               <div
                 key={kpi.label}
-                data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10"
+                data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/35"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span className="text-sm font-medium text-brand-navy-light/70 dark:text-brand-grey/70">
@@ -464,7 +464,7 @@ export default function AdminDashboardPage() {
         {/* 카테고리 분포 + 최근 앨범 그리드 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* 카테고리 분포 */}
-          <section data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10">
+          <section data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/35">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div className="flex items-center gap-2">
                 <BarChart3 size={18} className="text-brand-gold" />
@@ -505,7 +505,7 @@ export default function AdminDashboardPage() {
           </section>
 
           {/* 최근 앨범 */}
-          <section data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/10">
+          <section data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 shadow-sm border border-brand-gold/35">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div className="flex items-center gap-2">
                 <CalendarDays size={18} className="text-brand-gold shrink-0" />
@@ -555,7 +555,7 @@ export default function AdminDashboardPage() {
 
         {/* 빠른 작업 및 수동 작업 */}
         <section className="space-y-4 pt-2">
-          <div data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10">
+          <div data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/35">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-brand-gold/10 pb-3">
               <div>
                 <h4 className="font-bold text-brand-navy dark:text-white flex items-center gap-2">
@@ -585,7 +585,7 @@ export default function AdminDashboardPage() {
               <button
                 onClick={handleCrawl}
                 disabled={isCrawling}
-                className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-brand-gold/30 bg-brand-beige/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 text-brand-navy dark:text-brand-grey font-semibold text-xs sm:text-sm transition-all disabled:opacity-50"
+                className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-brand-gold/55 bg-brand-beige/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 text-brand-navy dark:text-brand-grey font-semibold text-xs sm:text-sm transition-all disabled:opacity-50"
               >
                 {isCrawling ? (
                   <Loader2 size={16} className="animate-spin text-brand-gold" />
@@ -622,7 +622,7 @@ export default function AdminDashboardPage() {
         {/* 대시보드 하이라이트 요약 뷰 (독립 카드 그리드) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* 가장 최근 업데이트 박스 */}
-          <div data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10 flex flex-col justify-between">
+          <div data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/35 flex flex-col justify-between">
             <div>
               <span className="text-[11px] font-bold text-brand-gold uppercase tracking-wider block mb-1">
                 마지막 데이터 업데이트 날짜
@@ -640,7 +640,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* 등록된 Gemini Notebook 요약 리스트 */}
-          <div data-glass className="md:col-span-2 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/10 flex flex-col justify-between">
+          <div data-glass className="md:col-span-2 bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 shadow-sm border border-brand-gold/35 flex flex-col justify-between">
             <div>
               <span className="text-xs font-bold text-brand-navy dark:text-white block mb-3">
                 운영 중인 Gemini Notebook 목록 ({GEMINI_NOTEBOOKS_DATA.length}개)
@@ -649,7 +649,7 @@ export default function AdminDashboardPage() {
                 {GEMINI_NOTEBOOKS_DATA.map((nb) => (
                   <span
                     key={nb.id}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-beige/40 dark:bg-[#1C120D]/40 border border-brand-gold/15 text-xs font-semibold text-brand-navy dark:text-brand-grey shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-beige/40 dark:bg-[#1C120D]/40 border border-brand-gold/40 text-xs font-semibold text-brand-navy dark:text-brand-grey shadow-2xs"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     <span>{nb.title}</span>
@@ -673,7 +673,7 @@ export default function AdminDashboardPage() {
       </section>
 
       {/* 4. 홈페이지 운영 인프라 섹션 */}
-      <section data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-gold/10">
+      <section data-glass className="bg-[#F1E4D3] dark:bg-[#32221A]/80 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-gold/35">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-5">
           <div>
             <p className="text-xs font-semibold text-brand-gold">

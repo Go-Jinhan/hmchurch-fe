@@ -43,7 +43,7 @@ export default function AlertModal({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-[19rem] overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-beige p-5 text-center shadow-2xl dark:bg-[#20140D] sm:max-w-sm sm:p-6 md:max-w-md md:p-7"
+            className="relative w-full max-w-[19rem] overflow-hidden rounded-3xl border border-brand-gold/55 bg-brand-beige p-5 text-center shadow-2xl dark:bg-[#20140D] sm:max-w-sm sm:p-6 md:max-w-md md:p-7"
           >
             <button
               onClick={onClose}
