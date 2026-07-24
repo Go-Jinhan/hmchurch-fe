@@ -18,17 +18,17 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, []);
 
-  // 윈도우 스크롤 픽셀 위치를 추적하여 패럴랙스 효과 적용
+  // 윈도우 스크롤 픽셀 위치를 추적하여 패럴랙스 효과 연동
   const { scrollY } = useScroll();
 
-  // 텍스트 위치: 스크롤 0~400px에 걸쳐 약간 아래에서 중앙으로 서서히 안착
-  const yText = useTransform(scrollY, [0, 400], ["40px", "0px"]);
+  // 텍스트 위치: 스크롤 0~450px에 걸쳐 40px 아래에서 중앙으로 서서히 안착
+  const yText = useTransform(scrollY, [0, 450], ["40px", "0px"]);
   
-  // 텍스트 투명도: 스크롤 전(0px)에는 투명(0)하여 교회 이미지만 웅장하게 보이고, 스크롤 0~400px 동안 서서히 페이드인
-  const opacityText = useTransform(scrollY, [0, 400], [0, 1]);
+  // 텍스트 투명도: 스크롤 전(0px)에는 완전히 투명(0)하여 오직 교회 이미지만 웅장하게 보이고, 스크롤 0~450px 동안 서서히 페이드인
+  const opacityText = useTransform(scrollY, [0, 450], [0, 1]);
 
-  // 반투명 흰색 오버레이 투명도: 스크롤 0~400px 동안 0.05에서 0.85로 서서히 덮여 텍스트 가독성 확보
-  const overlayOpacity = useTransform(scrollY, [0, 400], [0.05, 0.85]);
+  // 반투명 흰색 오버레이 투명도: 스크롤 0~450px 동안 0.05에서 0.85로 서서히 덮여 텍스트 가독성 확보
+  const overlayOpacity = useTransform(scrollY, [0, 450], [0.05, 0.85]);
 
   return (
     <div
@@ -81,48 +81,28 @@ export default function Hero() {
             document.body
           )}
 
-        {/* 히어로 콘텐츠 (스크롤 시 서서히 페이드인되어 텍스트가 떠오름) */}
+        {/* 히어로 콘텐츠 (스크롤을 내릴 때 비로소 서서히 페이드인되어 올라옴) */}
         <motion.div
           style={{ y: yText, opacity: opacityText }}
           className="relative z-10 text-center px-6 max-w-4xl flex flex-col items-center gap-6"
         >
-          <motion.span
-            initial={{ opacity: 0, y: 30 }}
-            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="text-[#9E6F48] dark:text-[#9E6F48] font-bold tracking-widest text-sm md:text-base uppercase"
-          >
+          <span className="text-[#9E6F48] dark:text-[#9E6F48] font-bold tracking-widest text-sm md:text-base uppercase">
             성경을 배우고, 성경대로 예배하는 교회
-          </motion.span>
+          </span>
           
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.2, delay: 1.0 }}
-            className="text-2xl md:text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight"
-          >
+          <h1 className="text-2xl md:text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight">
             분당<br />
             <span className="text-[#9E6F48] dark:text-[#9E6F48]">
               한마음개혁교회
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 1.2 }}
-            className="text-[#583F2F] dark:text-[#583F2F] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2"
-          >
+          <p className="text-[#583F2F] dark:text-[#583F2F] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2">
             우리 교회는 신구약 성경 66권을 신앙과 생활의 최종 권위로 믿으며,<br />
             웨스트민스터 신앙고백서와 대소요리문답을 따르는 <strong className="font-bold">개혁주의 장로교회</strong>입니다.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={isLoaded ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.6, delay: 1.4 }}
-            className="mt-8 flex flex-row gap-2 sm:gap-4 justify-center items-center w-full"
-          >
+          <div className="mt-8 flex flex-row gap-2 sm:gap-4 justify-center items-center w-full">
             <a
               href="/about"
               data-glass
@@ -144,7 +124,7 @@ export default function Hero() {
             >
               찾아오시는 길
             </a>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* 하단 스크롤 표시기 */}
@@ -154,7 +134,7 @@ export default function Hero() {
           className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
           onClick={() => {
             window.scrollTo({
-              top: 400,
+              top: 450,
               behavior: "smooth",
             });
           }}
