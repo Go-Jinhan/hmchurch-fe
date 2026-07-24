@@ -142,55 +142,55 @@ export default function NotebookLMSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: idx * 0.08 }}
               onClick={() => handleCardClick(item.url)}
-              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/80 bg-white/60 backdrop-blur-md p-7 sm:p-9 text-left shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white/95 hover:border-brand-gold/60 hover:shadow-[0_20px_50px_rgba(158,111,72,0.18)] dark:border-slate-700/60 dark:bg-slate-800/80 dark:hover:bg-slate-700/90 dark:hover:border-brand-gold/60 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer"
+              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-purple-400/50 bg-white/70 backdrop-blur-md p-7 sm:p-9 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white/95 hover:border-purple-600/70 hover:shadow-[0_20px_50px_rgba(139,92,246,0.25)] dark:border-purple-500/50 dark:bg-slate-800/80 dark:hover:bg-slate-700/90 dark:hover:border-purple-400/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer"
             >
               {/* 뒷배경 네온 글로우 효과 */}
-              <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-all duration-500 pointer-events-none -z-10" />
+              <div className="absolute -inset-px bg-gradient-to-r from-purple-500/0 via-purple-500/0 to-indigo-500/0 group-hover:from-purple-500/15 group-hover:via-indigo-500/15 group-hover:to-purple-600/15 rounded-3xl transition-all duration-500 pointer-events-none -z-10" />
 
               <div>
                 {/* 헤더: 아이콘 + 뱃지 + 제목 */}
                 <div className="flex flex-col gap-4 mb-5">
                   <div className="flex items-center justify-between">
-                    {/* 세련된 아이콘 박스 (호버 시 진한 갈색 반전 완성) */}
-                    <div data-glass className="relative rounded-2xl bg-brand-gold/10 backdrop-blur-md p-3 shadow-inner group-hover:bg-brand-gold transition-all duration-500 dark:bg-slate-700/60 group-hover:scale-110">
+                    {/* 세련된 아이콘 박스 (호버 시 진한 보라/갈색 반전) */}
+                    <div data-glass className="relative rounded-2xl bg-purple-500/15 backdrop-blur-md p-3 shadow-inner group-hover:bg-purple-600 group-hover:text-white transition-all duration-500 dark:bg-purple-900/40 group-hover:scale-110 border border-purple-400/40">
                       {item.icon}
-                      {/* 3D 글로시 LED 렌즈 인디케이터 (입체적인 에메랄드 구체 - 화이트/다크모드 경계 링 적용) */}
+                      {/* 3D 글로시 LED 렌즈 인디케이터 */}
                       <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500/25 dark:bg-emerald-400/40 opacity-75"></span>
-                        <span className="relative flex h-3.5 w-3.5 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 dark:from-emerald-300 dark:via-emerald-500 dark:to-teal-800 shadow-md ring-1 ring-white dark:ring-slate-800 overflow-hidden" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-500/30 dark:bg-purple-400/40 opacity-75"></span>
+                        <span className="relative flex h-3.5 w-3.5 rounded-full bg-gradient-to-br from-purple-400 via-purple-500 to-indigo-700 dark:from-purple-300 dark:via-purple-500 dark:to-indigo-800 shadow-md ring-1 ring-white dark:ring-slate-800 overflow-hidden" />
                       </span>
                     </div>
 
-                    {/* AI 학습 완료 소형 태그 뱃지 */}
-                    <span data-glass className="relative inline-flex items-center gap-1 rounded-full border border-brand-gold/55 bg-brand-gold/5 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold text-brand-gold group-hover:bg-brand-gold/25 transition-colors">
-                      <Sparkles className="h-3 w-3 text-brand-gold animate-bounce" />
+                    {/* AI 학습 완료 소형 태그 뱃지 (진한 보라 보더 적용) */}
+                    <span data-glass className="relative inline-flex items-center gap-1 rounded-full border-2 border-purple-500/60 bg-purple-500/10 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-black text-purple-700 dark:text-purple-300 dark:border-purple-400/60 dark:bg-purple-500/20 group-hover:bg-purple-500/25 transition-colors">
+                      <Sparkles className="h-3 w-3 text-purple-600 dark:text-purple-300 animate-bounce" />
                       {item.badge}
                     </span>
                   </div>
 
-                  {/* 카드 제목: 호버 시 카드 텍스트와 완벽하게 대칭되는 교차 명암 반전 처리 */}
-                  <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-navy-light dark:text-brand-grey group-hover:text-[#2C1D13] dark:group-hover:text-[#FCFAF7] transition-colors duration-300">
+                  {/* 카드 제목 */}
+                  <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-navy-light dark:text-brand-grey group-hover:text-purple-900 dark:group-hover:text-white transition-colors duration-300">
                     {item.title}
                   </h3>
                 </div>
 
-                {/* 본문 설명: 호버 시 카드 텍스트와 완벽하게 대칭되는 교차 명암 반전 처리 */}
-                <p className="text-xs sm:text-[13.5px] leading-relaxed text-brand-navy-light/70 dark:text-brand-grey/70 font-medium group-hover:text-[#583F2F] dark:group-hover:text-[#DBCAB9] transition-colors duration-300">
+                {/* 본문 설명 */}
+                <p className="text-xs sm:text-[13.5px] leading-relaxed text-brand-navy-light/70 dark:text-brand-grey/70 font-medium group-hover:text-purple-950 dark:group-hover:text-[#DBCAB9] transition-colors duration-300">
                   {item.desc}
                 </p>
               </div>
 
               {/* 하단 인터랙티브 컨트롤 영역 */}
-              <div className="mt-8 flex items-center justify-between border-t border-brand-gold/15 pt-5 dark:border-slate-700/60">
-                <span className="text-xs sm:text-sm font-extrabold text-brand-navy-light/70 dark:text-brand-grey/70 group-hover:text-[#2C1D13] dark:group-hover:text-[#FCFAF7] transition-colors flex items-center gap-1.5">
+              <div className="mt-8 flex items-center justify-between border-t border-purple-300/30 pt-5 dark:border-purple-500/30">
+                <span className="text-xs sm:text-sm font-extrabold text-brand-navy-light/70 dark:text-brand-grey/70 group-hover:text-purple-900 dark:group-hover:text-white transition-colors flex items-center gap-1.5">
                   AI 서재 입장하기
-                  <span className="text-brand-gold text-sm transition-transform duration-300 group-hover:translate-x-1.5 font-bold">→</span>
+                  <span className="text-purple-600 dark:text-purple-400 text-sm transition-transform duration-300 group-hover:translate-x-1.5 font-bold">→</span>
                 </span>
                 
-                {/* 다크모드 우측 하단 버튼 텍스트 색상 갈색으로 가독성 대비 수정 */}
-                <span data-glass className="relative overflow-hidden inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark px-3 py-1.5 text-xs font-black text-white dark:text-[#2C1D13] shadow-md transform group-hover:scale-105 transition-all duration-300">
-                  <span className="text-white dark:text-[#2C1D13]">Gemini 대화</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 font-bold text-white dark:text-[#2C1D13]" />
+                {/* 우측 하단 Gemini 대화 버튼 (보라 보더 및 그라데이션 적용) */}
+                <span data-glass className="relative overflow-hidden inline-flex items-center gap-1 rounded-xl border border-purple-400/50 bg-gradient-to-r from-purple-700 to-indigo-800 px-3 py-1.5 text-xs font-black text-white shadow-md transform group-hover:scale-105 transition-all duration-300">
+                  <span className="text-white">Gemini 대화</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 font-bold text-white" />
                 </span>
               </div>
             </motion.div>

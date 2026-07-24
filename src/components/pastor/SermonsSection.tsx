@@ -111,7 +111,7 @@ export default function SermonsSection() {
                     href={`https://www.youtube.com/playlist?list=${item.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-glass className="relative flex flex-col gap-2.5 sm:gap-4 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl hover:border-brand-gold/55 hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
+                    data-glass className="relative flex flex-col gap-2.5 sm:gap-4 bg-white dark:bg-[#4A3527]/90 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_4px_16px_rgba(88,63,47,0.1)] p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl hover:border-brand-gold/75 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full justify-between"
                   >
                     <div className="flex flex-col gap-2.5 sm:gap-4 min-w-0">
                       {/* Thumbnail Image */}
