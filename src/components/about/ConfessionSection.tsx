@@ -54,7 +54,7 @@ export default function ConfessionSection() {
               className="h-full transform-gpu will-change-transform"
             >
               <div
-                data-glass
+                data-glass="sm"
                 className="relative flex h-full flex-col gap-1.5 rounded-2xl border border-brand-gold/55 bg-[#F1E4D3] p-4 shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 hover:border-brand-gold/40 dark:border-white/12 dark:bg-[#4A3527]/70 dark:ring-white/8 md:gap-2 md:p-6"
               >
                 <h3 className="text-sm md:text-lg font-bold text-brand-navy dark:text-brand-grey flex items-start gap-1.5 md:gap-2">

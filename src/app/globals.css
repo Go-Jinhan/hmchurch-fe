@@ -620,14 +620,14 @@ body {
   );
 }
 
-/* ── 소형 칩/태그/필터 버튼 전용 아기자기하고 정밀한 빛번짐 (data-glass="sm") ── */
+/* ── 소형 칩/태그/신앙고백 전용 아기자기하고 정밀한 120px 핀포인트 빛번짐 (data-glass="sm") ── */
 [data-glass="sm"]::after {
   padding: 1.5px;
   background: radial-gradient(
     circle 120px at var(--glass-x, 50%) var(--glass-y, 50%),
-    rgba(var(--glass-glow-rgb, 212, 160, 93), 0.95) 0%,
-    rgba(var(--glass-glow-rgb, 212, 160, 93), 0.6) 30%,
-    rgba(255, 255, 255, 0.25) 50%,
+    rgba(184, 123, 75, 0.9) 0%,
+    rgba(158, 111, 72, 0.55) 30%,
+    rgba(255, 230, 200, 0.2) 50%,
     transparent 75%
   );
 }
