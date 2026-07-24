@@ -294,6 +294,7 @@ export default function TheologicalLineageSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.4 }}
+              data-glass="modal"
               className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-white/45 ring-1 ring-inset ring-white/25 bg-white/90 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl dark:border-white/12 dark:bg-[#4A3527]/90 dark:ring-white/8 dark:shadow-black/60 flex flex-col max-h-[90vh] pointer-events-auto"
             >
               {/* 모달 우측 상단 액션 버튼 */}

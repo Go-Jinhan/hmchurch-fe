@@ -415,7 +415,7 @@ export default function LandingPage() {
               exit={{ scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.4 }}
               onClick={(e) => e.stopPropagation()}
-              data-glass
+              data-glass="modal"
               className="relative w-full max-w-2xl bg-white/88 dark:bg-[#20140D]/88 border-2 border-white/60 dark:border-white/18 rounded-3xl overflow-hidden backdrop-blur-2xl backdrop-saturate-150 ring-1 ring-inset ring-white/30 shadow-2xl flex flex-col max-h-[85vh]"
             >
               {/* 모달 헤더 */}
