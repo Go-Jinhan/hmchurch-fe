@@ -31,7 +31,6 @@ export default function PastorPage() {
         label="Pastor Profile"
         title="목사님 소개"
         subtitle="바른 개혁 신학과 주님의 사랑으로 교회를 돌보시는 담임목사님을 소개합니다."
-        subtitleClassName="text-brand-navy-light/80 dark:text-[#583F2F] font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
       />
 
       {/* 2. Message and Photo */}

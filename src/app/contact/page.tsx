@@ -10,7 +10,6 @@ export default function ContactPage() {
         label="Location"
         title="찾아오시는 길"
         subtitle="분당한마음개혁교회로 오시는 교통편 및 지도 정보를 안내해 드립니다."
-        subtitleClassName="text-brand-navy-light/80 dark:text-[#583F2F] font-light text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed"
       />
 
       {/* 2. Map Link and Contact Info */}

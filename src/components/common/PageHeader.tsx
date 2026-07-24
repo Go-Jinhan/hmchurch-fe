@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 
 const DEFAULT_SUBTITLE_CLASS =
-  "text-brand-navy-light dark:text-[#583F2F] font-normal text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed";
+  "text-[#583F2F] dark:text-[#583F2F] font-medium text-sm md:text-base max-w-xl mx-auto mt-2 leading-relaxed";
 
 type PageHeaderProps = {
   /** 상단 영문 라벨 (uppercase) */
