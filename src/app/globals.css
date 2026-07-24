@@ -596,13 +596,13 @@ body {
 }
 
 .dark [data-glass]::after {
-  /* 다크모드: 은은하고 품격 있는 퓨어 화이트 & 샴페인 은빛 림 하이라이트 */
+  /* 다크모드: 은은하고 품격 있는 퓨어 화이트 & 샴페인 은빛 림 하이라이트 (국소 반경 200px) */
   background: radial-gradient(
-    circle 450px at var(--glass-x, 50%) var(--glass-y, 50%),
+    circle 200px at var(--glass-x, 50%) var(--glass-y, 50%),
     rgba(255, 255, 255, 0.78) 0%,
-    rgba(255, 255, 255, 0.4) 30%,
-    rgba(255, 255, 255, 0.15) 55%,
-    transparent 75%
+    rgba(255, 255, 255, 0.4) 32%,
+    rgba(255, 255, 255, 0.15) 58%,
+    transparent 78%
   );
 }
 
@@ -682,10 +682,10 @@ body {
 
 .dark [data-glass="light"]::after {
   background: radial-gradient(
-    circle at var(--glass-x, 50%) var(--glass-y, 50%),
+    circle 200px at var(--glass-x, 50%) var(--glass-y, 50%),
     rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.2) 30%,
-    transparent 55%
+    rgba(255, 255, 255, 0.2) 32%,
+    transparent 62%
   );
 }
 
