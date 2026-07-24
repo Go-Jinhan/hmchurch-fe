@@ -113,21 +113,21 @@ export default function Hero() {
             <a
               href="/about"
               data-glass="glow"
-              className="relative px-4 py-2.5 sm:px-8 sm:py-3.5 bg-[#7A4B27] hover:bg-[#5E3719] text-white rounded-full font-extrabold border border-white/30 shadow-lg shadow-[#7A4B27]/30 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#9E6F48] hover:bg-[#7A5333] text-white rounded-full font-bold border border-white/20 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               교회 소개
             </a>
             <a
               href="/services"
               data-glass="glow"
-              className="relative px-4 py-2.5 sm:px-8 sm:py-3.5 bg-[#D49E55] hover:bg-[#B8823B] text-[#1C120B] rounded-full font-black border border-white/40 shadow-lg shadow-[#D49E55]/30 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#EADFC9] hover:bg-[#DBCAB9] text-[#2C1D13] rounded-full font-extrabold border border-white/30 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               예배 안내
             </a>
             <a
               href="/contact"
               data-glass="glow"
-              className="relative px-4 py-2.5 sm:px-8 sm:py-3.5 bg-[#191009] hover:bg-[#332215] text-white rounded-full font-extrabold border border-white/30 shadow-lg shadow-black/40 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#2C1D13] hover:bg-[#453123] text-white rounded-full font-bold border border-white/20 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               찾아오시는 길
             </a>
