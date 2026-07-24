@@ -390,20 +390,42 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
         }`}
         style={{ top: "0px", height: `${timelineMaxHeight}px` }}
       />
+      {/* 기본 스크롤 진행 세로 축 줄 */}
       <motion.div
         aria-hidden="true"
-        style={{
-          height: timelineHeight,
-          zIndex: hoveredIndex !== null ? 70 : 0,
-        }}
-        className={`absolute origin-top rounded-full backdrop-blur-md transition-all duration-300 ${
+        style={{ height: timelineHeight }}
+        className={`absolute z-0 w-2.5 origin-top rounded-full backdrop-blur-md border border-white/70 dark:border-white/30 transition-[background-color,box-shadow] duration-500 ${
           isDesktop ? "left-1/2 -translate-x-1/2" : "left-6 -translate-x-1/2"
-        } ${
-          hoveredIndex !== null
-            ? "w-3 bg-gradient-to-b from-[#FFA834] via-[#FFFFFF] to-[#FFA834] border-2 border-white shadow-[0_0_30px_rgba(255,168,52,1),0_0_50px_rgba(255,255,255,0.95)]"
-            : "w-2.5 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold border border-white/70 dark:border-white/30 shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)]"
-        }`}
+        } bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)]`}
       />
+
+      {/* ⭐ [선택된 신학자 전용] 출생년도(birthYear) ~ 사망년도(deathYear) 생애 구간만 정확히 핀포인트 발광하는 세로관 */}
+      {hoveredIndex !== null && (() => {
+        const person = THEOLOGICAL_LINEAGE[hoveredIndex];
+        if (!person) return null;
+        const startY = getYearY(person.birthYear, totalHeight);
+        const endY = getYearY(person.deathYear, totalHeight);
+        const lifespanHeight = Math.max(endY - startY, 40);
+
+        return (
+          <motion.div
+            key={`lifespan-glow-${person.name}`}
+            initial={{ opacity: 0, scaleY: 0.8 }}
+            animate={{ opacity: 1, scaleY: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            aria-hidden="true"
+            style={{
+              top: `${startY}px`,
+              height: `${lifespanHeight}px`,
+              zIndex: 70,
+            }}
+            className={`absolute origin-top rounded-full backdrop-blur-md w-3.5 bg-gradient-to-b from-[#FFA834] via-[#FFFFFF] to-[#FFA834] border-2 border-white shadow-[0_0_30px_rgba(255,168,52,1),0_0_50px_rgba(255,255,255,0.95)] ${
+              isDesktop ? "left-1/2 -translate-x-1/2" : "left-6 -translate-x-1/2"
+            }`}
+          />
+        );
+      })()}
 
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none"
