@@ -511,29 +511,29 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       strokeLinecap="round"
                     />
 
-                    {/* 1. 외곽 베이스 파이프 튜브 (Base Tube - 라이트모드 짙은 앰버 브라운 / 다크모드 골드) */}
+                    {/* 1. 외곽 맑은 샴페인 림 아우터 관 (Outer Glass Rim - 양옆 백색 림) */}
                     <path
                       d={absolutePath}
                       fill="none"
                       strokeWidth={5.5}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-[#A26D3E] dark:stroke-[#D4A05D]"
+                      className="transition-all duration-300 stroke-white/85 dark:stroke-white/60 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
                       style={{
                         opacity: baseOpacity,
                       }}
                     />
 
-                    {/* 2. ⭐ 라인 정중앙의 정갈한 심선 (라이트모드 짙은 딥 브라운 #543118 / 다크모드 퓨어 화이트 #FFFFFF) */}
+                    {/* 2. ⭐ 중심 영롱한 카라멜 앰버 코어 (Caramel Amber Core - 이미지 31768.png 세로축과 100% 동기화!) */}
                     <path
                       d={absolutePath}
                       fill="none"
-                      strokeWidth={2.2}
+                      strokeWidth={3.8}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-[#543118] dark:stroke-[#FFFFFF] drop-shadow-[0_0_4px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_0_4px_rgba(255,255,255,0.9)]"
+                      className="transition-all duration-300 stroke-[#B87B4B] dark:stroke-[#D4A05D] drop-shadow-[0_0_6px_rgba(184,123,75,0.4)]"
                       style={{
                         opacity: isAnySelected
                           ? (isThisSelected ? 1.0 : 0.03)
-                          : (isThisHovered ? 1.0 : (isActive ? 0.85 : 0.08)),
+                          : (isThisHovered ? 1.0 : (isActive ? 0.9 : 0.1)),
                       }}
                     />
                   </>
