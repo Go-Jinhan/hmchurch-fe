@@ -106,10 +106,10 @@ export default function FaqWidget() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 350, damping: 32 }}
-              className="fixed right-0 top-0 z-[56] flex h-full w-full max-w-md flex-col bg-brand-beige shadow-2xl md:max-w-lg lg:max-w-xl dark:bg-[#20140D] touch-pan-y"
+              className="fixed right-0 top-0 z-[56] flex h-full w-full max-w-md flex-col border-l border-white/30 bg-brand-beige/90 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl md:max-w-lg lg:max-w-xl dark:border-white/10 dark:bg-[#20140D]/90 touch-pan-y"
             >
               {/* 드로어 헤더 */}
-              <div className="flex items-center justify-between border-b border-brand-gold/15 bg-white/50 px-6 py-5 dark:bg-brand-navy-light/20">
+              <div className="flex items-center justify-between border-b border-brand-gold/15 bg-white/45 backdrop-blur-xl backdrop-saturate-150 px-6 py-5 dark:bg-brand-navy-light/20">
                 <div className="flex items-center gap-4">
                   <MessageCircleQuestion className="text-brand-gold" size={22} />
                   <div className="flex flex-col gap-1.5">
@@ -125,7 +125,8 @@ export default function FaqWidget() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="닫기"
-                  className="cursor-pointer rounded-full p-2 text-brand-navy-light/60 transition-colors hover:bg-black/5 hover:text-brand-navy dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-white"
+                  data-glass
+                  className="relative cursor-pointer rounded-full border border-white/55 bg-white/45 p-2 text-brand-navy-light/70 shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/35 backdrop-blur-md transition-colors hover:bg-white/70 hover:text-brand-navy dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey/70 dark:ring-white/8 dark:hover:bg-white/[0.12] dark:hover:text-white"
                 >
                   <X size={22} />
                 </button>
@@ -144,10 +145,11 @@ export default function FaqWidget() {
                         setOpenQuestion(null);
                       }}
                       aria-pressed={isSelected}
-                      className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold tracking-wide transition-colors ${
+                      data-glass
+                      className={`relative shrink-0 cursor-pointer rounded-full border px-4 py-1.5 text-xs font-bold tracking-wide ring-1 ring-inset backdrop-blur-md transition-colors ${
                         isSelected
-                          ? "bg-brand-gold text-white dark:bg-[#EAD0B9] dark:text-[#2C1D13]"
-                          : "bg-white text-brand-navy-light/70 hover:bg-brand-grey/30 dark:bg-[#32221A] dark:text-brand-grey/70 dark:hover:bg-brand-navy/40"
+                          ? "border-white/35 bg-brand-gold/85 text-white shadow-[0_2px_8px_rgba(88,63,47,0.18)] ring-white/25 dark:border-white/15 dark:bg-[#EAD0B9]/85 dark:text-[#2C1D13] dark:ring-white/10"
+                          : "border-white/55 bg-white/45 text-brand-navy-light/70 shadow-[0_2px_6px_rgba(88,63,47,0.08)] ring-white/35 hover:bg-white/70 dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey/70 dark:ring-white/8 dark:hover:bg-white/[0.12]"
                       }`}
                     >
                       {tab.label}
@@ -164,7 +166,8 @@ export default function FaqWidget() {
                     return (
                       <li
                         key={item.question}
-                        className="overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#32221A]"
+                        data-glass
+                        className="relative overflow-hidden rounded-2xl border border-white/55 bg-white/50 shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/60 dark:ring-white/8"
                       >
                         <button
                           type="button"
@@ -203,7 +206,8 @@ export default function FaqWidget() {
                                   <Link
                                     href={item.link.href}
                                     onClick={() => setIsOpen(false)}
-                                    className="mt-3 inline-flex items-center gap-1 rounded-full bg-brand-gold/10 px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/20 dark:bg-[#EAD0B9]/10 dark:text-[#EAD0B9] dark:hover:bg-[#EAD0B9]/20"
+                                    data-glass
+                                    className="relative mt-3 inline-flex items-center gap-1 rounded-full border border-white/55 bg-brand-gold/12 px-3 py-1.5 text-xs font-bold text-brand-gold shadow-[0_2px_6px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-colors hover:bg-brand-gold/22 dark:border-white/12 dark:bg-[#EAD0B9]/12 dark:text-[#EAD0B9] dark:ring-white/8 dark:hover:bg-[#EAD0B9]/22"
                                   >
                                     {item.link.label}
                                     <ArrowRight size={13} />
