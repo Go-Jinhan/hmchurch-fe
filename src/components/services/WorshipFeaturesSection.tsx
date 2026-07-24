@@ -423,7 +423,8 @@ export default function WorshipFeaturesSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.5 }}
-              className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-[#3F2C20] rounded-3xl border border-brand-gold/55 shadow-2xl p-6 md:p-8 w-full max-w-4xl z-10 flex flex-col gap-5"
+              data-glass="modal"
+              className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white/95 dark:bg-[#3F2C20]/95 backdrop-blur-2xl rounded-3xl border-2 border-white/60 dark:border-white/20 shadow-2xl p-6 md:p-8 w-full max-w-4xl z-10 flex flex-col gap-5"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-brand-gold/15 pb-4">

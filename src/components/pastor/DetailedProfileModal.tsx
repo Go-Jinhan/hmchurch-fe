@@ -96,7 +96,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            data-glass className="relative w-full max-w-4xl max-h-[90vh] bg-brand-beige/88 dark:bg-[#20140D]/88 border border-white/45 ring-1 ring-inset ring-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+            data-glass="modal" className="relative w-full max-w-4xl max-h-[90vh] bg-brand-beige/88 dark:bg-[#20140D]/88 border border-white/45 ring-1 ring-inset ring-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-brand-navy-light/20">
