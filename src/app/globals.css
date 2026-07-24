@@ -526,22 +526,22 @@ body {
 ------------------------------------------------------------------ */
 /* position 은 각 요소가 직접 지정한다 (여기서 강제하면 fixed/absolute 요소가 깨진다) */
 
-/* 상단 광택 시트 — 라이트 모드에서 유리 표면감을 확실히 드러낸다 (콘텐츠는 가리지 않게 상단에만) */
+/* 상단 광택 시트 — 라이트 모드에서 유리 표면감을 확실히 드러낸다 (콘텐츠는 가리지 않게 상단에만)
+   inset:0 으로 요소 전체를 덮고 그라데이션으로만 상단 42% 에 광택을 준다.
+   (높이를 42% 로 줄이면 border-radius: inherit 가 낮은 박스에 맞춰 축소되어
+    rounded-full 요소에서 모서리 밖으로 흰 테두리가 삐져나온다) */
 [data-glass]::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 42%;
+  inset: 0;
   border-radius: inherit;
   pointer-events: none;
   z-index: -1; /* 카드 배경 위, 콘텐츠 아래에 깔려 텍스트를 가리지 않는다 */
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.14) 55%,
-    transparent 100%
+    rgba(255, 255, 255, 0.14) 23%,
+    transparent 42%
   );
 }
 

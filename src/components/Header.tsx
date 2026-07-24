@@ -387,10 +387,17 @@ export default function Header() {
                 transition={{ delay: 0.05 }}
                 className="mb-6 flex items-center justify-end"
               >
+                {/*
+                  isolate: ::before 광택이 배경 위에 깔리도록 스태킹 컨텍스트 생성
+                  overflow-hidden: 광택이 pill 곡률 밖으로 삐져나오지 않게 클리핑
+                  메뉴 패널이 이미 backdrop-blur-2xl 이라 중첩 backdrop-filter 는 제거했다
+                  (iOS Safari 에서 중첩 시 블러 레이어가 각진 형태로 버튼 밖까지 번진다)
+                */}
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  data-glass className="relative inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] backdrop-blur-md ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
+                  data-glass
+                  className="relative isolate overflow-hidden inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
                   aria-label="테마 전환"
                   aria-pressed={mounted && theme === "dark"}
                 >
