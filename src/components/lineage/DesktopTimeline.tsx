@@ -501,24 +501,41 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 </filter>
               </defs>
 
+              {/* 1. 외곽 투명 아크릴 관 (Glass Tube Outer Shell) */}
               <path
                 d={absolutePath}
                 fill="none"
-                stroke="rgba(212, 175, 55, 0.45)"
-                strokeWidth={2}
-                className="transition-all duration-300 drop-shadow-[0_0_8px_rgba(212,175,55,0.3)]"
+                stroke="rgba(255, 255, 255, 0.35)"
+                strokeWidth={5.5}
+                strokeLinecap="round"
+                className="transition-all duration-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)]"
                 style={{
-                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.2) : 0.75,
+                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : 0.65,
                 }}
               />
 
+              {/* 2. 내적 코어 샴페인 빛 줄기 (Glass Inner Core) */}
+              <path
+                d={absolutePath}
+                fill="none"
+                stroke="rgba(212, 160, 93, 0.85)"
+                strokeWidth={3}
+                strokeLinecap="round"
+                className="transition-all duration-300 drop-shadow-[0_0_10px_rgba(212,160,93,0.5)]"
+                style={{
+                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.25) : 0.85,
+                }}
+              />
+
+              {/* 3. 마우스 호버 시 흘러가는 아우라 선 (Hover Active Glow) */}
               <motion.path
                 d={absolutePath}
                 fill="none"
                 stroke={`url(#grad-${index})`}
                 filter={`url(#glow-${index})`}
-                strokeWidth={1.5}
-                opacity={0.15}
+                strokeWidth={3.5}
+                strokeLinecap="round"
+                opacity={0.2}
                 initial={pathVariants.inactive}
                 variants={pathVariants}
                 animate={
