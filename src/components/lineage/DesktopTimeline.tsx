@@ -559,7 +559,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   variants={breakVariants}
                   onMouseEnter={() => setIsBreakHovered(true)}
                   onMouseLeave={() => setIsBreakHovered(false)}
-                  className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                  data-glass className="relative z-10 bg-brand-beige/80 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/30 dark:ring-white/8 backdrop-blur-md px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   A.D. 500 - 1500 중세 암흑기
@@ -586,7 +586,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   variants={breakVariants}
                   onMouseEnter={() => setIsReformationHovered(true)}
                   onMouseLeave={() => setIsReformationHovered(false)}
-                  className="relative z-10 bg-brand-beige dark:bg-[#38261B] px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
+                  data-glass className="relative z-10 bg-brand-beige/80 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/30 dark:ring-white/8 backdrop-blur-md px-3.5 py-1.5 text-[10px] md:text-xs font-bold tracking-widest border rounded-full flex items-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   A.D. 1517 종교개혁
@@ -609,7 +609,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   variants={breakVariants}
                   onMouseEnter={() => setIsGwangbokHovered(true)}
                   onMouseLeave={() => setIsGwangbokHovered(false)}
-                  className="relative z-10 bg-brand-beige dark:bg-[#38261B] w-[140px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
+                  data-glass className="relative z-10 bg-brand-beige/80 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/30 dark:ring-white/8 backdrop-blur-md w-[140px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   A.D. 1945 광복
@@ -632,7 +632,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   variants={breakVariants}
                   onMouseEnter={() => setIsFoundationHovered(true)}
                   onMouseLeave={() => setIsFoundationHovered(false)}
-                  className="relative z-10 bg-brand-beige dark:bg-[#38261B] w-[180px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
+                  data-glass className="relative z-10 bg-brand-beige/80 dark:bg-[#38261B]/80 ring-1 ring-inset ring-white/30 dark:ring-white/8 backdrop-blur-md w-[180px] py-1 text-[10px] md:text-[11px] font-bold tracking-widest border rounded-full flex items-center justify-center gap-1.5 shadow-sm pointer-events-auto transition-colors duration-300 cursor-pointer text-center"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   A.D. 1948 대한민국 건국
@@ -819,7 +819,10 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               }}
             >
               {/* 데스크탑용 작은 카드 */}
-              <div className="group grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]">
+              <div
+                data-glass
+                className="group relative grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-white/55 bg-[#FBF5E9]/70 shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#4A3527]/70 dark:ring-white/8 dark:shadow-black/20 sm:grid-cols-[160px_1fr]"
+              >
                 <div className="relative overflow-hidden bg-[#1F1712]">
                   <motion.div
                     initial={{ scale: 1.15, y: 10 }}
@@ -851,7 +854,10 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 <div className="relative flex flex-col justify-between gap-4 p-4 sm:p-5">
                   <div>
                     <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-brand-gold/10 px-2.5 py-0.5 text-[11px] font-bold text-brand-gold">
+                      <span
+                        data-glass
+                        className="relative rounded-full border border-white/55 bg-brand-gold/12 px-2.5 py-0.5 text-[11px] font-bold text-brand-gold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
+                      >
                         {person.stream}
                       </span>
                       <span className="text-xs font-mono font-extrabold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80">

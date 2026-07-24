@@ -131,7 +131,8 @@ export default function TheologicalLineageSection() {
                 <button
                   onClick={handleCopyImage}
                   disabled={copyStatus === "loading"}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold bg-brand-gold/10 px-4 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white cursor-pointer disabled:opacity-50"
+                  data-glass
+                  className="relative inline-flex items-center gap-1.5 rounded-full border border-white/55 bg-brand-gold/12 px-4 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white cursor-pointer disabled:opacity-50 dark:border-white/12 dark:ring-white/8"
                 >
                   {copyStatus === "loading" ? (
                     <>
@@ -164,7 +165,8 @@ export default function TheologicalLineageSection() {
               )}
               <button
                 onClick={() => setViewMode(viewMode === "timeline" ? "gallery" : "timeline")}
-                className="inline-flex items-center gap-2 rounded-full border border-brand-gold bg-brand-gold/10 px-5 py-2 text-xs font-bold text-brand-gold shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-white dark:bg-brand-navy-light/20 cursor-pointer"
+                data-glass
+                className="relative inline-flex items-center gap-2 rounded-full border border-white/55 bg-brand-gold/12 px-5 py-2 text-xs font-bold text-brand-gold shadow-[0_2px_8px_rgba(88,63,47,0.10)] ring-1 ring-inset ring-white/30 backdrop-blur-md transition-all duration-300 hover:bg-brand-gold/85 hover:text-white dark:border-white/12 dark:bg-brand-navy-light/25 dark:ring-white/8 cursor-pointer"
               >
                 {viewMode === "timeline" ? (
                   <>
@@ -222,7 +224,8 @@ export default function TheologicalLineageSection() {
                   <div
                     key={person.name}
                     onClick={() => setSelectedPersonIndex(index)}
-                    className="group overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
+                    data-glass
+                    className="group relative overflow-hidden rounded-2xl border border-white/55 bg-[#FBF5E9]/70 shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#2C1D13]/70 dark:ring-white/8 flex flex-col transition-all duration-300 hover:border-brand-gold/40 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
                   >
                     {/* 이미지 */}
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
@@ -242,7 +245,7 @@ export default function TheologicalLineageSection() {
                     </div>
 
                     {/* 정보 */}
-                    <div className="p-5 sm:p-4 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl border-t border-brand-gold/10">
+                    <div className="p-5 sm:p-4 flex flex-col justify-between flex-grow bg-[#FBF5E9]/55 dark:bg-[#2C1D13]/55 rounded-b-2xl border-t border-white/40 dark:border-white/10">
                       <div className="flex flex-col gap-1.5 sm:gap-1">
                         <span className="text-base sm:text-sm font-mono tracking-wider text-brand-gold font-extrabold">
                           A.D. {person.period}
@@ -251,7 +254,10 @@ export default function TheologicalLineageSection() {
                           <h4 className="text-2xl sm:text-lg font-extrabold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
                             {person.name}
                           </h4>
-                          <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-3 py-1 sm:px-2.5 sm:py-1 text-sm sm:text-xs font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
+                          <span
+                            data-glass
+                            className="relative shrink-0 whitespace-nowrap rounded-full bg-brand-gold/12 border border-white/55 ring-1 ring-inset ring-white/30 backdrop-blur-md px-3 py-1 sm:px-2.5 sm:py-1 text-sm sm:text-xs font-bold text-brand-gold tracking-wider dark:bg-[#4A3527]/75 dark:text-[#E5D5C5] dark:border-white/12 dark:ring-white/8"
+                          >
                             {person.stream}
                           </span>
                         </div>
@@ -291,13 +297,14 @@ export default function TheologicalLineageSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.4 }}
-              className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-brand-gold/25 bg-white shadow-2xl dark:bg-[#4A3527] dark:shadow-black/60 flex flex-col max-h-[90vh] pointer-events-auto"
+              className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-white/45 ring-1 ring-inset ring-white/25 bg-white/90 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl dark:border-white/12 dark:bg-[#4A3527]/90 dark:ring-white/8 dark:shadow-black/60 flex flex-col max-h-[90vh] pointer-events-auto"
             >
               {/* 모달 우측 상단 액션 버튼 */}
               <div className="absolute right-4 top-4 z-20 flex gap-2">
                 <button
                   onClick={() => setSelectedPersonIndex(null)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-brand-gold border-0 cursor-pointer shadow-sm backdrop-blur-md"
+                  data-glass
+                  className="relative flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-brand-gold/85 border border-white/25 ring-1 ring-inset ring-white/15 cursor-pointer shadow-sm backdrop-blur-md"
                 >
                   <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -309,7 +316,7 @@ export default function TheologicalLineageSection() {
               {(() => {
                 const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
                 return (
-                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar bg-white dark:bg-[#4A3527]">
+                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar">
                     {/* 이미지 영역 */}
                     <div className="relative h-96 sm:h-[480px] md:h-auto min-h-[350px] md:min-h-[350px] overflow-hidden bg-[#1F1712] shrink-0">
                       {person.portrait && (
@@ -330,12 +337,16 @@ export default function TheologicalLineageSection() {
                         <div className="relative">
                           {/* 태그 및 프로필 복사 버튼 배치 (양 끝 정렬) */}
                           <div className="flex items-center justify-between w-full gap-3 flex-wrap">
-                            <span className="rounded-full bg-brand-gold/15 px-4 py-2 text-xs font-bold text-brand-gold tracking-wider">
+                            <span
+                              data-glass
+                              className="relative rounded-full bg-brand-gold/15 border border-white/55 ring-1 ring-inset ring-white/30 backdrop-blur-md px-4 py-2 text-xs font-bold text-brand-gold tracking-wider dark:border-white/12 dark:ring-white/8"
+                            >
                               {person.stream}
                             </span>
                             <button
                               onClick={() => handleCopyProfileText(person)}
-                              className="flex items-center gap-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold hover:text-white cursor-pointer shadow-xs"
+                              data-glass
+                              className="relative flex items-center gap-1 rounded-full bg-brand-gold/12 border border-white/55 ring-1 ring-inset ring-white/30 backdrop-blur-md px-3 py-1.5 text-xs font-bold text-brand-gold transition-colors hover:bg-brand-gold/85 hover:text-white cursor-pointer shadow-[0_2px_6px_rgba(88,63,47,0.10)] dark:border-white/12 dark:ring-white/8"
                             >
                               {copiedProfile ? (
                                 <>
@@ -400,7 +411,7 @@ export default function TheologicalLineageSection() {
                           </div>
 
                           {/* Theological Focus (연표 호버 상세 문구) */}
-                          <div className="bg-brand-beige/30 dark:bg-brand-navy-light/20 border-l-4 border-brand-gold/60 p-5 rounded-r-xl mt-5">
+                          <div data-glass className="relative bg-brand-beige/45 dark:bg-brand-navy-light/25 border border-white/50 border-l-4 border-l-brand-gold/60 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:border-l-brand-gold/60 dark:ring-white/8 p-5 rounded-r-xl mt-5">
                             <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">신학적 조명 | THEOLOGICAL FOCUS</span>
                             <p className="text-base leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-medium mt-2 break-keep">
                               {person.name}{getJosa(person.name, '은/는')} 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>{getJosa(person.influence, '을/를')} 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
@@ -408,7 +419,7 @@ export default function TheologicalLineageSection() {
                           </div>
 
                           {/* Books (주요 저서) */}
-                          <div className="bg-brand-beige/30 dark:bg-brand-navy-light/20 border-l-4 border-brand-gold/60 p-5 rounded-r-xl mt-4">
+                          <div data-glass className="relative bg-brand-beige/45 dark:bg-brand-navy-light/25 border border-white/50 border-l-4 border-l-brand-gold/60 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:border-l-brand-gold/60 dark:ring-white/8 p-5 rounded-r-xl mt-4">
                             <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">주요 저서 | BOOKS</span>
                             <div className="mt-2.5 flex items-start gap-1.5">
                               <span className="mt-0.5 text-sm text-brand-gold">📖</span>

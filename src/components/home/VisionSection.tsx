@@ -100,12 +100,17 @@ export default function VisionSection() {
               }}
               className="h-full transform-gpu will-change-transform"
             >
-              <div className="group flex h-full flex-col items-center gap-4 rounded-2xl border border-brand-gold/10 bg-white p-8 text-center shadow-sm transition-all duration-350 hover:border-brand-gold/30 hover:shadow-lg dark:bg-[#4A3527]">
-                <div className={`p-4 rounded-full shadow-inner transition-all duration-300 group-hover:scale-110
-                  ${item.color === 'brand-burgundy' ? 'bg-brand-burgundy/10 dark:bg-brand-burgundy/20' : ''}
-                  ${item.color === 'brand-gold' ? 'bg-brand-gold/10 dark:bg-brand-gold/20' : ''}
-                  ${item.color === 'brand-green' ? 'bg-brand-green/10 dark:bg-brand-green/20' : ''}
-                  ${item.color === 'brand-navy' ? 'bg-brand-navy/10 dark:bg-brand-navy/20' : ''}
+              <div
+                data-glass
+                className="group relative flex h-full flex-col items-center gap-4 rounded-2xl border border-white/55 bg-[#FBF5E9]/70 p-8 text-center shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 transition-all duration-350 hover:border-brand-gold/40 hover:shadow-lg dark:border-white/12 dark:bg-[#4A3527]/70 dark:ring-white/8"
+              >
+                <div
+                  data-glass
+                  className={`relative p-4 rounded-full border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md shadow-inner transition-all duration-300 group-hover:scale-110 dark:border-white/12 dark:ring-white/8
+                  ${item.color === 'brand-burgundy' ? 'bg-brand-burgundy/12 dark:bg-brand-burgundy/20' : ''}
+                  ${item.color === 'brand-gold' ? 'bg-brand-gold/12 dark:bg-brand-gold/20' : ''}
+                  ${item.color === 'brand-green' ? 'bg-brand-green/12 dark:bg-brand-green/20' : ''}
+                  ${item.color === 'brand-navy' ? 'bg-brand-navy/12 dark:bg-brand-navy/20' : ''}
                 `}>
                   {item.icon}
                 </div>

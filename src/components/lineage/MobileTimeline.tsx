@@ -108,7 +108,8 @@ function PersonRow({
               : { borderColor: "rgba(158,111,72,0.25)", boxShadow: "0 10px 30px rgba(0,0,0,0.12)" }
           }
           transition={{ duration: 0.5 }}
-          className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#4A3527] transition-all hover:border-brand-gold/45"
+          data-glass
+          className="group relative flex flex-col overflow-hidden rounded-2xl border bg-[#FBF5E9]/70 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:bg-[#4A3527]/70 dark:ring-white/8 transition-all hover:border-brand-gold/45"
         >
           {/* 상단 이미지 및 기본 정보 */}
           <div className="flex flex-row gap-4 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
@@ -126,7 +127,12 @@ function PersonRow({
             </div>
             <div className="flex flex-col justify-center select-none">
               <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[10px] font-bold text-brand-gold">{person.stream}</span>
+                <span
+                  data-glass
+                  className="relative rounded-full border border-white/55 bg-brand-gold/15 px-2 py-0.5 text-[10px] font-bold text-brand-gold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
+                >
+                  {person.stream}
+                </span>
                 <span className="font-mono text-[10px] font-extrabold text-brand-navy-light/80 dark:text-brand-grey/80">{person.period}</span>
               </div>
               <h3 className="pr-6 text-xl font-extrabold leading-tight text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors">{person.name}</h3>
@@ -170,7 +176,8 @@ function EraRow({ active, setRef, label }: RowSharedProps & { label: string }) {
             : { borderColor: "rgba(158,111,72,0.25)", color: "rgba(158,111,72,0.7)", boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }
         }
         transition={{ type: "spring", stiffness: 120, damping: 12 }}
-        className="relative z-10 inline-flex items-center gap-1.5 rounded-full border bg-brand-beige px-3.5 py-1.5 text-[10px] font-bold tracking-widest shadow-sm dark:bg-[#38261B] md:text-xs"
+        data-glass
+        className="relative z-10 inline-flex items-center gap-1.5 rounded-full border bg-brand-beige/80 px-3.5 py-1.5 text-[10px] font-bold tracking-widest shadow-sm ring-1 ring-inset ring-white/30 backdrop-blur-md dark:bg-[#38261B]/80 dark:ring-white/8 md:text-xs"
       >
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-gold" />
         {label}
