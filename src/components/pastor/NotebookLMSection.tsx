@@ -142,7 +142,7 @@ export default function NotebookLMSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: idx * 0.08 }}
               onClick={() => handleCardClick(item.url)}
-              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-brand-gold/55 bg-[#F1E4D3] backdrop-blur-md p-7 sm:p-9 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] dark:border-indigo-400/50 dark:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer"
+              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-brand-gold/55 bg-white/75 backdrop-blur-md p-7 sm:p-9 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] dark:border-indigo-400/50 dark:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer"
             >
               {/* 뒷배경 네온 글로우 효과 */}
               <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-all duration-500 pointer-events-none -z-10" />
