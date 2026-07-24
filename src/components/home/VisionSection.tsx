@@ -55,7 +55,7 @@ export default function VisionSection() {
   const isMobile = useIsMobile();
 
   return (
-    <section id="vision-section" className="relative py-24 px-6 md:px-12 bg-brand-grey/30 dark:bg-[#3F2C20]">
+    <section id="vision-section" className="relative pt-24 pb-36 md:pt-32 md:pb-52 px-6 md:px-12 bg-brand-grey/30 dark:bg-[#3F2C20]">
       <ContentTodoTooltip 
         content={
           "- 믿음의 선조들의 계보를 따르는 것의 중요성\n" +
@@ -74,7 +74,7 @@ export default function VisionSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center max-w-2xl mb-16"
+          className="text-center max-w-2xl mb-20"
         >
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-brand-navy dark:text-brand-grey mb-4">
             성경을 배우고 성경대로 예배하는 교회
