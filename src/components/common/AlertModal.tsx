@@ -47,6 +47,7 @@ export default function AlertModal({
           >
             <button
               onClick={onClose}
+              data-glass="glow"
               className="absolute right-3 top-3 rounded-full p-1.5 text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-white sm:right-4 sm:top-4"
               aria-label="닫기"
             >
@@ -69,7 +70,8 @@ export default function AlertModal({
 
             <button
               onClick={onClose}
-              className="mt-5 w-full cursor-pointer rounded-xl bg-brand-gold px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] dark:text-brand-navy sm:mt-6 sm:py-3 md:text-base"
+              data-glass="glow"
+              className="relative mt-5 w-full cursor-pointer rounded-xl bg-brand-gold px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] dark:text-brand-navy sm:mt-6 sm:py-3 md:text-base"
             >
               {confirmLabel}
             </button>

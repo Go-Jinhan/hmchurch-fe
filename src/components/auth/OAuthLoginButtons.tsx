@@ -45,7 +45,8 @@ export default function OAuthLoginButtons({ next = "/" }: { next?: string }) {
             key={provider.key}
             type="button"
             onClick={() => startOAuth(provider.key)}
-            className={`group flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border py-3 px-4 text-[15px] font-bold shadow-md transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${provider.className}`}
+            data-glass="glow"
+            className={`relative group flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border py-3 px-4 text-[15px] font-bold shadow-md transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${provider.className}`}
           >
             {provider.icon}
             <span>{provider.label}</span>

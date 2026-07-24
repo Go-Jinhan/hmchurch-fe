@@ -329,6 +329,7 @@ export default function BookDetailClient({ book, relatedBooks }: BookDetailClien
             >
               <button
                 onClick={() => setIsImageOpen(false)}
+                data-glass="glow"
                 className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors cursor-pointer"
                 aria-label="닫기"
               >

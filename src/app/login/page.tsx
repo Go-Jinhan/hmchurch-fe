@@ -143,7 +143,8 @@ function LoginForm() {
             <button
               type="button"
               onClick={handleDevBypass}
-              className="w-full cursor-pointer rounded-lg bg-brand-gold/15 hover:bg-brand-gold/25 py-2.5 px-4 text-xs font-bold text-brand-navy dark:text-white transition-all duration-200 active:scale-98"
+              data-glass="glow"
+              className="relative w-full cursor-pointer rounded-lg bg-brand-gold/15 hover:bg-brand-gold/25 py-2.5 px-4 text-xs font-bold text-brand-navy dark:text-white transition-all duration-200 active:scale-98"
             >
               어드민 페이지 즉시 진입 (Mock)
             </button>

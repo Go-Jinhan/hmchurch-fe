@@ -820,8 +820,8 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
             >
               {/* 데스크탑용 작은 카드 */}
               <div
-                data-glass
-                className="group relative grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-white/55 bg-[#FBF5E9]/70 shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#4A3527]/70 dark:ring-white/8 dark:shadow-black/20 sm:grid-cols-[160px_1fr]"
+                data-glass="glow"
+                className="group relative grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl border border-brand-gold/15 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20 sm:grid-cols-[160px_1fr]"
               >
                 <div className="relative overflow-hidden bg-[#1F1712]">
                   <motion.div
@@ -854,10 +854,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 <div className="relative flex flex-col justify-between gap-4 p-4 sm:p-5">
                   <div>
                     <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                      <span
-                        data-glass
-                        className="relative rounded-full border border-white/55 bg-brand-gold/12 px-2.5 py-0.5 text-[11px] font-bold text-brand-gold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
-                      >
+                      <span className="rounded-full bg-brand-gold/10 px-2.5 py-0.5 text-[11px] font-bold text-brand-gold">
                         {person.stream}
                       </span>
                       <span className="text-xs font-mono font-extrabold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80">

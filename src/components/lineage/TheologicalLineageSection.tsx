@@ -224,8 +224,8 @@ export default function TheologicalLineageSection() {
                   <div
                     key={person.name}
                     onClick={() => setSelectedPersonIndex(index)}
-                    data-glass
-                    className="group relative overflow-hidden rounded-2xl border border-white/55 bg-[#FBF5E9]/70 shadow-[0_2px_10px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#2C1D13]/70 dark:ring-white/8 flex flex-col transition-all duration-300 hover:border-brand-gold/40 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
+                    data-glass="glow"
+                    className="group relative overflow-hidden rounded-2xl border border-brand-gold/10 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/30 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
                   >
                     {/* 이미지 */}
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">
@@ -245,7 +245,7 @@ export default function TheologicalLineageSection() {
                     </div>
 
                     {/* 정보 */}
-                    <div className="p-5 sm:p-4 flex flex-col justify-between flex-grow bg-[#FBF5E9]/55 dark:bg-[#2C1D13]/55 rounded-b-2xl border-t border-white/40 dark:border-white/10">
+                    <div className="p-5 sm:p-4 flex flex-col justify-between flex-grow bg-white dark:bg-[#2C1D13] rounded-b-2xl border-t border-brand-gold/10">
                       <div className="flex flex-col gap-1.5 sm:gap-1">
                         <span className="text-base sm:text-sm font-mono tracking-wider text-brand-gold font-extrabold">
                           A.D. {person.period}
@@ -254,10 +254,7 @@ export default function TheologicalLineageSection() {
                           <h4 className="text-2xl sm:text-lg font-extrabold text-brand-navy dark:text-brand-grey group-hover:text-brand-gold transition-colors duration-200 truncate">
                             {person.name}
                           </h4>
-                          <span
-                            data-glass
-                            className="relative shrink-0 whitespace-nowrap rounded-full bg-brand-gold/12 border border-white/55 ring-1 ring-inset ring-white/30 backdrop-blur-md px-3 py-1 sm:px-2.5 sm:py-1 text-sm sm:text-xs font-bold text-brand-gold tracking-wider dark:bg-[#4A3527]/75 dark:text-[#E5D5C5] dark:border-white/12 dark:ring-white/8"
-                          >
+                          <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-gold/10 border border-brand-gold/20 px-3 py-1 sm:px-2.5 sm:py-1 text-sm sm:text-xs font-bold text-brand-gold tracking-wider dark:bg-[#4A3527] dark:text-[#E5D5C5] dark:border-brand-gold/30">
                             {person.stream}
                           </span>
                         </div>

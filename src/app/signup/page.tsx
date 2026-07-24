@@ -300,6 +300,7 @@ export function OriginalSignUpPage() {
               type="button"
               onClick={handleNicknameCheck}
               disabled={Boolean(fieldErrors.nickname) || nicknameStatus === "checking"}
+              data-glass="glow"
               className="absolute right-2 top-1/2 flex h-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-brand-gold px-3 text-xs font-bold text-white transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-50 dark:text-brand-navy"
             >
               {nicknameStatus === "checking" ? "확인 중" : "중복 확인"}
@@ -501,7 +502,8 @@ export function OriginalSignUpPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-gold px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-60 dark:text-brand-navy"
+            data-glass="glow"
+            className="relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-gold px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-60 dark:text-brand-navy"
           >
             {submitting && <Loader2 size={16} className="animate-spin" />}
             {submitting ? "가입 중" : "가입하기"}
@@ -595,7 +597,8 @@ function MemberOption({
 }) {
   return (
     <label
-      className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold transition ${
+      data-glass="glow"
+      className={`relative flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold transition ${
         selected
           ? "border-brand-gold bg-brand-gold text-white dark:text-brand-navy"
           : "border-brand-gold/20 bg-white text-brand-navy hover:border-brand-gold/50 dark:bg-black/20 dark:text-brand-grey"
@@ -716,6 +719,7 @@ function PasswordInput({
       <button
         type="button"
         onClick={onToggle}
+        data-glass="glow"
         className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-brand-navy-light/70 transition hover:bg-brand-gold/10 hover:text-brand-gold dark:text-brand-grey/70"
         aria-label={visible ? "비밀번호 숨기기" : "비밀번호 보기"}
       >

@@ -95,7 +95,8 @@ export default function AdminSidebar() {
       <div className="px-3 py-4 border-t border-brand-gold/10 space-y-1">
         <button
           onClick={toggleTheme}
-          className="w-full cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-grey hover:bg-white/5 hover:text-white transition-colors"
+          data-glass="glow"
+          className="relative w-full cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-grey hover:bg-white/5 hover:text-white transition-colors"
           aria-label="테마 전환"
         >
           {mounted && theme === "dark" ? (
@@ -114,7 +115,8 @@ export default function AdminSidebar() {
         </Link>
         <button
           onClick={adminLogout}
-          className="w-full cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-grey hover:bg-red-500/10 hover:text-red-400 transition-colors"
+          data-glass="glow"
+          className="relative w-full cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-grey hover:bg-red-500/10 hover:text-red-400 transition-colors"
         >
           <LogOut size={18} />
           로그아웃
