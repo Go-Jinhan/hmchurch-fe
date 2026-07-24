@@ -111,21 +111,21 @@ export default function Hero() {
           <div className="mt-8 flex flex-row gap-2 sm:gap-4 justify-center items-center w-full">
             <a
               href="/about"
-              data-glass="silver"
+              data-glass="glow"
               className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#9E6F48] hover:bg-[#7A5333] text-white rounded-full font-bold border border-white/20 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               교회 소개
             </a>
             <a
               href="/services"
-              data-glass="silver"
+              data-glass="glow"
               className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#EADFC9] hover:bg-[#DBCAB9] text-[#2C1D13] rounded-full font-extrabold border border-white/30 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               예배 안내
             </a>
             <a
               href="/contact"
-              data-glass="silver"
+              data-glass="glow"
               className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#2C1D13] hover:bg-[#453123] text-white rounded-full font-bold border border-white/20 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
             >
               찾아오시는 길
