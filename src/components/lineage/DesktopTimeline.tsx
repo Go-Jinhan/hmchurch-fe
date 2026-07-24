@@ -486,95 +486,49 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
 
           return (
             <g key={`path-group-${person.name}`}>
-              <defs>
-                <linearGradient id={`grad-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#ffd43b" stopOpacity="0.6" />
-                  <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
-                  <stop offset="100%" stopColor="#ffd43b" stopOpacity="0.6" />
-                </linearGradient>
-                <filter id={`glow-${index}`} filterUnits="userSpaceOnUse" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="6" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
+              {/* 클릭/선택 모드 조건부 투명도 계산 */}
+              {(() => {
+                const isAnySelected = hoveredIndex !== null;
+                const isThisSelected = hoveredIndex === index;
+                const isThisHovered = mouseOverIndex === index;
 
-              {/* 1. 외곽 투명 아크릴 관 (Glass Tube Outer Shell - 6.5px) */}
-              <path
-                d={absolutePath}
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.45)"
-                strokeWidth={6.5}
-                strokeLinecap="round"
-                className="transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)]"
-                style={{
-                  opacity: (hoveredIndex === index || mouseOverIndex === index)
-                    ? 1
-                    : isActive
-                    ? 0.7
-                    : 0.08,
-                }}
-              />
+                // 클릭되어 있을 때는 오직 내 라인만 1.0, 타 라인은 0.04 소등
+                const baseOpacity = isAnySelected
+                  ? (isThisSelected ? 1.0 : 0.04)
+                  : (isThisHovered ? 1.0 : (isActive ? 0.6 : 0.06));
 
-              {/* 2. 내적 골드 앰버 파이프 (Glass Inner Gold Core - 4.0px) */}
-              <path
-                d={absolutePath}
-                fill="none"
-                stroke="rgba(220, 165, 95, 0.95)"
-                strokeWidth={4.0}
-                strokeLinecap="round"
-                className="transition-all duration-300 drop-shadow-[0_0_12px_rgba(212,160,93,0.7)]"
-                style={{
-                  opacity: (hoveredIndex === index || mouseOverIndex === index)
-                    ? 1
-                    : isActive
-                    ? 0.8
-                    : 0.1,
-                }}
-              />
+                return (
+                  <>
+                    {/* 1. 외곽 베이스 파이프 튜브 (Base Tube - 5.0px) */}
+                    <path
+                      d={absolutePath}
+                      fill="none"
+                      stroke="rgba(212, 160, 93, 0.85)"
+                      strokeWidth={5.0}
+                      strokeLinecap="round"
+                      className="transition-all duration-300"
+                      style={{
+                        opacity: baseOpacity,
+                      }}
+                    />
 
-              {/* 3. ⭐ 선의 정중앙에 강렬하게 빛나는 퓨어 화이트 펄 광선 (Pure White Core Beam - 1.8px~2.8px) */}
-              <path
-                d={absolutePath}
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth={hoveredIndex === index ? 2.8 : 1.8}
-                strokeLinecap="round"
-                className="transition-all duration-300 drop-shadow-[0_0_8px_rgba(255,255,255,1)]"
-                style={{
-                  opacity: (hoveredIndex === index || mouseOverIndex === index)
-                    ? 1
-                    : isActive
-                    ? 0.85
-                    : 0.05,
-                }}
-              />
-
-              {/* 4. 마우스 호버 시 흘러가는 눈부신 네온 광채 선 (Hover Active Glow - 5.5px) */}
-              <motion.path
-                d={absolutePath}
-                fill="none"
-                stroke={`url(#grad-${index})`}
-                filter={`url(#glow-${index})`}
-                strokeWidth={5.5}
-                strokeLinecap="round"
-                opacity={0.3}
-                initial={pathVariants.inactive}
-                variants={pathVariants}
-                animate={
-                  hoveredIndex !== null
-                    ? hoveredIndex === index
-                      ? "hovered"
-                      : "dimmed"
-                    : mouseOverIndex === index
-                    ? "hovered"
-                    : isActive
-                    ? "active"
-                    : "inactive"
-                }
-              />
+                    {/* 2. ⭐ 라인 정중앙의 정갈하고 도톰한 퓨어 화이트 심선 (Pure White Core Line - 2.0px) */}
+                    <path
+                      d={absolutePath}
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth={2.0}
+                      strokeLinecap="round"
+                      className="transition-all duration-300 drop-shadow-[0_0_4px_rgba(255,255,255,0.9)]"
+                      style={{
+                        opacity: isAnySelected
+                          ? (isThisSelected ? 1.0 : 0.03)
+                          : (isThisHovered ? 1.0 : (isActive ? 0.75 : 0.05)),
+                      }}
+                    />
+                  </>
+                );
+              })()}
             </g>
           );
         })}
@@ -729,40 +683,41 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 80 : 10) : 10,
             }}
           >
-            <motion.div
-              variants={nodeVariants}
-              animate={
-                hoveredIndex !== null
-                  ? hoveredIndex === index
-                    ? "active"
-                    : "inactive"
-                  : mouseOverIndex === index || isActive
-                  ? "active"
-                  : "inactive"
-              }
-              onClick={(e) => handleClick(index, e)}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300 ${
-                isActive || hoveredIndex === index || mouseOverIndex === index
-                  ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_22px_rgba(212,175,55,0.9),0_0_35px_rgba(255,255,255,0.6)] opacity-100 scale-100"
-                  : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-40 scale-90"
-              }`}
-              style={{
-                left: `${startX}px`,
-                top: `${nodeY}px`,
-                width: isDesktop ? "24px" : "18px",
-                height: isDesktop ? "24px" : "18px",
-                opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : (isActive || mouseOverIndex === index ? 1 : 0.45),
-                zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 40 : 10) : (mouseOverIndex === index ? 40 : 30),
-              }}
-              title={`${person.name} 탄생 (${person.birthYear}년)`}
-            >
-              {/* 활성화 시에만 퓨어 화이트 펄 도트 온 / 비활성화 시 앰버 오프 도트 */}
-              <div className={`rounded-full transition-all duration-300 ${
-                isActive || hoveredIndex === index || mouseOverIndex === index
-                  ? "w-2 h-2 bg-white shadow-[0_0_8px_rgba(255,255,255,1)]"
-                  : "w-1.5 h-1.5 bg-brand-gold/60"
-              }`} />
-            </motion.div>
+              {(() => {
+                const isAnySelected = hoveredIndex !== null;
+                const isThisSelected = hoveredIndex === index;
+                const isThisHovered = mouseOverIndex === index;
+                const isNodeLit = isAnySelected ? isThisSelected : (isThisHovered || isActive);
+
+                return (
+                  <motion.div
+                    variants={nodeVariants}
+                    animate={isNodeLit ? "active" : "inactive"}
+                    onClick={(e) => handleClick(index, e)}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-auto flex items-center justify-center cursor-pointer transition-all duration-300 ${
+                      isNodeLit
+                        ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_20px_rgba(212,175,55,0.85),0_0_30px_rgba(255,255,255,0.5)] opacity-100 scale-100"
+                        : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-30 scale-90"
+                    }`}
+                    style={{
+                      left: `${startX}px`,
+                      top: `${nodeY}px`,
+                      width: isDesktop ? "24px" : "18px",
+                      height: isDesktop ? "24px" : "18px",
+                      opacity: isAnySelected ? (isThisSelected ? 1 : 0.08) : (isThisHovered ? 1 : (isActive ? 1 : 0.35)),
+                      zIndex: isThisSelected ? 40 : 10,
+                    }}
+                    title={`${person.name} 탄생 (${person.birthYear}년)`}
+                  >
+                    {/* 활성화 시에만 퓨어 화이트 펄 도트 온 / 비활성화 시 앰버 오프 도트 */}
+                    <div className={`rounded-full transition-all duration-300 ${
+                      isNodeLit
+                        ? "w-2 h-2 bg-white shadow-[0_0_8px_rgba(255,255,255,1)]"
+                        : "w-1.5 h-1.5 bg-brand-gold/50"
+                    }`} />
+                  </motion.div>
+                );
+              })()}
 
             {/* 호버 시 생애 기간(Life Span) 빛나는 라인 */}
             {hoveredIndex === index && (
