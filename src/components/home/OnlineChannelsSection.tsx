@@ -125,7 +125,7 @@ export default function OnlineChannelsSection() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-glass className={`group relative flex h-full flex-row items-center gap-3 rounded-2xl p-4 text-left bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:shadow-md sm:flex-col sm:items-start md:gap-4 md:p-8 ${item.accent}`}
+                data-glass className={`group relative flex h-full flex-row items-center gap-3 rounded-2xl p-4 text-left bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/30 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_4px_20px_rgba(88,63,47,0.12)] transition-all duration-300 hover:shadow-md hover:border-brand-gold/60 sm:flex-col sm:items-start md:gap-4 md:p-8 ${item.accent}`}
               >
                 <div data-glass className="relative flex h-10 w-10 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg md:rounded-xl border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/12 dark:via-white/6 dark:to-white/[0.03] backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
                   <ChannelIcon
@@ -170,7 +170,7 @@ export default function OnlineChannelsSection() {
             href={CAFE_GUIDE_LINKS.onlineRegistration.href}
             target="_blank"
             rel="noopener noreferrer"
-            data-glass className="relative flex w-full flex-col gap-3 rounded-2xl p-8 text-left bg-[#FBF5E9]/85 dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-white/55 dark:border-white/12 ring-1 ring-inset ring-white/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/40 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+            data-glass className="relative flex w-full flex-col gap-3 rounded-2xl p-8 text-left bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/30 dark:border-white/12 ring-1 ring-inset ring-brand-gold/20 dark:ring-white/8 shadow-[0_4px_20px_rgba(88,63,47,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/60 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex flex-col gap-2">
               <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
