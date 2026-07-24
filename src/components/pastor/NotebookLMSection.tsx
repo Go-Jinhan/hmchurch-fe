@@ -87,7 +87,11 @@ export default function NotebookLMSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span data-glass className="relative inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 backdrop-blur-md px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/5 shadow-inner">
+          <span
+            data-glass
+            style={{ "--glass-glow-rgb": "59, 130, 246" } as React.CSSProperties}
+            className="relative inline-flex items-center gap-1.5 rounded-full border border-blue-400/50 bg-blue-500/10 backdrop-blur-md px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/10 shadow-inner overflow-hidden"
+          >
             <Cpu className="h-3.5 w-3.5 animate-spin [animation-duration:8s]" />
             Gemini Notebook
           </span>
