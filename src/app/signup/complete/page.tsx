@@ -26,8 +26,8 @@ export default function SignUpCompletePage() {
 
   return (
     <main className="min-h-screen bg-brand-beige px-6 pt-36 pb-20 dark:bg-[#2A1B12]">
-      <section className="mx-auto w-full max-w-lg rounded-2xl border border-brand-gold/15 bg-white p-7 text-center shadow-sm dark:bg-[#32221A]">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+      <section data-glass className="relative mx-auto w-full max-w-lg rounded-2xl bg-[#FBF5E9]/70 p-7 text-center shadow-sm border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#32221A]/70">
+        <div data-glass className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-gold/12 text-brand-gold border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
           <CheckCircle2 size={30} />
         </div>
         <h1 className="mt-5 text-2xl font-bold text-brand-navy dark:text-white">
@@ -44,14 +44,14 @@ export default function SignUpCompletePage() {
         <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gold px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] dark:text-brand-navy"
+            data-glass className="relative inline-flex items-center justify-center gap-2 rounded-xl border border-white/35 bg-brand-gold/88 px-4 py-3 text-sm font-bold text-white ring-1 ring-inset ring-white/25 backdrop-blur-md shadow-sm transition hover:bg-[#c2a348] dark:text-brand-navy"
           >
             <Home size={16} />
             홈으로
           </Link>
           <Link
             href={primaryAction.href}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-gold/25 px-4 py-3 text-sm font-bold text-brand-navy transition hover:border-brand-gold hover:text-brand-gold dark:text-brand-grey"
+            data-glass className="relative inline-flex items-center justify-center gap-2 rounded-xl bg-white/45 px-4 py-3 text-sm font-bold text-brand-navy border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 transition hover:border-brand-gold/60 hover:text-brand-gold dark:bg-white/[0.06] dark:text-brand-grey"
           >
             {primaryAction.icon}
             {primaryAction.label}

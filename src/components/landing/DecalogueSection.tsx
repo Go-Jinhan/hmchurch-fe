@@ -161,13 +161,13 @@ export default function DecalogueSection() {
             whileInView="visible"
             custom={0.1}
             viewport={{ once: true, margin: "-60px" }}
-            className="bg-white dark:bg-[#261a0d] border border-brand-gold/20 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
+            data-glass className="bg-[#FBF5E9]/70 dark:bg-[#261a0d]/70 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
           >
             {/* 돌판 장식 아치 라인 */}
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-gold/10 via-brand-gold/40 to-brand-gold/10" />
             
             <div className="flex items-center gap-4 mb-8 pt-2">
-              <div className="w-10 h-10 rounded-xl bg-brand-gold/10 flex items-center justify-center text-xl shrink-0">
+              <div data-glass className="relative w-10 h-10 rounded-xl bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-xl shrink-0">
                 👑
               </div>
               <div>
@@ -195,18 +195,18 @@ export default function DecalogueSection() {
                     viewport={{ once: true, margin: "-40px" }}
                     onMouseEnter={() => setHoveredId(id)}
                     onMouseLeave={() => setHoveredId(null)}
-                    className="bg-brand-grey/10 dark:bg-[#1a1208]/50 border border-brand-gold/5 dark:border-brand-gold/10 rounded-2xl p-5 hover:shadow-md hover:border-brand-gold/30 dark:hover:border-brand-gold/40 transition-all duration-300 relative overflow-hidden cursor-pointer"
+                    data-glass className="bg-white/40 dark:bg-[#1a1208]/60 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 rounded-2xl p-5 hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 relative overflow-hidden cursor-pointer"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-7 h-7 rounded-full bg-brand-gold/10 flex items-center justify-center font-mono font-bold text-brand-gold text-xs">
+                        <span data-glass className="relative w-7 h-7 rounded-full bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center font-mono font-bold text-brand-gold text-xs">
                           {cmd.num}
                         </span>
                         <h4 className="text-sm md:text-base font-extrabold text-brand-navy dark:text-brand-grey leading-snug">
                           {cmd.title}
                         </h4>
                       </div>
-                      <span className="self-start sm:self-auto px-2.5 py-0.5 bg-brand-gold/10 border border-brand-gold/15 rounded-full text-[10px] font-bold text-brand-gold tracking-wide">
+                      <span data-glass className="relative self-start sm:self-auto px-2.5 py-0.5 bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 rounded-full text-[10px] font-bold text-brand-gold tracking-wide">
                         {cmd.keyword}
                       </span>
                     </div>
@@ -245,13 +245,13 @@ export default function DecalogueSection() {
             whileInView="visible"
             custom={0.2}
             viewport={{ once: true, margin: "-60px" }}
-            className="bg-white dark:bg-[#261a0d] border border-brand-gold/20 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
+            data-glass className="bg-[#FBF5E9]/70 dark:bg-[#261a0d]/70 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
           >
             {/* 돌판 장식 아치 라인 */}
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-gold/10 via-brand-gold/40 to-brand-gold/10" />
 
             <div className="flex items-center gap-4 mb-8 pt-2">
-              <div className="w-10 h-10 rounded-xl bg-brand-gold/10 flex items-center justify-center text-xl shrink-0">
+              <div data-glass className="relative w-10 h-10 rounded-xl bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-xl shrink-0">
                 🤝
               </div>
               <div>
@@ -279,18 +279,18 @@ export default function DecalogueSection() {
                     viewport={{ once: true, margin: "-40px" }}
                     onMouseEnter={() => setHoveredId(id)}
                     onMouseLeave={() => setHoveredId(null)}
-                    className="bg-brand-grey/10 dark:bg-[#1a1208]/50 border border-brand-gold/5 dark:border-brand-gold/10 rounded-2xl p-5 hover:shadow-md hover:border-brand-gold/30 dark:hover:border-brand-gold/40 transition-all duration-300 relative overflow-hidden cursor-pointer"
+                    data-glass className="bg-white/40 dark:bg-[#1a1208]/60 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 rounded-2xl p-5 hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 relative overflow-hidden cursor-pointer"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-7 h-7 rounded-full bg-brand-gold/10 flex items-center justify-center font-mono font-bold text-brand-gold text-xs">
+                        <span data-glass className="relative w-7 h-7 rounded-full bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center font-mono font-bold text-brand-gold text-xs">
                           {cmd.num}
                         </span>
                         <h4 className="text-sm md:text-base font-extrabold text-brand-navy dark:text-brand-grey leading-snug">
                           {cmd.title}
                         </h4>
                       </div>
-                      <span className="self-start sm:self-auto px-2.5 py-0.5 bg-brand-gold/10 border border-brand-gold/15 rounded-full text-[10px] font-bold text-brand-gold tracking-wide">
+                      <span data-glass className="relative self-start sm:self-auto px-2.5 py-0.5 bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 rounded-full text-[10px] font-bold text-brand-gold tracking-wide">
                         {cmd.keyword}
                       </span>
                     </div>

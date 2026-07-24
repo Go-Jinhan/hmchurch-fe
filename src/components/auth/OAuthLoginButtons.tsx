@@ -26,7 +26,8 @@ const PROVIDERS: {
     key: "naver",
     label: "네이버 로그인",
     icon: <NaverIcon />,
-    className: "bg-[#03C75A] text-white hover:bg-[#02b351] border-[#03C75A] hover:border-[#02b351] shadow-[#03C75A]/20 hover:shadow-[#03C75A]/30",
+    // 브랜드 색상은 유지하고 투명도/블러/흰 테두리로만 유리감을 준다
+    className: "bg-[#03C75A]/88 text-white hover:bg-[#02b351]/95 border-white/35 hover:border-white/50 ring-1 ring-inset ring-white/25 backdrop-blur-md shadow-[#03C75A]/20 hover:shadow-[#03C75A]/30",
   },
 ];
 
@@ -45,7 +46,7 @@ export default function OAuthLoginButtons({ next = "/" }: { next?: string }) {
             key={provider.key}
             type="button"
             onClick={() => startOAuth(provider.key)}
-            data-glass="glow"
+            data-glass
             className={`relative group flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border py-3 px-4 text-[15px] font-bold shadow-md transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${provider.className}`}
           >
             {provider.icon}

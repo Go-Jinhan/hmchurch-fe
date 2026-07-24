@@ -265,7 +265,10 @@ export function OriginalSignUpPage() {
 
   return (
     <div className="min-h-screen bg-brand-beige px-4 pt-28 pb-16 dark:bg-[#2A1B12] sm:px-6 sm:pt-36 sm:pb-20">
-      <div className="mx-auto w-full max-w-lg rounded-2xl border border-brand-gold/15 bg-white p-5 shadow-sm dark:bg-[#32221A] sm:p-7">
+      <div
+        data-glass
+        className="relative mx-auto w-full max-w-lg rounded-2xl border border-white/55 bg-[#FBF5E9]/70 p-5 shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8 sm:p-7"
+      >
         <div className="mb-6 sm:mb-7">
           <span className="text-[11px] font-bold uppercase tracking-widest text-brand-gold sm:text-xs">
             Member Signup
@@ -301,7 +304,7 @@ export function OriginalSignUpPage() {
               onClick={handleNicknameCheck}
               disabled={Boolean(fieldErrors.nickname) || nicknameStatus === "checking"}
               data-glass="glow"
-              className="absolute right-2 top-1/2 flex h-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-brand-gold px-3 text-xs font-bold text-white transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-50 dark:text-brand-navy"
+              className="absolute right-2 top-1/2 flex h-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-white/35 bg-brand-gold/88 px-3 text-xs font-bold text-white ring-1 ring-inset ring-white/25 backdrop-blur-md transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-50 dark:text-brand-navy"
             >
               {nicknameStatus === "checking" ? "확인 중" : "중복 확인"}
             </button>
@@ -406,7 +409,10 @@ export function OriginalSignUpPage() {
             />
           </Field>
 
-          <fieldset className="rounded-xl border border-brand-gold/20 bg-brand-beige/30 p-4 dark:bg-black/20">
+          <fieldset
+            data-glass
+            className="relative rounded-xl border border-white/55 bg-white/40 p-4 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:bg-black/25 dark:ring-white/8"
+          >
             <legend className="px-1 text-sm font-semibold text-brand-navy dark:text-brand-grey">
               한마음개혁교회 등록 교인 여부
             </legend>
@@ -503,7 +509,7 @@ export function OriginalSignUpPage() {
             type="submit"
             disabled={submitting}
             data-glass="glow"
-            className="relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-gold px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-60 dark:text-brand-navy"
+            className="relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/35 bg-brand-gold/88 px-4 py-3 text-sm font-bold text-white shadow-[0_2px_8px_rgba(88,63,47,0.18)] ring-1 ring-inset ring-white/25 backdrop-blur-md transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-60 dark:text-brand-navy"
           >
             {submitting && <Loader2 size={16} className="animate-spin" />}
             {submitting ? "가입 중" : "가입하기"}
@@ -597,11 +603,11 @@ function MemberOption({
 }) {
   return (
     <label
-      data-glass="glow"
+      data-glass
       className={`relative flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold transition ${
         selected
-          ? "border-brand-gold bg-brand-gold text-white dark:text-brand-navy"
-          : "border-brand-gold/20 bg-white text-brand-navy hover:border-brand-gold/50 dark:bg-black/20 dark:text-brand-grey"
+          ? "border-white/35 bg-brand-gold/88 text-white ring-1 ring-inset ring-white/25 backdrop-blur-md dark:text-brand-navy"
+          : "border-white/55 bg-white/45 text-brand-navy ring-1 ring-inset ring-white/35 backdrop-blur-md hover:border-brand-gold/50 dark:border-white/12 dark:bg-black/25 dark:text-brand-grey dark:ring-white/8"
       }`}
     >
       <input
@@ -644,10 +650,11 @@ function ConsentBox({
 }) {
   return (
     <div
-      className={`rounded-xl border p-4 transition ${
+      data-glass
+      className={`relative rounded-xl border p-4 ring-1 ring-inset backdrop-blur-md transition ${
         invalid
-          ? "border-red-500 bg-red-50 dark:bg-red-950/20"
-          : "border-brand-gold/20 bg-brand-beige/30 dark:bg-black/20"
+          ? "border-red-500/60 bg-red-500/10 ring-white/25 dark:bg-red-950/25"
+          : "border-white/55 bg-white/40 ring-white/35 dark:border-white/12 dark:bg-black/25 dark:ring-white/8"
       }`}
     >
       <label className="flex cursor-pointer items-start gap-3">

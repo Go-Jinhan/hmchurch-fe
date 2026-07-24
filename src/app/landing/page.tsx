@@ -177,7 +177,7 @@ export default function LandingPage() {
                 whileInView="visible"
                 custom={i * 0.12}
                 viewport={{ once: true, margin: "-40px" }}
-                className="relative pl-6 border-l-4 border-brand-gold/50 py-3 bg-brand-grey/10 dark:bg-[#1f160c] pr-6 rounded-r-2xl"
+                data-glass className="relative pl-6 border border-l-4 border-white/50 border-l-brand-gold/60 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:border-l-brand-gold/60 dark:ring-white/8 py-3 bg-white/35 dark:bg-[#1f160c]/70 pr-6 rounded-r-2xl"
               >
                 <p className="text-base md:text-lg text-brand-navy dark:text-brand-grey leading-relaxed font-semibold italic">
                   &ldquo;{v.text}&rdquo;
@@ -216,10 +216,10 @@ export default function LandingPage() {
             whileInView="visible"
             custom={0.15}
             viewport={{ once: true, margin: "-60px" }}
-            className="bg-white dark:bg-[#1a1208] rounded-3xl p-8 md:p-12 border border-brand-gold/15 shadow-sm mb-16"
+            data-glass className="relative bg-[#FBF5E9]/70 dark:bg-[#1a1208]/70 rounded-3xl p-8 md:p-12 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 shadow-sm mb-16"
           >
             <div className="flex items-start gap-5 mb-8 pb-8 border-b border-brand-gold/15">
-              <div className="shrink-0 w-14 h-14 rounded-2xl bg-brand-gold/10 flex items-center justify-center">
+              <div data-glass className="relative shrink-0 w-14 h-14 rounded-2xl bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center">
                 <span className="text-brand-gold text-xl font-bold">α</span>
               </div>
               <div>
@@ -265,10 +265,10 @@ export default function LandingPage() {
                 whileInView="visible"
                 custom={idx * 0.12}
                 viewport={{ once: true, margin: "-50px" }}
-                className="bg-white dark:bg-[#1a1208] border border-brand-gold/15 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300"
+                data-glass className="relative bg-[#FBF5E9]/70 dark:bg-[#1a1208]/70 rounded-3xl p-8 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center text-2xl shrink-0">
+                  <div data-glass className="relative w-12 h-12 rounded-xl bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-2xl shrink-0">
                     {pillar.icon}
                   </div>
                   <div>
@@ -371,11 +371,11 @@ export default function LandingPage() {
                 <div
                   key={item.id}
                   onClick={() => setSelectedFaq(item)}
-                  className="w-48 h-48 md:w-56 md:h-56 min-w-[192px] md:min-w-[224px] shrink-0 bg-white dark:bg-[#261a0d] border border-brand-gold/15 hover:border-brand-gold/50 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between group"
+                  data-glass className="relative w-48 h-48 md:w-56 md:h-56 min-w-[192px] md:min-w-[224px] shrink-0 bg-[#FBF5E9]/70 dark:bg-[#261a0d]/70 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 hover:border-brand-gold/50 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="w-5 h-5 rounded-md bg-brand-gold/10 flex items-center justify-center text-brand-gold text-[10px] font-extrabold group-hover:bg-brand-gold/20 transition-colors">
+                      <span data-glass className="relative w-5 h-5 rounded-md bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-brand-gold text-[10px] font-extrabold group-hover:bg-brand-gold/20 transition-colors">
                         Q
                       </span>
                       <span className="text-[9px] text-gray-400 font-semibold">글번호 {item.id}</span>
@@ -415,7 +415,7 @@ export default function LandingPage() {
               exit={{ scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.4 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl bg-white dark:bg-[#1a1208] border border-brand-gold/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]"
+              data-glass className="relative w-full max-w-2xl bg-[#FBF5E9]/88 dark:bg-[#1a1208]/88 border border-white/45 ring-1 ring-inset ring-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]"
             >
               {/* 모달 헤더 */}
               <div className="p-6 md:p-8 border-b border-brand-gold/10 flex justify-between items-start gap-4">
@@ -429,7 +429,7 @@ export default function LandingPage() {
                 </div>
                 <button
                   onClick={() => setSelectedFaq(null)}
-                  className="w-8 h-8 rounded-full bg-gray-100 dark:bg-brand-navy/30 hover:bg-gray-200 dark:hover:bg-brand-navy/60 flex items-center justify-center text-gray-500 dark:text-gray-300 transition-colors shrink-0"
+                  data-glass className="relative w-8 h-8 rounded-full bg-white/45 dark:bg-brand-navy/40 hover:bg-white/70 dark:hover:bg-brand-navy/60 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-gray-500 dark:text-gray-300 transition-colors shrink-0"
                 >
                   ✕
                 </button>

@@ -113,7 +113,7 @@ export default function MissionDetailModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="relative w-full max-w-3xl max-h-[90vh] bg-brand-beige dark:bg-[#20140D] rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-brand-gold/20"
+            data-glass className="relative w-full max-w-3xl max-h-[90vh] bg-brand-beige/88 dark:bg-[#20140D]/88 border border-white/45 ring-1 ring-inset ring-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* ── Header ── */}
             <div className="flex items-center justify-between gap-3 p-5 md:p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-brand-navy-light/20">
@@ -140,7 +140,7 @@ export default function MissionDetailModal({
               </div>
               <button
                 onClick={onClose}
-                className="p-2 text-brand-navy-light/60 hover:text-brand-navy dark:text-brand-grey/60 dark:hover:text-white transition-colors rounded-full hover:bg-black/5 dark:hover:bg-white/5 shrink-0"
+                data-glass className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full shrink-0 border border-white/55 bg-white/45 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8"
                 aria-label="모달 닫기"
               >
                 <X size={22} />
@@ -163,7 +163,7 @@ export default function MissionDetailModal({
 
               {/* 악법 목록 등 bullet list */}
               {goal.bulletList && (
-                <div className="rounded-2xl border border-brand-gold/10 bg-white/60 dark:bg-white/5 p-4 md:p-5">
+                <div data-glass className="relative rounded-2xl bg-white/45 dark:bg-white/[0.06] p-4 md:p-5 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
                   {goal.bulletList.heading && (
                     <p className="mb-3 text-sm font-bold text-brand-navy dark:text-brand-grey">
                       {goal.bulletList.heading}
@@ -189,7 +189,7 @@ export default function MissionDetailModal({
                   {goal.subSections.map((sub, i) => (
                     <div
                       key={i}
-                      className="rounded-2xl border border-brand-gold/10 bg-white/60 dark:bg-white/5 p-4 md:p-5"
+                      data-glass className="relative rounded-2xl bg-white/45 dark:bg-white/[0.06] p-4 md:p-5 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
                     >
                       <h5 className="flex items-center gap-2 text-sm font-bold text-brand-navy dark:text-brand-grey mb-2">
                         {sub.icon && <span>{sub.icon}</span>}
@@ -205,7 +205,7 @@ export default function MissionDetailModal({
 
               {/* 체크리스트 (유튜브 영상 구축 등) */}
               {goal.checklist && goal.checklist.length > 0 && (
-                <div className="rounded-2xl border border-brand-gold/10 bg-white/60 dark:bg-white/5 p-4 md:p-5">
+                <div data-glass className="relative rounded-2xl bg-white/45 dark:bg-white/[0.06] p-4 md:p-5 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
                   <ul className="space-y-2.5">
                     {goal.checklist.map((item, i) => (
                       <li key={i} className="flex items-center gap-3">
@@ -246,7 +246,7 @@ export default function MissionDetailModal({
 
               {/* 메타 정보 */}
               {goal.meta.length > 0 && (
-                <dl className="grid gap-3 rounded-2xl border border-brand-gold/10 bg-white/60 dark:bg-white/5 p-4 md:p-5">
+                <dl data-glass className="relative grid gap-3 rounded-2xl bg-white/45 dark:bg-white/[0.06] p-4 md:p-5 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
                   {goal.meta.map((item) => (
                     <div
                       key={`${goal.title}-${item.label}`}
@@ -269,7 +269,7 @@ export default function MissionDetailModal({
                   {goal.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-brand-gold/15 bg-white/60 px-3 py-1 text-[11px] font-medium text-brand-navy-light dark:bg-white/5 dark:text-brand-grey/90"
+                      data-glass className="relative rounded-full bg-white/45 px-3 py-1 text-[11px] font-medium text-brand-navy-light dark:bg-white/[0.06] dark:text-brand-grey/90 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
                     >
                       {tag}
                     </span>
@@ -303,7 +303,7 @@ export default function MissionDetailModal({
             <div className="flex justify-end p-4 md:p-5 border-t border-brand-gold/10 bg-white/30 dark:bg-brand-navy-light/10">
               <button
                 onClick={onClose}
-                className="rounded-full border border-brand-gold/25 bg-white/75 px-5 py-2 text-xs font-semibold text-brand-navy shadow-sm transition-colors hover:border-brand-gold/45 hover:bg-white dark:bg-white/5 dark:text-brand-grey dark:hover:bg-white/10"
+                data-glass className="relative rounded-full bg-white/50 px-5 py-2 text-xs font-semibold text-brand-navy shadow-sm transition-colors hover:border-brand-gold/45 hover:bg-white/75 dark:bg-white/[0.06] dark:text-brand-grey dark:hover:bg-white/[0.12] border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
               >
                 닫기
               </button>

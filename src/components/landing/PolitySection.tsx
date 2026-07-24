@@ -104,7 +104,7 @@ export default function PolitySection() {
         
         {/* ─── 섹션 헤더 ────────────────────────────────────────────────── */}
         <div className="text-center mb-20">
-          <span className="text-brand-gold text-[11px] font-bold tracking-[0.2em] uppercase bg-brand-gold/5 px-4 py-1.5 rounded-full border border-brand-gold/20">
+          <span data-glass className="relative text-brand-gold text-[11px] font-bold tracking-[0.2em] uppercase bg-brand-gold/10 px-4 py-1.5 rounded-full border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
             PRESBYTERIAN POLITY
           </span>
           <h2 className="mt-5 text-2xl md:text-4xl font-extrabold text-brand-navy dark:text-brand-grey tracking-tight">
@@ -176,10 +176,10 @@ export default function PolitySection() {
             {COURTS.map((court, i) => (
               <div 
                 key={court.level}
-                className="bg-white dark:bg-[#1a1208]/60 border border-brand-gold/15 p-6 rounded-2xl flex flex-col md:flex-row gap-4 md:gap-8 items-start md:items-center"
+                data-glass className="relative bg-[#FBF5E9]/70 dark:bg-[#1a1208]/70 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-6 rounded-2xl flex flex-col md:flex-row gap-4 md:gap-8 items-start md:items-center"
               >
                 {/* 1심/2심/3심 구분 뱃지 */}
-                <div className="w-12 h-12 shrink-0 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center font-mono font-black text-xs border border-brand-gold/20 shadow-inner">
+                <div data-glass className="relative w-12 h-12 shrink-0 rounded-xl bg-brand-gold/12 text-brand-gold flex items-center justify-center font-mono font-black text-xs border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 shadow-inner">
                   {court.step}
                 </div>
 
@@ -215,10 +215,10 @@ export default function PolitySection() {
             {PILLARS.map((pillar, i) => (
               <div 
                 key={pillar.num}
-                className="bg-white dark:bg-[#1a1208]/30 border border-brand-gold/10 p-5 rounded-xl text-center flex flex-col justify-between"
+                data-glass className="relative bg-[#FBF5E9]/70 dark:bg-[#1a1208]/60 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-5 rounded-xl text-center flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-8 h-8 rounded-full bg-brand-gold/5 text-brand-gold text-xs font-mono font-bold mx-auto mb-3.5 flex items-center justify-center border border-brand-gold/15">
+                  <div data-glass className="relative w-8 h-8 rounded-full bg-brand-gold/10 text-brand-gold text-xs font-mono font-bold mx-auto mb-3.5 flex items-center justify-center border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
                     {pillar.num}
                   </div>
                   <h4 className="text-xs md:text-sm font-black text-brand-navy dark:text-brand-grey mb-2.5">

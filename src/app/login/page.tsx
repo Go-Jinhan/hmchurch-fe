@@ -81,13 +81,19 @@ function LoginForm() {
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-brand-gold/10 blur-[100px] dark:bg-brand-gold/5" />
       <div className="absolute bottom-1/4 right-10 w-[250px] h-[250px] rounded-full bg-brand-gold/5 blur-[80px]" />
 
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-brand-gold/20 bg-white/75 p-6 shadow-2xl backdrop-blur-xl dark:border-brand-gold/10 dark:bg-[#32221A]/75 sm:p-9 animate-fade-in">
+      <div
+        data-glass
+        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/55 bg-[#FBF5E9]/70 p-6 shadow-2xl ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/75 dark:ring-white/8 sm:p-9 animate-fade-in"
+      >
         {/* 상단 장식 라인 */}
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand-gold/20 via-brand-gold to-brand-gold/20" />
 
         {/* 로고 & 웰컴 메시지 영역 */}
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-brand-gold/15 bg-white p-2.5 shadow-md dark:border-brand-gold/10 dark:bg-[#2A1B12] transition-transform duration-300 hover:scale-105">
+          <div
+            data-glass
+            className="relative mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/55 bg-white/55 p-2.5 shadow-md ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/70 dark:ring-white/8 transition-transform duration-300 hover:scale-105"
+          >
             <img
               src="/images/church-logo-img.png"
               alt="분당한마음개혁교회 로고"
@@ -118,7 +124,8 @@ function LoginForm() {
               }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="mb-6 flex items-start gap-3 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-[13px] font-medium leading-relaxed text-red-800 dark:border-red-500/30 dark:bg-red-500/5 dark:text-red-300"
+              data-glass
+              className="relative mb-6 flex items-start gap-3 rounded-2xl border border-white/50 bg-red-500/12 p-4 text-[13px] font-medium leading-relaxed text-red-800 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:bg-red-500/10 dark:text-red-300 dark:ring-white/8"
             >
               <AlertCircle className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400 mt-0.5" />
               <div className="flex-1">

@@ -51,7 +51,7 @@ export default function ChristianConservatismSection() {
         
         {/* ─── 섹션 헤더 ────────────────────────────────────────────────── */}
         <div className="text-center mb-16">
-          <span className="text-brand-gold text-[10px] font-bold tracking-[0.2em] uppercase bg-brand-gold/10 px-4 py-1.5 rounded-full border border-brand-gold/20">
+          <span data-glass className="relative text-brand-gold text-[10px] font-bold tracking-[0.2em] uppercase bg-brand-gold/12 px-4 py-1.5 rounded-full border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
             Faith, Nation, and Values
           </span>
           <h2 className="mt-5 text-2xl md:text-3xl font-black text-brand-navy dark:text-brand-grey leading-tight tracking-tight">
@@ -73,10 +73,10 @@ export default function ChristianConservatismSection() {
               whileInView="visible"
               custom={i * 0.1}
               viewport={{ once: true, margin: "-60px" }}
-              className="bg-white dark:bg-[#20150d] border border-brand-gold/15 p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md hover:border-brand-gold/30 transition-all duration-300 flex flex-col md:flex-row gap-5 items-start"
+              data-glass className="relative bg-[#FBF5E9]/70 dark:bg-[#20150d]/70 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 flex flex-col md:flex-row gap-5 items-start"
             >
               {/* 왼쪽: 심플 번호 각인 */}
-              <div className="shrink-0 w-10 h-10 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center font-mono font-black text-xs border border-brand-gold/15">
+              <div data-glass className="relative shrink-0 w-10 h-10 rounded-xl bg-brand-gold/12 text-brand-gold flex items-center justify-center font-mono font-black text-xs border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
                 {reason.num}
               </div>
 
@@ -105,7 +105,7 @@ export default function ChristianConservatismSection() {
           whileInView="visible"
           custom={0.5}
           viewport={{ once: true }}
-          className="mt-12 p-6 bg-brand-navy text-brand-beige border border-brand-gold/25 rounded-2xl text-center max-w-2xl mx-auto shadow-sm"
+          data-glass className="relative mt-12 p-6 bg-brand-navy/88 text-brand-beige border border-white/20 ring-1 ring-inset ring-white/12 backdrop-blur-xl backdrop-saturate-150 rounded-2xl text-center max-w-2xl mx-auto shadow-sm"
         >
           <span className="text-[10px] text-brand-gold font-bold tracking-[0.2em] uppercase block mb-1">
             BIBLICAL CITIZENSHIP

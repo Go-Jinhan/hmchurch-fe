@@ -421,7 +421,7 @@ export default function ConfessionTimelineSection() {
                       className="mt-5 pt-5 border-t border-brand-gold/15 space-y-4 text-xs md:text-sm leading-relaxed"
                     >
                       {/* 메타데이터 표 스타일 레이아웃 */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-brand-beige/20 dark:bg-brand-navy-light/20 p-4 rounded-xl border border-brand-gold/10">
+                      <div data-glass className="relative grid grid-cols-1 md:grid-cols-2 gap-4 bg-brand-beige/40 dark:bg-brand-navy-light/25 p-4 rounded-xl border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
                         <div>
                           <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">작성 시기 / 기간</span>
                           <p className="font-semibold text-brand-navy dark:text-brand-grey mt-0.5">

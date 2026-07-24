@@ -96,7 +96,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-4xl max-h-[90vh] bg-brand-beige dark:bg-[#20140D] rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-brand-gold/20"
+            data-glass className="relative w-full max-w-4xl max-h-[90vh] bg-brand-beige/88 dark:bg-[#20140D]/88 border border-white/45 ring-1 ring-inset ring-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-brand-navy-light/20">
@@ -106,7 +106,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
               </h2>
               <button
                 onClick={onClose}
-                className="p-2 text-brand-navy-light/60 hover:text-brand-navy dark:text-brand-grey/60 dark:hover:text-white transition-colors rounded-full hover:bg-black/5 dark:hover:bg-white/5"
+                data-glass className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full border border-white/55 bg-white/45 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8"
               >
                 <X size={24} />
               </button>
@@ -146,7 +146,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white/50 dark:bg-[#32221A]/50 p-6 md:p-8 rounded-2xl border border-brand-gold/5"
+                  data-glass className="relative bg-white/45 dark:bg-[#32221A]/55 p-6 md:p-8 rounded-2xl border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
                 >
                   {activeTab === "career" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">

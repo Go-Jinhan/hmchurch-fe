@@ -30,8 +30,8 @@ export default function NotFound() {
       <div className="absolute inset-x-0 top-0 -z-10 h-64 bg-gradient-to-b from-brand-grey/70 to-transparent dark:from-[#3F2C20]/80" />
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-        <div className="order-2 relative overflow-hidden rounded-[2rem] border border-brand-gold/20 bg-white/75 p-6 shadow-2xl shadow-brand-navy/10 backdrop-blur dark:bg-[#3F2C20]/80 dark:shadow-black/20 sm:p-8 lg:order-1">
-          <div className="absolute right-6 top-6 rounded-full border border-brand-gold/25 px-3 py-1 text-xs font-bold tracking-[0.24em] text-brand-gold">
+        <div data-glass className="order-2 relative overflow-hidden rounded-[2rem] bg-[#FBF5E9]/70 p-6 shadow-2xl shadow-brand-navy/10 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 dark:bg-[#3F2C20]/75 dark:shadow-black/20 sm:p-8 lg:order-1">
+          <div data-glass className="absolute right-6 top-6 rounded-full bg-white/40 px-3 py-1 text-xs font-bold tracking-[0.24em] text-brand-gold border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 dark:bg-white/[0.06]">
             404
           </div>
 
@@ -76,14 +76,14 @@ export default function NotFound() {
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-gold/20 transition hover:bg-brand-gold-dark dark:text-[#2C1D13]"
+                data-glass className="relative inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-brand-gold/88 px-6 py-3 text-sm font-bold text-white ring-1 ring-inset ring-white/25 backdrop-blur-md shadow-lg shadow-brand-gold/20 transition hover:bg-brand-gold-dark dark:text-[#2C1D13]"
               >
                 홈으로 이동
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-gold/30 bg-white/55 px-6 py-3 text-sm font-bold text-brand-navy transition hover:border-brand-gold hover:text-brand-gold dark:bg-[#3F2C20]/55 dark:text-brand-grey"
+                data-glass className="relative inline-flex items-center justify-center gap-2 rounded-full bg-white/45 px-6 py-3 text-sm font-bold text-brand-navy border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 transition hover:border-brand-gold/60 hover:text-brand-gold dark:bg-[#3F2C20]/55 dark:text-brand-grey"
               >
                 교회 위치 보기
                 <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -98,9 +98,9 @@ export default function NotFound() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group rounded-2xl border border-brand-gold/20 bg-white/55 p-5 transition hover:-translate-y-1 hover:border-brand-gold/50 hover:bg-white/80 hover:shadow-lg hover:shadow-brand-navy/5 dark:bg-[#3F2C20]/55 dark:hover:bg-[#4A3527]/80"
+                  data-glass className="group relative rounded-2xl bg-white/45 p-5 border border-white/55 ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 transition hover:-translate-y-1 hover:border-brand-gold/50 hover:bg-white/70 hover:shadow-lg hover:shadow-brand-navy/5 dark:bg-[#3F2C20]/55 dark:hover:bg-[#4A3527]/70"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold transition group-hover:bg-brand-gold group-hover:text-white">
+                  <span data-glass className="relative flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/12 text-brand-gold border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 transition group-hover:bg-brand-gold group-hover:text-white">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h2 className="mt-4 text-base font-bold text-brand-navy dark:text-brand-grey">
