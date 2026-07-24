@@ -525,29 +525,43 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                       strokeLinecap="round"
                     />
 
-                    {/* 1. 외곽 맑은 샴페인 림 아우터 관 (Outer Glass Rim - 양옆 백색 림) */}
+                    {/* 1. ⭐ 영롱하게 피어나는 은은한 금빛 아우라 발광 레이어 (Ambient Glow Aura - 7.5px) */}
+                    <path
+                      d={absolutePath}
+                      fill="none"
+                      strokeWidth={7.5}
+                      strokeLinecap="round"
+                      className="transition-all duration-300 stroke-[#D49A58]/60 dark:stroke-[#F5D089]/75 drop-shadow-[0_0_10px_rgba(212,154,88,0.75)] dark:drop-shadow-[0_0_14px_rgba(245,208,137,0.85)]"
+                      style={{
+                        opacity: isAnySelected
+                          ? (isThisSelected ? 0.95 : 0.02)
+                          : (isThisHovered ? 0.95 : (isActive ? 0.65 : 0.05)),
+                      }}
+                    />
+
+                    {/* 2. 외곽 맑은 샴페인 림 관 (Outer Glass Rim - 5.5px) */}
                     <path
                       d={absolutePath}
                       fill="none"
                       strokeWidth={5.5}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-white/85 dark:stroke-white/60 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
+                      className="transition-all duration-300 stroke-white/90 dark:stroke-white/70 drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
                       style={{
                         opacity: baseOpacity,
                       }}
                     />
 
-                    {/* 2. ⭐ 중심 영롱한 카라멜 앰버 코어 (Caramel Amber Core - 이미지 31768.png 세로축과 100% 동기화!) */}
+                    {/* 3. 중심 영롱한 카라멜 앰버 코어 (Caramel Amber Core - 3.8px) */}
                     <path
                       d={absolutePath}
                       fill="none"
                       strokeWidth={3.8}
                       strokeLinecap="round"
-                      className="transition-all duration-300 stroke-[#B87B4B] dark:stroke-[#D4A05D] drop-shadow-[0_0_6px_rgba(184,123,75,0.4)]"
+                      className="transition-all duration-300 stroke-[#B87B4B] dark:stroke-[#D4A05D] drop-shadow-[0_0_6px_rgba(184,123,75,0.5)]"
                       style={{
                         opacity: isAnySelected
                           ? (isThisSelected ? 1.0 : 0.03)
-                          : (isThisHovered ? 1.0 : (isActive ? 0.9 : 0.1)),
+                          : (isThisHovered ? 1.0 : (isActive ? 0.95 : 0.08)),
                       }}
                     />
                   </>
