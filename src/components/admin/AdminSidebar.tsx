@@ -46,9 +46,26 @@ export default function AdminSidebar() {
 
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
+    const css = document.createElement("style");
+    css.appendChild(
+      document.createTextNode(
+        `* { -webkit-transition: none !important; -moz-transition: none !important; -o-transition: none !important; -ms-transition: none !important; transition: none !important; }`
+      )
+    );
+    document.head.appendChild(css);
+
     document.documentElement.classList.toggle("dark", next === "dark");
     localStorage.setItem("theme", next);
     setTheme(next);
+
+    window.getComputedStyle(css).opacity;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (document.head.contains(css)) {
+          document.head.removeChild(css);
+        }
+      });
+    });
   };
 
   const isActive = (href: string, exact: boolean) =>

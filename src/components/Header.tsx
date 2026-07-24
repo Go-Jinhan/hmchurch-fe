@@ -121,9 +121,27 @@ export default function Header() {
   }, []);
 
   const setColorTheme = (nextTheme: "light" | "dark") => {
+    // 테마 토글 시 레이아웃/스크롤바 경련(flicker)을 방지하기 위해 찰나 동안 트랜지션을 끕니다.
+    const css = document.createElement("style");
+    css.appendChild(
+      document.createTextNode(
+        `* { -webkit-transition: none !important; -moz-transition: none !important; -o-transition: none !important; -ms-transition: none !important; transition: none !important; }`
+      )
+    );
+    document.head.appendChild(css);
+
     setTheme(nextTheme);
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
     localStorage.setItem("theme", nextTheme);
+
+    window.getComputedStyle(css).opacity;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (document.head.contains(css)) {
+          document.head.removeChild(css);
+        }
+      });
+    });
   };
 
   const toggleTheme = () => {

@@ -104,11 +104,12 @@ export default function ChannelIcon({
             className="text-brand-gold"
           />
           <path
-            d="M7.5 8.25h9M7.5 12h6.5M7.5 15.75h4"
+            d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"
             stroke="currentColor"
             className="text-white dark:text-[#2C1D13]"
+            strokeWidth="2.2"
             strokeLinecap="round"
-            strokeWidth="1.7"
+            strokeLinejoin="round"
           />
         </svg>
       );
