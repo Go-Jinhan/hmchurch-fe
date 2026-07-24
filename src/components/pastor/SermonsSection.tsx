@@ -80,11 +80,12 @@ export default function SermonsSection() {
           {SERMON_CATEGORIES.map((category) => (
             <button
               key={category}
+              type="button"
               onClick={() => handleCategoryChange(category)}
-              data-glass
+              data-glass="sm"
               className={`relative overflow-hidden cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
                 sermonCategory === category
-                  ? "bg-brand-gold text-white dark:text-[#38261B] shadow-sm"
+                  ? "bg-brand-gold text-white dark:text-[#38261B] shadow-sm border border-brand-gold/60"
                   : "bg-white/45 backdrop-blur-md border border-white/50 ring-1 ring-inset ring-white/30 text-brand-navy-light hover:bg-white/70 dark:bg-white/10 dark:border-white/12 dark:ring-white/8 dark:text-brand-grey dark:hover:bg-white/[0.16]"
               }`}
             >

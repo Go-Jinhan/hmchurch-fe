@@ -605,6 +605,28 @@ body {
   );
 }
 
+/* ── 소형 칩/태그/필터 버튼 전용 아기자기하고 정밀한 빛번짐 (data-glass="sm") ── */
+[data-glass="sm"]::after {
+  padding: 1.5px;
+  background: radial-gradient(
+    circle 120px at var(--glass-x, 50%) var(--glass-y, 50%),
+    rgba(var(--glass-glow-rgb, 212, 160, 93), 0.95) 0%,
+    rgba(var(--glass-glow-rgb, 212, 160, 93), 0.6) 30%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 75%
+  );
+}
+
+.dark [data-glass="sm"]::after {
+  background: radial-gradient(
+    circle 120px at var(--glass-x, 50%) var(--glass-y, 50%),
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.45) 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 75%
+  );
+}
+
 /* ── data-glass 변형 ─────────────────────────────────────────────────
    기본값(값 없음): 유리 표면 광택 + 커서 빛 번짐
    "glow"  : 유리 표면감 없이 커서 빛 번짐만 (기존 카드 디자인을 유지하고 싶을 때)

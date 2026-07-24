@@ -292,7 +292,7 @@ export default function FellowshipGallery({
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                data-glass
+                data-glass="sm"
                 className={`relative overflow-hidden cursor-pointer px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
                   isActive
                     ? "bg-brand-gold text-white dark:bg-brand-gold-dark dark:text-[#38261B] shadow-sm"
