@@ -810,6 +810,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               />
             )}
 
+            {/* 탄생 연도 표시 (A.D. birthYear) - 활성화 시 딤 배경 위 z-[75] 승격 및 눈부신 네온 발광 */}
             <motion.div
               initial={{ opacity: 0.2, filter: "blur(2px)" }}
               animate={isActive ? "active" : "inactive"}
@@ -817,42 +818,46 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 inactive: { opacity: 0.2, filter: "blur(2px)" },
                 active: { opacity: 1, filter: "blur(0px)", transition: { duration: 0.3 } },
               }}
-              className={`absolute font-extrabold text-brand-gold text-base md:text-xl -translate-y-1/2 pointer-events-none tracking-wide ${
+              className={`absolute font-extrabold -translate-y-1/2 pointer-events-none tracking-wide transition-all duration-300 ${
                 isDesktop
                   ? isLeft
                     ? "left-[calc(50%+1.5rem)] text-left"
                     : "right-[calc(50%+1.5rem)] text-right"
                   : "left-[calc(24px+1.5rem)] text-left"
+              } ${
+                hoveredIndex === index
+                  ? "text-[#FFA834] dark:text-[#F5D089] text-lg md:text-2xl drop-shadow-[0_0_14px_rgba(255,168,52,1)] drop-shadow-[0_0_24px_rgba(255,255,255,0.9)] scale-105"
+                  : "text-brand-gold text-base md:text-xl drop-shadow-none opacity-80"
               }`}
               style={{
                 top: `${nodeY}px`,
                 opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : isActive ? 1 : 0.2,
-                zIndex: hoveredIndex !== null ? (hoveredIndex === index ? 40 : 10) : 30,
+                zIndex: hoveredIndex === index ? 75 : 30,
               }}
             >
               A.D. {person.birthYear}
             </motion.div>
 
-            {/* 호버 시 사망 연도 표시 */}
+            {/* 선택/호버 시 사망 연도 표시 점 & 텍스트 (A.D. deathYear) */}
             {hoveredIndex === index && (
               <>
                 <motion.div
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand-gold bg-[#071326] pointer-events-none flex items-center justify-center shadow-[0_0_10px_rgba(212,175,55,0.6)] z-[40]"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-gradient-to-br from-[#FFA834] to-[#B87B4B] pointer-events-none flex items-center justify-center shadow-[0_0_18px_rgba(255,168,52,1)] z-[75]"
                   style={{
                     left: `${startX}px`,
                     top: `${getYearY(person.deathYear, totalHeight)}px`,
-                    width: isDesktop ? "16px" : "12px",
-                    height: isDesktop ? "16px" : "12px",
+                    width: isDesktop ? "18px" : "14px",
+                    height: isDesktop ? "18px" : "14px",
                   }}
                 >
-                  <div className="w-1 h-1 rounded-full bg-brand-gold" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,1)]" />
                 </motion.div>
                 <motion.div
                   initial={{ opacity: 0, x: isDesktop ? (isLeft ? -10 : 10) : -10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className={`absolute font-extrabold text-brand-gold/90 text-base md:text-xl -translate-y-1/2 pointer-events-none tracking-wide ${
+                  className={`absolute font-extrabold text-[#FFA834] dark:text-[#F5D089] text-lg md:text-2xl -translate-y-1/2 pointer-events-none tracking-wide drop-shadow-[0_0_14px_rgba(255,168,52,1)] drop-shadow-[0_0_24px_rgba(255,255,255,0.9)] scale-105 ${
                     isDesktop
                       ? isLeft
                         ? "left-[calc(50%+1.5rem)] text-left"
@@ -861,7 +866,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   }`}
                   style={{
                     top: `${getYearY(person.deathYear, totalHeight)}px`,
-                    zIndex: 40,
+                    zIndex: 75,
                   }}
                 >
                   A.D. {person.deathYear}
