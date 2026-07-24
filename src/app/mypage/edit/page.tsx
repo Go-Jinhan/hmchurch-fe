@@ -43,7 +43,7 @@ export default function MyPageEdit() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F2E8D8] px-5 pb-20 pt-28 text-brand-navy dark:bg-[#241711] dark:text-brand-grey sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#F2E8D8] px-5 pb-28 pt-40 text-brand-navy dark:bg-[#241711] dark:text-brand-grey sm:px-6 sm:pt-44 lg:px-8">
       <div className="mx-auto w-full max-w-2xl space-y-6">
         <div>
           <Link
@@ -192,7 +192,8 @@ function ProfileForm({
         <button
           type="submit"
           disabled={submitting || !dirty}
-          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-gold px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-50 dark:text-brand-navy"
+          data-glass
+          className="relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/35 bg-brand-gold/88 px-5 py-3 text-sm font-bold text-white shadow-[0_2px_8px_rgba(88,63,47,0.18)] ring-1 ring-inset ring-white/25 backdrop-blur-md transition hover:bg-[#c2a348] disabled:cursor-not-allowed disabled:opacity-50 dark:text-brand-navy"
         >
           {submitting && <Loader2 size={16} className="animate-spin" />}
           {submitting ? "저장 중" : "전화번호 저장"}
@@ -210,7 +211,7 @@ function ProfileForm({
 }
 
 const inputClass =
-  "w-full rounded-xl border border-brand-gold/20 bg-white py-3 pl-10 pr-4 text-brand-navy outline-none transition focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/15 dark:bg-black/20 dark:text-white";
+  "w-full rounded-xl border border-white/55 bg-white/45 py-3 pl-10 pr-4 text-brand-navy outline-none backdrop-blur-md transition focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/15 dark:border-white/12 dark:bg-black/25 dark:text-white";
 
 function FormCard({
   icon: Icon,
@@ -224,9 +225,15 @@ function FormCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-3xl border border-brand-gold/15 bg-white p-6 shadow-sm dark:bg-[#32221A] sm:p-7">
+    <section
+      data-glass
+      className="relative rounded-3xl border border-white/55 bg-[#FBF5E9]/70 p-6 shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8 sm:p-7"
+    >
       <div className="mb-5 flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold">
+        <span
+          data-glass
+          className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/50 bg-brand-gold/12 text-brand-gold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
+        >
           <Icon size={20} />
         </span>
         <div>

@@ -100,10 +100,13 @@ export default function MyPage() {
     : "관리자 확인 전까지 일반 성도 상태로 표시됩니다.";
 
   return (
-    <main className="min-h-screen bg-[#F2E8D8] px-5 pb-20 pt-28 text-brand-navy dark:bg-[#241711] dark:text-brand-grey sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#F2E8D8] px-5 pb-28 pt-40 text-brand-navy dark:bg-[#241711] dark:text-brand-grey sm:px-6 sm:pt-44 lg:px-8">
       <div className="mx-auto w-full max-w-6xl">
-        <section className="overflow-hidden rounded-[1.75rem] border border-brand-gold/15 bg-white shadow-sm dark:bg-[#32221A]">
-          <div className="border-b border-brand-gold/10 bg-[#F9F4EA] px-6 py-5 dark:bg-[#3A281E] sm:px-8">
+        <section
+          data-glass
+          className="relative overflow-hidden rounded-[1.75rem] border border-white/55 bg-[#FBF5E9]/70 shadow-[0_2px_12px_rgba(88,63,47,0.08)] ring-1 ring-inset ring-white/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:bg-[#32221A]/70 dark:ring-white/8"
+        >
+          <div className="border-b border-white/40 bg-white/35 px-6 py-5 backdrop-blur-md dark:border-white/10 dark:bg-[#3A281E]/60 sm:px-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand-gold">
@@ -117,7 +120,8 @@ export default function MyPage() {
               <div className="flex flex-wrap gap-2">
                 <Link
                   href="/mypage/edit"
-                  className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-gold/25 bg-white px-4 text-sm font-bold text-brand-navy transition hover:border-brand-gold hover:text-brand-gold dark:bg-[#2A1B12] dark:text-brand-grey"
+                  data-glass
+                  className="relative inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/55 bg-white/45 px-4 text-sm font-bold text-brand-navy ring-1 ring-inset ring-white/35 backdrop-blur-md transition hover:border-brand-gold/50 hover:text-brand-gold dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey dark:ring-white/8"
                 >
                   <Settings size={16} />
                   정보 수정
@@ -125,7 +129,8 @@ export default function MyPage() {
                 {user.role === "ADMIN" && (
                   <Link
                     href="/admin"
-                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-gold/25 bg-white px-4 text-sm font-bold text-brand-navy transition hover:border-brand-gold hover:text-brand-gold dark:bg-[#2A1B12] dark:text-brand-grey"
+                    data-glass
+                  className="relative inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/55 bg-white/45 px-4 text-sm font-bold text-brand-navy ring-1 ring-inset ring-white/35 backdrop-blur-md transition hover:border-brand-gold/50 hover:text-brand-gold dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey dark:ring-white/8"
                   >
                     <ShieldCheck size={16} />
                     관리자
@@ -134,7 +139,8 @@ export default function MyPage() {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-500/15 bg-red-500/5 px-4 text-sm font-bold text-red-700 transition hover:border-red-500/35 hover:bg-red-500/10 dark:text-red-300"
+                  data-glass
+                  className="relative inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/50 bg-red-500/8 px-4 text-sm font-bold text-red-700 ring-1 ring-inset ring-white/30 backdrop-blur-md transition hover:border-red-500/40 hover:bg-red-500/15 dark:border-white/12 dark:text-red-300 dark:ring-white/8"
                 >
                   <LogOut size={16} />
                   로그아웃
@@ -219,7 +225,10 @@ export default function MyPage() {
 
 
               {user.accountStatus !== "ACTIVE" && (
-                <section className="mt-8 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm leading-6 text-red-700 dark:text-red-200">
+                <section
+                  data-glass
+                  className="relative mt-8 rounded-2xl border border-white/50 bg-red-500/12 p-4 text-sm leading-6 text-red-700 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:text-red-200 dark:ring-white/8"
+                >
                   <div className="flex items-start gap-3">
                     <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" />
                     <p>
@@ -245,7 +254,8 @@ function StatusBadge({
 }) {
   return (
     <span
-      className={`inline-flex h-7 items-center rounded-full border px-3 text-xs font-extrabold ${className}`}
+      data-glass
+      className={`relative inline-flex h-7 items-center rounded-full border px-3 text-xs font-extrabold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:ring-white/8 ${className}`}
     >
       {label}
     </span>
@@ -262,7 +272,10 @@ function SummaryTile({
   value: string;
 }) {
   return (
-    <div className="rounded-2xl border border-brand-gold/10 bg-[#FCFAF6] p-4 dark:bg-[#2A1B12]/45">
+    <div
+      data-glass
+      className="relative rounded-2xl border border-white/55 bg-white/45 p-4 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/45 dark:ring-white/8"
+    >
       <div className="flex items-center gap-2 text-brand-gold">
         <Icon size={15} />
         <p className="text-xs font-bold">{label}</p>
@@ -286,8 +299,14 @@ function InfoItem({
   trailingValue?: string;
 }) {
   return (
-    <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-brand-gold/10 bg-[#FCFAF6] px-4 py-3.5 dark:bg-[#2A1B12]/45">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold">
+    <div
+      data-glass
+      className="relative flex min-w-0 items-center gap-3 rounded-2xl border border-white/55 bg-white/45 px-4 py-3.5 ring-1 ring-inset ring-white/35 backdrop-blur-md dark:border-white/12 dark:bg-[#2A1B12]/45 dark:ring-white/8"
+    >
+      <span
+        data-glass
+        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/50 bg-brand-gold/12 text-brand-gold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
+      >
         <Icon size={18} />
       </span>
       <div className="flex min-w-0 flex-1 items-end justify-between gap-3">
@@ -300,7 +319,10 @@ function InfoItem({
           </p>
         </div>
         {trailingValue && (
-          <span className="shrink-0 rounded-full border border-brand-gold/20 bg-brand-gold/10 px-2.5 py-1 text-xs font-extrabold text-brand-gold">
+          <span
+            data-glass
+            className="relative shrink-0 rounded-full border border-white/55 bg-brand-gold/12 px-2.5 py-1 text-xs font-extrabold text-brand-gold ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8"
+          >
             {trailingValue}
           </span>
         )}
