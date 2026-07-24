@@ -103,14 +103,14 @@ export default function Header() {
     window.setTimeout(() => setIsNameCopied(false), 1800);
   };
 
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      const initialTheme = savedTheme || systemTheme;
+      // 사용자가 수동 설정한 테마가 없으면 기본값은 다크모드("dark")
+      const initialTheme = savedTheme || "dark";
       setTheme(initialTheme);
       setMounted(true);
       document.documentElement.classList.toggle("dark", initialTheme === "dark");

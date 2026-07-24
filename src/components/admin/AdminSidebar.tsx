@@ -27,17 +27,14 @@ const NAV_ITEMS = [
 export default function AdminSidebar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [mounted, setMounted] = useState(false);
 
   // 어드민은 공개 사이트 Header가 없으므로 저장된 테마를 여기서 초기화한다.
   useEffect(() => {
     void Promise.resolve().then(() => {
       const saved = localStorage.getItem("theme") as "light" | "dark" | null;
-      const system = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-      const initial = saved ?? system;
+      const initial = saved ?? "dark";
       document.documentElement.classList.toggle("dark", initial === "dark");
       setTheme(initial);
       setMounted(true);
