@@ -488,12 +488,12 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
             <g key={`path-group-${person.name}`}>
               <defs>
                 <linearGradient id={`grad-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#9e6f48" stopOpacity="0.4" />
-                  <stop offset="50%" stopColor="#d4af37" stopOpacity="1" />
-                  <stop offset="100%" stopColor="#9e6f48" stopOpacity="0.4" />
+                  <stop offset="0%" stopColor="#ffd43b" stopOpacity="0.6" />
+                  <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#ffd43b" stopOpacity="0.6" />
                 </linearGradient>
-                <filter id={`glow-${index}`} filterUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="3" result="blur" />
+                <filter id={`glow-${index}`} filterUnits="userSpaceOnUse" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="6" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
                     <feMergeNode in="SourceGraphic" />
@@ -501,41 +501,54 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                 </filter>
               </defs>
 
-              {/* 1. 외곽 투명 아크릴 관 (Glass Tube Outer Shell) */}
+              {/* 1. 외곽 투명 아크릴 관 (Glass Tube Outer Shell - 6.5px) */}
               <path
                 d={absolutePath}
                 fill="none"
-                stroke="rgba(255, 255, 255, 0.35)"
-                strokeWidth={5.5}
+                stroke="rgba(255, 255, 255, 0.45)"
+                strokeWidth={6.5}
                 strokeLinecap="round"
-                className="transition-all duration-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)]"
+                className="transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)]"
                 style={{
-                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : 0.65,
+                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.15) : 0.75,
                 }}
               />
 
-              {/* 2. 내적 코어 샴페인 빛 줄기 (Glass Inner Core) */}
+              {/* 2. 내적 골드 앰버 파이프 (Glass Inner Gold Core - 4.0px) */}
               <path
                 d={absolutePath}
                 fill="none"
-                stroke="rgba(212, 160, 93, 0.85)"
-                strokeWidth={3}
+                stroke="rgba(220, 165, 95, 0.95)"
+                strokeWidth={4.0}
                 strokeLinecap="round"
-                className="transition-all duration-300 drop-shadow-[0_0_10px_rgba(212,160,93,0.5)]"
+                className="transition-all duration-300 drop-shadow-[0_0_12px_rgba(212,160,93,0.7)]"
                 style={{
                   opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.25) : 0.85,
                 }}
               />
 
-              {/* 3. 마우스 호버 시 흘러가는 아우라 선 (Hover Active Glow) */}
+              {/* 3. ⭐ 선의 정중앙에 강렬하게 빛나는 퓨어 화이트 펄 광선 (Pure White Core Beam - 1.8px~2.8px) */}
+              <path
+                d={absolutePath}
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth={hoveredIndex === index ? 2.8 : 1.8}
+                strokeLinecap="round"
+                className="transition-all duration-300 drop-shadow-[0_0_8px_rgba(255,255,255,1)]"
+                style={{
+                  opacity: hoveredIndex !== null ? (hoveredIndex === index ? 1 : 0.3) : 0.9,
+                }}
+              />
+
+              {/* 4. 마우스 호버 시 흘러가는 눈부신 네온 광채 선 (Hover Active Glow - 5.5px) */}
               <motion.path
                 d={absolutePath}
                 fill="none"
                 stroke={`url(#grad-${index})`}
                 filter={`url(#glow-${index})`}
-                strokeWidth={3.5}
+                strokeWidth={5.5}
                 strokeLinecap="round"
-                opacity={0.2}
+                opacity={0.3}
                 initial={pathVariants.inactive}
                 variants={pathVariants}
                 animate={
