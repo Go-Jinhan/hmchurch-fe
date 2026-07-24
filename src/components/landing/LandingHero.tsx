@@ -21,22 +21,24 @@ export default function LandingHero() {
     return () => clearTimeout(timer);
   }, []);
 
-  // 윈도우 스크롤 픽셀 위치를 직접 추적 (바운딩 박스 계산 오류 예방)
-  const { scrollY } = useScroll();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
 
-  // 텍스트 위치: 스크롤 시작 후 450px에 걸쳐 서서히 중앙으로 이동
-  const yText = useTransform(scrollY, [0, 450], ["40px", "0px"]);
+  // 텍스트 위치: 스크롤 시작 후 진행도 0~0.3 동안 중앙으로 안착 후 0.3~1.0 고정 유지
+  const yText = useTransform(scrollYProgress, [0, 0.3, 1], ["40px", "0px", "0px"]);
 
-  // 텍스트 투명도: 스크롤 0~450px 동안 서서히 페이드인되어 계속 노출됨
-  const opacityText = useTransform(scrollY, [0, 450], [0, 1]);
+  // 텍스트 투명도: 진행도 0~0.3 동안 페이드인 후 0.3~1.0 고정 유지
+  const opacityText = useTransform(scrollYProgress, [0, 0.3, 1], [0, 1, 1]);
 
-  // 밝은 흰색 오버레이 투명도: 스크롤 0~450px 동안 서서히 반투명한 흰색(0.85)이 되어 배경을 덮고 유지됨
-  const overlayOpacity = useTransform(scrollY, [0, 450], [0.05, 0.85]);
+  // 밝은 흰색 오버레이 투명도: 0~0.3 동안 0.05→0.85 로 덮은 뒤 0.3~1.0 고정 유지
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.3, 1], [0.05, 0.85, 0.85]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[180vh] bg-white"
+      className="relative w-full h-[240vh] bg-white"
     >
       {/* 콘텐츠를 고정하기 위한 Sticky 뷰포트 컨테이너 */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">

@@ -26,21 +26,20 @@ export default function Hero() {
     offset: ["start start", "end end"],
   });
 
-  // 텍스트 위치: 고정된 채 진행도 0~0.5 동안 40px 아래에서 중앙으로 안착, 이후 유지
-  const yText = useTransform(scrollYProgress, [0, 0.5, 1], ["40px", "0px", "0px"]);
+  // 텍스트 위치: 고정된 채 진행도 0~0.3 동안 40px 아래에서 중앙으로 안착, 0.3~1.0 동안 넉넉하게 고정 유지
+  const yText = useTransform(scrollYProgress, [0, 0.3, 1], ["40px", "0px", "0px"]);
 
-  // 텍스트 투명도: 진행도 0(교회 이미지만) → 0.5 에서 완전히 페이드인 →
-  // 0.5~1.0 구간은 1 로 "고정 유지"(세 번째 지점을 1 로 명시해 다시 사라지지 않게 한다).
-  // 그 상태 그대로 다음 섹션으로 릴리즈된다.
-  const opacityText = useTransform(scrollYProgress, [0, 0.5, 1], [0, 1, 1]);
+  // 텍스트 투명도: 진행도 0(교회 이미지만) → 0.3 에서 완전히 페이드인 →
+  // 0.3~1.0 구간은 1 로 "넉넉하게 고정 유지"되어 63564.png 화면을 넉넉히 감상 후 릴리즈된다.
+  const opacityText = useTransform(scrollYProgress, [0, 0.3, 1], [0, 1, 1]);
 
-  // 반투명 흰색 오버레이 투명도: 0~0.5 동안 0.05→0.85 로 덮은 뒤 그대로 유지
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.05, 0.85, 0.85]);
+  // 반투명 흰색 오버레이 투명도: 0~0.3 동안 0.05→0.85 로 덮은 뒤 그대로 유지
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.3, 1], [0.05, 0.85, 0.85]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[175vh] bg-white"
+      className="relative w-full h-[240vh] bg-white"
     >
       {/* 콘텐츠를 고정하기 위한 Sticky 뷰포트 컨테이너 */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
