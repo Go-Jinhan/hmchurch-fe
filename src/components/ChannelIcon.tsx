@@ -94,20 +94,40 @@ export default function ChannelIcon({
     case "message":
       return (
         <svg {...commonProps} fill="none">
+          <defs>
+            <linearGradient id="glass-question-bg" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#B58359" />
+              <stop offset="1" stopColor="#7A5333" />
+            </linearGradient>
+            <linearGradient id="glass-question-shine" x1="2" y1="2" x2="2" y2="12" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#FFFFFF" stopOpacity="0.45" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.0" />
+            </linearGradient>
+          </defs>
+
+          {/* 입체 골드 베이스 */}
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#glass-question-bg)" />
+
+          {/* 글래스 상단 반사 하이라이트 */}
+          <rect x="2" y="2" width="20" height="10" rx="6" fill="url(#glass-question-shine)" />
+
+          {/* 은은한 1px 유효 글래스 테두리 */}
           <rect
-            x="2"
-            y="2"
-            width="20"
-            height="20"
-            rx="6"
-            fill="currentColor"
-            className="text-brand-gold"
+            x="2.5"
+            y="2.5"
+            width="19"
+            height="19"
+            rx="5.5"
+            stroke="#FFFFFF"
+            strokeOpacity="0.35"
+            strokeWidth="1"
           />
+
+          {/* 물음표 기호 */}
           <path
-            d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"
-            stroke="currentColor"
-            className="text-white dark:text-[#2C1D13]"
-            strokeWidth="2.2"
+            d="M9.09 8.8a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 16.8h.01"
+            stroke="#FFFFFF"
+            strokeWidth="2.3"
             strokeLinecap="round"
             strokeLinejoin="round"
           />

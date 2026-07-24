@@ -128,21 +128,21 @@ export default function Hero() {
           >
             <a
               href="/about"
-              data-glass="light"
+              data-glass
               className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#9E6F48]/88 hover:bg-[#7A5333]/92 text-white rounded-full font-semibold border border-white/35 ring-1 ring-inset ring-white/25 backdrop-blur-md shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap"
             >
               교회 소개
             </a>
             <a
               href="/services"
-              data-glass="light"
+              data-glass
               className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 border border-white/55 hover:border-white/75 text-[#2C1D13] bg-[#EADFC9]/65 hover:bg-[#EADFC9]/85 ring-1 ring-inset ring-white/35 backdrop-blur-md rounded-full font-semibold shadow-lg hover:shadow-brand-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap"
             >
               예배 안내
             </a>
             <a
               href="/contact"
-              data-glass="light"
+              data-glass
               className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#2C1D13]/85 hover:bg-[#453123]/90 text-white rounded-full font-semibold border border-white/25 ring-1 ring-inset ring-white/15 backdrop-blur-md shadow-lg hover:shadow-black/10 transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap"
             >
               찾아오시는 길
