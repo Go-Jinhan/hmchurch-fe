@@ -53,6 +53,11 @@ html.dark, .dark {
   --brand-green-light: #86EFAC;
 }
 
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -60,6 +65,7 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
   word-break: keep-all;
   overflow-wrap: break-word;
+  overflow-x: hidden;
 }
 
 .auth-input {
