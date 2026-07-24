@@ -235,7 +235,8 @@ function PsalterPurchasePopover() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 18 }}
             transition={{ type: "spring", duration: 0.45 }}
-            className="relative z-10 flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-brand-gold/55 bg-white p-5 text-left shadow-2xl dark:bg-[#3F2C20]"
+            data-glass
+            className="relative z-10 flex w-full max-w-sm flex-col gap-4 rounded-3xl border-2 border-white/60 bg-white/88 p-5 text-left shadow-2xl backdrop-blur-2xl backdrop-saturate-150 dark:border-white/18 dark:bg-[#3F2C20]/88 overflow-hidden"
           >
             <div className="flex items-start justify-between gap-4 border-b border-brand-gold/15 pb-4">
               <div>

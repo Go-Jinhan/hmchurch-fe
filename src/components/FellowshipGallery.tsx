@@ -423,7 +423,8 @@ export default function FellowshipGallery({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex flex-col justify-between bg-black/95 backdrop-blur-md p-4 md:p-8"
+              data-glass
+              className="fixed inset-0 z-50 flex flex-col justify-between bg-black/92 backdrop-blur-2xl backdrop-saturate-150 p-4 md:p-8 overflow-hidden"
               onClick={closeLightbox}
             >
               {/* Top Bar */}
