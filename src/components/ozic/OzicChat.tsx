@@ -5,7 +5,6 @@ import { ArrowDown, RotateCcw, Sparkles } from "lucide-react";
 import { streamOzicChat, type OzicMessage, type OzicSource } from "@/lib/ozicApi";
 import MessageBubble from "./MessageBubble";
 import SourceCards from "./SourceCards";
-import NotebookCard from "./NotebookCard";
 import ChatInput from "./ChatInput";
 
 interface ChatTurn {
@@ -226,12 +225,11 @@ export default function OzicChat() {
                   role={turn.role}
                   content={turn.content}
                   isStreaming={isStreaming && turn.role === "model" && i === turns.length - 1}
+                  sources={turn.sources}
+                  notebookId={turn.notebookId}
                 />
                 {turn.role === "model" && turn.sources && turn.sources.length > 0 && (
                   <SourceCards sources={turn.sources} />
-                )}
-                {turn.role === "model" && turn.notebookId && (
-                  <NotebookCard notebookId={turn.notebookId} />
                 )}
                 {turn.error && (
                   <p className="text-xs font-semibold text-brand-burgundy dark:text-brand-burgundy-light">

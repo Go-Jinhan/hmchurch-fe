@@ -2,12 +2,35 @@
 
 import { type ReactNode, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { SourceCardItem } from "./SourceCards";
+import NotebookCard from "./NotebookCard";
+import type { OzicSource } from "@/lib/ozicApi";
+
+/** 각주 번호 [n]에 호버하면 해당 출처 카드를 팝업으로 보여준다 */
+function CitationRef({ index, source }: { index: number; source?: OzicSource }) {
+  if (!source) {
+    return (
+      <sup className="ml-0.5 font-bold text-brand-gold-dark dark:text-brand-gold">[{index}]</sup>
+    );
+  }
+
+  return (
+    <span className="group/cite relative inline-block">
+      <sup className="ml-0.5 cursor-help font-bold text-brand-gold-dark underline decoration-dotted underline-offset-2 dark:text-brand-gold">
+        [{index}]
+      </sup>
+      <span className="invisible absolute bottom-full left-0 z-30 mb-1.5 w-64 max-w-[75vw] opacity-0 transition-opacity duration-150 group-hover/cite:visible group-hover/cite:opacity-100">
+        <SourceCardItem source={source} index={index} fill />
+      </span>
+    </span>
+  );
+}
 
 /**
  * 미니 마크다운 렌더러 — 외부 라이브러리 없이 시스템 프롬프트가 허용한
  * 문법(굵게, 목록)과 [n] 출처 인용만 처리한다.
  */
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
+function renderInline(text: string, keyPrefix: string, sources?: OzicSource[]): ReactNode[] {
   const nodes: ReactNode[] = [];
   // **굵게** 또는 [숫자] 인용 토큰 분리
   const pattern = /(\*\*[^*]+\*\*|\[\d+\])/g;
@@ -21,13 +44,9 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
         </strong>,
       );
     } else if (/^\[\d+\]$/.test(part)) {
+      const index = Number(part.slice(1, -1));
       nodes.push(
-        <sup
-          key={`${keyPrefix}-${i}`}
-          className="ml-0.5 font-bold text-brand-gold-dark dark:text-brand-gold"
-        >
-          {part}
-        </sup>,
+        <CitationRef key={`${keyPrefix}-${i}`} index={index} source={sources?.[index - 1]} />,
       );
     } else if (part) {
       nodes.push(part);
@@ -43,7 +62,7 @@ function ListMarker() {
   );
 }
 
-function renderMarkdown(content: string): ReactNode[] {
+function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
   const blocks: ReactNode[] = [];
   const lines = content.split("\n");
   let listBuffer: string[] = [];
@@ -55,7 +74,7 @@ function renderMarkdown(content: string): ReactNode[] {
         {listBuffer.map((item, i) => (
           <li key={i} className="flex items-start gap-2">
             <ListMarker />
-            <span>{renderInline(item, `${key}-li${i}`)}</span>
+            <span>{renderInline(item, `${key}-li${i}`, sources)}</span>
           </li>
         ))}
       </ul>,
@@ -86,7 +105,7 @@ function renderMarkdown(content: string): ReactNode[] {
     if (line.trim()) {
       blocks.push(
         <p key={`p-${i}`} className="my-2 first:mt-0 last:mb-0">
-          {renderInline(line, `p-${i}`)}
+          {renderInline(line, `p-${i}`, sources)}
         </p>,
       );
     }
@@ -137,9 +156,17 @@ interface MessageBubbleProps {
   role: "user" | "model";
   content: string;
   isStreaming?: boolean;
+  sources?: OzicSource[];
+  notebookId?: string;
 }
 
-export default function MessageBubble({ role, content, isStreaming }: MessageBubbleProps) {
+export default function MessageBubble({
+  role,
+  content,
+  isStreaming,
+  sources,
+  notebookId,
+}: MessageBubbleProps) {
   if (role === "user") {
     return (
       <div className="group flex flex-col items-end">
@@ -158,7 +185,7 @@ export default function MessageBubble({ role, content, isStreaming }: MessageBub
         className="max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[13.5px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
       >
         {content ? (
-          renderMarkdown(content)
+          renderMarkdown(content, sources)
         ) : isStreaming ? (
           <span className="inline-flex gap-1 py-1">
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:0ms]" />
@@ -168,6 +195,11 @@ export default function MessageBubble({ role, content, isStreaming }: MessageBub
         ) : null}
         {content && isStreaming && (
           <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
+        )}
+        {content && !isStreaming && notebookId && (
+          <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
+            <NotebookCard notebookId={notebookId} />
+          </div>
         )}
       </div>
       {content && !isStreaming && <CopyButton text={content} align="start" />}
