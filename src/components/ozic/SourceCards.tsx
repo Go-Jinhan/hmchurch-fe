@@ -30,17 +30,23 @@ interface SourceCardItemProps {
   index: number;
   /** 각주 툴팁 등 좁은 폭에 넣을 때 카드 자체 폭을 100%로 채운다 */
   fill?: boolean;
+  /** 텍스트 위에 뜨는 툴팁 등에서 뒤 글자가 비치지 않도록 완전 불투명 배경을 쓴다 */
+  solid?: boolean;
 }
 
 /** 출처 카드 1건. 참고 자료 목록과 인용 각주 툴팁에서 공용으로 쓴다 */
-export function SourceCardItem({ source, index, fill }: SourceCardItemProps) {
+export function SourceCardItem({ source, index, fill, solid }: SourceCardItemProps) {
   return (
     <a
       href={buildSourceLink(source)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-1.5 rounded-lg border border-brand-gold/30 bg-white/60 px-2.5 py-1.5 text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:border-brand-gold/20 dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C] ${
+      className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand-gold/30 px-2.5 py-1.5 text-xs text-brand-navy-light transition-colors hover:border-brand-gold dark:border-brand-gold/20 dark:text-brand-grey ${
         fill ? "w-full" : "max-w-full"
+      } ${
+        solid
+          ? "bg-[#FBF5EB] hover:bg-[#FBF5EB] dark:bg-[#4A3524] dark:hover:bg-[#4A3524]"
+          : "bg-white/60 hover:bg-white dark:bg-[#3A281C]/60 dark:hover:bg-[#3A281C]"
       }`}
     >
       <span className="shrink-0 font-bold text-brand-gold-dark dark:text-brand-gold">

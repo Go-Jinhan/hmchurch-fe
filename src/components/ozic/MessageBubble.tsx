@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Pencil } from "lucide-react";
 import { buildSourceLink } from "@/lib/ozicApi";
 import { SourceCardItem, SourceIcon } from "./SourceCards";
 import NotebookCard from "./NotebookCard";
@@ -24,7 +24,7 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
         href={buildSourceLink(source)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mx-0.5 inline-flex h-[18px] items-center gap-0.5 rounded-full border border-brand-gold/35 bg-brand-gold/10 px-1.5 align-text-top text-[10px] font-bold text-brand-gold-dark no-underline transition-colors hover:border-brand-gold hover:bg-brand-gold/25 dark:border-brand-gold/25 dark:bg-brand-gold/10 dark:text-brand-gold"
+        className="mx-0.5 inline-flex h-[18px] cursor-pointer items-center gap-0.5 rounded-full border border-brand-gold/35 bg-brand-gold/10 px-1.5 align-text-top text-[10px] font-bold text-brand-gold-dark no-underline transition-colors hover:border-brand-gold hover:bg-brand-gold/25 dark:border-brand-gold/25 dark:bg-brand-gold/10 dark:text-brand-gold"
       >
         <SourceIcon source={source.source} className="h-2.5 w-2.5" />
         {index}
@@ -32,9 +32,10 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
       {/*
         z-index를 답변 버블의 [data-glass]::after 광택 효과(z-30)보다 확실히 높게 둔다.
         같은 z-30이면 나중에 그려지는 ::after가 이겨서 툴팁이 버블 테두리 아래에 깔려 보인다.
+        solid: 뒤 답변 텍스트가 비쳐 보이지 않도록 불투명 배경을 쓴다.
       */}
-      <span className="invisible absolute bottom-full left-0 z-[100] mb-1.5 w-64 max-w-[75vw] opacity-0 transition-opacity duration-150 group-hover/cite:visible group-hover/cite:opacity-100">
-        <SourceCardItem source={source} index={index} fill />
+      <span className="invisible absolute bottom-full left-0 z-[100] mb-1.5 w-64 max-w-[75vw] opacity-0 shadow-lg transition-opacity duration-150 group-hover/cite:visible group-hover/cite:opacity-100">
+        <SourceCardItem source={source} index={index} fill solid />
       </span>
     </span>
   );
@@ -135,8 +136,11 @@ function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
   return blocks;
 }
 
+const ACTION_BUTTON_CLASS =
+  "flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey";
+
 /** 호버 시 나타나는 복사 버튼. 클립보드 API 실패 시(비보안 컨텍스트 등) 버튼을 숨긴다 */
-function CopyButton({ text, align }: { text: string; align: "start" | "end" }) {
+function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
 
   if (typeof navigator === "undefined" || !navigator.clipboard) return null;
@@ -152,14 +156,7 @@ function CopyButton({ text, align }: { text: string; align: "start" | "end" }) {
   };
 
   return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      aria-label="메시지 복사"
-      className={`mt-1 flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 opacity-0 transition-opacity hover:bg-black/5 hover:text-brand-navy-light group-hover:opacity-100 dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey ${
-        align === "end" ? "self-end" : "self-start"
-      }`}
-    >
+    <button type="button" onClick={handleCopy} aria-label="메시지 복사" className={ACTION_BUTTON_CLASS}>
       {copied ? (
         <>
           <Check className="h-3 w-3" /> 복사됨
@@ -173,12 +170,78 @@ function CopyButton({ text, align }: { text: string; align: "start" | "end" }) {
   );
 }
 
+/** 사용자 질문을 수정해 그 시점부터 다시 답변을 받게 하는 편집 버튼 */
+function EditButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} aria-label="메시지 편집" className={ACTION_BUTTON_CLASS}>
+      <Pencil className="h-3 w-3" /> 편집
+    </button>
+  );
+}
+
+/** 사용자 메시지를 인라인으로 고쳐서 재전송할 수 있는 편집 폼 */
+function EditForm({
+  initialValue,
+  onCancel,
+  onSubmit,
+}: {
+  initialValue: string;
+  onCancel: () => void;
+  onSubmit: (value: string) => void;
+}) {
+  const [draft, setDraft] = useState(initialValue);
+
+  const submit = () => {
+    const trimmed = draft.trim();
+    if (trimmed) onSubmit(trimmed);
+  };
+
+  return (
+    <div className="flex w-full max-w-[85%] flex-col items-end gap-1.5">
+      <textarea
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+            e.preventDefault();
+            submit();
+          } else if (e.key === "Escape") {
+            onCancel();
+          }
+        }}
+        rows={2}
+        autoFocus
+        className="w-full resize-none rounded-2xl border-2 border-brand-gold bg-white px-4 py-2.5 text-sm leading-relaxed text-brand-navy outline-none dark:bg-[#3A281C] dark:text-brand-beige"
+      />
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="rounded-full px-3 py-1 text-xs font-semibold text-brand-navy-light/60 transition-colors hover:bg-black/5 dark:text-brand-grey/60 dark:hover:bg-white/5"
+        >
+          취소
+        </button>
+        <button
+          type="button"
+          onClick={submit}
+          disabled={!draft.trim()}
+          className="rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-40 dark:text-[#2C1D13]"
+        >
+          저장 및 재전송
+        </button>
+      </div>
+    </div>
+  );
+}
+
 interface MessageBubbleProps {
   role: "user" | "model";
   content: string;
   isStreaming?: boolean;
   sources?: OzicSource[];
   notebookId?: string;
+  /** 있으면 사용자 메시지에 편집 버튼이 노출된다 (스트리밍 중에는 상위에서 넘기지 않는다) */
+  onEdit?: (newContent: string) => void;
 }
 
 export default function MessageBubble({
@@ -187,14 +250,35 @@ export default function MessageBubble({
   isStreaming,
   sources,
   notebookId,
+  onEdit,
 }: MessageBubbleProps) {
+  const [isEditing, setIsEditing] = useState(false);
+
   if (role === "user") {
+    if (isEditing) {
+      return (
+        <div className="flex flex-col items-end">
+          <EditForm
+            initialValue={content}
+            onCancel={() => setIsEditing(false)}
+            onSubmit={(value) => {
+              setIsEditing(false);
+              onEdit?.(value);
+            }}
+          />
+        </div>
+      );
+    }
+
     return (
       <div className="group flex flex-col items-end">
         <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-sm leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
           <p className="whitespace-pre-wrap">{content}</p>
         </div>
-        <CopyButton text={content} align="end" />
+        <div className="mt-1 flex items-center gap-0.5">
+          <CopyButton text={content} />
+          {onEdit && <EditButton onClick={() => setIsEditing(true)} />}
+        </div>
       </div>
     );
   }
@@ -223,7 +307,11 @@ export default function MessageBubble({
           </div>
         )}
       </div>
-      {content && !isStreaming && <CopyButton text={content} align="start" />}
+      {content && !isStreaming && (
+        <div className="mt-1 flex items-center gap-0.5">
+          <CopyButton text={content} />
+        </div>
+      )}
     </div>
   );
 }

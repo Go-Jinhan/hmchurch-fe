@@ -150,6 +150,31 @@ export default function OzicChat() {
     await runStream(apiMessages, lastIndex);
   };
 
+  /**
+   * 이전 질문을 수정해 그 시점부터 다시 답변을 받는다.
+   * 편집한 메시지 이후의 대화(그 답변과 후속 질문들)는 모두 사라지고 새로 이어진다.
+   */
+  const handleEditMessage = async (index: number, newContent: string) => {
+    if (isStreaming) return;
+
+    const priorTurns = turns.slice(0, index);
+    const apiMessages: OzicMessage[] = [
+      ...priorTurns
+        .filter((t) => t.content && !t.error)
+        .map((t) => ({ role: t.role, content: t.content })),
+      { role: "user" as const, content: newContent },
+    ].slice(-MAX_REQUEST_MESSAGES);
+
+    const newTurns: ChatTurn[] = [
+      ...priorTurns,
+      { role: "user", content: newContent },
+      { role: "model", content: "" },
+    ];
+    setTurns(newTurns);
+
+    await runStream(apiMessages, newTurns.length - 1);
+  };
+
   const handleNewChat = () => {
     abortRef.current?.abort();
     setTurns([]);
@@ -227,6 +252,11 @@ export default function OzicChat() {
                   isStreaming={isStreaming && turn.role === "model" && i === turns.length - 1}
                   sources={turn.sources}
                   notebookId={turn.notebookId}
+                  onEdit={
+                    turn.role === "user" && !isStreaming
+                      ? (newContent) => handleEditMessage(i, newContent)
+                      : undefined
+                  }
                 />
                 {turn.role === "model" && turn.sources && turn.sources.length > 0 && (
                   <SourceCards sources={turn.sources} />
