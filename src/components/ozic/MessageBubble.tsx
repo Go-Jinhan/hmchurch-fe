@@ -29,7 +29,11 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
         <SourceIcon source={source.source} className="h-2.5 w-2.5" />
         {index}
       </a>
-      <span className="invisible absolute bottom-full left-0 z-30 mb-1.5 w-64 max-w-[75vw] opacity-0 transition-opacity duration-150 group-hover/cite:visible group-hover/cite:opacity-100">
+      {/*
+        z-index를 답변 버블의 [data-glass]::after 광택 효과(z-30)보다 확실히 높게 둔다.
+        같은 z-30이면 나중에 그려지는 ::after가 이겨서 툴팁이 버블 테두리 아래에 깔려 보인다.
+      */}
+      <span className="invisible absolute bottom-full left-0 z-[100] mb-1.5 w-64 max-w-[75vw] opacity-0 transition-opacity duration-150 group-hover/cite:visible group-hover/cite:opacity-100">
         <SourceCardItem source={source} index={index} fill />
       </span>
     </span>
