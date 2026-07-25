@@ -113,20 +113,22 @@ export default function SourceCards({ sources }: { sources: OzicSource[] }) {
         참고 자료
       </span>
       {groups.map((group) => (
-        <div key={group.sourceType} className="flex flex-col gap-1.5">
-          <span className="text-[10px] font-bold text-brand-navy-light/45 dark:text-brand-grey/45">
+        <div key={group.sourceType} className="flex flex-col gap-2">
+          <span className="text-[11px] font-bold text-brand-navy-light/45 dark:text-brand-grey/45">
             {group.label}
           </span>
           {group.categories.map(([category, items]) => (
-            <div key={category} className="flex flex-wrap items-center gap-1.5">
+            <div key={category} className="flex flex-col gap-1.5">
               {group.categories.length > 1 && (
-                <span className="shrink-0 rounded-full bg-brand-gold/10 px-2 py-0.5 text-[10px] font-semibold text-brand-navy-light/60 dark:text-brand-grey/60">
+                <span className="w-fit shrink-0 rounded-lg border border-brand-gold/30 bg-brand-gold/15 px-2.5 py-1 text-xs font-bold text-brand-gold-dark dark:border-brand-gold/25 dark:bg-brand-gold/15 dark:text-brand-gold">
                   {category}
                 </span>
               )}
-              {items.map(({ source, index }) => (
-                <SourceCardItem key={`${source.url}-${index}`} source={source} index={index} />
-              ))}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {items.map(({ source, index }) => (
+                  <SourceCardItem key={`${source.url}-${index}`} source={source} index={index} />
+                ))}
+              </div>
             </div>
           ))}
         </div>
