@@ -19,9 +19,20 @@ export default function SiteShell({
 }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
+  const isOzic = pathname?.startsWith("/ozic");
 
   if (isAdmin) {
     return <>{children}</>;
+  }
+
+  // ozic 챗 페이지는 풀스크린 — Footer와 FAQ 플로팅 위젯(입력창과 겹침)을 제외
+  if (isOzic) {
+    return (
+      <AuthProvider>
+        <Header />
+        <main className="flex-1 flex flex-col">{children}</main>
+      </AuthProvider>
+    );
   }
 
   return (
