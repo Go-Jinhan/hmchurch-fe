@@ -165,13 +165,13 @@ export default function OzicChat() {
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
-      {/* 새 대화 버튼 — 대화가 시작된 뒤에만 노출 */}
+      {/* 새 대화 버튼 — 대화가 시작된 뒤, 이 영역에 호버했을 때만 노출 */}
       {turns.length > 0 && (
-        <div className="flex shrink-0 justify-center border-b border-brand-gold/10 px-4 py-2 dark:border-brand-gold/10">
+        <div className="group/newchat flex shrink-0 justify-center px-4 py-2">
           <button
             type="button"
             onClick={handleNewChat}
-            className="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-brand-navy-light/60 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
+            className="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-brand-navy-light/60 opacity-0 transition-opacity duration-200 hover:bg-black/5 hover:text-brand-navy-light group-hover/newchat:opacity-100 dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             새 대화
