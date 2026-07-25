@@ -2,11 +2,15 @@
 
 import { type ReactNode, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { SourceCardItem } from "./SourceCards";
+import { buildSourceLink } from "@/lib/ozicApi";
+import { SourceCardItem, SourceIcon } from "./SourceCards";
 import NotebookCard from "./NotebookCard";
 import type { OzicSource } from "@/lib/ozicApi";
 
-/** 각주 번호 [n]에 호버하면 해당 출처 카드를 팝업으로 보여준다 */
+/**
+ * 각주 배지 [n] — 출처 아이콘(유튜브/네이버 카페) + 번호가 붙은 작은 버튼.
+ * 클릭하면 바로 원본으로 이동하고, 호버하면 출처 카드가 툴팁으로 뜬다.
+ */
 function CitationRef({ index, source }: { index: number; source?: OzicSource }) {
   if (!source) {
     return (
@@ -15,10 +19,16 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
   }
 
   return (
-    <span className="group/cite relative inline-block">
-      <sup className="ml-0.5 cursor-help font-bold text-brand-gold-dark underline decoration-dotted underline-offset-2 dark:text-brand-gold">
-        [{index}]
-      </sup>
+    <span className="group/cite relative inline-flex">
+      <a
+        href={buildSourceLink(source)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mx-0.5 inline-flex h-[18px] items-center gap-0.5 rounded-full border border-brand-gold/35 bg-brand-gold/10 px-1.5 align-text-top text-[10px] font-bold text-brand-gold-dark no-underline transition-colors hover:border-brand-gold hover:bg-brand-gold/25 dark:border-brand-gold/25 dark:bg-brand-gold/10 dark:text-brand-gold"
+      >
+        <SourceIcon source={source.source} className="h-2.5 w-2.5" />
+        {index}
+      </a>
       <span className="invisible absolute bottom-full left-0 z-30 mb-1.5 w-64 max-w-[75vw] opacity-0 transition-opacity duration-150 group-hover/cite:visible group-hover/cite:opacity-100">
         <SourceCardItem source={source} index={index} fill />
       </span>
@@ -32,8 +42,8 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
  */
 function renderInline(text: string, keyPrefix: string, sources?: OzicSource[]): ReactNode[] {
   const nodes: ReactNode[] = [];
-  // **굵게** 또는 [숫자] 인용 토큰 분리
-  const pattern = /(\*\*[^*]+\*\*|\[\d+\])/g;
+  // **굵게** 또는 [숫자] / [숫자, 숫자, ...] 인용 토큰 분리 (모델이 여러 근거를 한 대괄호에 합쳐 쓰기도 함)
+  const pattern = /(\*\*[^*]+\*\*|\[\d+(?:,\s*\d+)*\])/g;
   const parts = text.split(pattern);
 
   parts.forEach((part, i) => {
@@ -43,10 +53,17 @@ function renderInline(text: string, keyPrefix: string, sources?: OzicSource[]): 
           {part.slice(2, -2)}
         </strong>,
       );
-    } else if (/^\[\d+\]$/.test(part)) {
-      const index = Number(part.slice(1, -1));
+    } else if (/^\[\d+(?:,\s*\d+)*\]$/.test(part)) {
+      const indices = part
+        .slice(1, -1)
+        .split(",")
+        .map((n) => Number(n.trim()));
       nodes.push(
-        <CitationRef key={`${keyPrefix}-${i}`} index={index} source={sources?.[index - 1]} />,
+        <span key={`${keyPrefix}-${i}`} className="inline-flex items-center">
+          {indices.map((index) => (
+            <CitationRef key={index} index={index} source={sources?.[index - 1]} />
+          ))}
+        </span>,
       );
     } else if (part) {
       nodes.push(part);

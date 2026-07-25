@@ -1,6 +1,21 @@
 import { ExternalLink, Play, MessageSquareText } from "lucide-react";
 import { buildSourceLink, type OzicSource } from "@/lib/ozicApi";
 
+/** 출처 종류를 나타내는 작은 아이콘 (유튜브=빨강, 네이버 카페=초록) */
+export function SourceIcon({
+  source,
+  className = "h-3.5 w-3.5",
+}: {
+  source: string;
+  className?: string;
+}) {
+  return source === "YOUTUBE" ? (
+    <Play className={`${className} shrink-0 text-red-600 dark:text-red-400`} />
+  ) : (
+    <MessageSquareText className={`${className} shrink-0 text-green-700 dark:text-green-400`} />
+  );
+}
+
 export function formatTimestamp(seconds: number): string {
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);
@@ -31,11 +46,7 @@ export function SourceCardItem({ source, index, fill }: SourceCardItemProps) {
       <span className="shrink-0 font-bold text-brand-gold-dark dark:text-brand-gold">
         [{index}]
       </span>
-      {source.source === "YOUTUBE" ? (
-        <Play className="h-3.5 w-3.5 shrink-0 text-red-600 dark:text-red-400" />
-      ) : (
-        <MessageSquareText className="h-3.5 w-3.5 shrink-0 text-green-700 dark:text-green-400" />
-      )}
+      <SourceIcon source={source.source} />
       <span className="truncate">{source.title}</span>
       {source.source === "YOUTUBE" && source.startTime != null && (
         <span className="shrink-0 rounded bg-brand-gold/15 px-1 font-mono text-[10px] text-brand-gold-dark dark:text-brand-gold">
