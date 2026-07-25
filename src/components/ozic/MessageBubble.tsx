@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { type ReactNode, useState } from "react";
+import { Check, Copy } from "lucide-react";
 
 /**
  * 미니 마크다운 렌더러 — 외부 라이브러리 없이 시스템 프롬프트가 허용한
@@ -33,6 +36,13 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
+/** 리스트 항목 앞에 붙는 골드 도트 마커 (브라우저 기본 list-disc 대신 커스텀) */
+function ListMarker() {
+  return (
+    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold-dark dark:bg-brand-gold" />
+  );
+}
+
 function renderMarkdown(content: string): ReactNode[] {
   const blocks: ReactNode[] = [];
   const lines = content.split("\n");
@@ -41,9 +51,12 @@ function renderMarkdown(content: string): ReactNode[] {
   const flushList = (key: string) => {
     if (listBuffer.length === 0) return;
     blocks.push(
-      <ul key={key} className="my-1.5 list-disc space-y-1 pl-5">
+      <ul key={key} className="my-2 space-y-1.5">
         {listBuffer.map((item, i) => (
-          <li key={i}>{renderInline(item, `${key}-li${i}`)}</li>
+          <li key={i} className="flex items-start gap-2">
+            <ListMarker />
+            <span>{renderInline(item, `${key}-li${i}`)}</span>
+          </li>
         ))}
       </ul>,
     );
@@ -56,10 +69,23 @@ function renderMarkdown(content: string): ReactNode[] {
       listBuffer.push(listMatch[1]);
       return;
     }
+
+    // 구분선(---, ***, ___ 3개 이상) — 시스템 프롬프트로 지양시켰지만 방어적으로 처리
+    if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
+      flushList(`ul-${i}`);
+      blocks.push(
+        <hr
+          key={`hr-${i}`}
+          className="my-3 border-t border-brand-gold/25 dark:border-brand-gold/20"
+        />,
+      );
+      return;
+    }
+
     flushList(`ul-${i}`);
     if (line.trim()) {
       blocks.push(
-        <p key={`p-${i}`} className="my-1.5">
+        <p key={`p-${i}`} className="my-2 first:mt-0 last:mb-0">
           {renderInline(line, `p-${i}`)}
         </p>,
       );
@@ -67,6 +93,44 @@ function renderMarkdown(content: string): ReactNode[] {
   });
   flushList("ul-end");
   return blocks;
+}
+
+/** 호버 시 나타나는 복사 버튼. 클립보드 API 실패 시(비보안 컨텍스트 등) 버튼을 숨긴다 */
+function CopyButton({ text, align }: { text: string; align: "start" | "end" }) {
+  const [copied, setCopied] = useState(false);
+
+  if (typeof navigator === "undefined" || !navigator.clipboard) return null;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // 클립보드 권한이 없는 환경 — 조용히 무시
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label="메시지 복사"
+      className={`mt-1 flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 opacity-0 transition-opacity hover:bg-black/5 hover:text-brand-navy-light group-hover:opacity-100 dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey ${
+        align === "end" ? "self-end" : "self-start"
+      }`}
+    >
+      {copied ? (
+        <>
+          <Check className="h-3 w-3" /> 복사됨
+        </>
+      ) : (
+        <>
+          <Copy className="h-3 w-3" /> 복사
+        </>
+      )}
+    </button>
+  );
 }
 
 interface MessageBubbleProps {
@@ -78,19 +142,20 @@ interface MessageBubbleProps {
 export default function MessageBubble({ role, content, isStreaming }: MessageBubbleProps) {
   if (role === "user") {
     return (
-      <div className="flex justify-end">
+      <div className="group flex flex-col items-end">
         <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-sm leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
           <p className="whitespace-pre-wrap">{content}</p>
         </div>
+        <CopyButton text={content} align="end" />
       </div>
     );
   }
 
   return (
-    <div className="flex justify-start">
+    <div className="group flex flex-col items-start">
       <div
         data-glass
-        className="max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/30 bg-white/75 px-4 py-2.5 text-sm leading-relaxed text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/20 dark:bg-[#3A281C]/80 dark:text-brand-beige"
+        className="max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[13.5px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
       >
         {content ? (
           renderMarkdown(content)
@@ -105,6 +170,7 @@ export default function MessageBubble({ role, content, isStreaming }: MessageBub
           <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
         )}
       </div>
+      {content && !isStreaming && <CopyButton text={content} align="start" />}
     </div>
   );
 }

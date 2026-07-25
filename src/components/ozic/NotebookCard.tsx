@@ -1,9 +1,10 @@
-import { ArrowUpRight, NotebookPen } from "lucide-react";
+import { ArrowUpRight, Cpu } from "lucide-react";
 import { GEMINI_NOTEBOOKS_DATA } from "@/lib/geminiNotebooksData";
 
 /**
  * 답변 말미의 NotebookLM 유도 카드.
- * 후속 심화 질문을 노트북으로 넘겨 챗봇 토큰 비용을 절감하는 것이 목적이며,
+ * 색상은 /pastor#notebook-lm 섹션(Gemini Notebook)의 블루+골드 톤을 그대로 가져와
+ * "여기서 이어지는 서비스"라는 인상을 준다.
  * 유도 문구는 정적 렌더링이라 LLM 출력 토큰이 들지 않는다.
  */
 export default function NotebookCard({ notebookId }: { notebookId: string }) {
@@ -16,12 +17,16 @@ export default function NotebookCard({ notebookId }: { notebookId: string }) {
       target="_blank"
       rel="noopener noreferrer"
       data-glass
-      className="group flex items-center gap-3 rounded-2xl border-2 border-brand-gold/40 bg-gradient-to-r from-brand-gold/10 to-transparent px-4 py-3 backdrop-blur-md transition-all hover:border-brand-gold hover:from-brand-gold/20 dark:border-brand-gold/30 dark:from-brand-gold/10"
+      style={{ "--glass-glow-rgb": "59, 130, 246" } as React.CSSProperties}
+      className="group flex items-center gap-3 overflow-hidden rounded-2xl border-2 border-blue-400/40 bg-gradient-to-r from-blue-500/10 via-brand-gold/5 to-transparent px-4 py-3 backdrop-blur-md transition-all hover:border-blue-400/70 hover:from-blue-500/15 dark:border-blue-400/30 dark:from-blue-500/10"
     >
-      <div className="shrink-0 rounded-xl bg-brand-gold/15 p-2.5 transition-colors group-hover:bg-brand-gold/25">
-        <NotebookPen className="h-5 w-5 text-brand-gold-dark dark:text-brand-gold" />
+      <div className="shrink-0 rounded-xl bg-blue-500/10 p-2.5 shadow-inner transition-colors group-hover:bg-blue-500/20">
+        <Cpu className="h-5 w-5 text-blue-600 dark:text-blue-300" />
       </div>
       <div className="min-w-0 flex-1">
+        <span className="mb-1 inline-flex items-center gap-1 text-[10px] font-black tracking-wider text-blue-600 dark:text-blue-300">
+          Gemini Notebook
+        </span>
         <p className="text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
           이 주제는 <strong className="text-brand-navy dark:text-brand-beige">{notebook.title}</strong>{" "}
           노트북이 더 깊이 다루고 있습니다. 이어지는 심화 질문은 Gemini Notebook에서 계속해 보세요.

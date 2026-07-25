@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { ArrowDown, RotateCcw, Sparkles } from "lucide-react";
 import { streamOzicChat, type OzicMessage, type OzicSource } from "@/lib/ozicApi";
 import MessageBubble from "./MessageBubble";
 import SourceCards from "./SourceCards";
@@ -25,28 +25,88 @@ const SUGGESTED_QUESTIONS = [
 
 /** 백엔드로 보낼 이력 메시지 수 제한 (서버도 최근 6개만 사용) */
 const MAX_REQUEST_MESSAGES = 10;
+/** 이 값(px)보다 하단에서 멀어지면 자동 스크롤을 멈추고 "맨 아래로" 버튼을 노출 */
+const STICK_TO_BOTTOM_THRESHOLD = 80;
 
 export default function OzicChat() {
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
+  const [stickToBottom, setStickToBottom] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
+  // 풀스크린 챗 페이지에서는 body가 함께 스크롤되면 안 된다.
+  // main이 flex-1이고 이 페이지가 h-dvh를 강제하다 보니 body 문서 높이가
+  // 뷰포트를 미세하게 초과해 트랙패드 오버스크롤(바운스)로 전체 페이지가 밀리는 문제가 있었다.
+  useEffect(() => {
+    const original = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = original;
+    };
+  }, []);
+
   useEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [turns]);
+    if (el && stickToBottom) el.scrollTop = el.scrollHeight;
+  }, [turns, stickToBottom]);
 
   // 페이지 이탈 시 진행 중인 스트림 정리
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  const updateLastTurn = (updater: (turn: ChatTurn) => ChatTurn) => {
+  const handleScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    setStickToBottom(distanceFromBottom < STICK_TO_BOTTOM_THRESHOLD);
+  };
+
+  const scrollToBottom = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+    setStickToBottom(true);
+  };
+
+  const updateTurnAt = (index: number, updater: (turn: ChatTurn) => ChatTurn) => {
     setTurns((prev) => {
       const next = [...prev];
-      next[next.length - 1] = updater(next[next.length - 1]);
+      next[index] = updater(next[index]);
       return next;
     });
+  };
+
+  /** 지정된 인덱스의 model turn을 스트리밍 이벤트로 채우는 공통 로직 */
+  const runStream = async (apiMessages: OzicMessage[], targetIndex: number) => {
+    setIsStreaming(true);
+    setStickToBottom(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    try {
+      await streamOzicChat(
+        apiMessages,
+        {
+          onSources: (items) => updateTurnAt(targetIndex, (t) => ({ ...t, sources: items })),
+          onDelta: (text) =>
+            updateTurnAt(targetIndex, (t) => ({ ...t, content: t.content + text })),
+          onNotebook: (id) => updateTurnAt(targetIndex, (t) => ({ ...t, notebookId: id })),
+          onError: (message) => updateTurnAt(targetIndex, (t) => ({ ...t, error: message })),
+        },
+        controller.signal,
+      );
+    } catch (error) {
+      if ((error as Error).name !== "AbortError") {
+        updateTurnAt(targetIndex, (t) => ({
+          ...t,
+          error: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+        }));
+      }
+    } finally {
+      setIsStreaming(false);
+      abortRef.current = null;
+    }
   };
 
   const handleSend = async (question?: string) => {
@@ -61,46 +121,71 @@ export default function OzicChat() {
     ].slice(-MAX_REQUEST_MESSAGES);
 
     setInput("");
-    setIsStreaming(true);
     setTurns((prev) => [
       ...prev,
       { role: "user", content },
       { role: "model", content: "" },
     ]);
 
-    const controller = new AbortController();
-    abortRef.current = controller;
+    await runStream(apiMessages, turns.length + 1);
+  };
 
-    try {
-      await streamOzicChat(
-        apiMessages,
-        {
-          onSources: (items) => updateLastTurn((t) => ({ ...t, sources: items })),
-          onDelta: (text) => updateLastTurn((t) => ({ ...t, content: t.content + text })),
-          onNotebook: (id) => updateLastTurn((t) => ({ ...t, notebookId: id })),
-          onError: (message) => updateLastTurn((t) => ({ ...t, error: message })),
-        },
-        controller.signal,
-      );
-    } catch (error) {
-      if ((error as Error).name !== "AbortError") {
-        updateLastTurn((t) => ({
-          ...t,
-          error: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
-        }));
-      }
-    } finally {
-      setIsStreaming(false);
-      abortRef.current = null;
-    }
+  /** 마지막 답변을 지우고 같은 질문으로 다시 생성한다 */
+  const handleRegenerate = async () => {
+    const lastIndex = turns.length - 1;
+    if (isStreaming || lastIndex < 0 || turns[lastIndex].role !== "model") return;
+
+    const apiMessages: OzicMessage[] = turns
+      .slice(0, lastIndex)
+      .filter((t) => t.content && !t.error)
+      .map((t) => ({ role: t.role, content: t.content }))
+      .slice(-MAX_REQUEST_MESSAGES);
+    if (apiMessages.length === 0) return;
+
+    setTurns((prev) => {
+      const next = [...prev];
+      next[lastIndex] = { role: "model", content: "" };
+      return next;
+    });
+
+    await runStream(apiMessages, lastIndex);
+  };
+
+  const handleNewChat = () => {
+    abortRef.current?.abort();
+    setTurns([]);
+    setInput("");
+    setStickToBottom(true);
   };
 
   const handleStop = () => abortRef.current?.abort();
 
+  const lastTurn = turns[turns.length - 1];
+  const canRegenerate =
+    !isStreaming && lastTurn?.role === "model" && lastTurn.content && !lastTurn.error;
+
   return (
-    <div className="flex h-full flex-col">
+    <div className="relative flex h-full flex-col overflow-hidden">
+      {/* 새 대화 버튼 — 대화가 시작된 뒤에만 노출 */}
+      {turns.length > 0 && (
+        <div className="flex shrink-0 justify-center border-b border-brand-gold/10 px-4 py-2 dark:border-brand-gold/10">
+          <button
+            type="button"
+            onClick={handleNewChat}
+            className="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-brand-navy-light/60 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            새 대화
+          </button>
+        </div>
+      )}
+
       {/* 메시지 영역 */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 md:px-6">
+      <div
+        ref={scrollRef}
+        onScroll={handleScroll}
+        className="flex-1 overflow-y-auto overscroll-contain px-4 md:px-6"
+      >
         <div className="mx-auto flex max-w-3xl flex-col gap-4 py-6">
           {turns.length === 0 ? (
             <div className="flex flex-col items-center gap-5 pt-16 text-center md:pt-24">
@@ -113,11 +198,12 @@ export default function OzicChat() {
               <div>
                 <h1 className="text-2xl font-black tracking-tight md:text-3xl">
                   <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] bg-clip-text text-transparent dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A]">
-                    ozic에게 질문하기
+                    OZic에게 질문해보세요
                   </span>
                 </h1>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
-                  신원균 목사님의 설교와 신학 자료를 바탕으로 답변하는 한마음개혁교회 AI 조력자입니다.
+                  신원균 목사님의 유튜브 설교 영상과 네이버 카페 자료를 바탕으로 답변해주는
+                  한마음개혁교회 AI Agent입니다.
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
@@ -126,7 +212,7 @@ export default function OzicChat() {
                     key={question}
                     type="button"
                     onClick={() => handleSend(question)}
-                    className="rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                    className="relative z-10 rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
                   >
                     {question}
                   </button>
@@ -152,11 +238,33 @@ export default function OzicChat() {
                     {turn.error}
                   </p>
                 )}
+                {canRegenerate && i === turns.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={handleRegenerate}
+                    className="flex w-fit items-center gap-1.5 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    다시 생성
+                  </button>
+                )}
               </div>
             ))
           )}
         </div>
       </div>
+
+      {/* 새 메시지가 화면 밖에 있을 때 표시되는 맨 아래로 이동 버튼 */}
+      {!stickToBottom && turns.length > 0 && (
+        <button
+          type="button"
+          onClick={scrollToBottom}
+          aria-label="맨 아래로 이동"
+          className="absolute bottom-24 left-1/2 z-10 -translate-x-1/2 rounded-full border border-brand-gold/40 bg-white/90 p-2 text-brand-navy-light shadow-lg backdrop-blur-md transition-transform hover:scale-105 dark:bg-[#3A281C]/90 dark:text-brand-grey"
+        >
+          <ArrowDown className="h-4 w-4" />
+        </button>
+      )}
 
       {/* 입력 영역 */}
       <div className="shrink-0 px-4 pb-4 md:px-6 md:pb-6">
@@ -169,7 +277,7 @@ export default function OzicChat() {
             isStreaming={isStreaming}
           />
           <p className="mt-2 text-center text-[11px] text-brand-navy-light/50 dark:text-brand-grey/50">
-            ozic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 목회자와 상담해 주세요.
+            OZic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 목회자와 상담해 주시기 바랍니다.
           </p>
         </div>
       </div>
