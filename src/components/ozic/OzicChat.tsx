@@ -236,7 +236,7 @@ export default function OzicChat() {
                     key={question}
                     type="button"
                     onClick={() => handleSend(question)}
-                    className="relative z-10 rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                    className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
                   >
                     {question}
                   </button>
