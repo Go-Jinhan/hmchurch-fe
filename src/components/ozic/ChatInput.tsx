@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { SendHorizontal, Square } from "lucide-react";
+import { useCallback, useEffect, useRef } from "react";
+import { Mic, SendHorizontal, Square } from "lucide-react";
+import useSpeechRecognition from "@/hooks/useSpeechRecognition";
 
 interface ChatInputProps {
   value: string;
@@ -16,63 +17,120 @@ const MAX_LENGTH = 2000;
 export default function ChatInput({ value, onChange, onSend, onStop, isStreaming }: ChatInputProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
+  const {
+    isSupported: isMicSupported,
+    isListening,
+    error: micError,
+    toggle: toggleMic,
+    cancel: cancelMic,
+  } = useSpeechRecognition({
+    onTranscript: (text) => onChange(text.slice(0, MAX_LENGTH)),
+  });
+
   // 페이지 진입 시 바로 타이핑할 수 있도록 자동 포커스
   useEffect(() => {
     textareaRef.current?.focus();
   }, []);
 
-  const adjustHeight = () => {
+  const adjustHeight = useCallback(() => {
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+  }, []);
+
+  // 음성 입력이나 전송 후 초기화처럼 값이 밖에서 바뀌는 경우까지 높이를 맞춘다
+  useEffect(() => {
+    adjustHeight();
+  }, [value, adjustHeight]);
+
+  // 추천 질문 클릭 등 이 컴포넌트를 거치지 않는 전송에 대비한 안전장치
+  useEffect(() => {
+    if (isStreaming) cancelMic();
+  }, [isStreaming, cancelMic]);
+
+  const handleSend = () => {
+    // 전송 직후 도착하는 인식 결과가 비워진 입력창을 되살리지 않도록 먼저 끊는다
+    cancelMic();
+    onSend();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     // 한글 IME 조합 중 Enter는 무시 (조합 확정 이벤트와 중복 전송 방지)
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
-      if (!isStreaming && value.trim()) onSend();
+      if (!isStreaming && value.trim()) handleSend();
     }
   };
 
   return (
-    <div
-      data-glass
-      onClick={() => textareaRef.current?.focus()}
-      className="flex cursor-pointer items-end gap-2 rounded-2xl border-2 border-brand-gold/40 bg-white/80 p-2 shadow-lg backdrop-blur-md transition-colors focus-within:border-brand-gold dark:border-brand-gold/30 dark:bg-[#3A281C]/90"
-    >
-      <textarea
-        ref={textareaRef}
-        value={value}
-        onChange={(e) => {
-          onChange(e.target.value.slice(0, MAX_LENGTH));
-          adjustHeight();
-        }}
-        onKeyDown={handleKeyDown}
-        rows={1}
-        placeholder="목사님의 설교와 신학 자료에 대해 질문해 보세요"
-        className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-2 text-sm text-brand-navy outline-none placeholder:text-brand-navy-light/40 dark:text-brand-beige dark:placeholder:text-brand-grey/40"
-      />
-      {isStreaming ? (
-        <button
-          type="button"
-          onClick={onStop}
-          aria-label="답변 생성 중단"
-          className="shrink-0 rounded-xl bg-brand-burgundy p-2.5 text-white shadow-md transition-transform hover:scale-105 dark:bg-brand-burgundy-light"
+    <div>
+      <div
+        data-glass
+        onClick={() => textareaRef.current?.focus()}
+        className="flex cursor-pointer items-end gap-1 rounded-2xl border-2 border-brand-gold/40 bg-white/80 p-2 shadow-lg backdrop-blur-md transition-colors focus-within:border-brand-gold dark:border-brand-gold/30 dark:bg-[#3A281C]/90"
+      >
+        <textarea
+          ref={textareaRef}
+          value={value}
+          onChange={(e) => {
+            onChange(e.target.value.slice(0, MAX_LENGTH));
+            adjustHeight();
+          }}
+          onKeyDown={handleKeyDown}
+          rows={1}
+          placeholder={
+            isListening
+              ? "듣고 있습니다. 말씀해 주세요..."
+              : "목사님의 설교와 신학 자료에 대해 질문해 보세요"
+          }
+          className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-2 text-sm text-brand-navy outline-none placeholder:text-brand-navy-light/40 dark:text-brand-beige dark:placeholder:text-brand-grey/40"
+        />
+        {/* 미지원 브라우저(사파리 등)에서는 버튼 자체를 숨긴다 */}
+        {isMicSupported && (
+          <button
+            type="button"
+            onClick={() => toggleMic(value)}
+            disabled={isStreaming}
+            aria-label={isListening ? "음성 입력 중지" : "음성으로 입력"}
+            aria-pressed={isListening}
+            className={`shrink-0 rounded-xl p-2.5 transition-colors disabled:opacity-40 ${
+              isListening
+                ? "animate-pulse bg-brand-burgundy text-white shadow-md dark:bg-brand-burgundy-light dark:text-[#2C1D13]"
+                : "text-brand-navy-light/60 hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
+            }`}
+          >
+            <Mic className="h-4 w-4" />
+          </button>
+        )}
+        {isStreaming ? (
+          <button
+            type="button"
+            onClick={onStop}
+            aria-label="답변 생성 중단"
+            className="shrink-0 rounded-xl bg-brand-burgundy p-2.5 text-white shadow-md transition-transform hover:scale-105 dark:bg-brand-burgundy-light"
+          >
+            <Square className="h-4 w-4 fill-current" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleSend}
+            disabled={!value.trim()}
+            aria-label="질문 전송"
+            className="shrink-0 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark p-2.5 text-white shadow-md transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 dark:text-[#2C1D13]"
+          >
+            <SendHorizontal className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+      {micError && (
+        <p
+          role="alert"
+          className="mt-1.5 px-1 text-[11px] font-semibold text-brand-burgundy dark:text-brand-burgundy-light"
         >
-          <Square className="h-4 w-4 fill-current" />
-        </button>
-      ) : (
-        <button
-          type="button"
-          onClick={onSend}
-          disabled={!value.trim()}
-          aria-label="질문 전송"
-          className="shrink-0 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark p-2.5 text-white shadow-md transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 dark:text-[#2C1D13]"
-        >
-          <SendHorizontal className="h-4 w-4" />
-        </button>
+          {micError}
+        </p>
       )}
     </div>
   );
