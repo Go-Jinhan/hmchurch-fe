@@ -283,20 +283,22 @@ export default function OzicChat() {
         </div>
       </div>
 
-      {/* 새 메시지가 화면 밖에 있을 때 표시되는 맨 아래로 이동 버튼 */}
-      {!stickToBottom && turns.length > 0 && (
-        <button
-          type="button"
-          onClick={scrollToBottom}
-          aria-label="맨 아래로 이동"
-          className="absolute bottom-24 left-1/2 z-10 -translate-x-1/2 rounded-full border border-brand-gold/40 bg-white/90 p-2 text-brand-navy-light shadow-lg backdrop-blur-md transition-transform hover:scale-105 dark:bg-[#3A281C]/90 dark:text-brand-grey"
-        >
-          <ArrowDown className="h-4 w-4" />
-        </button>
-      )}
-
       {/* 입력 영역 — DOM 위치는 고정하고, 첫 화면에서만 아래 스페이서로 중앙까지 밀어 올린다 */}
       <div className="relative z-10 shrink-0 px-4 pb-4 md:px-6 md:pb-6">
+        {/*
+          맨 아래로 이동 버튼 — 입력창 바로 위에 띄운다.
+          이전에는 bottom-24로 두어 입력창과 겹치고 반투명 배경 탓에 뒤 텍스트가 비쳤다.
+        */}
+        {!stickToBottom && turns.length > 0 && (
+          <button
+            type="button"
+            onClick={scrollToBottom}
+            aria-label="맨 아래로 이동"
+            className="absolute -top-14 left-1/2 z-20 -translate-x-1/2 cursor-pointer rounded-full border border-brand-gold/40 bg-[#FBF5EB] p-2 text-brand-navy-light shadow-lg transition-transform hover:scale-105 dark:bg-[#4A3524] dark:text-brand-grey"
+          >
+            <ArrowDown className="h-4 w-4" />
+          </button>
+        )}
         <div className="mx-auto max-w-3xl">
           <ChatInput
             value={input}
