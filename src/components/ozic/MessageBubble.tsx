@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
-import { Check, Copy, Pencil } from "lucide-react";
+import { Check, Copy, Pencil, RotateCcw } from "lucide-react";
 import { buildSourceLink } from "@/lib/ozicApi";
 import { SourceCardItem, SourceIcon } from "./SourceCards";
 import NotebookCard from "./NotebookCard";
@@ -137,11 +137,14 @@ function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
 }
 
 const ACTION_BUTTON_CLASS =
-  "flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey";
+  "flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-brand-navy-light/55 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/55 dark:hover:bg-white/5 dark:hover:text-brand-grey";
 
-/** 메시지에 호버할 때만 액션 버튼(복사/편집 등)이 드러나도록 감싸는 래퍼 */
-const ACTION_ROW_CLASS =
-  "mt-1 flex items-center gap-0.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100";
+/**
+ * 액션 버튼 행 — 한 줄로 우측 정렬한다.
+ * 노출/자동 숨김 동작은 globals.css의 `.ozic-actions`가 담당한다
+ * (메시지 호버 시 잠깐 보였다가 사라지고, 행에 호버하면 계속 보인다).
+ */
+const ACTION_ROW_CLASS = "ozic-actions mt-1 flex items-center gap-0.5 self-end";
 
 /** 호버 시 나타나는 복사 버튼. 클립보드 API 실패 시(비보안 컨텍스트 등) 버튼을 숨긴다 */
 function CopyButton({ text }: { text: string }) {
@@ -179,6 +182,15 @@ function EditButton({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-label="메시지 편집" className={ACTION_BUTTON_CLASS}>
       <Pencil className="h-3 w-3" /> 편집
+    </button>
+  );
+}
+
+/** 같은 질문으로 답변을 다시 받는 버튼 */
+function RegenerateButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} aria-label="답변 다시 생성" className={ACTION_BUTTON_CLASS}>
+      <RotateCcw className="h-3 w-3" /> 다시 생성
     </button>
   );
 }
@@ -246,6 +258,8 @@ interface MessageBubbleProps {
   notebookId?: string;
   /** 있으면 사용자 메시지에 편집 버튼이 노출된다 (스트리밍 중에는 상위에서 넘기지 않는다) */
   onEdit?: (newContent: string) => void;
+  /** 있으면 답변에 다시 생성 버튼이 노출된다 (마지막 답변에만 상위에서 넘긴다) */
+  onRegenerate?: () => void;
 }
 
 export default function MessageBubble({
@@ -255,6 +269,7 @@ export default function MessageBubble({
   sources,
   notebookId,
   onEdit,
+  onRegenerate,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
 
@@ -275,8 +290,8 @@ export default function MessageBubble({
     }
 
     return (
-      <div className="group flex flex-col items-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-sm leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
+      <div className="group/msg flex flex-col items-end">
+        <div className="ozic-fade-in max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-[15px] leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
           <p className="whitespace-pre-wrap">{content}</p>
         </div>
         <div className={ACTION_ROW_CLASS}>
@@ -288,10 +303,10 @@ export default function MessageBubble({
   }
 
   return (
-    <div className="group flex flex-col items-start">
+    <div className="group/msg flex flex-col items-start">
       <div
         data-glass
-        className="max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[13.5px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
+        className="ozic-fade-in max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[15px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
       >
         {content ? (
           renderMarkdown(content, sources)
@@ -314,6 +329,7 @@ export default function MessageBubble({
       {content && !isStreaming && (
         <div className={ACTION_ROW_CLASS}>
           <CopyButton text={content} />
+          {onRegenerate && <RegenerateButton onClick={onRegenerate} />}
         </div>
       )}
     </div>

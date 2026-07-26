@@ -780,3 +780,68 @@ body {
     opacity: 1;
   }
 }
+
+/* ------------------------------------------------------------------
+   OZic 챗 메시지 등장 페이드인
+   버블 컨테이너에 1회만 적용된다 (스트리밍으로 내용이 갱신돼도 재실행되지 않음).
+------------------------------------------------------------------- */
+.ozic-fade-in {
+  animation: ozic-fade-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ozic-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   메시지 액션 행 (복사 / 편집 / 다시 생성)
+   메시지에 호버하면 잠깐 드러난 뒤 스스로 사라진다.
+   액션 행 자체에 마우스를 올리면 계속 보인다(클릭할 시간을 준다).
+------------------------------------------------------------------- */
+.ozic-actions {
+  opacity: 0;
+}
+
+.group\/msg:hover .ozic-actions {
+  animation: ozic-actions-peek 3.2s ease-out forwards;
+}
+
+/* 버튼을 쓰려고 마우스를 올린 동안에는 사라지지 않게 애니메이션을 끈다 */
+.ozic-actions:hover,
+.ozic-actions:focus-within {
+  animation: none !important;
+  opacity: 1;
+}
+
+@keyframes ozic-actions-peek {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ozic-fade-in {
+    animation: none;
+  }
+
+  .group\/msg:hover .ozic-actions {
+    animation: none;
+    opacity: 1;
+  }
+}

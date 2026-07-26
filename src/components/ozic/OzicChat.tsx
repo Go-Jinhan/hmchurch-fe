@@ -252,7 +252,7 @@ export default function OzicChat() {
             </div>
           ) : (
             turns.map((turn, i) => (
-              <div key={i} className="group/turn flex flex-col gap-2.5">
+              <div key={i} className="flex flex-col gap-2.5">
                 <MessageBubble
                   role={turn.role}
                   content={turn.content}
@@ -264,6 +264,9 @@ export default function OzicChat() {
                       ? (newContent) => handleEditMessage(i, newContent)
                       : undefined
                   }
+                  onRegenerate={
+                    canRegenerate && i === turns.length - 1 ? handleRegenerate : undefined
+                  }
                 />
                 {turn.role === "model" && turn.sources && turn.sources.length > 0 && (
                   <SourceCards sources={turn.sources} />
@@ -272,16 +275,6 @@ export default function OzicChat() {
                   <p className="text-xs font-semibold text-brand-burgundy dark:text-brand-burgundy-light">
                     {turn.error}
                   </p>
-                )}
-                {canRegenerate && i === turns.length - 1 && (
-                  <button
-                    type="button"
-                    onClick={handleRegenerate}
-                    className="flex w-fit cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 opacity-0 transition-opacity duration-200 hover:bg-black/5 hover:text-brand-navy-light focus-visible:opacity-100 group-hover/turn:opacity-100 dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    다시 생성
-                  </button>
                 )}
               </div>
             ))
