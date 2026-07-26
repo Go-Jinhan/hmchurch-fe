@@ -807,32 +807,16 @@ body {
 ------------------------------------------------------------------- */
 .ozic-actions {
   opacity: 0;
+  /* 마우스를 뗀 뒤 3초 머물다 사라진다 (지연 후 페이드아웃) */
+  transition: opacity 0.45s ease;
+  transition-delay: 3s;
 }
 
-.group\/msg:hover .ozic-actions {
-  animation: ozic-actions-peek 3.2s ease-out forwards;
-}
-
-/* 버튼을 쓰려고 마우스를 올린 동안에는 사라지지 않게 애니메이션을 끈다 */
-.ozic-actions:hover,
+/* 메시지에 호버하거나 버튼에 포커스가 있으면 지연 없이 즉시 드러난다 */
+.group\/msg:hover .ozic-actions,
 .ozic-actions:focus-within {
-  animation: none !important;
   opacity: 1;
-}
-
-@keyframes ozic-actions-peek {
-  0% {
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  72% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+  transition-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -840,8 +824,7 @@ body {
     animation: none;
   }
 
-  .group\/msg:hover .ozic-actions {
-    animation: none;
-    opacity: 1;
+  .ozic-actions {
+    transition: none;
   }
 }
