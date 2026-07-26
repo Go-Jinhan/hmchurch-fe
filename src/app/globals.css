@@ -708,3 +708,75 @@ body {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   OZic 챗 첫 화면 배경 오라 (ozic 웰컴 전용)
+   Gemini 첫 화면처럼 입력창 뒤에서 은은한 빛이 서서히 피어나는 방사형 조명.
+   진입 시 페이드인 후 아주 느리게 호흡한다.
+------------------------------------------------------------------- */
+.ozic-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(1400px, 170vw);
+  aspect-ratio: 1 / 0.78;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  /* 라이트모드: 따뜻한 카라멜 골드 빛 */
+  background: radial-gradient(
+    ellipse at center,
+    rgba(158, 111, 72, 0.6) 0%,
+    rgba(168, 122, 82, 0.4) 22%,
+    rgba(214, 175, 138, 0.22) 42%,
+    rgba(214, 175, 138, 0.09) 60%,
+    transparent 75%
+  );
+  filter: blur(46px);
+  animation:
+    ozic-aura-in 1.6s ease-out forwards,
+    ozic-aura-breathe 9s ease-in-out 1.6s infinite;
+}
+
+/* 다크모드: 샴페인 골드가 어두운 배경에서 은은하게 번지도록 */
+.dark .ozic-aura {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(240, 213, 193, 0.5) 0%,
+    rgba(234, 208, 185, 0.3) 22%,
+    rgba(200, 150, 105, 0.17) 42%,
+    rgba(158, 111, 72, 0.075) 60%,
+    transparent 75%
+  );
+}
+
+@keyframes ozic-aura-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes ozic-aura-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ozic-aura {
+    animation: none;
+    opacity: 1;
+  }
+}

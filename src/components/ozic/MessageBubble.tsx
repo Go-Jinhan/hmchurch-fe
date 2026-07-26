@@ -137,7 +137,11 @@ function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
 }
 
 const ACTION_BUTTON_CLASS =
-  "flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey";
+  "flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey";
+
+/** 메시지에 호버할 때만 액션 버튼(복사/편집 등)이 드러나도록 감싸는 래퍼 */
+const ACTION_ROW_CLASS =
+  "mt-1 flex items-center gap-0.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100";
 
 /** 호버 시 나타나는 복사 버튼. 클립보드 API 실패 시(비보안 컨텍스트 등) 버튼을 숨긴다 */
 function CopyButton({ text }: { text: string }) {
@@ -275,7 +279,7 @@ export default function MessageBubble({
         <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-sm leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
           <p className="whitespace-pre-wrap">{content}</p>
         </div>
-        <div className="mt-1 flex items-center gap-0.5">
+        <div className={ACTION_ROW_CLASS}>
           <CopyButton text={content} />
           {onEdit && <EditButton onClick={() => setIsEditing(true)} />}
         </div>
@@ -308,7 +312,7 @@ export default function MessageBubble({
         )}
       </div>
       {content && !isStreaming && (
-        <div className="mt-1 flex items-center gap-0.5">
+        <div className={ACTION_ROW_CLASS}>
           <CopyButton text={content} />
         </div>
       )}

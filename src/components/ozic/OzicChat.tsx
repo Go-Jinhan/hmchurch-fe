@@ -187,9 +187,14 @@ export default function OzicChat() {
   const lastTurn = turns[turns.length - 1];
   const canRegenerate =
     !isStreaming && lastTurn?.role === "model" && lastTurn.content && !lastTurn.error;
+  /** 첫 대화 전 — 웰컴 화면과 입력창을 화면 중앙에 배치한다 */
+  const isEmpty = turns.length === 0;
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
+      {/* 첫 화면 배경 오라 — 입력창 뒤에서 은은한 빛이 서서히 피어난다 */}
+      {isEmpty && <div className="ozic-aura" aria-hidden="true" />}
+
       {/* 새 대화 버튼 — 대화가 시작된 뒤, 이 영역에 호버했을 때만 노출 */}
       {turns.length > 0 && (
         <div className="group/newchat flex shrink-0 justify-center px-4 py-2">
@@ -204,15 +209,17 @@ export default function OzicChat() {
         </div>
       )}
 
-      {/* 메시지 영역 */}
+      {/* 메시지 영역 — 첫 화면에서는 웰컴 콘텐츠를 아래쪽에 붙여 입력창과 함께 중앙에 모인다 */}
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto overscroll-contain px-4 md:px-6"
+        className={`relative z-10 flex-1 overscroll-contain px-4 md:px-6 ${
+          isEmpty ? "flex flex-col justify-end overflow-hidden" : "overflow-y-auto"
+        }`}
       >
-        <div className="mx-auto flex max-w-3xl flex-col gap-4 py-6">
-          {turns.length === 0 ? (
-            <div className="flex flex-col items-center gap-5 pt-16 text-center md:pt-24">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 py-6">
+          {isEmpty ? (
+            <div className="flex flex-col items-center gap-5 text-center">
               <div
                 data-glass
                 className="rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-5 backdrop-blur-md"
@@ -222,7 +229,7 @@ export default function OzicChat() {
               <div>
                 <h1 className="text-2xl font-black tracking-tight md:text-3xl">
                   <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] bg-clip-text text-transparent dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A]">
-                    OZic에게 질문해보세요
+                    OZic이에게 질문해보세요.
                   </span>
                 </h1>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
@@ -245,7 +252,7 @@ export default function OzicChat() {
             </div>
           ) : (
             turns.map((turn, i) => (
-              <div key={i} className="flex flex-col gap-2.5">
+              <div key={i} className="group/turn flex flex-col gap-2.5">
                 <MessageBubble
                   role={turn.role}
                   content={turn.content}
@@ -270,7 +277,7 @@ export default function OzicChat() {
                   <button
                     type="button"
                     onClick={handleRegenerate}
-                    className="flex w-fit items-center gap-1.5 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey"
+                    className="flex w-fit cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-0.5 text-[11px] text-brand-navy-light/50 opacity-0 transition-opacity duration-200 hover:bg-black/5 hover:text-brand-navy-light focus-visible:opacity-100 group-hover/turn:opacity-100 dark:text-brand-grey/50 dark:hover:bg-white/5 dark:hover:text-brand-grey"
                   >
                     <RotateCcw className="h-3 w-3" />
                     다시 생성
@@ -294,8 +301,8 @@ export default function OzicChat() {
         </button>
       )}
 
-      {/* 입력 영역 */}
-      <div className="shrink-0 px-4 pb-4 md:px-6 md:pb-6">
+      {/* 입력 영역 — DOM 위치는 고정하고, 첫 화면에서만 아래 스페이서로 중앙까지 밀어 올린다 */}
+      <div className="relative z-10 shrink-0 px-4 pb-4 md:px-6 md:pb-6">
         <div className="mx-auto max-w-3xl">
           <ChatInput
             value={input}
@@ -305,10 +312,13 @@ export default function OzicChat() {
             isStreaming={isStreaming}
           />
           <p className="mt-2 text-center text-[11px] text-brand-navy-light/50 dark:text-brand-grey/50">
-            OZic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 목회자와 상담해 주시기 바랍니다.
+            OZic이는 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
           </p>
         </div>
       </div>
+
+      {/* 첫 화면 전용 하단 스페이서 — 입력창을 화면 중앙으로 올린다 */}
+      {isEmpty && <div className="min-h-0 flex-1" aria-hidden="true" />}
     </div>
   );
 }
