@@ -143,11 +143,13 @@ const ACTION_BUTTON_CLASS =
  * 액션 버튼 행 — 한 줄로 우측 정렬한다.
  * 노출/자동 숨김 동작은 globals.css의 `.ozic-actions`가 담당한다
  * (메시지 호버 시 잠깐 보였다가 사라지고, 행에 호버하면 계속 보인다).
+ * 답변의 복사/다시 생성 행은 참고자료 카드까지 포함한 전체 답변 맨 아래에 두어야 하므로
+ * OzicChat이 SourceCards 다음에 직접 배치한다 — 그래서 export한다.
  */
-const ACTION_ROW_CLASS = "ozic-actions mt-1 flex items-center gap-0.5 self-end";
+export const ACTION_ROW_CLASS = "ozic-actions mt-1 flex items-center gap-0.5 self-end";
 
 /** 호버 시 나타나는 복사 버튼. 클립보드 API 실패 시(비보안 컨텍스트 등) 버튼을 숨긴다 */
-function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
 
   if (typeof navigator === "undefined" || !navigator.clipboard) return null;
@@ -187,7 +189,7 @@ function EditButton({ onClick }: { onClick: () => void }) {
 }
 
 /** 같은 질문으로 답변을 다시 받는 버튼 */
-function RegenerateButton({ onClick }: { onClick: () => void }) {
+export function RegenerateButton({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-label="답변 다시 생성" className={ACTION_BUTTON_CLASS}>
       <RotateCcw className="h-3 w-3" /> 다시 생성
@@ -258,8 +260,6 @@ interface MessageBubbleProps {
   notebookId?: string;
   /** 있으면 사용자 메시지에 편집 버튼이 노출된다 (스트리밍 중에는 상위에서 넘기지 않는다) */
   onEdit?: (newContent: string) => void;
-  /** 있으면 답변에 다시 생성 버튼이 노출된다 (마지막 답변에만 상위에서 넘긴다) */
-  onRegenerate?: () => void;
 }
 
 export default function MessageBubble({
@@ -269,7 +269,6 @@ export default function MessageBubble({
   sources,
   notebookId,
   onEdit,
-  onRegenerate,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
 
@@ -302,34 +301,28 @@ export default function MessageBubble({
     );
   }
 
+  // 액션 행(복사/다시 생성)은 여기서 렌더링하지 않는다.
+  // 참고자료 카드까지 포함한 전체 답변의 맨 아래에 와야 하므로 OzicChat이 직접 배치한다.
   return (
-    <div className="group/msg flex flex-col items-start">
-      <div
-        data-glass
-        className="ozic-fade-in max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[16px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
-      >
-        {content ? (
-          renderMarkdown(content, sources)
-        ) : isStreaming ? (
-          <span className="inline-flex gap-1 py-1">
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:0ms]" />
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:150ms]" />
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:300ms]" />
-          </span>
-        ) : null}
-        {content && isStreaming && (
-          <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
-        )}
-        {content && !isStreaming && notebookId && (
-          <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
-            <NotebookCard notebookId={notebookId} />
-          </div>
-        )}
-      </div>
-      {content && !isStreaming && (
-        <div className={ACTION_ROW_CLASS}>
-          <CopyButton text={content} />
-          {onRegenerate && <RegenerateButton onClick={onRegenerate} />}
+    <div
+      data-glass
+      className="ozic-fade-in max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[16px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
+    >
+      {content ? (
+        renderMarkdown(content, sources)
+      ) : isStreaming ? (
+        <span className="inline-flex gap-1 py-1">
+          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:0ms]" />
+          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:150ms]" />
+          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:300ms]" />
+        </span>
+      ) : null}
+      {content && isStreaming && (
+        <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
+      )}
+      {content && !isStreaming && notebookId && (
+        <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
+          <NotebookCard notebookId={notebookId} />
         </div>
       )}
     </div>

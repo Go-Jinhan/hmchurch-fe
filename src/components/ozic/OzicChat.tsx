@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, RotateCcw, Sparkles } from "lucide-react";
 import { streamOzicChat, type OzicMessage, type OzicSource } from "@/lib/ozicApi";
-import MessageBubble from "./MessageBubble";
+import MessageBubble, { ACTION_ROW_CLASS, CopyButton, RegenerateButton } from "./MessageBubble";
 import SourceCards from "./SourceCards";
 import ChatInput from "./ChatInput";
 
@@ -252,33 +252,49 @@ export default function OzicChat() {
               </div>
             </div>
           ) : (
-            turns.map((turn, i) => (
-              <div key={i} className="flex flex-col gap-2.5">
-                <MessageBubble
-                  role={turn.role}
-                  content={turn.content}
-                  isStreaming={isStreaming && turn.role === "model" && i === turns.length - 1}
-                  sources={turn.sources}
-                  notebookId={turn.notebookId}
-                  onEdit={
-                    turn.role === "user" && !isStreaming
-                      ? (newContent) => handleEditMessage(i, newContent)
-                      : undefined
-                  }
-                  onRegenerate={
-                    canRegenerate && i === turns.length - 1 ? handleRegenerate : undefined
-                  }
-                />
-                {turn.role === "model" && turn.sources && turn.sources.length > 0 && (
-                  <SourceCards sources={turn.sources} />
-                )}
-                {turn.error && (
-                  <p className="text-xs font-semibold text-brand-burgundy dark:text-brand-burgundy-light">
-                    {turn.error}
-                  </p>
-                )}
-              </div>
-            ))
+            turns.map((turn, i) => {
+              const isLastModelTurn = turn.role === "model" && i === turns.length - 1;
+              const showActions = turn.role === "model" && turn.content && !isStreaming;
+
+              return (
+                <div
+                  key={i}
+                  className={`group/msg flex flex-col gap-2.5 ${
+                    turn.role === "model" ? "items-start" : ""
+                  }`}
+                >
+                  <MessageBubble
+                    role={turn.role}
+                    content={turn.content}
+                    isStreaming={isStreaming && isLastModelTurn}
+                    sources={turn.sources}
+                    notebookId={turn.notebookId}
+                    onEdit={
+                      turn.role === "user" && !isStreaming
+                        ? (newContent) => handleEditMessage(i, newContent)
+                        : undefined
+                    }
+                  />
+                  {turn.role === "model" && turn.sources && turn.sources.length > 0 && (
+                    <SourceCards sources={turn.sources} />
+                  )}
+                  {/* 참고자료 카드까지 포함한 답변 전체의 맨 아래에 액션 행을 둔다 */}
+                  {showActions && (
+                    <div className={ACTION_ROW_CLASS}>
+                      <CopyButton text={turn.content} />
+                      {canRegenerate && isLastModelTurn && (
+                        <RegenerateButton onClick={handleRegenerate} />
+                      )}
+                    </div>
+                  )}
+                  {turn.error && (
+                    <p className="text-xs font-semibold text-brand-burgundy dark:text-brand-burgundy-light">
+                      {turn.error}
+                    </p>
+                  )}
+                </div>
+              );
+            })
           )}
         </div>
       </div>
