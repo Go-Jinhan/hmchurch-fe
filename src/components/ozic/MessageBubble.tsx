@@ -291,7 +291,7 @@ export default function MessageBubble({
 
     return (
       <div className="group/msg flex flex-col items-end">
-        <div className="ozic-fade-in max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-[15px] leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
+        <div className="ozic-fade-in max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-[16px] leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
           <p className="whitespace-pre-wrap">{content}</p>
         </div>
         <div className={ACTION_ROW_CLASS}>
@@ -306,7 +306,7 @@ export default function MessageBubble({
     <div className="group/msg flex flex-col items-start">
       <div
         data-glass
-        className="ozic-fade-in max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[15px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
+        className="ozic-fade-in max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[16px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
       >
         {content ? (
           renderMarkdown(content, sources)

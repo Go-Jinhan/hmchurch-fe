@@ -232,7 +232,8 @@ export default function OzicChat() {
                     OZic이에게 질문해보세요.
                   </span>
                 </h1>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
+                {/* 배경 오라 위에 얹히므로 대비를 충분히 확보한다 */}
+                <p className="mt-2 max-w-md text-[15px] font-medium leading-relaxed text-brand-navy dark:text-brand-beige/95">
                   신원균 목사님의 유튜브 설교 영상과 네이버 카페 자료를 바탕으로 답변해주는
                   한마음개혁교회 AI Agent입니다.
                 </p>
@@ -304,7 +305,14 @@ export default function OzicChat() {
             onStop={handleStop}
             isStreaming={isStreaming}
           />
-          <p className="mt-2 text-center text-[11px] text-brand-navy-light/50 dark:text-brand-grey/50">
+          {/* 첫 화면에서는 배경 오라 위에 얹히므로 대비를 조금 더 확보한다 */}
+          <p
+            className={`mt-2 text-center text-[11px] ${
+              isEmpty
+                ? "text-brand-navy-light/75 dark:text-brand-grey/70"
+                : "text-brand-navy-light/50 dark:text-brand-grey/50"
+            }`}
+          >
             OZic이는 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
           </p>
         </div>
