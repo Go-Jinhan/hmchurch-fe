@@ -54,7 +54,7 @@ export default function PageHeader({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-2xl md:text-4xl md:text-5xl font-bold tracking-tight text-brand-navy dark:text-[#2C1D13]"
+            className="text-3xl min-[390px]:text-4xl md:text-5xl font-bold tracking-tight text-brand-navy dark:text-[#2C1D13]"
           >
             {title}
           </motion.h1>

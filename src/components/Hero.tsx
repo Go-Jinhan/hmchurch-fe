@@ -96,7 +96,7 @@ export default function Hero() {
             성경을 배우고, 성경대로 예배하는 교회
           </span>
           
-          <h1 className="text-2xl md:text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight">
+          <h1 className="text-3xl min-[390px]:text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight">
             분당<br />
             <span className="text-[#9E6F48] dark:text-[#9E6F48]">
               한마음개혁교회

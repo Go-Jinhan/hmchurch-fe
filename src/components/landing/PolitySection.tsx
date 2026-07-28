@@ -107,7 +107,7 @@ export default function PolitySection() {
           <span data-glass className="relative text-brand-gold text-[11px] font-bold tracking-[0.2em] uppercase bg-brand-gold/10 px-4 py-1.5 rounded-full border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
             PRESBYTERIAN POLITY
           </span>
-          <h2 className="mt-5 text-2xl md:text-4xl font-extrabold text-brand-navy dark:text-brand-grey tracking-tight">
+          <h2 className="mt-5 text-3xl min-[390px]:text-4xl font-extrabold text-brand-navy dark:text-brand-grey tracking-tight">
             장로교 정치 질서와 3대 정체 비교
           </h2>
           <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto leading-relaxed">

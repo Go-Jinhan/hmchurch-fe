@@ -615,37 +615,42 @@ export default function IntroVideoSection() {
             className="flex flex-col gap-4"
           >
             <div
-              ref={transcriptContainerRef}
-              data-glass className="relative h-[420px] lg:h-[500px] overflow-y-auto rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] p-3 custom-scrollbar"
+              data-glass
+              className="relative h-[420px] lg:h-[500px] rounded-2xl bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] overflow-hidden"
             >
-              <div className="flex flex-col gap-2">
-                {transcript.map((cue, index) => {
-                  const isActive = activeIndex === index;
+              <div
+                ref={transcriptContainerRef}
+                className="h-full overflow-y-auto p-3 custom-scrollbar"
+              >
+                <div className="flex flex-col gap-2">
+                  {transcript.map((cue, index) => {
+                    const isActive = activeIndex === index;
 
-                  return (
-                    <button
-                      key={`${cue.start}-${cue.end}`}
-                      ref={(node) => {
-                        cueRefs.current[index] = node;
-                      }}
-                      type="button"
-                      data-active-transcript-cue={isActive ? "true" : "false"}
-                      onClick={() => seekToCue(cue)}
-                      className={`text-left rounded-xl px-4 py-3 transition-colors duration-200 ${
-                        isActive
-                          ? "bg-brand-gold text-white shadow-sm dark:text-[#4A2B1B]"
-                          : "text-brand-navy-light/80 hover:bg-white/80 dark:text-brand-grey/80 dark:hover:bg-white/10"
-                      }`}
-                    >
-                      <span className={`block text-[11px] font-semibold mb-1 ${isActive ? "text-white/75 dark:text-[#5A341F]" : "text-brand-gold"}`}>
-                        {formatTime(cue.start)}
-                      </span>
-                      <span className="block text-sm md:text-[15px] leading-relaxed">
-                        {cue.text}
-                      </span>
-                    </button>
-                  );
-                })}
+                    return (
+                      <button
+                        key={`${cue.start}-${cue.end}`}
+                        ref={(node) => {
+                          cueRefs.current[index] = node;
+                        }}
+                        type="button"
+                        data-active-transcript-cue={isActive ? "true" : "false"}
+                        onClick={() => seekToCue(cue)}
+                        className={`text-left rounded-xl px-4 py-3 transition-colors duration-200 ${
+                          isActive
+                            ? "bg-brand-gold text-white shadow-sm dark:text-[#4A2B1B]"
+                            : "text-brand-navy-light/80 hover:bg-white/80 dark:text-brand-grey/80 dark:hover:bg-white/10"
+                        }`}
+                      >
+                        <span className={`block text-[11px] font-semibold mb-1 ${isActive ? "text-white/75 dark:text-[#5A341F]" : "text-brand-gold"}`}>
+                          {formatTime(cue.start)}
+                        </span>
+                        <span className="block text-sm md:text-[15px] leading-relaxed">
+                          {cue.text}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
