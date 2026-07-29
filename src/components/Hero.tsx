@@ -11,6 +11,8 @@ export default function Hero() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // document.body 포털은 클라이언트 마운트 뒤에만 렌더링한다.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     const timer = setTimeout(() => {
       setIsLoaded(true);
@@ -73,7 +75,7 @@ export default function Hero() {
                 initial={{ x: "0%" }}
                 animate={isLoaded ? { x: "-100%" } : { x: "0%" }}
                 transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-                className="fixed left-0 top-0 w-[50%] h-screen bg-[url('/images/left-door-cropped.png')] bg-cover bg-left bg-no-repeat z-[60] pointer-events-none drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
+                className="fixed left-[-2.5vw] top-0 h-screen w-[53%] bg-[url('/images/left-door-cropped.png')] bg-[size:100%_100%] bg-left bg-no-repeat md:bg-cover z-[60] pointer-events-none drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
               />
 
               {/* 오른쪽 문 */}
@@ -81,7 +83,7 @@ export default function Hero() {
                 initial={{ x: "0%" }}
                 animate={isLoaded ? { x: "100%" } : { x: "0%" }}
                 transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-                className="fixed right-0 top-0 w-[50%] h-screen bg-[url('/images/right-door-cropped.png')] bg-cover bg-right bg-no-repeat z-[60] pointer-events-none drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
+                className="fixed right-[-2.5vw] top-0 h-screen w-[53%] bg-[url('/images/right-door-cropped.png')] bg-[size:100%_100%] bg-right bg-no-repeat md:bg-cover z-[60] pointer-events-none drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
               />
             </>,
             document.body
