@@ -30,7 +30,7 @@ export default function SiteShell({
     return (
       <AuthProvider>
         <Header />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <main className="flex-1 flex flex-col min-w-0 max-w-full overflow-x-clip">{children}</main>
       </AuthProvider>
     );
   }
@@ -38,7 +38,7 @@ export default function SiteShell({
   return (
     <AuthProvider>
       <Header />
-      <main className="flex-1 flex flex-col">{children}</main>
+      <main className="flex-1 flex flex-col min-w-0 max-w-full overflow-x-clip">{children}</main>
       <Footer />
       <FaqWidget />
     </AuthProvider>

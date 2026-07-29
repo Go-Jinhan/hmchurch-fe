@@ -61,34 +61,27 @@ export default function ChannelIcon({
       return (
         <svg {...commonProps}>
           <defs>
-            <radialGradient
-              id="instagram-gradient"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientTransform="translate(5 21) rotate(-48) scale(27)"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#FFD600" />
-              <stop offset=".3" stopColor="#FF7A00" />
-              <stop offset=".52" stopColor="#FF0169" />
-              <stop offset=".78" stopColor="#D300C5" />
-              <stop offset="1" stopColor="#7638FA" />
+            <radialGradient id="insta-grad-component" cx="30%" cy="107%" r="150%">
+              <stop offset="0%" stopColor="#fdf497" />
+              <stop offset="5%" stopColor="#fdf497" />
+              <stop offset="45%" stopColor="#fd5949" />
+              <stop offset="60%" stopColor="#d6249f" />
+              <stop offset="90%" stopColor="#285AEB" />
             </radialGradient>
           </defs>
-          <rect width="24" height="24" rx="6" fill="url(#instagram-gradient)" />
+          <rect width="24" height="24" rx="6" fill="url(#insta-grad-component)" />
           <rect
-            x="6.5"
-            y="6.5"
-            width="11"
-            height="11"
-            rx="3.2"
+            x="5.5"
+            y="5.5"
+            width="13"
+            height="13"
+            rx="3.5"
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
           />
-          <circle cx="12" cy="12" r="2.7" fill="none" stroke="#FFFFFF" strokeWidth="1.7" />
-          <circle cx="15.7" cy="8.5" r="1" fill="#FFFFFF" />
+          <circle cx="12" cy="12" r="3.2" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
+          <circle cx="15.8" cy="8.2" r="1" fill="#FFFFFF" />
         </svg>
       );
     case "message":

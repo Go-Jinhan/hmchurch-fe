@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Mic, SendHorizontal, Square } from "lucide-react";
 import useSpeechRecognition from "@/hooks/useSpeechRecognition";
 
@@ -10,12 +10,22 @@ interface ChatInputProps {
   onSend: () => void;
   onStop: () => void;
   isStreaming: boolean;
+  userHistory?: string[];
 }
 
 const MAX_LENGTH = 2000;
 
-export default function ChatInput({ value, onChange, onSend, onStop, isStreaming }: ChatInputProps) {
+export default function ChatInput({
+  value,
+  onChange,
+  onSend,
+  onStop,
+  isStreaming,
+  userHistory = [],
+}: ChatInputProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [historyIndex, setHistoryIndex] = useState<number>(-1);
+  const tempInputRef = useRef<string>("");
 
   const {
     isSupported: isMicSupported,
@@ -52,6 +62,8 @@ export default function ChatInput({ value, onChange, onSend, onStop, isStreaming
   const handleSend = () => {
     // 전송 직후 도착하는 인식 결과가 비워진 입력창을 되살리지 않도록 먼저 끊는다
     cancelMic();
+    setHistoryIndex(-1);
+    tempInputRef.current = "";
     onSend();
   };
 
@@ -60,6 +72,47 @@ export default function ChatInput({ value, onChange, onSend, onStop, isStreaming
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       if (!isStreaming && value.trim()) handleSend();
+      return;
+    }
+
+    if (!userHistory || userHistory.length === 0) return;
+
+    // ArrowUp: 커서가 맨 앞/첫 줄/빈 입력일 때 이전 질문 히스토리 불러오기
+    if (e.key === "ArrowUp") {
+      const el = textareaRef.current;
+      if (!el) return;
+      const isAtStart = el.selectionStart === 0 && el.selectionEnd === 0;
+      const isFirstLine = !value.slice(0, el.selectionStart).includes("\n");
+
+      if (isAtStart || isFirstLine || !value) {
+        e.preventDefault();
+        const nextIndex = historyIndex === -1 ? userHistory.length - 1 : Math.max(0, historyIndex - 1);
+        if (historyIndex === -1) {
+          tempInputRef.current = value;
+        }
+        setHistoryIndex(nextIndex);
+        onChange(userHistory[nextIndex]);
+      }
+    }
+
+    // ArrowDown: 다음 히스토리 또는 작성 중이던 입력값으로 복귀
+    if (e.key === "ArrowDown" && historyIndex !== -1) {
+      const el = textareaRef.current;
+      if (!el) return;
+      const isAtEnd = el.selectionStart === value.length;
+      const isLastLine = !value.slice(el.selectionStart).includes("\n");
+
+      if (isAtEnd || isLastLine || !value) {
+        e.preventDefault();
+        const nextIndex = historyIndex + 1;
+        if (nextIndex >= userHistory.length) {
+          setHistoryIndex(-1);
+          onChange(tempInputRef.current);
+        } else {
+          setHistoryIndex(nextIndex);
+          onChange(userHistory[nextIndex]);
+        }
+      }
     }
   };
 
@@ -94,7 +147,7 @@ export default function ChatInput({ value, onChange, onSend, onStop, isStreaming
             disabled={isStreaming}
             aria-label={isListening ? "음성 입력 중지" : "음성으로 입력"}
             aria-pressed={isListening}
-            className={`shrink-0 rounded-xl p-2.5 transition-colors disabled:opacity-40 ${
+            className={`shrink-0 cursor-pointer rounded-xl p-2.5 transition-colors disabled:opacity-40 ${
               isListening
                 ? "animate-pulse bg-brand-burgundy text-white shadow-md dark:bg-brand-burgundy-light dark:text-[#2C1D13]"
                 : "text-brand-navy-light/60 hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
@@ -108,7 +161,7 @@ export default function ChatInput({ value, onChange, onSend, onStop, isStreaming
             type="button"
             onClick={onStop}
             aria-label="답변 생성 중단"
-            className="shrink-0 rounded-xl bg-brand-burgundy p-2.5 text-white shadow-md transition-transform hover:scale-105 dark:bg-brand-burgundy-light"
+            className="shrink-0 cursor-pointer rounded-xl bg-brand-burgundy p-2.5 text-white shadow-md transition-transform hover:scale-105 dark:bg-brand-burgundy-light"
           >
             <Square className="h-4 w-4 fill-current" />
           </button>
@@ -118,7 +171,7 @@ export default function ChatInput({ value, onChange, onSend, onStop, isStreaming
             onClick={handleSend}
             disabled={!value.trim()}
             aria-label="질문 전송"
-            className="shrink-0 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark p-2.5 text-white shadow-md transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 dark:text-[#2C1D13]"
+            className="shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark p-2.5 text-white shadow-md transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 dark:text-[#2C1D13]"
           >
             <SendHorizontal className="h-4 w-4" />
           </button>

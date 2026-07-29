@@ -72,7 +72,7 @@ export default function LandingHero() {
                 initial={{ x: "0%" }}
                 animate={isLoaded ? { x: "-100%" } : { x: "0%" }}
                 transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-                className="fixed left-[-2.5vw] top-0 w-[53%] h-screen bg-[url('/images/left-door-cropped.png')] bg-[size:100%_100%] md:bg-cover bg-left bg-no-repeat z-[60] pointer-events-none drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
+                className="fixed left-0 top-0 w-[50%] h-screen bg-[url('/images/left-door-cropped.png')] bg-cover bg-left bg-no-repeat z-[60] pointer-events-none drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
               />
 
               {/* 오른쪽 문 */}
@@ -80,7 +80,7 @@ export default function LandingHero() {
                 initial={{ x: "0%" }}
                 animate={isLoaded ? { x: "100%" } : { x: "0%" }}
                 transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-                className="fixed right-[-2.5vw] top-0 w-[53%] h-screen bg-[url('/images/right-door-cropped.png')] bg-[size:100%_100%] md:bg-cover bg-right bg-no-repeat z-[60] pointer-events-none drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
+                className="fixed right-0 top-0 w-[50%] h-screen bg-[url('/images/right-door-cropped.png')] bg-cover bg-right bg-no-repeat z-[60] pointer-events-none drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
               />
             </>,
             document.body

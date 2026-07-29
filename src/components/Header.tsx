@@ -626,7 +626,7 @@ export default function Header() {
                         target="_blank"
                         rel="noopener noreferrer"
                         data-glass
-                        className="relative isolate overflow-hidden w-full flex items-center justify-center gap-1.5 py-2.5 bg-[#D6AF8A]/75 dark:bg-[#4A3527]/70 border border-white/50 dark:border-white/12 hover:border-brand-gold/60 ring-1 ring-inset ring-white/30 dark:ring-white/8 text-brand-navy dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold font-semibold rounded-full text-[11px] tracking-wider transition-all shadow-[0_2px_6px_rgba(88,63,47,0.12)]"
+                        className="relative isolate overflow-hidden w-full flex items-center justify-center gap-1.5 py-2.5 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] border border-white/50 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold font-bold rounded-full text-[11px] tracking-wider transition-all duration-300 hover:border-brand-gold/50"
                       >
                         <ChannelIcon name={iconName} className="h-3.5 w-3.5 rounded-[4px] flex-shrink-0" />
                         <span>{link.shortLabel}</span>

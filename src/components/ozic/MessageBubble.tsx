@@ -1,10 +1,12 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
-import { Check, Copy, Pencil, RotateCcw } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Check, Copy, ExternalLink, Pencil, RotateCcw } from "lucide-react";
 import { buildSourceLink } from "@/lib/ozicApi";
 import { SourceCardItem, SourceIcon } from "./SourceCards";
 import NotebookCard from "./NotebookCard";
+import OnlineChannelCards, { SingleChannelCard } from "./OnlineChannelCards";
+import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
 import type { OzicSource } from "@/lib/ozicApi";
 
 /**
@@ -12,14 +14,44 @@ import type { OzicSource } from "@/lib/ozicApi";
  * 클릭하면 바로 원본으로 이동하고, 호버하면 출처 카드가 툴팁으로 뜬다.
  */
 function CitationRef({ index, source }: { index: number; source?: OzicSource }) {
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false);
+  const [tooltipDirection, setTooltipDirection] = useState<"above" | "below">("above");
+  const triggerRef = useRef<HTMLSpanElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+  }, []);
+
   if (!source) {
     return (
       <sup className="ml-0.5 font-bold text-brand-gold-dark dark:text-brand-gold">[{index}]</sup>
     );
   }
 
+  const openTooltip = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    if (triggerRef.current) {
+      setTooltipDirection(
+        triggerRef.current.getBoundingClientRect().top < window.innerHeight / 2 ? "below" : "above",
+      );
+    }
+    setIsTooltipOpen(true);
+  };
+
+  const closeTooltipSoon = () => {
+    closeTimerRef.current = setTimeout(() => setIsTooltipOpen(false), 200);
+  };
+
   return (
-    <span className="group/cite relative inline-flex">
+    <span
+      ref={triggerRef}
+      className="relative inline-flex"
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltipSoon}
+      onFocus={openTooltip}
+      onBlur={closeTooltipSoon}
+    >
       <a
         href={buildSourceLink(source)}
         target="_blank"
@@ -34,8 +66,117 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
         같은 z-30이면 나중에 그려지는 ::after가 이겨서 툴팁이 버블 테두리 아래에 깔려 보인다.
         solid: 뒤 답변 텍스트가 비쳐 보이지 않도록 불투명 배경을 쓴다.
       */}
-      <span className="invisible absolute bottom-full left-0 z-[100] mb-1.5 w-64 max-w-[75vw] opacity-0 shadow-lg transition-opacity duration-150 group-hover/cite:visible group-hover/cite:opacity-100">
+      <span
+        className={`absolute left-0 z-[100] w-80 max-w-[75vw] shadow-lg transition-opacity duration-150 ${
+          tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
+        } ${
+          isTooltipOpen ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
         <SourceCardItem source={source} index={index} fill solid />
+      </span>
+    </span>
+  );
+}
+
+/** 여러 출처가 한 번에 인용되면 번호 대신 줄임표를 보여 주고, 호버 시 출처 목록을 연다. */
+function CitationGroup({ indices, sources }: { indices: number[]; sources?: OzicSource[] }) {
+  const [isTooltipVisible, setIsTooltipVisible] = useState(false);
+  const [showAllSources, setShowAllSources] = useState(false);
+  const [tooltipDirection, setTooltipDirection] = useState<"above" | "below">("above");
+  const triggerRef = useRef<HTMLSpanElement>(null);
+  const tooltipRef = useRef<HTMLSpanElement>(null);
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+  }, []);
+
+  if (indices.length === 1) {
+    const index = indices[0];
+    return <CitationRef index={index} source={sources?.[index - 1]} />;
+  }
+
+  const showTooltip = () => {
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    setShowAllSources(false);
+    if (triggerRef.current) {
+      const triggerRect = triggerRef.current.getBoundingClientRect();
+      const tooltipHeight = tooltipRef.current?.getBoundingClientRect().height ?? 0;
+      const spaceAbove = triggerRect.top - 16;
+      const spaceBelow = window.innerHeight - triggerRect.bottom - 16;
+      // 긴 목록은 답변 위를 크게 가리지 않도록, 아래 공간이 충분하면 아래를 우선한다.
+      const shouldOpenBelow =
+        (tooltipHeight > 260 && spaceBelow >= tooltipHeight) ||
+        (spaceAbove < tooltipHeight && spaceBelow >= spaceAbove);
+      setTooltipDirection(shouldOpenBelow ? "below" : "above");
+    }
+    setIsTooltipVisible(true);
+  };
+
+  const hideTooltipSoon = () => {
+    hideTimerRef.current = setTimeout(() => {
+      setIsTooltipVisible(false);
+      hideTimerRef.current = null;
+    }, 200);
+  };
+
+  return (
+    <span
+      ref={triggerRef}
+      className="relative inline-flex align-text-top"
+      onMouseEnter={showTooltip}
+      onMouseLeave={hideTooltipSoon}
+      onFocus={showTooltip}
+      onBlur={hideTooltipSoon}
+    >
+      <span
+        tabIndex={0}
+        aria-label={`출처 ${indices.length}개 보기`}
+        className="mx-0.5 inline-flex h-[18px] cursor-pointer items-center rounded-full border border-brand-gold/35 bg-brand-gold/10 px-1.5 text-[11px] font-bold leading-none text-brand-gold-dark dark:border-brand-gold/25 dark:bg-brand-gold/10 dark:text-brand-gold"
+      >
+        …
+      </span>
+      <span
+        ref={tooltipRef}
+        className={`absolute left-0 z-[100] flex w-80 max-w-[75vw] max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-lg transition-opacity duration-150 dark:bg-[#4A3524] ${
+          tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
+        } ${
+          isTooltipVisible ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
+        {indices.slice(0, showAllSources ? undefined : CITATION_PREVIEW_COUNT).map((index) => {
+          const source = sources?.[index - 1];
+          return source ? (
+            <a
+              key={index}
+              href={buildSourceLink(source)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-brand-navy-light transition-colors hover:bg-brand-gold/10 dark:text-brand-grey"
+            >
+              <span className="shrink-0 font-bold text-brand-gold-dark dark:text-brand-gold">[{index}]</span>
+              <SourceIcon source={source.source} className="h-3 w-3" />
+              <span className="truncate whitespace-nowrap">{source.title}</span>
+            </a>
+          ) : (
+            <span
+              key={index}
+              className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-brand-gold-dark dark:text-brand-gold"
+            >
+              [{index}]
+            </span>
+          );
+        })}
+        {!showAllSources && indices.length > CITATION_PREVIEW_COUNT && (
+          <button
+            type="button"
+            onClick={() => setShowAllSources(true)}
+            className="self-start rounded-md px-2 py-1 text-[11px] font-bold text-brand-gold-dark transition-colors hover:bg-brand-gold/15 dark:text-brand-gold"
+          >
+            +{indices.length - CITATION_PREVIEW_COUNT}개 더 보기
+          </button>
+        )}
       </span>
     </span>
   );
@@ -45,10 +186,27 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
  * 미니 마크다운 렌더러 — 외부 라이브러리 없이 시스템 프롬프트가 허용한
  * 문법(굵게, 목록)과 [n] 출처 인용만 처리한다.
  */
-function renderInline(text: string, keyPrefix: string, sources?: OzicSource[]): ReactNode[] {
+function renderStreamingText(text: string, keyPrefix: string): ReactNode[] {
+  return text.split(/(\s+)/).map((token, index) =>
+    /\s/.test(token) ? (
+      token
+    ) : (
+      <span key={`${keyPrefix}-token-${index}-${token}`} className="ozic-stream-token">
+        {token}
+      </span>
+    ),
+  );
+}
+
+function renderInline(
+  text: string,
+  keyPrefix: string,
+  sources?: OzicSource[],
+  animateTokens = false,
+): ReactNode[] {
   const nodes: ReactNode[] = [];
-  // **굵게** 또는 [숫자] / [숫자, 숫자, ...] 인용 토큰 분리 (모델이 여러 근거를 한 대괄호에 합쳐 쓰기도 함)
-  const pattern = /(\*\*[^*]+\*\*|\[\d+(?:,\s*\d+)*\])/g;
+  // **굵게**, OZic 이름, ![alt](src) 이미지, [1, 2] 인용 배지, 또는 [버튼 텍스트](url) 링크 박스 분리
+  const pattern = /(\*\*[^*]+\*\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\))/g;
   const parts = text.split(pattern);
 
   parts.forEach((part, i) => {
@@ -58,20 +216,83 @@ function renderInline(text: string, keyPrefix: string, sources?: OzicSource[]): 
           {part.slice(2, -2)}
         </strong>,
       );
-    } else if (/^\[\d+(?:,\s*\d+)*\]$/.test(part)) {
-      const indices = part
-        .slice(1, -1)
-        .split(",")
-        .map((n) => Number(n.trim()));
+    } else if (part === "OZic") {
+      nodes.push(
+        <strong key={`${keyPrefix}-${i}`} className="font-bold">
+          OZic
+        </strong>,
+      );
+    } else if (/^!\[[^\]]*\]\([^)]+\)$/.test(part)) {
+      const match = part.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (match) {
+        const alt = match[1];
+        const src = match[2];
+        if (src.includes("instagram")) {
+          nodes.push(
+            <span key={`${keyPrefix}-${i}`} className="my-0.5 inline-block shrink-0 align-middle mr-1.5 shadow-sm">
+              <ChannelIcon name="instagram" className="h-6 w-6 rounded-md" />
+            </span>,
+          );
+        } else if (src.includes("youtube")) {
+          nodes.push(
+            <span key={`${keyPrefix}-${i}`} className="my-0.5 inline-block shrink-0 align-middle mr-1.5 shadow-sm">
+              <ChannelIcon name="youtube" className="h-6 w-6 rounded-md" />
+            </span>,
+          );
+        } else if (src.includes("facebook")) {
+          nodes.push(
+            <span key={`${keyPrefix}-${i}`} className="my-0.5 inline-block shrink-0 align-middle mr-1.5 shadow-sm">
+              <ChannelIcon name="facebook" className="h-6 w-6 rounded-md" />
+            </span>,
+          );
+        } else {
+          nodes.push(
+            <img
+              key={`${keyPrefix}-${i}`}
+              src={src}
+              alt={alt}
+              className="my-0.5 inline-block h-6 w-6 shrink-0 rounded-md object-contain align-middle mr-1.5 shadow-sm"
+            />,
+          );
+        }
+      }
+    } else if (/^\[\d+/.test(part)) {
+      const indices = (part.match(/\d+/g) ?? []).map(Number);
       nodes.push(
         <span key={`${keyPrefix}-${i}`} className="inline-flex items-center">
-          {indices.map((index) => (
-            <CitationRef key={index} index={index} source={sources?.[index - 1]} />
-          ))}
+          <CitationGroup indices={indices} sources={sources} />
         </span>,
       );
+    } else if (/^\[[^\]]+\]\([^)]+\)$/.test(part)) {
+      const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (match) {
+        const linkText = match[1];
+        const href = match[2];
+
+        if (linkText === "CHANNEL_CARD") {
+          nodes.push(
+            <SingleChannelCard key={`${keyPrefix}-${i}`} name={href as ChannelIconName} />,
+          );
+        } else {
+          const isExternal = href.startsWith("http://") || href.startsWith("https://");
+          nodes.push(
+            <a
+              key={`${keyPrefix}-${i}`}
+              href={href}
+              target={isExternal ? "_blank" : "_self"}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              className="my-1.5 inline-flex items-center gap-1.5 rounded-xl border border-brand-gold/45 bg-gradient-to-r from-brand-gold/15 to-brand-gold/30 px-3.5 py-2 text-xs sm:text-sm font-bold text-brand-gold-dark shadow-sm transition-all hover:scale-[1.01] hover:border-brand-gold hover:bg-brand-gold/35 dark:border-brand-gold/30 dark:from-brand-gold/20 dark:to-brand-gold/30 dark:text-brand-gold dark:hover:bg-brand-gold/40 no-underline"
+            >
+              <span>{linkText}</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
+            </a>,
+          );
+        }
+      }
     } else if (part) {
-      nodes.push(part);
+      nodes.push(
+        animateTokens ? renderStreamingText(part, `${keyPrefix}-${i}`) : part,
+      );
     }
   });
   return nodes;
@@ -84,7 +305,7 @@ function ListMarker() {
   );
 }
 
-function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
+function renderMarkdown(content: string, sources?: OzicSource[], animateTokens = false): ReactNode[] {
   const blocks: ReactNode[] = [];
   const lines = content.split("\n");
   let listBuffer: string[] = [];
@@ -96,7 +317,7 @@ function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
         {listBuffer.map((item, i) => (
           <li key={i} className="flex items-start gap-2">
             <ListMarker />
-            <span>{renderInline(item, `${key}-li${i}`, sources)}</span>
+            <span>{renderInline(item, `${key}-li${i}`, sources, animateTokens)}</span>
           </li>
         ))}
       </ul>,
@@ -105,6 +326,43 @@ function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
   };
 
   lines.forEach((line, i) => {
+    // 제목 헤더 (# ~ ####) 파싱
+    const headerMatch = line.match(/^(\#{1,4})\s+(.*)$/);
+    if (headerMatch) {
+      flushList(`ul-${i}`);
+      const level = headerMatch[1].length;
+      const titleText = headerMatch[2];
+      const inlineContent = renderInline(titleText, `h-${i}`, sources, animateTokens);
+
+      if (level === 1) {
+        blocks.push(
+          <h1 key={`h1-${i}`} className="mt-4 mb-2 text-xl font-extrabold text-brand-gold-dark dark:text-brand-gold border-b border-brand-gold/30 pb-1">
+            {inlineContent}
+          </h1>,
+        );
+      } else if (level === 2) {
+        blocks.push(
+          <h2 key={`h2-${i}`} className="mt-3.5 mb-2 text-lg font-bold text-brand-gold-dark dark:text-brand-gold">
+            {inlineContent}
+          </h2>,
+        );
+      } else if (level === 3) {
+        blocks.push(
+          <h3 key={`h3-${i}`} className="mt-4 mb-2 flex items-center gap-2 text-[18px] font-extrabold text-brand-navy dark:text-brand-beige">
+            <span className="h-4 w-1.5 rounded-full bg-brand-gold shrink-0" />
+            <span>{inlineContent}</span>
+          </h3>,
+        );
+      } else {
+        blocks.push(
+          <h4 key={`h4-${i}`} className="mt-3 mb-1.5 text-[16px] font-bold text-brand-navy/90 dark:text-brand-grey">
+            {inlineContent}
+          </h4>,
+        );
+      }
+      return;
+    }
+
     const listMatch = line.match(/^\s*[-*]\s+(.*)$/);
     if (listMatch) {
       listBuffer.push(listMatch[1]);
@@ -127,7 +385,7 @@ function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
     if (line.trim()) {
       blocks.push(
         <p key={`p-${i}`} className="my-2 first:mt-0 last:mb-0">
-          {renderInline(line, `p-${i}`, sources)}
+          {renderInline(line, `p-${i}`, sources, animateTokens)}
         </p>,
       );
     }
@@ -139,6 +397,8 @@ function renderMarkdown(content: string, sources?: OzicSource[]): ReactNode[] {
 const ACTION_BUTTON_CLASS =
   "flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-brand-navy-light/55 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/55 dark:hover:bg-white/5 dark:hover:text-brand-grey";
 
+const CITATION_PREVIEW_COUNT = 2;
+
 /**
  * 액션 버튼 행 — 한 줄로 우측 정렬한다.
  * 노출/자동 숨김 동작은 globals.css의 `.ozic-actions`가 담당한다
@@ -147,6 +407,8 @@ const ACTION_BUTTON_CLASS =
  * OzicChat이 SourceCards 다음에 직접 배치한다 — 그래서 export한다.
  */
 export const ACTION_ROW_CLASS = "ozic-actions mt-1 flex items-center gap-0.5 self-end";
+/** 참고 자료 토글처럼 다른 컨트롤과 같은 줄에 둘 때 쓰는 액션 행 */
+export const INLINE_ACTION_ROW_CLASS = "ozic-actions flex items-center gap-0.5";
 
 /** 호버 시 나타나는 복사 버튼. 클립보드 API 실패 시(비보안 컨텍스트 등) 버튼을 숨긴다 */
 export function CopyButton({ text }: { text: string }) {
@@ -306,10 +568,10 @@ export default function MessageBubble({
   return (
     <div
       data-glass
-      className="ozic-fade-in max-w-[92%] rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[16px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
+      className="ozic-fade-in max-w-full rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[16px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
     >
       {content ? (
-        renderMarkdown(content, sources)
+        renderMarkdown(content, sources, isStreaming)
       ) : isStreaming ? (
         <span className="inline-flex gap-1 py-1">
           <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:0ms]" />
@@ -320,11 +582,16 @@ export default function MessageBubble({
       {content && isStreaming && (
         <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
       )}
-      {content && !isStreaming && notebookId && (
-        <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
-          <NotebookCard notebookId={notebookId} />
-        </div>
-      )}
+      {content &&
+        !isStreaming &&
+        notebookId &&
+        !content.includes("답변을 드릴 수 없습니다") &&
+        !content.includes("자료에 해당 내용이 없어") &&
+        !content.includes("자료를 찾지 못했습니다") && (
+          <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
+            <NotebookCard notebookId={notebookId} />
+          </div>
+        )}
     </div>
   );
 }

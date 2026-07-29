@@ -11,6 +11,7 @@ export interface OzicSource {
   url: string;
   category: string | null;
   startTime: number | null;
+  endTime: number | null;
   similarity: number;
 }
 
@@ -31,8 +32,17 @@ export interface OzicStreamHandlers {
 /** 출처 링크 생성 — YouTube는 타임스탬프 파라미터를 붙인다 */
 export function buildSourceLink(source: OzicSource): string {
   if (source.source === "YOUTUBE" && source.startTime != null) {
-    const separator = source.url.includes("?") ? "&" : "?";
-    return `${source.url}${separator}t=${source.startTime}s`;
+    // 문자열을 단순히 이어 붙이면 기존 t 파라미터·URL fragment가 있는 원본에서
+    // 시간값이 무시될 수 있다. URL API로 YouTube의 표준 `t` 쿼리를 명시적으로 설정한다.
+    try {
+      const url = new URL(source.url);
+      url.searchParams.set("t", String(Math.floor(source.startTime)));
+      return url.toString();
+    } catch {
+      // 비정상 URL이어도 기존 출처를 열 수 있도록 최소한의 폴백을 둔다.
+      const separator = source.url.includes("?") ? "&" : "?";
+      return `${source.url}${separator}t=${Math.floor(source.startTime)}`;
+    }
   }
   return source.url;
 }

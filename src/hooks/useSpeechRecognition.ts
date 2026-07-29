@@ -40,6 +40,9 @@ const ERROR_MESSAGES: Record<string, string | null> = {
   aborted: null, // 사용자가 직접 중단한 경우
 };
 
+/** 권한·장치 오류 안내를 화면에 유지하는 시간 */
+const ERROR_DISPLAY_MS = 4000;
+
 const getRecognitionCtor = (): SpeechRecognitionCtor | null => {
   const globalWindow = window as unknown as {
     SpeechRecognition?: SpeechRecognitionCtor;
@@ -49,12 +52,26 @@ const getRecognitionCtor = (): SpeechRecognitionCtor | null => {
 };
 
 /**
+ * Web Speech API는 API 객체가 있어도 Safari·Edge에서 인식 서비스가 거부되는 사례가 있다.
+ * 실제 동작을 확인한 Chrome(데스크톱·Android)에서만 음성 입력을 노출한다.
+ * iOS Chrome(CriOS)은 Safari와 같은 WebKit 엔진을 쓰므로 제외한다.
+ */
+const isSupportedChrome = () => {
+  const userAgent = window.navigator.userAgent;
+  return (
+    /Chrome\/\d+/.test(userAgent) &&
+    !/(Edg|OPR|SamsungBrowser|YaBrowser)/.test(userAgent)
+  );
+};
+
+/**
  * 지원 여부는 런타임 중 바뀌지 않으므로 구독은 빈 함수다.
  * 서버 스냅샷을 false로 두어 하이드레이션 불일치 없이 마운트 후에만 마이크를 노출한다.
  * (음성 인식은 보안 컨텍스트(HTTPS 또는 localhost)에서만 동작한다)
  */
 const subscribeToSupport = () => () => {};
-const getSupportSnapshot = () => window.isSecureContext && getRecognitionCtor() !== null;
+const getSupportSnapshot = () =>
+  window.isSecureContext && isSupportedChrome() && getRecognitionCtor() !== null;
 const getServerSupportSnapshot = () => false;
 
 /** 마이크를 켠 시점의 입력값 뒤에 인식된 문장을 이어 붙인다 */
@@ -86,6 +103,7 @@ export default function useSpeechRecognition({
 
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const baseTextRef = useRef("");
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** 이벤트 핸들러가 첫 렌더의 클로저에 갇히지 않도록 최신 콜백을 ref로 유지한다 */
   const onTranscriptRef = useRef(onTranscript);
 
@@ -137,7 +155,21 @@ export default function useSpeechRecognition({
           event.error in ERROR_MESSAGES
             ? ERROR_MESSAGES[event.error]
             : "음성 인식 중 문제가 발생했습니다.";
-        if (message) setError(message);
+        if (message) {
+          if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+          setError(message);
+          errorTimerRef.current = setTimeout(() => {
+            setError(null);
+            errorTimerRef.current = null;
+          }, ERROR_DISPLAY_MS);
+        }
+
+        // 권한 거부 등 오류가 발생하면 onend를 기다리지 않고 즉시 UI를 비활성화한다.
+        // 일부 브라우저는 onend가 늦게 오거나 호출하지 않아 마이크가 계속 켜진 것처럼 보인다.
+        if (recognitionRef.current === recognition) {
+          recognitionRef.current = null;
+          setIsListening(false);
+        }
       };
 
       // 크롬은 일정 시간 말이 없으면 스스로 종료한다. 자동 재시작 없이 상태만 되돌려
@@ -148,6 +180,8 @@ export default function useSpeechRecognition({
       };
 
       baseTextRef.current = baseText;
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = null;
       setError(null);
       try {
         recognition.start();
@@ -168,7 +202,13 @@ export default function useSpeechRecognition({
     [start, stop],
   );
 
-  useEffect(() => cancel, [cancel]);
+  useEffect(
+    () => () => {
+      cancel();
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    },
+    [cancel],
+  );
 
   return { isSupported, isListening, error, toggle, cancel };
 }
