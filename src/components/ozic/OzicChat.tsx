@@ -506,8 +506,11 @@ export default function OzicChat() {
         </div>
       </div>
 
-      {/* 첫 화면 전용 하단 스페이서 — 입력창을 화면 중앙으로 올린다 */}
-      {isEmpty && <div className="min-h-0 flex-1" aria-hidden="true" />}
+      {/*
+        첫 화면 전용 하단 스페이서. 모바일은 여백을 줄여 웰컴 콘텐츠와 입력창을
+        조금 더 아래에 두고, 넓은 화면에서도 소폭 아래로 배치한다.
+      */}
+      {isEmpty && <div className="min-h-0 flex-[0.2] min-[600px]:flex-[0.55] md:flex-[0.8]" aria-hidden="true" />}
     </div>
   );
 }

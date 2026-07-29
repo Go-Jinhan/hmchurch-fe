@@ -244,23 +244,21 @@ export default function SourceCards({
 
   return (
     <div className="flex w-full flex-col gap-2.5">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleExpanded}
-            aria-expanded={isExpanded}
-            className="flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-1 py-0.5 text-[11px] font-bold tracking-wider text-brand-navy-light/60 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
-          >
-            참고 자료 {sources.length}개
-            {isExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-          </button>
-          <span className="flex min-w-0 items-center gap-1 text-[11px] font-medium leading-relaxed text-brand-navy-light/55 dark:text-brand-grey/55">
-            <CircleAlert className="h-3.5 w-3.5 shrink-0 text-brand-gold-dark dark:text-brand-gold" />
-            OZic이의 답변은 참고용입니다. 첨부된 참고 자료를 주의 깊게 확인하시기 바랍니다.
-          </span>
-        </div>
-        {actions}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <button
+          type="button"
+          onClick={toggleExpanded}
+          aria-expanded={isExpanded}
+          className="flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-1 py-0.5 text-[11px] font-bold tracking-wider text-brand-navy-light/60 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
+        >
+          참고 자료 {sources.length}개
+          {isExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+        </button>
+        <span className="order-last flex basis-full items-start gap-1 text-left text-[11px] font-medium leading-relaxed text-brand-navy-light/55 sm:order-none sm:min-w-0 sm:flex-1 sm:basis-auto sm:items-center dark:text-brand-grey/55">
+          <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-gold-dark sm:mt-0 dark:text-brand-gold" />
+          OZic이의 답변은 참고용입니다. 첨부된 참고 자료를 주의 깊게 확인하시기 바랍니다.
+        </span>
+        {actions && <div className="ml-auto shrink-0">{actions}</div>}
       </div>
       {isExpanded && (
         <div ref={expandedSourcesRef} className="flex flex-col gap-2.5">
