@@ -507,10 +507,10 @@ export default function OzicChat() {
       </div>
 
       {/*
-        첫 화면 전용 하단 스페이서. 모바일은 여백을 줄여 웰컴 콘텐츠와 입력창을
-        조금 더 아래에 두고, 넓은 화면에서도 소폭 아래로 배치한다.
+        첫 화면 전용 하단 스페이서. 모바일은 스페이서를 제거해 긴 웰컴 콘텐츠가
+        잘리지 않도록 하고, 태블릿 이상에서만 화면 폭에 맞춰 위치를 조정한다.
       */}
-      {isEmpty && <div className="min-h-0 flex-[0.2] min-[600px]:flex-[0.55] md:flex-[0.8]" aria-hidden="true" />}
+      {isEmpty && <div className="hidden min-h-0 min-[600px]:block min-[600px]:flex-[0.55] md:flex-[0.8]" aria-hidden="true" />}
     </div>
   );
 }
