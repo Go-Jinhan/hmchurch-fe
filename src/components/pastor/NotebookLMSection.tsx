@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { 
   BookOpen,
   AlertTriangle,
@@ -7,53 +8,56 @@ import {
   Cpu,
   ArrowUpRight
 } from "lucide-react";
+import useIsMobile from "@/hooks/useIsMobile";
 
 const NOTEBOOKS = [
   {
     title: "성경강해(구약)",
     desc: "구약 성경 39권 전체에 대한 신원균 목사님의 강해 설교 자막과 네이버 카페 글을 바탕으로 AI가 구약 성경 구절과 의미에 대해 명쾌하게 답변해 줍니다.",
     url: "https://notebooklm.google.com/notebook/53db2bb1-7bf7-4c9c-b17b-9c14f95f5f05",
-    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    icon: <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
     badge: "구약 전편 학습",
   },
   {
     title: "성경강해(신약)",
     desc: "신약 성경 27권 전체에 대한 신원균 목사님의 강해 설교 자막과 네이버 카페 글을 바탕으로 AI가 신약 성경 구절과 의미에 대해 명쾌하게 답변해 줍니다.",
     url: "https://notebooklm.google.com/notebook/1906c021-2f0e-4eee-bdee-d424e36d19ea",
-    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    icon: <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
     badge: "신약 전편 학습",
   },
   {
     title: "기독교 강요",
     desc: "존 칼빈의 기독교 강요 강의 자막과 카페 요약 자료를 바탕으로 AI가 기독교 강요의 원리 및 개혁주의 핵심 가치에 대해 명쾌하게 답변해 줍니다.",
     url: "https://notebooklm.google.com/notebook/1d4880d3-20dc-49c8-9da7-5eff5b35c59a",
-    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    icon: <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
     badge: "존 칼빈 명저",
   },
   {
     title: "교리문답 및 신조",
     desc: "웨스트민스터 신앙고백서와 하이델베르크 등 정통 교리문답 강해를 바탕으로 AI가 장로교 표준 신조와 교리에 대해 명쾌하게 답변해 줍니다.",
     url: "https://notebooklm.google.com/notebook/d04e63ef-8a23-49de-a655-a112c207b284",
-    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    icon: <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
     badge: "정통 교리 문답",
   },
   {
     title: "개혁주의(기타)",
     desc: "초대·중세 교회사 및 청교도 선배들의 신앙 역사, 시편 찬송, 그리고 실제 목회적 신앙 상담 자료를 바탕으로 AI가 다양한 신앙생활 고민에 대해 명쾌하게 답변해 줍니다.",
     url: "https://notebooklm.google.com/notebook/6f585385-87d9-4112-a74b-46f85d33dc16",
-    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    icon: <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
     badge: "개혁 신학 자료",
   },
   {
     title: "조직신학",
     desc: "기독교 7대 교리(성경론, 신론, 인간론, 기독론, 구원론, 교회론, 종말론) 핵심 강의와 조직신학 칼럼을 바탕으로 AI가 기독교의 체계적인 교리 전반에 대해 명쾌하게 답변해 줍니다.",
     url: "https://notebooklm.google.com/notebook/ebf5a88f-fba5-4482-816b-a0ff56c9282d",
-    icon: <BookOpen className="h-6 w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
+    icon: <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-brand-gold group-hover:text-white dark:text-[#EAD0B9] dark:group-hover:text-[#1F140F] transition-colors duration-500" />,
     badge: "조직신학 교리",
   },
 ];
 
 export default function NotebookLMSection() {
+  const isMobile = useIsMobile();
+
   const handleCardClick = (url: string) => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -78,14 +82,20 @@ export default function NotebookLMSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* 상단 타이틀 영역 - 세련된 하이테크 스타일 */}
-        <div className="mb-16 text-center">
+        {/* 상단 타이틀 영역 - 세련된 하이테크 스타일 & 60fps 경량화 애니메이션 */}
+        <motion.div
+          initial={{ opacity: 0, y: isMobile ? 15 : 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: isMobile ? 0.35 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-16 text-center transform-gpu"
+        >
           <span
             data-glass
             style={{ "--glass-glow-rgb": "59, 130, 246" } as React.CSSProperties}
-            className="relative inline-flex items-center gap-1.5 rounded-full border border-blue-400/50 bg-blue-500/10 backdrop-blur-md px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/10 shadow-inner overflow-hidden"
+            className="relative inline-flex items-center gap-1.5 rounded-full border border-blue-400/50 bg-blue-500/10 backdrop-blur-none sm:backdrop-blur-md px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/10 shadow-inner overflow-hidden"
           >
-            <Cpu className="h-3.5 w-3.5 animate-none [animation-duration:8s] md:animate-spin" />
+            <Cpu className="h-3.5 w-3.5 animate-spin [animation-duration:8s]" />
             Gemini Notebook
           </span>
           
@@ -101,14 +111,20 @@ export default function NotebookLMSection() {
           <div className="text-brand-navy-light/95 dark:text-brand-grey/95 text-sm md:text-base mt-5 font-semibold max-w-2xl mx-auto leading-relaxed">
             본 서재는 분당한마음개혁교회 신원균 목사님의 유튜브 설교 자료와 네이버 카페 글을 바탕으로 학습하여, AI가 각 주제별로 답변을 해줍니다.
           </div>
-        </div>
+        </motion.div>
 
         {/* ⚠️ 구글 로그인 필수 주의 문구 (Floating Neon Alert) */}
-        <div className="mx-auto mb-16 max-w-3xl">
-          <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/55 bg-white/70 dark:bg-[#111827]/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
+        <motion.div
+          initial={{ opacity: 0, y: isMobile ? 12 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: isMobile ? 0.35 : 0.5, delay: isMobile ? 0.05 : 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mb-16 max-w-3xl transform-gpu"
+        >
+          <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/55 bg-white/90 sm:bg-white/70 dark:bg-[#111827]/95 dark:sm:bg-[#111827]/80 backdrop-blur-none sm:backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
             <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-gold to-amber-500" />
             <div className="flex items-start gap-4">
-              <div className="shrink-0 rounded-xl bg-brand-gold/15 p-2.5 animate-none md:animate-pulse dark:bg-brand-gold/10">
+              <div className="shrink-0 rounded-xl bg-brand-gold/15 p-2.5 animate-pulse dark:bg-brand-gold/10">
                 <AlertTriangle className="h-5.5 w-5.5 text-brand-gold-dark dark:text-brand-gold" />
               </div>
               <div className="text-xs sm:text-sm">
@@ -121,15 +137,23 @@ export default function NotebookLMSection() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* 2열 고해상도 글래스모피즘 카드 그리드 */}
         <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-2 lg:gap-10 max-w-6xl mx-auto">
-          {NOTEBOOKS.map((item) => (
-            <div
+          {NOTEBOOKS.map((item, idx) => (
+            <motion.div
               key={item.title}
+              initial={{ opacity: 0, y: isMobile ? 16 : 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: isMobile ? 0.05 : 0.15 }}
+              transition={{
+                duration: isMobile ? 0.35 : 0.5,
+                delay: isMobile ? (idx % 2) * 0.04 : idx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               onClick={() => handleCardClick(item.url)}
-              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer transform-gpu will-change-transform"
+              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/92 sm:bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 backdrop-blur-none sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/95 dark:sm:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer transform-gpu"
             >
               {/* 뒷배경 네온 글로우 효과 */}
               <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-all duration-500 pointer-events-none -z-10" />
@@ -139,18 +163,18 @@ export default function NotebookLMSection() {
                 <div className="mb-3 flex flex-col gap-2 sm:mb-5 sm:gap-4">
                   <div className="flex items-center justify-between">
                     {/* 세련된 아이콘 박스 (호버 시 진한 갈색 반전 완성) */}
-                    <div data-glass className="relative rounded-xl bg-brand-gold/10 p-2 shadow-inner transition-all duration-500 group-hover:bg-brand-gold sm:rounded-2xl sm:p-3 sm:backdrop-blur-md dark:bg-slate-700/60 group-hover:scale-110">
+                    <div data-glass className="relative rounded-xl bg-brand-gold/10 p-2 shadow-inner transition-all duration-300 group-hover:bg-brand-gold sm:rounded-2xl sm:p-3 backdrop-blur-none sm:backdrop-blur-md dark:bg-slate-700/60 group-hover:scale-105 sm:group-hover:scale-110">
                       {item.icon}
                       {/* 3D 글로시 LED 렌즈 인디케이터 (입체적인 에메랄드 구체 - 화이트/다크모드 경계 링 적용) */}
                       <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center">
-                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500/25 opacity-75 animate-none md:animate-ping dark:bg-emerald-400/40"></span>
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500/25 opacity-75 animate-ping dark:bg-emerald-400/40"></span>
                         <span className="relative flex h-3.5 w-3.5 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 dark:from-emerald-300 dark:via-emerald-500 dark:to-teal-800 shadow-md ring-1 ring-white dark:ring-slate-800 overflow-hidden" />
                       </span>
                     </div>
 
                     {/* AI 학습 완료 소형 태그 뱃지 */}
-                    <span data-glass className="relative inline-flex items-center gap-0.5 rounded-full border border-brand-gold/55 bg-brand-gold/5 px-1.5 py-0.5 text-[8px] font-bold text-brand-gold transition-colors group-hover:bg-brand-gold/25 sm:gap-1 sm:px-2.5 sm:text-[10px] sm:backdrop-blur-md">
-                      <Sparkles className="h-2.5 w-2.5 animate-none text-brand-gold sm:h-3 sm:w-3 md:animate-bounce" />
+                    <span data-glass className="relative inline-flex items-center gap-0.5 rounded-full border border-brand-gold/55 bg-brand-gold/5 px-1.5 py-0.5 text-[8px] font-bold text-brand-gold transition-colors group-hover:bg-brand-gold/25 sm:gap-1 sm:px-2.5 sm:text-[10px] backdrop-blur-none sm:backdrop-blur-md">
+                      <Sparkles className="h-2.5 w-2.5 text-brand-gold sm:h-3 sm:w-3 animate-bounce" />
                       {item.badge}
                     </span>
                   </div>
@@ -181,7 +205,7 @@ export default function NotebookLMSection() {
                   <ArrowUpRight className="h-3 w-3 font-bold text-white sm:h-3.5 sm:w-3.5 dark:text-[#2C1D13]" />
                 </span>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
@@ -189,3 +213,4 @@ export default function NotebookLMSection() {
     </section>
   );
 }
+
