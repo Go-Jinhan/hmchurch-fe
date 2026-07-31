@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { 
   BookOpen,
   AlertTriangle,
@@ -8,7 +7,6 @@ import {
   Cpu,
   ArrowUpRight
 } from "lucide-react";
-import useIsMobile from "@/hooks/useIsMobile";
 
 const NOTEBOOKS = [
   {
@@ -56,8 +54,6 @@ const NOTEBOOKS = [
 ];
 
 export default function NotebookLMSection() {
-  const isMobile = useIsMobile();
-
   const handleCardClick = (url: string) => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -83,19 +79,13 @@ export default function NotebookLMSection() {
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* 상단 타이틀 영역 - 세련된 하이테크 스타일 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
+        <div className="mb-16 text-center">
           <span
             data-glass
             style={{ "--glass-glow-rgb": "59, 130, 246" } as React.CSSProperties}
             className="relative inline-flex items-center gap-1.5 rounded-full border border-blue-400/50 bg-blue-500/10 backdrop-blur-md px-4 py-1.5 text-xs font-black tracking-wider text-blue-600 dark:text-blue-300 dark:bg-blue-500/10 shadow-inner overflow-hidden"
           >
-            <Cpu className="h-3.5 w-3.5 animate-spin [animation-duration:8s]" />
+            <Cpu className="h-3.5 w-3.5 animate-none [animation-duration:8s] md:animate-spin" />
             Gemini Notebook
           </span>
           
@@ -111,20 +101,14 @@ export default function NotebookLMSection() {
           <div className="text-brand-navy-light/95 dark:text-brand-grey/95 text-sm md:text-base mt-5 font-semibold max-w-2xl mx-auto leading-relaxed">
             본 서재는 분당한마음개혁교회 신원균 목사님의 유튜브 설교 자료와 네이버 카페 글을 바탕으로 학습하여, AI가 각 주제별로 답변을 해줍니다.
           </div>
-        </motion.div>
+        </div>
 
         {/* ⚠️ 구글 로그인 필수 주의 문구 (Floating Neon Alert) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mx-auto mb-16"
-        >
+        <div className="mx-auto mb-16 max-w-3xl">
           <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/55 bg-white/70 dark:bg-[#111827]/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
             <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-gold to-amber-500" />
             <div className="flex items-start gap-4">
-              <div className="rounded-xl bg-brand-gold/15 dark:bg-brand-gold/10 p-2.5 shrink-0 animate-pulse">
+              <div className="shrink-0 rounded-xl bg-brand-gold/15 p-2.5 animate-none md:animate-pulse dark:bg-brand-gold/10">
                 <AlertTriangle className="h-5.5 w-5.5 text-brand-gold-dark dark:text-brand-gold" />
               </div>
               <div className="text-xs sm:text-sm">
@@ -137,21 +121,13 @@ export default function NotebookLMSection() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* 2열 고해상도 글래스모피즘 카드 그리드 */}
         <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-2 lg:gap-10 max-w-6xl mx-auto">
-          {NOTEBOOKS.map((item, idx) => (
-            <motion.div
+          {NOTEBOOKS.map((item) => (
+            <div
               key={item.title}
-              initial={{ opacity: 0, y: isMobile ? 12 : 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: isMobile ? 0.08 : 0.2 }}
-              transition={{
-                duration: isMobile ? 0.34 : 0.7,
-                delay: isMobile ? 0 : idx * 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
               onClick={() => handleCardClick(item.url)}
               data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-500 hover:-translate-y-2.5 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer transform-gpu will-change-transform"
             >
@@ -167,14 +143,14 @@ export default function NotebookLMSection() {
                       {item.icon}
                       {/* 3D 글로시 LED 렌즈 인디케이터 (입체적인 에메랄드 구체 - 화이트/다크모드 경계 링 적용) */}
                       <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500/25 dark:bg-emerald-400/40 opacity-75"></span>
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500/25 opacity-75 animate-none md:animate-ping dark:bg-emerald-400/40"></span>
                         <span className="relative flex h-3.5 w-3.5 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 dark:from-emerald-300 dark:via-emerald-500 dark:to-teal-800 shadow-md ring-1 ring-white dark:ring-slate-800 overflow-hidden" />
                       </span>
                     </div>
 
                     {/* AI 학습 완료 소형 태그 뱃지 */}
                     <span data-glass className="relative inline-flex items-center gap-0.5 rounded-full border border-brand-gold/55 bg-brand-gold/5 px-1.5 py-0.5 text-[8px] font-bold text-brand-gold transition-colors group-hover:bg-brand-gold/25 sm:gap-1 sm:px-2.5 sm:text-[10px] sm:backdrop-blur-md">
-                      <Sparkles className="h-2.5 w-2.5 animate-bounce text-brand-gold sm:h-3 sm:w-3" />
+                      <Sparkles className="h-2.5 w-2.5 animate-none text-brand-gold sm:h-3 sm:w-3 md:animate-bounce" />
                       {item.badge}
                     </span>
                   </div>
@@ -205,7 +181,7 @@ export default function NotebookLMSection() {
                   <ArrowUpRight className="h-3 w-3 font-bold text-white sm:h-3.5 sm:w-3.5 dark:text-[#2C1D13]" />
                 </span>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
