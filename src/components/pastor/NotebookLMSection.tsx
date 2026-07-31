@@ -8,7 +8,6 @@ import {
   Cpu,
   ArrowUpRight
 } from "lucide-react";
-import useIsMobile from "@/hooks/useIsMobile";
 
 const NOTEBOOKS = [
   {
@@ -56,8 +55,6 @@ const NOTEBOOKS = [
 ];
 
 export default function NotebookLMSection() {
-  const isMobile = useIsMobile();
-
   const handleCardClick = (url: string) => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -75,7 +72,7 @@ export default function NotebookLMSection() {
       <div className="absolute bottom-0 left-0 w-full h-48 pointer-events-none z-20 bg-gradient-to-t from-[#D6AF8A] to-transparent dark:from-[#3F2C20] dark:to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-[1px] z-20 bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
 
-      {/* 오라 네온 효과 (데스크톱 및 모바일 최적화) */}
+      {/* 오라 네온 효과 */}
       <div className="hidden sm:block absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400/20 blur-[130px] dark:bg-blue-600/10 pointer-events-none" />
       <div className="hidden sm:block absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-brand-gold/25 blur-[150px] dark:bg-brand-gold/8 pointer-events-none" />
       <div className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full bg-purple-500/12 blur-[120px] dark:bg-purple-500/18 dark:blur-[140px] pointer-events-none" />
@@ -84,13 +81,13 @@ export default function NotebookLMSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* 상단 타이틀 영역 - 다른 섹션과 100% 동기화된 표준 애니메이션 */}
+        {/* 상단 타이틀 영역 - BooksSection과 100% 동일 */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-16 text-center transform-gpu"
+          className="mb-16 text-center"
         >
           <span
             data-glass
@@ -114,13 +111,13 @@ export default function NotebookLMSection() {
           </div>
         </motion.div>
 
-        {/* ⚠️ 구글 로그인 필수 주의 문구 - 표준 애니메이션 */}
+        {/* ⚠️ 구글 로그인 필수 주의 문구 */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mx-auto mb-16 max-w-3xl transform-gpu"
+          className="mx-auto mb-16 max-w-3xl"
         >
           <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/55 bg-white/92 sm:bg-white/70 dark:bg-[#111827]/95 dark:sm:bg-[#111827]/80 backdrop-blur-none sm:backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
             <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-gold to-amber-500" />
@@ -140,71 +137,71 @@ export default function NotebookLMSection() {
           </div>
         </motion.div>
 
-        {/* 2열 고해상도 글래스모피즘 카드 그리드 - 다른 섹션과 100% 동일한 표준 애니메이션 규격 (y:30/15, duration:0.7/0.35s) */}
+        {/* 2열 고해상도 글래스모피즘 카드 그리드 - '목사님 주요 저서(BooksSection)'와 100% 완전히 동일한 애니메이션 구조 */}
         <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-2 lg:gap-10 max-w-6xl mx-auto">
-          {NOTEBOOKS.map((item, idx) => (
+          {NOTEBOOKS.map((item, index) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: isMobile ? 0.05 : 0.15 }}
-              transition={{
-                duration: isMobile ? 0.35 : 0.7,
-                delay: isMobile ? (idx % 2) * 0.04 : idx * 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              onClick={() => handleCardClick(item.url)}
-              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/95 sm:bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-transform duration-300 hover:-translate-y-2 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 backdrop-blur-none sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/95 dark:sm:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer transform-gpu"
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: index * 0.12 }}
+              className="h-full"
             >
-              {/* 뒷배경 네온 글로우 효과 */}
-              <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-opacity duration-300 pointer-events-none -z-10" />
+              <div
+                onClick={() => handleCardClick(item.url)}
+                data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/95 sm:bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-2.5 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 backdrop-blur-none sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/95 dark:sm:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer h-full"
+              >
+                {/* 뒷배경 네온 글로우 효과 */}
+                <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-opacity duration-300 pointer-events-none -z-10" />
 
-              <div>
-                {/* 헤더: 아이콘 + 뱃지 + 제목 */}
-                <div className="mb-3 flex flex-col gap-2 sm:mb-5 sm:gap-4">
-                  <div className="flex items-center justify-between">
-                    {/* 세련된 아이콘 박스 */}
-                    <div className="relative rounded-xl bg-brand-gold/10 p-2 shadow-inner transition-colors duration-300 group-hover:bg-brand-gold sm:rounded-2xl sm:p-3 sm:data-glass backdrop-blur-none sm:backdrop-blur-md dark:bg-slate-700/60 group-hover:scale-105 sm:group-hover:scale-110">
-                      {item.icon}
-                      {/* 3D 글로시 LED 렌즈 인디케이터 */}
-                      <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center">
-                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500/25 opacity-75 animate-ping dark:bg-emerald-400/40"></span>
-                        <span className="relative flex h-3.5 w-3.5 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 dark:from-emerald-300 dark:via-emerald-500 dark:to-teal-800 shadow-md ring-1 ring-white dark:ring-slate-800 overflow-hidden" />
+                <div>
+                  {/* 헤더: 아이콘 + 뱃지 + 제목 */}
+                  <div className="mb-3 flex flex-col gap-2 sm:mb-5 sm:gap-4">
+                    <div className="flex items-center justify-between">
+                      {/* 세련된 아이콘 박스 */}
+                      <div className="relative rounded-xl bg-brand-gold/10 p-2 shadow-inner transition-colors duration-300 group-hover:bg-brand-gold sm:rounded-2xl sm:p-3 sm:data-glass backdrop-blur-none sm:backdrop-blur-md dark:bg-slate-700/60 group-hover:scale-105 sm:group-hover:scale-110">
+                        {item.icon}
+                        {/* 3D 글로시 LED 렌즈 인디케이터 */}
+                        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center">
+                          <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500/25 opacity-75 animate-ping dark:bg-emerald-400/40"></span>
+                          <span className="relative flex h-3.5 w-3.5 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 dark:from-emerald-300 dark:via-emerald-500 dark:to-teal-800 shadow-md ring-1 ring-white dark:ring-slate-800 overflow-hidden" />
+                        </span>
+                      </div>
+
+                      {/* AI 학습 완료 소형 태그 뱃지 */}
+                      <span className="relative inline-flex items-center gap-0.5 rounded-full border border-brand-gold/55 bg-brand-gold/5 px-1.5 py-0.5 text-[8px] font-bold text-brand-gold transition-colors group-hover:bg-brand-gold/25 sm:gap-1 sm:px-2.5 sm:text-[10px] sm:data-glass backdrop-blur-none sm:backdrop-blur-md">
+                        <Sparkles className="h-2.5 w-2.5 text-brand-gold sm:h-3 sm:w-3 animate-bounce" />
+                        {item.badge}
                       </span>
                     </div>
 
-                    {/* AI 학습 완료 소형 태그 뱃지 */}
-                    <span className="relative inline-flex items-center gap-0.5 rounded-full border border-brand-gold/55 bg-brand-gold/5 px-1.5 py-0.5 text-[8px] font-bold text-brand-gold transition-colors group-hover:bg-brand-gold/25 sm:gap-1 sm:px-2.5 sm:text-[10px] sm:data-glass backdrop-blur-none sm:backdrop-blur-md">
-                      <Sparkles className="h-2.5 w-2.5 text-brand-gold sm:h-3 sm:w-3 animate-bounce" />
-                      {item.badge}
-                    </span>
+                    {/* 카드 제목 */}
+                    <h3 className="text-base font-extrabold tracking-tight text-brand-navy-light transition-colors duration-300 group-hover:text-[#2C1D13] sm:text-2xl dark:text-brand-grey dark:group-hover:text-[#FCFAF7]">
+                      {item.title}
+                    </h3>
                   </div>
 
-                  {/* 카드 제목 */}
-                  <h3 className="text-base font-extrabold tracking-tight text-brand-navy-light transition-colors duration-300 group-hover:text-[#2C1D13] sm:text-2xl dark:text-brand-grey dark:group-hover:text-[#FCFAF7]">
-                    {item.title}
-                  </h3>
+                  {/* 본문 설명 */}
+                  <p className="text-[11px] font-medium leading-relaxed text-brand-navy-light/70 transition-colors duration-300 group-hover:text-[#583F2F] sm:text-[13.5px] dark:text-brand-grey/70 dark:group-hover:text-[#DBCAB9]">
+                    {item.desc}
+                  </p>
                 </div>
 
-                {/* 본문 설명 */}
-                <p className="text-[11px] font-medium leading-relaxed text-brand-navy-light/70 transition-colors duration-300 group-hover:text-[#583F2F] sm:text-[13.5px] dark:text-brand-grey/70 dark:group-hover:text-[#DBCAB9]">
-                  {item.desc}
-                </p>
-              </div>
-
-              {/* 하단 인터랙티브 컨트롤 영역 */}
-              <div className="mt-4 flex items-center justify-between border-t border-brand-gold/15 pt-3 sm:mt-8 sm:pt-5 dark:border-slate-700/60">
-                <span className="hidden items-center gap-1 text-[10px] font-extrabold text-brand-navy-light/70 transition-colors group-hover:text-[#2C1D13] sm:flex sm:gap-1.5 sm:text-sm dark:text-brand-grey/70 dark:group-hover:text-[#FCFAF7]">
-                  AI 서재 입장하기
-                  <span className="text-xs font-bold text-brand-gold transition-transform duration-300 group-hover:translate-x-1.5 sm:text-sm">→</span>
-                </span>
-                
-                {/* 다크모드 우측 하단 버튼 */}
-                <span className="relative inline-flex w-full items-center justify-center gap-1 overflow-hidden rounded-lg bg-gradient-to-r from-brand-gold to-brand-gold-dark px-2 py-2 text-xs font-black text-white shadow-md transition-transform duration-300 group-hover:scale-[1.02] sm:w-auto sm:gap-1 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs sm:group-hover:scale-105 sm:data-glass dark:text-[#2C1D13]">
-                  <span className="text-white sm:hidden dark:text-[#2C1D13]">AI 서재 입장하기</span>
-                  <span className="hidden text-white sm:inline dark:text-[#2C1D13]">Gemini 대화</span>
-                  <ArrowUpRight className="h-3 w-3 font-bold text-white sm:h-3.5 sm:w-3.5 dark:text-[#2C1D13]" />
-                </span>
+                {/* 하단 인터랙티브 컨트롤 영역 */}
+                <div className="mt-4 flex items-center justify-between border-t border-brand-gold/15 pt-3 sm:mt-8 sm:pt-5 dark:border-slate-700/60">
+                  <span className="hidden items-center gap-1 text-[10px] font-extrabold text-brand-navy-light/70 transition-colors group-hover:text-[#2C1D13] sm:flex sm:gap-1.5 sm:text-sm dark:text-brand-grey/70 dark:group-hover:text-[#FCFAF7]">
+                    AI 서재 입장하기
+                    <span className="text-xs font-bold text-brand-gold transition-transform duration-300 group-hover:translate-x-1.5 sm:text-sm">→</span>
+                  </span>
+                  
+                  {/* 다크모드 우측 하단 버튼 */}
+                  <span className="relative inline-flex w-full items-center justify-center gap-1 overflow-hidden rounded-lg bg-gradient-to-r from-brand-gold to-brand-gold-dark px-2 py-2 text-xs font-black text-white shadow-md transition-transform duration-300 group-hover:scale-[1.02] sm:w-auto sm:gap-1 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs sm:group-hover:scale-105 sm:data-glass dark:text-[#2C1D13]">
+                    <span className="text-white sm:hidden dark:text-[#2C1D13]">AI 서재 입장하기</span>
+                    <span className="hidden text-white sm:inline dark:text-[#2C1D13]">Gemini 대화</span>
+                    <ArrowUpRight className="h-3 w-3 font-bold text-white sm:h-3.5 sm:w-3.5 dark:text-[#2C1D13]" />
+                  </span>
+                </div>
               </div>
             </motion.div>
           ))}
