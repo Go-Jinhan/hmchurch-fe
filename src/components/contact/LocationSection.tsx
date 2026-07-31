@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import {
   CHURCH_ADDRESS,
@@ -77,6 +77,8 @@ export default function LocationSection() {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [isNameCopied, setIsNameCopied] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
+  const [selectedEntranceImage, setSelectedEntranceImage] =
+    useState<(typeof ENTRANCE_STEPS)[number] | null>(null);
 
   const nextStep = () => {
     setActiveStep((prev) => (prev + 1) % ENTRANCE_STEPS.length);
@@ -336,7 +338,7 @@ export default function LocationSection() {
                 </button>
               </div>
 
-              {/* Slider Image (motion.div for drag & swipe/tap) */}
+              {/* Slider Image (drag/swipe, tap to enlarge) */}
               <motion.div
                 key={activeStep}
                 drag="x"
@@ -350,19 +352,9 @@ export default function LocationSection() {
                     prevStep();
                   }
                 }}
-                onTap={(event, info) => {
-                  const target = event.currentTarget as HTMLElement | null;
-                  if (!target) return;
-                  const rect = target.getBoundingClientRect();
-                  const clickX = info.point.x - rect.left;
-                  const width = rect.width;
-                  if (clickX < width / 2) {
-                    prevStep();
-                  } else {
-                    nextStep();
-                  }
-                }}
-                className="w-full h-full cursor-grab active:cursor-grabbing select-none"
+                onTap={() => setSelectedEntranceImage(ENTRANCE_STEPS[activeStep])}
+                className="group/image h-full w-full cursor-zoom-in select-none"
+                aria-label={`${ENTRANCE_STEPS[activeStep].title} 확대 보기`}
               >
                 <div className="relative h-full w-full pointer-events-none">
                   <Image
@@ -370,9 +362,15 @@ export default function LocationSection() {
                     alt={ENTRANCE_STEPS[activeStep].title}
                     fill
                     priority={activeStep === 0}
+                    unoptimized
                     sizes="(max-width: 768px) 100vw, 640px"
                     className="object-cover"
                   />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/5 opacity-0 transition-opacity duration-300 group-hover/image:opacity-100">
+                    <span className="rounded-full bg-black/65 px-3 py-1.5 text-[10px] font-medium tracking-wide text-white shadow-md sm:text-xs">
+                      클릭 시 확대
+                    </span>
+                  </div>
                 </div>
               </motion.div>
 
@@ -406,6 +404,46 @@ export default function LocationSection() {
         </motion.div>
 
       </div>
+
+      <AnimatePresence>
+        {selectedEntranceImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedEntranceImage(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-xs cursor-zoom-out"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              data-glass="modal"
+              className="relative flex max-h-[90vh] w-full max-w-5xl items-center justify-center rounded-2xl border border-white/20 bg-black/40 p-2 shadow-2xl backdrop-blur-xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <Image
+                src={selectedEntranceImage.src}
+                alt={`${selectedEntranceImage.title} 확대`}
+                width={1600}
+                height={1200}
+                unoptimized
+                sizes="100vw"
+                className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl"
+              />
+              <button
+                type="button"
+                onClick={() => setSelectedEntranceImage(null)}
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/55 text-xl text-white transition-colors hover:bg-black/75"
+                aria-label="확대 이미지 닫기"
+              >
+                ×
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
