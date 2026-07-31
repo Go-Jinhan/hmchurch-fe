@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
@@ -11,6 +11,13 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 const siteUrl = "https://www.reformedchurch.or.kr";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

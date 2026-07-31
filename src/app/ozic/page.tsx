@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function OzicPage() {
   return (
-    <div className="h-dvh overflow-hidden bg-brand-beige pt-20 dark:bg-[#2A1B12] md:pt-24">
+    <div className="h-dvh overflow-hidden bg-brand-beige pt-16 dark:bg-[#2A1B12] md:pt-24">
       <OzicChat />
     </div>
   );

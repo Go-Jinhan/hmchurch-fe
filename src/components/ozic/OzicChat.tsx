@@ -374,34 +374,34 @@ export default function OzicChat() {
         ref={scrollRef}
         onScroll={handleScroll}
         className={`relative z-10 min-w-0 flex-1 overscroll-x-none px-4 md:px-6 ${
-          isEmpty ? "flex flex-col justify-end overflow-hidden" : "overflow-x-hidden overflow-y-auto"
+          isEmpty ? "flex flex-col justify-start overflow-y-auto sm:justify-end" : "overflow-x-hidden overflow-y-auto"
         }`}
       >
-        <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-4 overflow-x-hidden py-6">
+        <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-4 overflow-x-hidden py-3 sm:py-6">
           {isEmpty ? (
-            <div className="flex flex-col items-center gap-5 text-center">
+            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center sm:gap-5">
               <div
                 data-glass
-                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-5 backdrop-blur-md"
+                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-3.5 sm:p-5 backdrop-blur-md"
               >
-                <Sparkles className="h-9 w-9 text-brand-gold-dark dark:text-brand-gold" />
+                <Sparkles className="h-7 w-7 text-brand-gold-dark sm:h-9 sm:w-9 dark:text-brand-gold" />
                 <span className="absolute -right-4 -top-2 rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
                   BETA
                 </span>
               </div>
               <div>
-                <h1 className="text-2xl font-black tracking-tight md:text-3xl">
+                <h1 className="text-xl font-black tracking-tight sm:text-2xl md:text-3xl">
                   <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] bg-clip-text text-transparent dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A]">
                     OZic<span className="text-[0.62em]">(오직)</span>이에게 질문해보세요.
                   </span>
                 </h1>
                 {/* 배경 오라 위에 얹히므로 대비를 충분히 확보한다 */}
-                <p className="mt-2 max-w-md text-[15px] font-medium leading-relaxed text-brand-navy dark:text-brand-beige/95">
+                <p className="mt-1.5 max-w-md text-xs font-medium leading-relaxed text-brand-navy sm:mt-2 sm:text-[15px] dark:text-brand-beige/95">
                   신원균 목사님의 유튜브 설교 영상과 네이버 카페 자료를 바탕으로 답변해주는
                   한마음개혁교회 AI Agent입니다.
                 </p>
               </div>
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
                 {SUGGESTED_HELPER_CHIPS.map((question) => (
                   <button
                     key={question}

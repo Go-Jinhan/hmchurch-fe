@@ -159,7 +159,7 @@ export default function ChatInput({
                 ? "설교·신학에 관한 질문을 입력해 주세요"
                 : "목사님의 설교와 신학 자료에 대해 질문해 보세요"
           }
-          className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-2 text-xs text-brand-navy outline-none placeholder:whitespace-nowrap placeholder:text-[11px] placeholder:text-brand-navy-light/40 min-[390px]:text-[13px] min-[390px]:placeholder:text-xs md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40"
+          className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-1.5 text-base text-brand-navy outline-none placeholder:whitespace-nowrap placeholder:text-xs placeholder:text-brand-navy-light/40 md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40"
         />
         {/* 미지원 브라우저(사파리 등)에서는 버튼 자체를 숨긴다 */}
         {isMicSupported && (
@@ -193,7 +193,7 @@ export default function ChatInput({
             onClick={handleSend}
             disabled={!value.trim()}
             aria-label="질문 전송"
-            className="shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark p-2.5 text-white shadow-md transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 dark:text-[#2C1D13]"
+            className="shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark p-2.5 text-white shadow-md transition-all hover:scale-105 disabled:bg-none disabled:bg-black/10 disabled:text-black/30 disabled:shadow-none disabled:opacity-100 disabled:hover:scale-100 dark:text-[#2C1D13] dark:disabled:bg-white/10 dark:disabled:text-white/40 dark:disabled:border dark:disabled:border-white/15"
           >
             <SendHorizontal className="h-4 w-4" />
           </button>
