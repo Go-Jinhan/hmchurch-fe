@@ -348,41 +348,39 @@ export default function OzicChat() {
         </div>
       )}
 
-      {/* 대화 중에도 서비스 상태를 알 수 있도록 채팅 화면 상단에 고정한다. */}
+      {/* 대화 중에도 서비스 상태를 알 수 있도록 채팅 화면 상단(GNB 헤더 바로 아래)에 고정한다. */}
       {turns.length > 0 && (
-        <span className="pointer-events-none absolute left-1/2 top-3 z-20 -translate-x-1/2 rounded-full border border-brand-gold/45 bg-[#FBF5EB]/95 px-2 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm backdrop-blur-sm dark:bg-[#4A3524]/95 dark:text-brand-gold">
+        <span className="pointer-events-none absolute left-1/2 top-20 z-20 -translate-x-1/2 rounded-full border border-brand-gold/45 bg-[#FBF5EB]/95 px-2 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm backdrop-blur-sm md:top-24 dark:bg-[#4A3524]/95 dark:text-brand-gold">
           BETA
         </span>
       )}
 
-      {/* 새 대화 버튼 — 대화가 시작된 뒤, 이 영역에 호버했을 때만 노출 */}
+      {/* 새 대화 버튼 — 상단에 빈 여백 공간을 차지하지 않도록 absolute 핀으로 배치 */}
       {turns.length > 0 && (
-        <div className="group/newchat flex shrink-0 justify-center px-4 pb-2 pt-9">
-          <button
-            type="button"
-            onClick={handleNewChat}
-            className="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-brand-navy-light/60 opacity-0 transition-opacity duration-200 hover:bg-black/5 hover:text-brand-navy-light group-hover/newchat:opacity-100 dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            새 대화
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleNewChat}
+          className="absolute right-4 top-20 z-20 flex items-center gap-1 rounded-full border border-brand-gold/30 bg-[#FBF5EB]/90 px-2.5 py-1 text-[11px] font-semibold text-brand-navy-light/80 shadow-sm backdrop-blur-sm hover:bg-white md:top-24 dark:bg-[#3A281C]/90 dark:text-brand-grey/80 dark:hover:bg-[#3A281C]"
+        >
+          <RotateCcw className="h-3 w-3" />
+          새 대화
+        </button>
       )}
 
-      {/* 메시지 영역 — 첫 화면에서는 웰컴 콘텐츠를 아래쪽에 붙여 입력창과 함께 중앙에 모인다 */}
+      {/* 메시지 영역 — 첫 화면에서는 웰컴 콘텐츠를 입력창 근처로 밸런스 있게 배치한다 */}
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className={`relative z-10 min-w-0 flex-1 overscroll-x-none px-4 md:px-6 ${
-          isEmpty ? "flex flex-col justify-start overflow-y-auto sm:justify-end" : "overflow-x-hidden overflow-y-auto"
+        className={`relative z-10 min-w-0 flex-1 overscroll-x-none px-3 md:px-6 ${
+          isEmpty ? "flex flex-col justify-end overflow-y-auto" : "overflow-x-hidden overflow-y-auto"
         }`}
       >
-        <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-4 overflow-x-hidden py-3 sm:py-6">
+        <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-3 overflow-x-hidden py-2 md:gap-4 md:py-4">
           {isEmpty ? (
-            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center sm:gap-5">
+            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center sm:gap-4">
               <div
                 data-glass
-                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-3.5 sm:p-5 backdrop-blur-md"
+                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-3 sm:p-5 backdrop-blur-md"
               >
                 <Sparkles className="h-7 w-7 text-brand-gold-dark sm:h-9 sm:w-9 dark:text-brand-gold" />
                 <span className="absolute -right-4 -top-2 rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
@@ -396,7 +394,7 @@ export default function OzicChat() {
                   </span>
                 </h1>
                 {/* 배경 오라 위에 얹히므로 대비를 충분히 확보한다 */}
-                <p className="mt-1.5 max-w-md text-xs font-medium leading-relaxed text-brand-navy sm:mt-2 sm:text-[15px] dark:text-brand-beige/95">
+                <p className="mt-1 max-w-md text-xs font-medium leading-relaxed text-brand-navy sm:mt-2 sm:text-[15px] dark:text-brand-beige/95">
                   신원균 목사님의 유튜브 설교 영상과 네이버 카페 자료를 바탕으로 답변해주는
                   한마음개혁교회 AI Agent입니다.
                 </p>

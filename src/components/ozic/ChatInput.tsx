@@ -141,7 +141,7 @@ export default function ChatInput({
       <div
         data-glass
         onClick={() => textareaRef.current?.focus()}
-        className="flex cursor-pointer items-end gap-1 rounded-2xl border-2 border-brand-gold/40 bg-white/80 p-2 shadow-lg backdrop-blur-md transition-colors focus-within:border-brand-gold dark:border-brand-gold/30 dark:bg-[#3A281C]/90"
+        className="flex cursor-pointer items-center gap-1 rounded-2xl border-2 border-brand-gold/40 bg-white/80 p-2 shadow-lg backdrop-blur-md transition-colors focus-within:border-brand-gold dark:border-brand-gold/30 dark:bg-[#3A281C]/90"
       >
         <textarea
           ref={textareaRef}
@@ -159,7 +159,7 @@ export default function ChatInput({
                 ? "설교·신학에 관한 질문을 입력해 주세요"
                 : "목사님의 설교와 신학 자료에 대해 질문해 보세요"
           }
-          className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-1.5 text-base text-brand-navy outline-none placeholder:whitespace-nowrap placeholder:text-xs placeholder:text-brand-navy-light/40 md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40"
+          className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-1 text-base leading-normal text-brand-navy outline-none placeholder:text-xs placeholder:leading-normal placeholder:text-brand-navy-light/40 md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40"
         />
         {/* 미지원 브라우저(사파리 등)에서는 버튼 자체를 숨긴다 */}
         {isMicSupported && (

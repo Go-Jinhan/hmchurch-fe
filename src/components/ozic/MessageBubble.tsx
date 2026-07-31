@@ -313,7 +313,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
   const flushList = (key: string) => {
     if (listBuffer.length === 0) return;
     blocks.push(
-      <ul key={key} className="my-2 space-y-1.5">
+      <ul key={key} className="my-1.5 space-y-1">
         {listBuffer.map((item, i) => (
           <li key={i} className="flex items-start gap-2">
             <ListMarker />
@@ -336,13 +336,13 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
 
       if (level === 1) {
         blocks.push(
-          <h1 key={`h1-${i}`} className="mt-4 mb-2 text-xl font-extrabold text-brand-gold-dark dark:text-brand-gold border-b border-brand-gold/30 pb-1">
+          <h1 key={`h1-${i}`} className="mt-3 mb-1.5 text-lg font-extrabold text-brand-gold-dark dark:text-brand-gold border-b border-brand-gold/30 pb-1 md:text-xl">
             {inlineContent}
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={`h2-${i}`} className="mt-3.5 mb-2 text-lg font-bold text-brand-gold-dark dark:text-brand-gold">
+          <h2 key={`h2-${i}`} className="mt-2.5 mb-1.5 text-base font-bold text-brand-gold-dark dark:text-brand-gold md:text-lg">
             {inlineContent}
           </h2>,
         );
@@ -552,7 +552,7 @@ export default function MessageBubble({
 
     return (
       <div className="group/msg flex min-w-0 flex-col items-end">
-        <div className="ozic-fade-in max-w-[85%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-[16px] leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
+        <div className="ozic-fade-in max-w-[88%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-3.5 py-2 text-[14px] leading-relaxed text-white shadow-md md:px-4 md:py-2.5 md:text-[15px] dark:bg-brand-gold dark:text-[#2C1D13]">
           <p className="whitespace-pre-wrap break-words">{content}</p>
         </div>
         <div className={ACTION_ROW_CLASS}>
@@ -568,7 +568,7 @@ export default function MessageBubble({
   return (
     <div
       data-glass
-      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[16px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
+      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-3.5 py-2.5 text-[14px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md md:px-5 md:py-3.5 md:text-[15px] md:leading-[1.8] dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
         isStreaming && !content
           ? "w-fit"
           : "w-full max-w-full overflow-x-hidden break-words"
