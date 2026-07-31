@@ -104,6 +104,15 @@ export default function OzicChat() {
     };
   }, [turns, stickToBottom]);
 
+  // 외부(GNB 헤더 등)에서 트리거하는 새 대화 이벤트 수신
+  useEffect(() => {
+    const handleGlobalNewChat = () => handleNewChat();
+    window.addEventListener("ozic-new-chat", handleGlobalNewChat);
+    return () => {
+      window.removeEventListener("ozic-new-chat", handleGlobalNewChat);
+    };
+  }, []);
+
   // 페이지 이탈 시 진행 중인 스트림 정리
   useEffect(
     () => () => {
@@ -348,20 +357,6 @@ export default function OzicChat() {
         </div>
       )}
 
-      {/* 대화 진행 중 — BETA 아이콘이 있던 상단 중앙 자리에 '새 대화' 버튼 배치 */}
-      {turns.length > 0 && (
-        <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-center">
-          <button
-            type="button"
-            onClick={handleNewChat}
-            className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-brand-gold/40 bg-[#FBF5EB]/90 px-3.5 py-1 text-xs font-bold text-brand-navy-light shadow-md backdrop-blur-md transition-all hover:scale-105 hover:bg-white dark:bg-[#4A3524]/90 dark:text-brand-grey dark:hover:bg-[#5A422E]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            새 대화
-          </button>
-        </div>
-      )}
-
       {/* 메시지 영역 — 첫 화면에서는 웰컴 콘텐츠를 화면 상중단(중앙)으로 균형 있게 끌어올린다 */}
       <div
         ref={scrollRef}
@@ -372,7 +367,7 @@ export default function OzicChat() {
       >
         <div
           className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-hidden ${
-            isEmpty ? "my-auto gap-3 py-2 pb-6 sm:gap-4 sm:pb-8" : "gap-3 pb-4 pt-10 md:gap-4 md:pb-6 md:pt-12"
+            isEmpty ? "my-auto gap-3 py-2 pb-6 sm:gap-4 sm:pb-8" : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
           }`}
         >
           {isEmpty ? (

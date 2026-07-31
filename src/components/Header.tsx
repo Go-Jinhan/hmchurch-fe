@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronUp, Moon, SunMedium } from "lucide-react";
+import { ChevronDown, ChevronUp, Moon, RotateCcw, SunMedium } from "lucide-react";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -274,9 +274,24 @@ export default function Header() {
             대한예수교장로회(대신)
           </span>
           {pathname?.startsWith("/ozic") && (
-            <span className="rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
-              BETA
-            </span>
+            <div className="flex items-center gap-1.5 shrink-0 ml-1">
+              <span className="rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
+                BETA
+              </span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  window.dispatchEvent(new CustomEvent("ozic-new-chat"));
+                }}
+                className="flex items-center gap-1 rounded-full border border-brand-gold/40 bg-[#FBF5EB] px-2 py-0.5 text-[10px] font-bold text-brand-navy-light shadow-sm transition-all hover:bg-white dark:bg-[#4A3524] dark:text-brand-grey dark:hover:bg-[#5A422E]"
+                title="새 대화 시작"
+              >
+                <RotateCcw className="h-2.5 w-2.5" />
+                <span>새 대화</span>
+              </button>
+            </div>
           )}
         </Link>
 
