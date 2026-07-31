@@ -35,7 +35,7 @@ export default function CurriculumSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {CURRICULUM_ITEMS.map((item, index) => (
             <motion.div
               key={item.name}
@@ -49,11 +49,11 @@ export default function CurriculumSection() {
               }}
               className="h-full transform-gpu will-change-transform"
             >
-              <div data-glass className="relative flex h-full items-start gap-6 rounded-3xl p-8 bg-[#F1E4D3] dark:bg-[#4A3527]/75 backdrop-blur-xl backdrop-saturate-150 border border-brand-gold/55 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/55 hover:shadow-md">
-                <div className="text-3xl font-bold text-brand-gold">{item.num}</div>
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-lg font-bold text-brand-navy dark:text-brand-grey">{item.name}</h3>
-                  <p className="text-brand-navy-light dark:text-brand-grey/90 text-sm leading-relaxed font-normal">{item.desc}</p>
+              <div data-glass className="relative flex h-full items-start gap-3 rounded-2xl border border-brand-gold/55 bg-[#F1E4D3] p-4 ring-1 ring-inset ring-brand-gold/35 shadow-[0_10px_30px_rgba(88,63,47,0.12)] transition-all duration-300 hover:border-brand-gold/55 hover:shadow-md sm:gap-6 sm:rounded-3xl sm:p-8 sm:backdrop-blur-xl sm:backdrop-saturate-150 dark:border-white/12 dark:bg-[#4A3527]/75 dark:ring-white/8">
+                <div className="text-2xl font-bold text-brand-gold sm:text-3xl">{item.num}</div>
+                <div className="flex flex-col gap-1 sm:gap-2">
+                  <h3 className="text-sm font-bold leading-snug text-brand-navy sm:text-lg dark:text-brand-grey">{item.name}</h3>
+                  <p className="text-[11px] font-normal leading-relaxed text-brand-navy-light sm:text-sm dark:text-brand-grey/90">{item.desc}</p>
                 </div>
               </div>
             </motion.div>
