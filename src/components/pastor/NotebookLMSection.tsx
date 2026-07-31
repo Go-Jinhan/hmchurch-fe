@@ -55,28 +55,6 @@ const NOTEBOOKS = [
   },
 ];
 
-// GPU 가속 전용 극강의 60fps 등장 애니메이션 바리안트
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.06,
-    },
-  },
-};
-
-const cardItemVariants = {
-  hidden: { opacity: 0, y: 14 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: {
-      duration: 0.32,
-      ease: [0.16, 1, 0.3, 1] as const, // 실크처럼 경쾌하게 정돈되는 최상급 이징
-    }
-  },
-};
-
 export default function NotebookLMSection() {
   const isMobile = useIsMobile();
 
@@ -97,22 +75,21 @@ export default function NotebookLMSection() {
       <div className="absolute bottom-0 left-0 w-full h-48 pointer-events-none z-20 bg-gradient-to-t from-[#D6AF8A] to-transparent dark:from-[#3F2C20] dark:to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-[1px] z-20 bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
 
-      {/* 모바일 최적화: 초고부하 초대형 blur 오라를 모바일에서는 가벼운 경량 네온으로 전환하여 60fps 보장 */}
+      {/* 오라 네온 효과 (데스크톱에서는 풍성하고 깊이감 있는 네온, 모바일은 경량 포인트) */}
       <div className="hidden sm:block absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400/20 blur-[130px] dark:bg-blue-600/10 pointer-events-none" />
       <div className="hidden sm:block absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-brand-gold/25 blur-[150px] dark:bg-brand-gold/8 pointer-events-none" />
       <div className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full bg-purple-500/12 blur-[120px] dark:bg-purple-500/18 dark:blur-[140px] pointer-events-none" />
       
-      {/* 모바일 전용 초경량 가벼운 네온 포인트 (GPU 렌더링 0.1ms 처리) */}
       <div className="sm:hidden absolute top-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-blue-400/10 blur-2xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* 상단 타이틀 영역 - 60fps 하드웨어 가속 트랜지션 */}
+        {/* 상단 타이틀 영역 - 과감하고 확실한 슬라이드업 */}
         <motion.div
-          initial={{ opacity: 0, y: isMobile ? 12 : 24 }}
+          initial={{ opacity: 0, y: isMobile ? 24 : 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: isMobile ? 0.3 : 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: isMobile ? 0.45 : 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="mb-16 text-center transform-gpu"
         >
           <span
@@ -137,12 +114,12 @@ export default function NotebookLMSection() {
           </div>
         </motion.div>
 
-        {/* ⚠️ 구글 로그인 필수 주의 문구 */}
+        {/* ⚠️ 구글 로그인 필수 주의 문구 - 과감한 슬라이드업 */}
         <motion.div
-          initial={{ opacity: 0, y: isMobile ? 10 : 18 }}
+          initial={{ opacity: 0, y: isMobile ? 20 : 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: isMobile ? 0.3 : 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: isMobile ? 0.45 : 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-16 max-w-3xl transform-gpu"
         >
           <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/55 bg-white/92 sm:bg-white/70 dark:bg-[#111827]/95 dark:sm:bg-[#111827]/80 backdrop-blur-none sm:backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
@@ -163,20 +140,21 @@ export default function NotebookLMSection() {
           </div>
         </motion.div>
 
-        {/* 2열 고해상도 글래스모피즘 카드 그리드 (단일 observer 통합 variant로 메인 스레드 스크롤 병목 완전 해소) */}
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: isMobile ? 0.02 : 0.1 }}
-          className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-2 lg:gap-10 max-w-6xl mx-auto"
-        >
-          {NOTEBOOKS.map((item) => (
+        {/* 2열 고해상도 글래스모피즘 카드 그리드 - 과감하고 부드러운 카드 피어오름 효과 */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-2 lg:gap-10 max-w-6xl mx-auto">
+          {NOTEBOOKS.map((item, idx) => (
             <motion.div
               key={item.title}
-              variants={cardItemVariants}
+              initial={{ opacity: 0, y: isMobile ? 28 : 42 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: isMobile ? 0.05 : 0.12 }}
+              transition={{
+                duration: isMobile ? 0.45 : 0.65,
+                delay: isMobile ? (idx % 2) * 0.08 : (idx % 2) * 0.12 + Math.floor(idx / 2) * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               onClick={() => handleCardClick(item.url)}
-              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/95 sm:bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-transform duration-300 hover:-translate-y-2 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 backdrop-blur-none sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/95 dark:sm:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer transform-gpu"
+              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/95 sm:bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-transform duration-300 hover:-translate-y-2.5 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 backdrop-blur-none sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/95 dark:sm:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer transform-gpu"
             >
               {/* 뒷배경 네온 글로우 효과 */}
               <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-opacity duration-300 pointer-events-none -z-10" />
@@ -230,11 +208,12 @@ export default function NotebookLMSection() {
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
       </div>
     </section>
   );
 }
+
 
 
