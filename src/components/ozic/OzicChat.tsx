@@ -348,9 +348,16 @@ export default function OzicChat() {
         </div>
       )}
 
+      {/* 대화 중에도 서비스 상태를 알 수 있도록 채팅 화면 상단에 고정한다. */}
+      {turns.length > 0 && (
+        <span className="pointer-events-none absolute left-1/2 top-3 z-20 -translate-x-1/2 rounded-full border border-brand-gold/45 bg-[#FBF5EB]/95 px-2 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm backdrop-blur-sm dark:bg-[#4A3524]/95 dark:text-brand-gold">
+          BETA
+        </span>
+      )}
+
       {/* 새 대화 버튼 — 대화가 시작된 뒤, 이 영역에 호버했을 때만 노출 */}
       {turns.length > 0 && (
-        <div className="group/newchat flex shrink-0 justify-center px-4 py-2">
+        <div className="group/newchat flex shrink-0 justify-center px-4 pb-2 pt-9">
           <button
             type="button"
             onClick={handleNewChat}
@@ -375,9 +382,12 @@ export default function OzicChat() {
             <div className="flex flex-col items-center gap-5 text-center">
               <div
                 data-glass
-                className="rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-5 backdrop-blur-md"
+                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-5 backdrop-blur-md"
               >
                 <Sparkles className="h-9 w-9 text-brand-gold-dark dark:text-brand-gold" />
+                <span className="absolute -right-4 -top-2 rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
+                  BETA
+                </span>
               </div>
               <div>
                 <h1 className="text-2xl font-black tracking-tight md:text-3xl">
