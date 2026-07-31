@@ -273,6 +273,11 @@ export default function Header() {
           <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden md:inline-block">
             대한예수교장로회(대신)
           </span>
+          {pathname?.startsWith("/ozic") && (
+            <span className="rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
+              BETA
+            </span>
+          )}
         </Link>
 
         {/* Desktop Navigation & Theme Switcher */}

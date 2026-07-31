@@ -348,39 +348,38 @@ export default function OzicChat() {
         </div>
       )}
 
-      {/* 대화 중에도 서비스 상태를 알 수 있도록 채팅 화면 상단(GNB 헤더 바로 아래)에 고정한다. */}
+      {/* 대화 진행 중 — BETA 아이콘이 있던 상단 중앙 자리에 '새 대화' 버튼 배치 */}
       {turns.length > 0 && (
-        <span className="pointer-events-none absolute left-1/2 top-20 z-20 -translate-x-1/2 rounded-full border border-brand-gold/45 bg-[#FBF5EB]/95 px-2 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm backdrop-blur-sm md:top-24 dark:bg-[#4A3524]/95 dark:text-brand-gold">
-          BETA
-        </span>
+        <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-center">
+          <button
+            type="button"
+            onClick={handleNewChat}
+            className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-brand-gold/40 bg-[#FBF5EB]/90 px-3.5 py-1 text-xs font-bold text-brand-navy-light shadow-md backdrop-blur-md transition-all hover:scale-105 hover:bg-white dark:bg-[#4A3524]/90 dark:text-brand-grey dark:hover:bg-[#5A422E]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            새 대화
+          </button>
+        </div>
       )}
 
-      {/* 새 대화 버튼 — 상단에 빈 여백 공간을 차지하지 않도록 absolute 핀으로 배치 */}
-      {turns.length > 0 && (
-        <button
-          type="button"
-          onClick={handleNewChat}
-          className="absolute right-4 top-20 z-20 flex items-center gap-1 rounded-full border border-brand-gold/30 bg-[#FBF5EB]/90 px-2.5 py-1 text-[11px] font-semibold text-brand-navy-light/80 shadow-sm backdrop-blur-sm hover:bg-white md:top-24 dark:bg-[#3A281C]/90 dark:text-brand-grey/80 dark:hover:bg-[#3A281C]"
-        >
-          <RotateCcw className="h-3 w-3" />
-          새 대화
-        </button>
-      )}
-
-      {/* 메시지 영역 — 첫 화면에서는 웰컴 콘텐츠를 입력창 근처로 밸런스 있게 배치한다 */}
+      {/* 메시지 영역 — 첫 화면에서는 웰컴 콘텐츠를 화면 상중단(중앙)으로 균형 있게 끌어올린다 */}
       <div
         ref={scrollRef}
         onScroll={handleScroll}
         className={`relative z-10 min-w-0 flex-1 overscroll-x-none px-3 md:px-6 ${
-          isEmpty ? "flex flex-col justify-end overflow-y-auto" : "overflow-x-hidden overflow-y-auto"
+          isEmpty ? "flex flex-col justify-center overflow-y-auto" : "overflow-x-hidden overflow-y-auto"
         }`}
       >
-        <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-3 overflow-x-hidden py-2 md:gap-4 md:py-4">
+        <div
+          className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-hidden ${
+            isEmpty ? "my-auto gap-3 py-2 pb-6 sm:gap-4 sm:pb-8" : "gap-3 pb-4 pt-10 md:gap-4 md:pb-6 md:pt-12"
+          }`}
+        >
           {isEmpty ? (
-            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center sm:gap-4">
+            <div className="flex flex-col items-center gap-3 text-center sm:gap-4">
               <div
                 data-glass
-                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-3 sm:p-5 backdrop-blur-md"
+                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-3.5 sm:p-5 backdrop-blur-md"
               >
                 <Sparkles className="h-7 w-7 text-brand-gold-dark sm:h-9 sm:w-9 dark:text-brand-gold" />
                 <span className="absolute -right-4 -top-2 rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
