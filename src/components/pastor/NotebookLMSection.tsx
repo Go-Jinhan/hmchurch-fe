@@ -75,7 +75,7 @@ export default function NotebookLMSection() {
       <div className="absolute bottom-0 left-0 w-full h-48 pointer-events-none z-20 bg-gradient-to-t from-[#D6AF8A] to-transparent dark:from-[#3F2C20] dark:to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-[1px] z-20 bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
 
-      {/* 오라 네온 효과 */}
+      {/* 오라 네온 효과 (데스크톱 및 모바일 최적화) */}
       <div className="hidden sm:block absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400/20 blur-[130px] dark:bg-blue-600/10 pointer-events-none" />
       <div className="hidden sm:block absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-brand-gold/25 blur-[150px] dark:bg-brand-gold/8 pointer-events-none" />
       <div className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full bg-purple-500/12 blur-[120px] dark:bg-purple-500/18 dark:blur-[140px] pointer-events-none" />
@@ -84,12 +84,12 @@ export default function NotebookLMSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* 상단 타이틀 영역 - 웅장한 슬라이드업 & 스케일 등장 */}
+        {/* 상단 타이틀 영역 - 다른 섹션과 100% 동기화된 표준 애니메이션 */}
         <motion.div
-          initial={{ opacity: 0, y: isMobile ? 32 : 48, scale: 0.95 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: isMobile ? 0.5 : 0.8, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
           className="mb-16 text-center transform-gpu"
         >
           <span
@@ -114,12 +114,12 @@ export default function NotebookLMSection() {
           </div>
         </motion.div>
 
-        {/* ⚠️ 구글 로그인 필수 주의 문구 */}
+        {/* ⚠️ 구글 로그인 필수 주의 문구 - 표준 애니메이션 */}
         <motion.div
-          initial={{ opacity: 0, y: isMobile ? 24 : 40, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: isMobile ? 0.5 : 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           className="mx-auto mb-16 max-w-3xl transform-gpu"
         >
           <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/55 bg-white/92 sm:bg-white/70 dark:bg-[#111827]/95 dark:sm:bg-[#111827]/80 backdrop-blur-none sm:backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
@@ -140,21 +140,21 @@ export default function NotebookLMSection() {
           </div>
         </motion.div>
 
-        {/* 2열 고해상도 글래스모피즘 카드 그리드 - 극적이고 과감한 드라마틱 슬라이드업 & 스케일 피어오름 */}
+        {/* 2열 고해상도 글래스모피즘 카드 그리드 - 다른 섹션과 100% 동일한 표준 애니메이션 규격 (y:30/15, duration:0.7/0.35s) */}
         <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-2 lg:gap-10 max-w-6xl mx-auto">
           {NOTEBOOKS.map((item, idx) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: isMobile ? 40 : 64, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: isMobile ? 0.05 : 0.12 }}
+              initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: isMobile ? 0.05 : 0.15 }}
               transition={{
-                duration: isMobile ? 0.55 : 0.8,
-                delay: isMobile ? (idx % 2) * 0.08 : (idx % 2) * 0.12 + Math.floor(idx / 2) * 0.12,
-                ease: [0.16, 1, 0.3, 1],
+                duration: isMobile ? 0.35 : 0.7,
+                delay: isMobile ? (idx % 2) * 0.04 : idx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
               }}
               onClick={() => handleCardClick(item.url)}
-              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/95 sm:bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-transform duration-300 hover:-translate-y-3 hover:scale-[1.015] hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 backdrop-blur-none sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/95 dark:sm:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer transform-gpu"
+              data-glass className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-brand-gold/55 bg-white/95 sm:bg-white/75 p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-transform duration-300 hover:-translate-y-2 hover:bg-white hover:border-brand-gold hover:shadow-[0_20px_50px_rgba(158,111,72,0.22)] sm:rounded-3xl sm:p-9 backdrop-blur-none sm:backdrop-blur-md dark:border-indigo-400/50 dark:bg-slate-800/95 dark:sm:bg-slate-800/90 dark:hover:bg-slate-700/90 dark:hover:border-indigo-300/80 dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.55)] cursor-pointer transform-gpu"
             >
               {/* 뒷배경 네온 글로우 효과 */}
               <div className="absolute -inset-px bg-gradient-to-r from-brand-gold/0 via-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 rounded-3xl transition-opacity duration-300 pointer-events-none -z-10" />
