@@ -243,7 +243,7 @@ export default function SourceCards({
   };
 
   return (
-    <div className="flex w-full flex-col gap-2.5">
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-2.5 overflow-x-hidden">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <button
           type="button"

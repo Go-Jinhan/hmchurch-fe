@@ -145,11 +145,11 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
           isTooltipVisible ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        {indices.slice(0, showAllSources ? undefined : CITATION_PREVIEW_COUNT).map((index) => {
+        {indices.slice(0, showAllSources ? undefined : CITATION_PREVIEW_COUNT).map((index, position) => {
           const source = sources?.[index - 1];
           return source ? (
             <a
-              key={index}
+              key={`${index}-${position}`}
               href={buildSourceLink(source)}
               target="_blank"
               rel="noopener noreferrer"
@@ -161,7 +161,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
             </a>
           ) : (
             <span
-              key={index}
+              key={`${index}-${position}`}
               className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-brand-gold-dark dark:text-brand-gold"
             >
               [{index}]
@@ -551,9 +551,9 @@ export default function MessageBubble({
     }
 
     return (
-      <div className="group/msg flex flex-col items-end">
-        <div className="ozic-fade-in max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-[16px] leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
-          <p className="whitespace-pre-wrap">{content}</p>
+      <div className="group/msg flex min-w-0 flex-col items-end">
+        <div className="ozic-fade-in max-w-[85%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-4 py-2.5 text-[16px] leading-relaxed text-white shadow-md dark:bg-brand-gold dark:text-[#2C1D13]">
+          <p className="whitespace-pre-wrap break-words">{content}</p>
         </div>
         <div className={ACTION_ROW_CLASS}>
           <CopyButton text={content} />
@@ -568,7 +568,11 @@ export default function MessageBubble({
   return (
     <div
       data-glass
-      className="ozic-fade-in max-w-full rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[16px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige"
+      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-5 py-3.5 text-[16px] leading-[1.8] text-brand-navy shadow-sm backdrop-blur-md dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
+        isStreaming && !content
+          ? "w-fit"
+          : "w-full max-w-full overflow-x-hidden break-words"
+      }`}
     >
       {content ? (
         renderMarkdown(content, sources, isStreaming)

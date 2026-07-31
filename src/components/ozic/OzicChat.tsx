@@ -338,7 +338,7 @@ export default function OzicChat() {
     .map((t) => t.content);
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden">
+    <div className="relative flex h-full w-full min-w-0 flex-col overflow-x-hidden overflow-y-hidden">
       {/* 첫 화면 배경 오라 — 입력창과 웰컴 타이틀 뒤에서 화사한 황금빛이 서서히 피어난다 */}
       {isEmpty && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -366,11 +366,11 @@ export default function OzicChat() {
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className={`relative z-10 flex-1 overscroll-contain px-4 md:px-6 ${
-          isEmpty ? "flex flex-col justify-end overflow-hidden" : "overflow-y-auto"
+        className={`relative z-10 min-w-0 flex-1 overscroll-x-none px-4 md:px-6 ${
+          isEmpty ? "flex flex-col justify-end overflow-hidden" : "overflow-x-hidden overflow-y-auto"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 py-6">
+        <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-4 overflow-x-hidden py-6">
           {isEmpty ? (
             <div className="flex flex-col items-center gap-5 text-center">
               <div
@@ -413,7 +413,7 @@ export default function OzicChat() {
                 <div
                   key={i}
                   className={`group/msg flex flex-col gap-2.5 ${
-                    turn.role === "model" ? "w-full max-w-[92%] items-start" : ""
+                    turn.role === "model" ? "w-full min-w-0 max-w-[92%] items-start" : "min-w-0"
                   }`}
                 >
                   <MessageBubble
