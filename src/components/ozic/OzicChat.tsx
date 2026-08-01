@@ -352,8 +352,8 @@ export default function OzicChat() {
       {isEmpty && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <div className="ozic-aura" />
-          {/* 중앙 화사한 핀포인트 코어 글로우 */}
-          <div className="absolute left-1/2 top-[42%] h-[320px] w-[540px] max-w-[85vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#FCE8CC]/80 via-[#E8B884]/40 to-transparent blur-[75px] dark:from-[#EAD0B9]/30 dark:via-[#9E6F48]/20" />
+          {/* 중앙 화사한 핀포인트 코어 글로우 (prod 스타일 샴페인 황금 빛번짐) */}
+          <div className="absolute left-1/2 top-[38%] h-[360px] w-[580px] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#FDE8CB] via-[#EBB881]/60 to-transparent blur-[70px] dark:from-[#EAD0B9]/40 dark:via-[#A8764B]/25" />
         </div>
       )}
 
@@ -367,14 +367,14 @@ export default function OzicChat() {
       >
         <div
           className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-hidden ${
-            isEmpty ? "my-auto gap-3 py-2 pb-6 sm:gap-4 sm:pb-8" : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
+            isEmpty ? "my-auto gap-4 py-2 pb-6 sm:gap-6 sm:pb-8" : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
           }`}
         >
           {isEmpty ? (
-            <div className="flex flex-col items-center gap-3 text-center sm:gap-4">
+            <div className="flex flex-col items-center text-center">
               <div
                 data-glass
-                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-3.5 sm:p-5 backdrop-blur-md"
+                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-3.5 sm:p-5 backdrop-blur-md mb-3 sm:mb-4"
               >
                 <Sparkles className="h-7 w-7 text-brand-gold-dark sm:h-9 sm:w-9 dark:text-brand-gold" />
                 <span className="absolute -right-4 -top-2 rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
@@ -393,7 +393,9 @@ export default function OzicChat() {
                   한마음개혁교회 AI Agent입니다.
                 </p>
               </div>
-              <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+
+              {/* 헬퍼 버튼 무리 — 상단 Title 영역과 하단 인풋 창 사이 수직 중앙에 알맞게 오도록 마진 배치 */}
+              <div className="mt-5 sm:mt-7 md:mt-8 flex flex-wrap justify-center gap-1.5 sm:gap-2">
                 {SUGGESTED_HELPER_CHIPS.map((question) => (
                   <button
                     key={question}
