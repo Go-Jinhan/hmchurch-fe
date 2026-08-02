@@ -611,7 +611,7 @@ export default function MessageBubble({
         sources &&
         sources.length > 0 && (
           <div
-            className={`flex items-start gap-1.5 pt-3 text-[11px] font-medium leading-relaxed text-brand-navy-light/55 dark:text-brand-grey/55 ${
+            className={`flex items-start gap-1.5 pt-3 text-[11px] font-semibold leading-relaxed text-brand-gold-dark dark:text-brand-gold ${
               notebookId ? "" : "mt-3.5 border-t border-brand-gold/15 dark:border-brand-gold/10"
             }`}
           >
