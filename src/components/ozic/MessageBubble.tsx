@@ -571,6 +571,11 @@ export default function MessageBubble({
 
   // 액션 행(복사/다시 생성)은 여기서 렌더링하지 않는다.
   // 참고자료 카드까지 포함한 전체 답변의 맨 아래에 와야 하므로 OzicChat이 직접 배치한다.
+  const isDeclined =
+    content.includes("답변을 드릴 수 없습니다") ||
+    content.includes("자료에 해당 내용이 없어") ||
+    content.includes("자료를 찾지 못했습니다");
+
   return (
     <div
       data-glass
@@ -594,12 +599,27 @@ export default function MessageBubble({
       )}
       {content &&
         !isStreaming &&
-        notebookId &&
-        !content.includes("답변을 드릴 수 없습니다") &&
-        !content.includes("자료에 해당 내용이 없어") &&
-        !content.includes("자료를 찾지 못했습니다") && (
+        !isDeclined &&
+        notebookId && (
           <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
             <NotebookCard notebookId={notebookId} />
+          </div>
+        )}
+      {content &&
+        !isStreaming &&
+        !isDeclined &&
+        sources &&
+        sources.length > 0 && (
+          <div
+            className={`flex items-start gap-1.5 pt-3 text-[11px] font-medium leading-relaxed text-brand-navy-light/55 dark:text-brand-grey/55 ${
+              notebookId ? "" : "mt-3.5 border-t border-brand-gold/15 dark:border-brand-gold/10"
+            }`}
+          >
+            <span className="shrink-0" aria-hidden="true">⚠️</span>
+            <span>
+              OZic이는 정확하지 않을 수 있으니, 출처 참고 자료를 다시 한 번 자세히 확인해 주시고
+              중요한 질문은 신원균 목사님께 직접 상담받으시길 권장합니다.
+            </span>
           </div>
         )}
     </div>
