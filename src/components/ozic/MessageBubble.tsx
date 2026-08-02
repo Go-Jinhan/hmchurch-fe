@@ -16,6 +16,7 @@ import type { OzicSource } from "@/lib/ozicApi";
 function CitationRef({ index, source }: { index: number; source?: OzicSource }) {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
   const [tooltipDirection, setTooltipDirection] = useState<"above" | "below">("above");
+  const [horizontalDirection, setHorizontalDirection] = useState<"left" | "right">("left");
   const triggerRef = useRef<HTMLSpanElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -32,9 +33,9 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
   const openTooltip = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     if (triggerRef.current) {
-      setTooltipDirection(
-        triggerRef.current.getBoundingClientRect().top < window.innerHeight / 2 ? "below" : "above",
-      );
+      const rect = triggerRef.current.getBoundingClientRect();
+      setTooltipDirection(rect.top < window.innerHeight / 2 ? "below" : "above");
+      setHorizontalDirection(rect.left > window.innerWidth - 340 ? "right" : "left");
     }
     setIsTooltipOpen(true);
   };
@@ -63,11 +64,12 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
       </a>
       {/*
         z-index를 답변 버블의 [data-glass]::after 광택 효과(z-30)보다 확실히 높게 둔다.
-        같은 z-30이면 나중에 그려지는 ::after가 이겨서 툴팁이 버블 테두리 아래에 깔려 보인다.
         solid: 뒤 답변 텍스트가 비쳐 보이지 않도록 불투명 배경을 쓴다.
       */}
       <span
-        className={`absolute left-0 z-[100] w-80 max-w-[75vw] shadow-lg transition-opacity duration-150 ${
+        className={`absolute z-[100] w-80 max-w-[85vw] shadow-2xl transition-opacity duration-150 ${
+          horizontalDirection === "right" ? "right-0" : "left-0"
+        } ${
           tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
         } ${
           isTooltipOpen ? "visible opacity-100" : "invisible opacity-0"
@@ -84,6 +86,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
   const [showAllSources, setShowAllSources] = useState(false);
   const [tooltipDirection, setTooltipDirection] = useState<"above" | "below">("above");
+  const [horizontalDirection, setHorizontalDirection] = useState<"left" | "right">("left");
   const triggerRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -110,6 +113,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
         (tooltipHeight > 260 && spaceBelow >= tooltipHeight) ||
         (spaceAbove < tooltipHeight && spaceBelow >= spaceAbove);
       setTooltipDirection(shouldOpenBelow ? "below" : "above");
+      setHorizontalDirection(triggerRect.left > window.innerWidth - 340 ? "right" : "left");
     }
     setIsTooltipVisible(true);
   };
@@ -139,7 +143,9 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
       </span>
       <span
         ref={tooltipRef}
-        className={`absolute left-0 z-[100] flex w-80 max-w-[75vw] max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-lg transition-opacity duration-150 dark:bg-[#4A3524] ${
+        className={`absolute z-[100] flex w-80 max-w-[85vw] max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-2xl transition-opacity duration-150 dark:bg-[#4A3524] ${
+          horizontalDirection === "right" ? "right-0" : "left-0"
+        } ${
           tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
         } ${
           isTooltipVisible ? "visible opacity-100" : "invisible opacity-0"
@@ -571,7 +577,7 @@ export default function MessageBubble({
       className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-3.5 py-2.5 text-[14px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md md:px-5 md:py-3.5 md:text-[15px] md:leading-[1.8] dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
         isStreaming && !content
           ? "w-fit"
-          : "w-full max-w-full overflow-x-hidden break-words"
+          : "w-full max-w-full overflow-visible break-words"
       }`}
     >
       {content ? (

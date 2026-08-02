@@ -362,11 +362,11 @@ export default function OzicChat() {
         ref={scrollRef}
         onScroll={handleScroll}
         className={`relative z-10 min-w-0 flex-1 overscroll-x-none px-3 md:px-6 ${
-          isEmpty ? "flex flex-col justify-center overflow-y-auto" : "overflow-x-hidden overflow-y-auto"
+          isEmpty ? "flex flex-col justify-center overflow-y-auto" : "overflow-x-visible overflow-y-auto"
         }`}
       >
         <div
-          className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-hidden ${
+          className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-visible ${
             isEmpty ? "my-auto gap-4 py-2 pb-6 sm:gap-6 sm:pb-8" : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
           }`}
         >
