@@ -155,9 +155,7 @@ export default function ChatInput({
           placeholder={
             isListening
               ? "듣고 있습니다. 말씀해 주세요..."
-              : isMobileViewport
-                ? "설교·신학에 관한 질문을 입력해 주세요"
-                : "목사님의 설교와 신학 자료에 대해 질문해 보세요"
+              : "성경, 교리, 신학에 대해 질문해 보세요."
           }
           className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-1 text-base leading-normal text-brand-navy outline-none placeholder:text-xs placeholder:leading-normal placeholder:text-brand-navy-light/40 md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40"
         />

@@ -35,7 +35,7 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
     if (triggerRef.current) {
       const rect = triggerRef.current.getBoundingClientRect();
       setTooltipDirection(rect.top < window.innerHeight / 2 ? "below" : "above");
-      setHorizontalDirection(rect.left > window.innerWidth - 340 ? "right" : "left");
+      setHorizontalDirection(rect.left > window.innerWidth / 2 ? "right" : "left");
     }
     setIsTooltipOpen(true);
   };
@@ -113,7 +113,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
         (tooltipHeight > 260 && spaceBelow >= tooltipHeight) ||
         (spaceAbove < tooltipHeight && spaceBelow >= spaceAbove);
       setTooltipDirection(shouldOpenBelow ? "below" : "above");
-      setHorizontalDirection(triggerRect.left > window.innerWidth - 340 ? "right" : "left");
+      setHorizontalDirection(triggerRect.left > window.innerWidth / 2 ? "right" : "left");
     }
     setIsTooltipVisible(true);
   };
@@ -582,7 +582,7 @@ export default function MessageBubble({
       className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-3.5 py-2.5 text-[14px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md md:px-5 md:py-3.5 md:text-[15px] md:leading-[1.8] dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
         isStreaming && !content
           ? "w-fit"
-          : "w-full max-w-full overflow-x-hidden break-words [overflow-wrap:anywhere]"
+          : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
       }`}
     >
       {content ? (
