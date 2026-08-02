@@ -67,7 +67,7 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
         solid: 뒤 답변 텍스트가 비쳐 보이지 않도록 불투명 배경을 쓴다.
       */}
       <span
-        className={`absolute z-[100] w-80 max-w-[85vw] shadow-2xl transition-opacity duration-150 ${
+        className={`absolute z-[100] w-72 sm:w-80 max-w-[calc(100vw-3rem)] shadow-2xl transition-opacity duration-150 ${
           horizontalDirection === "right" ? "right-0" : "left-0"
         } ${
           tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
@@ -143,7 +143,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
       </span>
       <span
         ref={tooltipRef}
-        className={`absolute z-[100] flex w-80 max-w-[85vw] max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-2xl transition-opacity duration-150 dark:bg-[#4A3524] ${
+        className={`absolute z-[100] flex w-72 sm:w-80 max-w-[calc(100vw-3rem)] max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-2xl transition-opacity duration-150 dark:bg-[#4A3524] ${
           horizontalDirection === "right" ? "right-0" : "left-0"
         } ${
           tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
@@ -582,7 +582,7 @@ export default function MessageBubble({
       className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-3.5 py-2.5 text-[14px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md md:px-5 md:py-3.5 md:text-[15px] md:leading-[1.8] dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
         isStreaming && !content
           ? "w-fit"
-          : "w-full max-w-full overflow-visible break-words"
+          : "w-full max-w-full overflow-x-hidden break-words [overflow-wrap:anywhere]"
       }`}
     >
       {content ? (
