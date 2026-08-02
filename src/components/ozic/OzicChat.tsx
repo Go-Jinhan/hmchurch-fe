@@ -33,7 +33,7 @@ const SUGGESTED_QUESTIONS = [
   "웨스트민스터 신앙고백서는 어떤 문서인가요?",
 ];
 /** 이 값(px)보다 하단에서 멀어지면 자동 스크롤을 멈추고 "맨 아래로" 버튼을 노출 */
-const STICK_TO_BOTTOM_THRESHOLD = 80;
+const STICK_TO_BOTTOM_THRESHOLD = 50;
 /** 스트림 델타를 한 프레임에 표시할 최대 글자 수 — 덩어리 출력 대신 부드러운 타이핑 효과 */
 const STREAM_CHARS_PER_FRAME = 3;
 
@@ -86,22 +86,8 @@ export default function OzicChat() {
     const el = scrollRef.current;
     if (!el || !stickToBottom) return;
 
-    let frame: number | null = null;
-    const scrollSmoothly = () => {
-      const target = el.scrollHeight - el.clientHeight;
-      const remaining = target - el.scrollTop;
-      if (Math.abs(remaining) < 1) {
-        el.scrollTop = target;
-        return;
-      }
-      el.scrollTop += remaining * 0.2;
-      frame = requestAnimationFrame(scrollSmoothly);
-    };
-
-    scrollSmoothly();
-    return () => {
-      if (frame !== null) cancelAnimationFrame(frame);
-    };
+    // 사용자가 하단 부근에 있을 때만 새 답변 텍스트 수신 시 바닥 고정 유지
+    el.scrollTop = el.scrollHeight - el.clientHeight;
   }, [turns, stickToBottom]);
 
   // 외부(GNB 헤더 등)에서 트리거하는 새 대화 이벤트 수신
@@ -126,13 +112,14 @@ export default function OzicChat() {
     const el = scrollRef.current;
     if (!el) return;
     const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    // 바닥과의 거리가 조금이라도 떨어지면(사용자가 위로 스크롤하면) 하단 자동 고정을 해제하여 자유로운 스크롤 허용
     setStickToBottom(distanceFromBottom < STICK_TO_BOTTOM_THRESHOLD);
   };
 
   const scrollToBottom = () => {
     const el = scrollRef.current;
     if (!el) return;
-    el.scrollTop = el.scrollHeight;
+    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
     setStickToBottom(true);
   };
 
