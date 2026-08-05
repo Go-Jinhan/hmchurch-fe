@@ -18,6 +18,7 @@ export interface OzicSource {
 type OzicStreamEvent =
   | { type: "sources"; items: OzicSource[] }
   | { type: "delta"; text: string }
+  | { type: "reset" }
   | { type: "notebook"; id: string }
   | { type: "done" }
   | { type: "error"; message: string };
@@ -25,6 +26,8 @@ type OzicStreamEvent =
 export interface OzicStreamHandlers {
   onSources: (items: OzicSource[]) => void;
   onDelta: (text: string) => void;
+  /** 서버가 답변을 재생성하므로 지금까지 받은 delta를 버려야 할 때 호출된다 */
+  onReset: () => void;
   onNotebook: (id: string) => void;
   onError: (message: string) => void;
 }
@@ -80,6 +83,9 @@ export async function streamOzicChat(
         break;
       case "delta":
         handlers.onDelta(event.text);
+        break;
+      case "reset":
+        handlers.onReset();
         break;
       case "notebook":
         handlers.onNotebook(event.id);
