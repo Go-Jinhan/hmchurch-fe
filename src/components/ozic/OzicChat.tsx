@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowDown, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowDown, RotateCcw } from "lucide-react";
 import { streamOzicChat, type OzicMessage, type OzicSource } from "@/lib/ozicApi";
 import MessageBubble, {
   ACTION_ROW_CLASS,
@@ -44,6 +44,7 @@ export default function OzicChat() {
   const [stickToBottom, setStickToBottom] = useState(true);
   /** 첫 대화 전 — 웰컴 화면과 입력창을 화면 중앙에 배치한다 */
   const isEmpty = turns.length === 0;
+
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputAreaRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -373,24 +374,17 @@ export default function OzicChat() {
       >
         <div
           className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-hidden ${
-            isEmpty ? "my-auto gap-4 py-2 pb-6 sm:gap-6 sm:pb-8" : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
+            isEmpty
+              ? "my-auto translate-y-6 gap-4 py-2 pb-6 sm:translate-y-8 sm:gap-6 sm:pb-8"
+              : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
           }`}
         >
           {isEmpty ? (
             <div className="flex flex-col items-center text-center">
-              <div
-                data-glass
-                className="relative rounded-3xl border-2 border-brand-gold/40 bg-brand-gold/10 p-3.5 sm:p-5 backdrop-blur-md mb-3 sm:mb-4"
-              >
-                <Sparkles className="h-7 w-7 text-brand-gold-dark sm:h-9 sm:w-9 dark:text-brand-gold" />
-                <span className="absolute -right-4 -top-2 rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
-                  BETA
-                </span>
-              </div>
               <div>
                 <h1 className="text-xl font-black tracking-tight sm:text-2xl md:text-3xl">
                   <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] bg-clip-text text-transparent dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A]">
-                    OZic<span className="text-[0.62em]">(오직)</span>이에게 질문해보세요.
+                    OZic에서 질문해보세요.
                   </span>
                 </h1>
                 {/* 배경 오라 위에 얹히므로 대비를 충분히 확보한다 */}
@@ -419,13 +413,8 @@ export default function OzicChat() {
               const isLastModelTurn = turn.role === "model" && i === turns.length - 1;
               const showActions = turn.role === "model" && turn.content && !isStreaming;
 
-              return (
-                <div
-                  key={i}
-                  className={`group/msg flex flex-col gap-2.5 ${
-                    turn.role === "model" ? "w-full min-w-0 max-w-[92%] items-start" : "min-w-0"
-                  }`}
-                >
+              const turnBody = (
+                <>
                   <MessageBubble
                     role={turn.role}
                     content={turn.content}
@@ -468,6 +457,17 @@ export default function OzicChat() {
                       {turn.error}
                     </p>
                   )}
+                </>
+              );
+
+              return (
+                <div
+                  key={i}
+                  className={`group/msg flex flex-col gap-2.5 ${
+                    turn.role === "model" ? "w-full min-w-0 max-w-[92%] items-start" : "min-w-0"
+                  }`}
+                >
+                  {turnBody}
                 </div>
               );
             })
@@ -511,7 +511,7 @@ export default function OzicChat() {
                 : "text-brand-navy-light/50 dark:text-brand-grey/50"
             }`}
           >
-            OZic이는 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
+            OZic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
           </p>
         </div>
       </div>
