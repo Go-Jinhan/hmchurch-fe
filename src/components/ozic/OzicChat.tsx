@@ -160,6 +160,24 @@ export default function OzicChat() {
     }
   };
 
+  /**
+   * 서버가 답변을 재생성할 때 호출된다.
+   * 아직 화면에 그려지지 않은 대기분과 이미 그려진 본문을 모두 비워,
+   * 중간에 끊긴 답변과 새 답변이 뒤섞이지 않게 한다.
+   */
+  const resetDelta = (targetIndex: number) => {
+    pendingDeltaRef.current = "";
+    if (deltaFrameRef.current !== null) {
+      cancelAnimationFrame(deltaFrameRef.current);
+      deltaFrameRef.current = null;
+    }
+    deltaTargetRef.current = null;
+    // 렌더 완료를 기다리던 쪽이 멈추지 않도록 대기 중인 drain을 풀어준다
+    pendingDeltaDrainRef.current?.();
+    pendingDeltaDrainRef.current = null;
+    updateTurnAt(targetIndex, (turn) => ({ ...turn, content: "" }));
+  };
+
   const drainQueuedDeltas = () =>
     new Promise<void>((resolve) => {
       if (!pendingDeltaRef.current && deltaFrameRef.current === null) {
@@ -182,6 +200,7 @@ export default function OzicChat() {
         {
           onSources: (items) => updateTurnAt(targetIndex, (t) => ({ ...t, sources: items })),
           onDelta: (text) => queueDelta(targetIndex, text),
+          onReset: () => resetDelta(targetIndex),
           onNotebook: (id) => updateTurnAt(targetIndex, (t) => ({ ...t, notebookId: id })),
           onError: (message) => updateTurnAt(targetIndex, (t) => ({ ...t, error: message })),
         },
