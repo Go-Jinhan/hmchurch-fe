@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Moon, SunMedium } from "lucide-react";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -10,6 +11,7 @@ import {
   PASTOR_PHONE,
 } from "@/data/churchLinks";
 import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
+import { useTheme } from "@/hooks/useTheme";
 
 const FOOTER_SITEMAP = [
   {
@@ -67,6 +69,7 @@ export default function Footer() {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [isNameCopied, setIsNameCopied] = useState(false);
   const [isAccountCopied, setIsAccountCopied] = useState(false);
+  const { theme, mounted, toggleTheme } = useTheme();
 
   // 어드민 페이지에서는 Footer를 숨깁니다.
   if (pathname?.startsWith("/admin")) {
@@ -282,10 +285,34 @@ export default function Footer() {
 
           <span className="hidden xl:inline text-brand-gold/30">|</span>
 
-          {/* 온라인 채널 */}
-          <div className="flex items-center gap-x-3 text-xs">
-            <span className="font-bold text-brand-navy dark:text-brand-grey mr-1 whitespace-nowrap">온라인 채널:</span>
-            <div className="flex items-center gap-2.5">
+          {/* 온라인 채널 (데스크톱에서는 위에 테마 전환 버튼 노출) */}
+          <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="테마 전환"
+              aria-pressed={mounted && theme === "dark"}
+              data-glass
+              className="hidden xl:inline-flex relative isolate overflow-hidden cursor-pointer items-center gap-2.5 self-end rounded-full border border-brand-gold/35 bg-white/40 dark:border-white/12 dark:bg-white/[0.06] px-3 py-1.5 text-brand-navy-light transition-all duration-300 hover:border-brand-gold/50"
+            >
+              <SunMedium
+                aria-hidden="true"
+                className={`h-3.5 w-3.5 transition-colors ${
+                  mounted && theme === "light" ? "text-brand-gold" : "text-brand-navy-light/50 dark:text-brand-grey/50"
+                }`}
+              />
+              <span className="h-3 w-px bg-brand-gold/20" />
+              <Moon
+                aria-hidden="true"
+                className={`h-3.5 w-3.5 transition-colors ${
+                  mounted && theme === "dark" ? "text-brand-gold" : "text-brand-navy-light/50 dark:text-brand-grey/50"
+                }`}
+              />
+            </button>
+
+            <div className="flex items-center gap-x-3 text-xs">
+              <span className="font-bold text-brand-navy dark:text-brand-grey mr-1 whitespace-nowrap">온라인 채널:</span>
+              <div className="flex items-center gap-2.5">
               {[
                 { name: "naverCafe", label: "네이버 카페", href: CHURCH_LINKS.naverCafe.href },
                 { name: "youtube", label: "유튜브", href: CHURCH_LINKS.youtube.href },
@@ -321,6 +348,7 @@ export default function Footer() {
                   </a>
                 </div>
               ))}
+              </div>
             </div>
           </div>
         </div>
