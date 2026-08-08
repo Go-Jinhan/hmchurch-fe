@@ -9,7 +9,7 @@ export type UserGender = "MALE" | "FEMALE";
 
 export const PROFILE_AVATAR_IMAGES: Record<ProfileAvatar, string> = {
   DEFAULT: "/images/avatars/default-avatar.svg",
-  PASTOR: "/images/pastor-profile.png",
+  PASTOR: "/images/pastor-profile.jpg",
 };
 
 const FEMALE_DEFAULT_AVATAR_IMAGE = "/images/avatars/default-avatar-female.svg";

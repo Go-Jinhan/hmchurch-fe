@@ -17,14 +17,14 @@ type ParkingGuideImage = {
 
 const INTERNAL_PARKING_IMAGES: ParkingGuideImage[] = [
   {
-    src: "/images/contact/parking_internal_route.png",
+    src: "/images/contact/parking_internal_route.jpg",
     alt: "지하 주차장 뒷길로 가는 길 안내",
     title: "지하 주차장 뒷길 진입 안내",
     width: 1448,
     height: 1086,
   },
   {
-    src: "/images/contact/parking_internal_entrance.png",
+    src: "/images/contact/parking_internal_entrance.jpg",
     alt: "건물 내 지하 주차장 입구",
     title: "지하 주차장 입구",
     width: 1086,

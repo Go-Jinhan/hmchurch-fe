@@ -42,7 +42,7 @@ export default function VisionDetailSection() {
         >
           {/* Background Image: 5-solas.png */}
           <Image
-            src="/images/5-solas.png"
+            src="/images/5-solas.jpg"
             alt="교회 벽면 5대 솔라"
             fill
             priority

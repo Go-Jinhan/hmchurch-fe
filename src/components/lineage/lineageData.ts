@@ -32,7 +32,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "북아프리카 타가스테",
     activityPlace: "북아프리카 히포",
     keyWorks: "고백록, 신국론, 삼위일체론, 기독교 교양",
-    portrait: "/images/forefather/어거스틴.png",
+    portrait: "/images/forefather/어거스틴.jpg",
   },
   {
     name: "칼빈",
@@ -47,7 +47,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "프랑스 누아용",
     activityPlace: "스위스 제네바",
     keyWorks: "기독교 강요, 제네바 요리문답, 성경 주석(로마서, 시편 등)",
-    portrait: "/images/forefather/존칼빈.png",
+    portrait: "/images/forefather/존칼빈.jpg",
   },
   {
     name: "낙스",
@@ -62,7 +62,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "스코틀랜드 해딩턴",
     activityPlace: "스코틀랜드 에든버러",
     keyWorks: "스코틀랜드 종교개혁사, 제1 치리서, 예정론에 관한 소고",
-    portrait: "/images/forefather/존낙스.png",
+    portrait: "/images/forefather/존낙스.jpg",
   },
   {
     name: "베자",
@@ -77,7 +77,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "프랑스 베즐레",
     activityPlace: "스위스 제네바",
     keyWorks: "신약성경 라틴어 번역 및 주석, 기독교 신앙고백",
-    portrait: "/images/forefather/베자.png",
+    portrait: "/images/forefather/베자.jpg",
   },
   {
     name: "폴라누스",
@@ -92,7 +92,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "독일 트로파우",
     activityPlace: "스위스 바젤",
     keyWorks: "기독교 신학 체계 (Syntagma Theologiae Christianae)",
-    portrait: "/images/forefather/폴라누스.png",
+    portrait: "/images/forefather/폴라누스.jpg",
   },
   {
     name: "튜레틴",
@@ -107,7 +107,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "스위스 제네바",
     activityPlace: "스위스 제네바",
     keyWorks: "변증신학 강요 (전 3권), 그리스도의 만족에 관하여",
-    portrait: "/images/forefather/튜레틴.png",
+    portrait: "/images/forefather/튜레틴.jpg",
   },
   {
     name: "핫지",
@@ -122,7 +122,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "미국 필라델피아",
     activityPlace: "미국 프린스턴",
     keyWorks: "조직신학 (전 3권), 로마서 주석, 고린도전서 주석",
-    portrait: "/images/forefather/핫지.png",
+    portrait: "/images/forefather/핫지.jpg",
   },
   {
     name: "워필드",
@@ -137,7 +137,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "미국 켄터키",
     activityPlace: "미국 프린스턴",
     keyWorks: "성경의 영감과 권위, 개혁신학과 정통주의, 칼빈과 칼빈주의",
-    portrait: "/images/forefather/워필드.png",
+    portrait: "/images/forefather/워필드.jpg",
   },
   {
     name: "카이퍼",
@@ -152,7 +152,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "네덜란드 마슬라위스",
     activityPlace: "네덜란드 암스테르담",
     keyWorks: "칼빈주의 강연, 일반은혜론, 성령의 사역, 반혁명 국가학",
-    portrait: "/images/forefather/카이퍼.png",
+    portrait: "/images/forefather/카이퍼.jpg",
   },
   {
     name: "바빙크",
@@ -167,7 +167,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "네덜란드 호헤베인",
     activityPlace: "네덜란드 캄펜 & 암스테르담",
     keyWorks: "개혁교의학 (전 4권), 하나님의 큰 일, 찬양의 제사",
-    portrait: "/images/forefather/바빙크.png",
+    portrait: "/images/forefather/바빙크.jpg",
   },
   {
     name: "벌콥",
@@ -182,7 +182,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "네덜란드 에먼",
     activityPlace: "미국 그랜드래피즈",
     keyWorks: "조직신학 (Systematic Theology), 기독교 교리사",
-    portrait: "/images/forefather/벌콥.png",
+    portrait: "/images/forefather/벌콥.jpg",
   },
   {
     name: "메이첸",
@@ -197,7 +197,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "미국 메릴랜드",
     activityPlace: "미국 웨스트민스터 신학교",
     keyWorks: "기독교와 자유주의, 바울 종교의 기원, 신약 헬라어 입문",
-    portrait: "/images/forefather/메이첸.png",
+    portrait: "/images/forefather/메이첸.jpg",
   },
   {
     name: "반 틸",
@@ -212,7 +212,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "네덜란드 흐로테하스트",
     activityPlace: "미국 웨스트민스터 신학교",
     keyWorks: "변증학, 기독교 지식론, 칼빈주의 변증학",
-    portrait: "/images/forefather/반틸.png",
+    portrait: "/images/forefather/반틸.jpg",
   },
   {
     name: "박형룡 박사",
@@ -227,7 +227,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "평안북도 벽동",
     activityPlace: "대한민국 서울",
     keyWorks: "교의신학 (전 7권), 기독교 근대신학 난제 선평",
-    portrait: "/images/forefather/박형룡박사.png",
+    portrait: "/images/forefather/박형룡박사.jpg",
   },
   {
     name: "박윤선 박사",
@@ -242,7 +242,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "평안북도 철산",
     activityPlace: "대한민국 서울 & 부산",
     keyWorks: "성경 주석 (신구약 66권 전권), 개혁주의 신학, 성경신학",
-    portrait: "/images/forefather/박윤선박사.png",
+    portrait: "/images/forefather/박윤선박사.jpg",
   },
   {
     name: "조석만 박사",
@@ -257,7 +257,7 @@ export const THEOLOGICAL_LINEAGE: TheologicalLineagePerson[] = [
     birthPlace: "함경남도 함흥",
     activityPlace: "대한민국 안양",
     keyWorks: "조직신학 (상/하), 성경적 구원론, 개혁파 성령론",
-    portrait: "/images/forefather/조석만박사.png",
+    portrait: "/images/forefather/조석만박사.jpg",
   },
 ].sort((a, b) => a.birthYear - b.birthYear);
 

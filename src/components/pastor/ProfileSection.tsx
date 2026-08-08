@@ -73,7 +73,7 @@ export default function ProfileSection({ onOpenModal }: ProfileSectionProps) {
             <div className="absolute inset-0 bg-brand-beige/10 dark:bg-brand-navy-light/5 pointer-events-none z-10" />
 
             <Image
-              src="/images/pastor-profile.png"
+              src="/images/pastor-profile.jpg"
               alt="신원균 담임목사"
               fill
               sizes="(max-width: 1024px) 100vw, 400px"
