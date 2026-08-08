@@ -30,48 +30,10 @@ export function DesktopAuth({ mounted, theme, onToggleTheme }: DesktopAuthProps)
     router.push("/");
   };
 
+  // 미인증 상태에서는 헤더에 노출할 것이 없다.
+  // 테마 전환은 Footer로 이동했다.
   if (status !== "authenticated" || !user) {
-    return (
-      <button
-        type="button"
-        onClick={onToggleTheme}
-        className="inline-flex cursor-pointer items-center justify-center p-1 text-brand-navy transition-colors hover:text-brand-gold dark:text-brand-grey dark:hover:text-white"
-        aria-label="테마 전환"
-        aria-pressed={mounted && theme === "dark"}
-      >
-        {mounted && theme === "dark" ? (
-          <svg
-            aria-hidden="true"
-            className="h-5.5 w-5.5 text-brand-gold transition-colors"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-            />
-          </svg>
-        ) : (
-          <svg
-            aria-hidden="true"
-            className="h-5.5 w-5.5 text-brand-gold transition-colors"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z"
-            />
-          </svg>
-        )}
-      </button>
-    );
+    return null;
   }
 
   const label = user.nickname || user.name || "회원";

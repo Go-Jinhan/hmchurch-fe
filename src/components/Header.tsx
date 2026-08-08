@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronUp, Moon, RotateCcw, SunMedium } from "lucide-react";
+import { ChevronDown, ChevronUp, Moon, RotateCcw, Sparkles, SunMedium } from "lucide-react";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -13,6 +13,7 @@ import {
 } from "@/data/churchLinks";
 import ChannelIcon from "@/components/ChannelIcon";
 import { DesktopAuth, MobileAuth } from "@/components/auth/HeaderAuth";
+import { useTheme } from "@/hooks/useTheme";
 
 const NAV_ITEMS = [
   {
@@ -103,50 +104,7 @@ export default function Header() {
     window.setTimeout(() => setIsNameCopied(false), 1800);
   };
 
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-      // 사용자가 수동 설정한 테마가 없으면 기본값은 다크모드("dark")
-      const initialTheme = savedTheme || "dark";
-      setTheme(initialTheme);
-      setMounted(true);
-      document.documentElement.classList.toggle("dark", initialTheme === "dark");
-    }, 0);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const setColorTheme = (nextTheme: "light" | "dark") => {
-    // 테마 토글 시 레이아웃/스크롤바 경련(flicker)을 방지하기 위해 찰나 동안 트랜지션을 끕니다.
-    const css = document.createElement("style");
-    css.appendChild(
-      document.createTextNode(
-        `* { -webkit-transition: none !important; -moz-transition: none !important; -o-transition: none !important; -ms-transition: none !important; transition: none !important; }`
-      )
-    );
-    document.head.appendChild(css);
-
-    setTheme(nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
-    localStorage.setItem("theme", nextTheme);
-
-    window.getComputedStyle(css).opacity;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (document.head.contains(css)) {
-          document.head.removeChild(css);
-        }
-      });
-    });
-  };
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "light" ? "dark" : "light";
-    setColorTheme(nextTheme);
-  };
+  const { theme, mounted, toggleTheme } = useTheme();
 
   const toggleMobileMenu = () => {
     if (isMobileMenuOpen) {
@@ -358,6 +316,22 @@ export default function Header() {
               );
             })}
           </nav>
+
+          <div className="relative group/ozic-tooltip">
+            {/* 툴팁 뱃지 — 헤더가 화면 최상단에 고정돼 있어 버튼 아래쪽으로 노출 */}
+            <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 text-[11px] font-semibold text-white dark:text-[#2A1B12] bg-[#583F2F] dark:bg-brand-gold rounded-md opacity-0 -translate-y-1 group-hover/ozic-tooltip:opacity-100 group-hover/ozic-tooltip:translate-y-0 transition-all duration-300 pointer-events-none whitespace-nowrap z-30 shadow-md">
+              분당한마음개혁교회 AI Agent입니다.
+              {/* 말꼬리 화살표 */}
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-[#583F2F] dark:border-b-brand-gold" />
+            </span>
+
+            <Link
+              href="/ozic"
+              className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold/45 bg-gradient-to-br from-white/70 via-white/35 to-white/15 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-navy shadow-[0_2px_8px_rgba(88,63,47,0.12)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md transition-all duration-300 hover:border-brand-gold/60 hover:text-brand-gold dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] dark:text-brand-grey dark:ring-white/8 dark:hover:text-brand-gold"
+            >
+              OZic AI
+            </Link>
+          </div>
 
           <DesktopAuth
             mounted={mounted}
@@ -653,6 +627,17 @@ export default function Header() {
                       </a>
                     );
                   })}
+
+                  {/* OZic AI 바로가기 */}
+                  <Link
+                    href="/ozic"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    data-glass
+                    className="relative isolate overflow-hidden w-full flex items-center justify-center gap-1.5 py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-brand-gold" aria-hidden="true" />
+                    <span>OZic AI</span>
+                  </Link>
                 </div>
               </motion.div>
             </motion.div>
