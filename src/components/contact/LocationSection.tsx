@@ -430,15 +430,18 @@ export default function LocationSection() {
                 height={1200}
                 unoptimized
                 sizes="100vw"
-                className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl"
+                onClick={() => setSelectedEntranceImage(null)}
+                className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl cursor-zoom-out"
               />
               <button
                 type="button"
                 onClick={() => setSelectedEntranceImage(null)}
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/55 text-xl text-white transition-colors hover:bg-black/75"
-                aria-label="확대 이미지 닫기"
+                className="absolute -top-12 right-0 text-white hover:text-brand-gold transition-colors p-2 cursor-pointer flex items-center gap-1 text-sm font-semibold"
               >
-                ×
+                <span>닫기</span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
               </button>
             </motion.div>
           </motion.div>
