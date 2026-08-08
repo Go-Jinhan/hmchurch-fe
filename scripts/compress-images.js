@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- standalone CommonJS Node script, not part of the app bundle */
 const sharp = require("sharp");
 const fs = require("fs");
 const path = require("path");
@@ -10,7 +11,7 @@ async function toJpeg(relPath, { width, quality = 82 } = {}) {
   const newPath = path.join(ROOT, newRelPath);
 
   const before = fs.statSync(oldPath).size;
-  let pipeline = sharp(oldPath);
+  let pipeline = sharp(oldPath).rotate(); // auto-orient from EXIF before the tag is stripped on encode
   if (width) pipeline = pipeline.resize({ width, withoutEnlargement: true });
   const buffer = await pipeline.jpeg({ quality, mozjpeg: true }).toBuffer();
 
@@ -31,7 +32,7 @@ async function toPngPalette(relPath, { width, quality = 85 } = {}) {
   const filePath = path.join(ROOT, relPath);
   const before = fs.statSync(filePath).size;
 
-  let pipeline = sharp(filePath);
+  let pipeline = sharp(filePath).rotate(); // auto-orient from EXIF before the tag is stripped on encode
   if (width) pipeline = pipeline.resize({ width, withoutEnlargement: true });
   const buffer = await pipeline
     .png({ compressionLevel: 9, palette: true, quality })
