@@ -25,7 +25,7 @@ const FOOTER_SITEMAP = [
     href: "/about",
     links: [
       { name: "교회 정체성", href: "/about#identity" },
-      { name: "핵심 비전", href: "/about#vision" },
+      { name: "교회 사명", href: "/about#vision" },
       { name: "온라인 채널", href: "/about#online-channels" },
       { name: "성도의 교제", href: "/about#fellowship" },
     ]
