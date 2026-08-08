@@ -349,7 +349,7 @@ export default function OzicChat() {
 
   const lastTurn = turns[turns.length - 1];
   const canRegenerate =
-    !isStreaming && lastTurn?.role === "model" && lastTurn.content && !lastTurn.error;
+    !isStreaming && lastTurn?.role === "model" && Boolean(lastTurn.content || lastTurn.error);
 
   const userHistory = turns
     .filter((t) => t.role === "user" && t.content)
@@ -423,6 +423,7 @@ export default function OzicChat() {
                     isStreaming={isStreaming && isLastModelTurn}
                     sources={turn.sources}
                     notebookId={turn.notebookId}
+                    error={turn.error}
                     onEdit={
                       turn.role === "user" && !isStreaming
                         ? (newContent) => handleEditMessage(i, newContent)
@@ -454,11 +455,17 @@ export default function OzicChat() {
                       )}
                     </div>
                   )}
-                  {turn.error && (
-                    <p className="text-xs font-semibold text-brand-burgundy dark:text-brand-burgundy-light">
-                      {turn.error}
-                    </p>
-                  )}
+                  {/* 답변 내용 없이 실패한 경우에도 다시 시도할 수 있도록 액션 행을 둔다. */}
+                  {turn.role === "model" &&
+                    !turn.content &&
+                    turn.error &&
+                    !isStreaming &&
+                    canRegenerate &&
+                    isLastModelTurn && (
+                      <div className={ACTION_ROW_CLASS}>
+                        <RegenerateButton onClick={handleRegenerate} />
+                      </div>
+                    )}
                 </>
               );
 
