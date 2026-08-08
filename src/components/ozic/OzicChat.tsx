@@ -11,6 +11,7 @@ import MessageBubble, {
 } from "./MessageBubble";
 import SourceCards from "./SourceCards";
 import ChatInput from "./ChatInput";
+import AiNoticeModal from "./AiNoticeModal";
 
 import { PRESET_ANSWERS, SUGGESTED_HELPER_CHIPS } from "@/lib/presetAnswers";
 
@@ -42,6 +43,7 @@ export default function OzicChat() {
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const [stickToBottom, setStickToBottom] = useState(true);
+  const [isNoticeOpen, setIsNoticeOpen] = useState(false);
   /** 첫 대화 전 — 웰컴 화면과 입력창을 화면 중앙에 배치한다 */
   const isEmpty = turns.length === 0;
 
@@ -495,6 +497,18 @@ export default function OzicChat() {
           </button>
         )}
         <div className="mx-auto max-w-3xl">
+          {/* 첫 화면에서는 입력창 바로 위에 크고 눈에 띄는 주의사항 버튼을 노출 */}
+          {isEmpty && (
+            <div className="mb-3 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setIsNoticeOpen(true)}
+                className="ozic-notice-glow relative z-10 cursor-pointer rounded-lg border-2 border-brand-burgundy bg-white/90 px-5 py-2.5 text-sm font-extrabold text-brand-burgundy transition-transform hover:scale-105 dark:bg-[#3A281C]/90 dark:text-brand-burgundy-light"
+              >
+                ⚠️ AI 사용 시 주의사항
+              </button>
+            </div>
+          )}
           <ChatInput
             value={input}
             onChange={setInput}
@@ -503,16 +517,25 @@ export default function OzicChat() {
             isStreaming={isStreaming}
             userHistory={userHistory}
           />
-          {/* 첫 화면에서는 배경 오라 위에 얹히므로 대비를 조금 더 확보한다 */}
-          <p
-            className={`mt-2 text-center text-[11px] ${
-              isEmpty
-                ? "text-brand-navy-light/75 dark:text-brand-grey/70"
-                : "text-brand-navy-light/50 dark:text-brand-grey/50"
-            }`}
-          >
-            OZic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
-          </p>
+          {/* 입력창 바로 아래 안내 문구 — 질문 이후(!isEmpty)에는 우측 끝에 주의사항 버튼을 함께 노출 */}
+          {isEmpty ? (
+            <p className="mt-2 text-center text-[11px] text-brand-navy-light/75 dark:text-brand-grey/70">
+              OZic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
+            </p>
+          ) : (
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-3 text-[11px]">
+              <p className="text-brand-navy-light/50 dark:text-brand-grey/50">
+                OZic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
+              </p>
+              <button
+                type="button"
+                onClick={() => setIsNoticeOpen(true)}
+                className="shrink-0 cursor-pointer rounded-md border border-brand-burgundy/50 bg-white/70 px-2.5 py-1 font-bold text-brand-burgundy transition-colors hover:border-brand-burgundy hover:bg-white dark:bg-[#3A281C]/70 dark:text-brand-burgundy-light dark:hover:bg-[#3A281C]"
+              >
+                ⚠️ AI 사용 시 주의사항
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -521,6 +544,8 @@ export default function OzicChat() {
         잘리지 않도록 하고, 태블릿 이상에서만 화면 폭에 맞춰 위치를 조정한다.
       */}
       {isEmpty && <div className="hidden min-h-0 min-[600px]:block min-[600px]:flex-[0.55] md:flex-[0.8]" aria-hidden="true" />}
+
+      <AiNoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
     </div>
   );
 }
