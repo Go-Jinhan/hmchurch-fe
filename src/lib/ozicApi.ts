@@ -19,7 +19,8 @@ type OzicStreamEvent =
   | { type: "sources"; items: OzicSource[] }
   | { type: "delta"; text: string }
   | { type: "reset" }
-  | { type: "notebook"; id: string }
+  /** ids는 관련도 순 전체 목록. 구버전 서버는 id만 보내므로 없을 수 있다 */
+  | { type: "notebook"; id: string; ids?: string[] }
   | { type: "done" }
   | { type: "error"; message: string };
 
@@ -28,7 +29,7 @@ export interface OzicStreamHandlers {
   onDelta: (text: string) => void;
   /** 서버가 답변을 재생성하므로 지금까지 받은 delta를 버려야 할 때 호출된다 */
   onReset: () => void;
-  onNotebook: (id: string) => void;
+  onNotebook: (ids: string[]) => void;
   onError: (message: string) => void;
 }
 
@@ -88,7 +89,7 @@ export async function streamOzicChat(
         handlers.onReset();
         break;
       case "notebook":
-        handlers.onNotebook(event.id);
+        handlers.onNotebook(event.ids ?? [event.id]);
         break;
       case "error":
         handlers.onError(event.message);

@@ -526,7 +526,8 @@ interface MessageBubbleProps {
   content: string;
   isStreaming?: boolean;
   sources?: OzicSource[];
-  notebookId?: string;
+  /** 추천 Gemini Notebook (관련도 순, 최대 2개) */
+  notebookIds?: string[];
   /** 답변 생성 실패 시 메시지. 있으면 말풍선 안에 대체 안내(Gemini Notebook 유도)를 보여준다 */
   error?: string;
   /** 있으면 사용자 메시지에 편집 버튼이 노출된다 (스트리밍 중에는 상위에서 넘기지 않는다) */
@@ -538,7 +539,7 @@ export default function MessageBubble({
   content,
   isStreaming,
   sources,
-  notebookId,
+  notebookIds,
   error,
   onEdit,
 }: MessageBubbleProps) {
@@ -606,13 +607,27 @@ export default function MessageBubble({
           <ErrorFallback />
         </div>
       )}
+      {/*
+        자료가 없어 답변을 못 드린 경우(isDeclined)에도 노트북은 보여준다.
+        이어서 물어볼 곳이 가장 필요한 순간이기 때문이다.
+      */}
       {content &&
         !isStreaming &&
-        !isDeclined &&
         !error &&
-        notebookId && (
+        notebookIds &&
+        notebookIds.length > 0 && (
           <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
-            <NotebookCard notebookId={notebookId} />
+            {notebookIds.length > 1 && (
+              <p className="mb-2.5 text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
+                이 주제는 아래 노트북에서 더 깊이 다루고 있습니다. 이어지는 심화 질문은 Gemini
+                Notebook에서 계속해 보세요.
+              </p>
+            )}
+            <div className="flex flex-col gap-2.5">
+              {notebookIds.map((id) => (
+                <NotebookCard key={id} notebookId={id} compact={notebookIds.length > 1} />
+              ))}
+            </div>
           </div>
         )}
       {content &&
@@ -623,7 +638,9 @@ export default function MessageBubble({
         sources.length > 0 && (
           <div
             className={`flex items-start gap-1.5 pt-3 text-[11px] font-semibold leading-relaxed text-brand-gold-dark dark:text-brand-gold ${
-              notebookId ? "" : "mt-3.5 border-t border-brand-gold/15 dark:border-brand-gold/10"
+              notebookIds && notebookIds.length > 0
+                ? ""
+                : "mt-3.5 border-t border-brand-gold/15 dark:border-brand-gold/10"
             }`}
           >
             <span className="shrink-0" aria-hidden="true">⚠️</span>
