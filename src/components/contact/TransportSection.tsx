@@ -377,7 +377,8 @@ export default function TransportSection() {
                 width={selectedParkingImage.width}
                 height={selectedParkingImage.height}
                 sizes="100vw"
-                className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl"
+                onClick={() => setSelectedParkingImage(null)}
+                className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl cursor-zoom-out"
               />
               <button
                 onClick={() => setSelectedParkingImage(null)}

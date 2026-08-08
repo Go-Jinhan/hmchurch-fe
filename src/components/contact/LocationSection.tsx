@@ -77,8 +77,7 @@ export default function LocationSection() {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [isNameCopied, setIsNameCopied] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
-  const [selectedEntranceImage, setSelectedEntranceImage] =
-    useState<(typeof ENTRANCE_STEPS)[number] | null>(null);
+  const [isEntranceZoomOpen, setIsEntranceZoomOpen] = useState(false);
 
   const nextStep = () => {
     setActiveStep((prev) => (prev + 1) % ENTRANCE_STEPS.length);
@@ -352,7 +351,7 @@ export default function LocationSection() {
                     prevStep();
                   }
                 }}
-                onTap={() => setSelectedEntranceImage(ENTRANCE_STEPS[activeStep])}
+                onTap={() => setIsEntranceZoomOpen(true)}
                 className="group/image h-full w-full cursor-zoom-in select-none"
                 aria-label={`${ENTRANCE_STEPS[activeStep].title} 확대 보기`}
               >
@@ -406,14 +405,41 @@ export default function LocationSection() {
       </div>
 
       <AnimatePresence>
-        {selectedEntranceImage && (
+        {isEntranceZoomOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedEntranceImage(null)}
+            onClick={() => setIsEntranceZoomOpen(false)}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-xs cursor-zoom-out"
           >
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                prevStep();
+              }}
+              className="absolute left-2 md:left-4 z-10 p-3 bg-black/40 hover:bg-black/60 text-white border border-white/10 hover:border-white/20 rounded-full transition-all cursor-pointer shadow-lg hidden sm:block"
+              aria-label="이전 사진"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                nextStep();
+              }}
+              className="absolute right-2 md:right-4 z-10 p-3 bg-black/40 hover:bg-black/60 text-white border border-white/10 hover:border-white/20 rounded-full transition-all cursor-pointer shadow-lg hidden sm:block"
+              aria-label="다음 사진"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -423,19 +449,33 @@ export default function LocationSection() {
               className="relative flex max-h-[90vh] w-full max-w-5xl items-center justify-center rounded-2xl border border-white/20 bg-black/40 p-2 shadow-2xl backdrop-blur-xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <Image
-                src={selectedEntranceImage.src}
-                alt={`${selectedEntranceImage.title} 확대`}
-                width={1600}
-                height={1200}
-                unoptimized
-                sizes="100vw"
-                onClick={() => setSelectedEntranceImage(null)}
-                className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl cursor-zoom-out"
-              />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeStep}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.15 }}
+                  className="relative flex items-center justify-center"
+                >
+                  <Image
+                    src={ENTRANCE_STEPS[activeStep].src}
+                    alt={`${ENTRANCE_STEPS[activeStep].title} 확대`}
+                    width={1600}
+                    height={1200}
+                    unoptimized
+                    sizes="100vw"
+                    onClick={() => setIsEntranceZoomOpen(false)}
+                    className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl cursor-zoom-out"
+                  />
+                </motion.div>
+              </AnimatePresence>
+              <span className="absolute -top-12 left-0 text-xs md:text-sm font-mono text-white/65 whitespace-nowrap">
+                {activeStep + 1} / {ENTRANCE_STEPS.length}
+              </span>
               <button
                 type="button"
-                onClick={() => setSelectedEntranceImage(null)}
+                onClick={() => setIsEntranceZoomOpen(false)}
                 className="absolute -top-12 right-0 text-white hover:text-brand-gold transition-colors p-2 cursor-pointer flex items-center gap-1 text-sm font-semibold"
               >
                 <span>닫기</span>
