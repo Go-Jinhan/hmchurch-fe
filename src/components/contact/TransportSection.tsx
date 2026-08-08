@@ -368,7 +368,7 @@ export default function TransportSection() {
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               data-glass="modal"
-              className="relative max-w-5xl w-full max-h-[90vh] flex items-center justify-center p-2 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/20 shadow-2xl"
+              className="relative w-fit max-w-[95vw] max-h-[90vh] flex items-center justify-center p-2 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/20 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <Image

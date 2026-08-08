@@ -446,7 +446,7 @@ export default function LocationSection() {
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               data-glass="modal"
-              className="relative flex max-h-[90vh] w-full max-w-5xl items-center justify-center rounded-2xl border border-white/20 bg-black/40 p-2 shadow-2xl backdrop-blur-xl"
+              className="relative flex max-h-[90vh] w-fit max-w-[95vw] items-center justify-center rounded-2xl border border-white/20 bg-black/40 p-2 shadow-2xl backdrop-blur-xl"
               onClick={(event) => event.stopPropagation()}
             >
               <AnimatePresence mode="wait">
