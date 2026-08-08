@@ -76,7 +76,7 @@ export default function AiNoticeModal({ isOpen, onClose }: AiNoticeModalProps) {
               <button
                 onClick={onClose}
                 data-glass
-                className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full shrink-0 border border-brand-gold/55 bg-white/45 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8"
+                className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full shrink-0 border border-brand-gold/55 bg-white/45 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8 cursor-pointer"
                 aria-label="모달 닫기"
               >
                 <X size={22} />
