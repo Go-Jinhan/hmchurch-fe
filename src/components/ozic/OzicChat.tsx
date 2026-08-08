@@ -19,7 +19,7 @@ interface ChatTurn {
   role: "user" | "model";
   content: string;
   sources?: OzicSource[];
-  notebookId?: string;
+  notebookIds?: string[];
   error?: string;
 }
 
@@ -204,7 +204,7 @@ export default function OzicChat() {
           onSources: (items) => updateTurnAt(targetIndex, (t) => ({ ...t, sources: items })),
           onDelta: (text) => queueDelta(targetIndex, text),
           onReset: () => resetDelta(targetIndex),
-          onNotebook: (id) => updateTurnAt(targetIndex, (t) => ({ ...t, notebookId: id })),
+          onNotebook: (ids) => updateTurnAt(targetIndex, (t) => ({ ...t, notebookIds: ids })),
           onError: (message) => updateTurnAt(targetIndex, (t) => ({ ...t, error: message })),
         },
         controller.signal,
@@ -422,7 +422,7 @@ export default function OzicChat() {
                     content={turn.content}
                     isStreaming={isStreaming && isLastModelTurn}
                     sources={turn.sources}
-                    notebookId={turn.notebookId}
+                    notebookIds={turn.notebookIds}
                     error={turn.error}
                     onEdit={
                       turn.role === "user" && !isStreaming
