@@ -5,6 +5,7 @@ import { Check, Copy, ExternalLink, Pencil, RotateCcw } from "lucide-react";
 import { buildSourceLink } from "@/lib/ozicApi";
 import { SourceCardItem, SourceIcon } from "./SourceCards";
 import NotebookCard from "./NotebookCard";
+import ErrorFallback from "./ErrorFallback";
 import OnlineChannelCards, { SingleChannelCard } from "./OnlineChannelCards";
 import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
 import type { OzicSource } from "@/lib/ozicApi";
@@ -526,6 +527,8 @@ interface MessageBubbleProps {
   isStreaming?: boolean;
   sources?: OzicSource[];
   notebookId?: string;
+  /** 답변 생성 실패 시 메시지. 있으면 말풍선 안에 대체 안내(Gemini Notebook 유도)를 보여준다 */
+  error?: string;
   /** 있으면 사용자 메시지에 편집 버튼이 노출된다 (스트리밍 중에는 상위에서 넘기지 않는다) */
   onEdit?: (newContent: string) => void;
 }
@@ -536,6 +539,7 @@ export default function MessageBubble({
   isStreaming,
   sources,
   notebookId,
+  error,
   onEdit,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -580,7 +584,7 @@ export default function MessageBubble({
     <div
       data-glass
       className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-3.5 py-2.5 text-[14px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md md:px-5 md:py-3.5 md:text-[15px] md:leading-[1.8] dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
-        isStreaming && !content
+        isStreaming && !content && !error
           ? "w-fit"
           : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
       }`}
@@ -597,9 +601,15 @@ export default function MessageBubble({
       {content && isStreaming && (
         <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
       )}
+      {error && (
+        <div className={content ? "mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10" : ""}>
+          <ErrorFallback />
+        </div>
+      )}
       {content &&
         !isStreaming &&
         !isDeclined &&
+        !error &&
         notebookId && (
           <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
             <NotebookCard notebookId={notebookId} />
@@ -608,6 +618,7 @@ export default function MessageBubble({
       {content &&
         !isStreaming &&
         !isDeclined &&
+        !error &&
         sources &&
         sources.length > 0 && (
           <div
