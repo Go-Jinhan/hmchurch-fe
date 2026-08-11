@@ -140,7 +140,7 @@ export default function NotebookLMSection() {
             </div>
           </div>
 
-          <div className="mt-4 flex justify-center">
+          <div className="mt-8 sm:mt-10 flex justify-center">
             <button
               type="button"
               onClick={() => setIsNoticeOpen(true)}
