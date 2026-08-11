@@ -1,13 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { 
+import {
   BookOpen,
   AlertTriangle,
   Sparkles,
   Cpu,
   ArrowUpRight
 } from "lucide-react";
+import AiNoticeModal from "../ozic/AiNoticeModal";
 
 const NOTEBOOKS = [
   {
@@ -55,6 +57,8 @@ const NOTEBOOKS = [
 ];
 
 export default function NotebookLMSection() {
+  const [isNoticeOpen, setIsNoticeOpen] = useState(false);
+
   const handleCardClick = (url: string) => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -135,6 +139,16 @@ export default function NotebookLMSection() {
               </div>
             </div>
           </div>
+
+          <div className="mt-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setIsNoticeOpen(true)}
+              className="cursor-pointer rounded-lg border-2 border-brand-burgundy bg-white/90 px-5 py-2.5 text-sm font-extrabold text-brand-burgundy transition-transform hover:scale-105 dark:bg-[#3A281C]/90 dark:text-brand-burgundy-light"
+            >
+              ⚠️ AI 사용 시 주의사항
+            </button>
+          </div>
         </motion.div>
 
         {/* 2열 고해상도 글래스모피즘 카드 그리드 - '목사님 주요 저서(BooksSection)'와 100% 완전히 동일한 애니메이션 구조 */}
@@ -208,6 +222,8 @@ export default function NotebookLMSection() {
         </div>
 
       </div>
+
+      <AiNoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
     </section>
   );
 }
