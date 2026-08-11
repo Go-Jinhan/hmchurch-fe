@@ -35,6 +35,8 @@ function LoginForm() {
   }, [searchParams, refresh]);
 
   // OAuth 인증 에러 수신 및 한국어 변환 처리
+  // URL의 ?error= 파라미터를 지운 뒤에도 메시지는 계속 보여야 하므로 렌더링 중 파생값으로 대체할 수 없다
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const error = searchParams.get("error");
     if (error) {
@@ -55,6 +57,7 @@ function LoginForm() {
       router.replace(`/login${cleanSearch ? `?${cleanSearch}` : ""}`);
     }
   }, [searchParams, router]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // 이미 로그인된 상태면 로그인 페이지 접근을 막고 이동시킨다.
   useEffect(() => {

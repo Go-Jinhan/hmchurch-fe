@@ -40,11 +40,6 @@ export default function AdminDashboardPage() {
   const [usersError, setUsersError] = useState<string | null>(null);
   const [crawlMessage, setCrawlMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchAlbums();
-    fetchUsers();
-  }, []);
-
   const fetchAlbums = async () => {
     setIsLoading(true);
     setError(null);
@@ -72,6 +67,13 @@ export default function AdminDashboardPage() {
       setIsLoadingUsers(false);
     }
   };
+
+  /* eslint-disable react-hooks/set-state-in-effect -- 마운트 시 목록을 불러오는 표준 fetch-on-mount 패턴 */
+  useEffect(() => {
+    fetchAlbums();
+    fetchUsers();
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const handleCrawl = async () => {
     if (

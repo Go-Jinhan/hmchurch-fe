@@ -93,6 +93,14 @@ export default function OzicChat() {
     el.scrollTop = el.scrollHeight - el.clientHeight;
   }, [turns, stickToBottom]);
 
+  const handleNewChat = () => {
+    abortRef.current?.abort();
+    setTurns([]);
+    setInput("");
+    setStickToBottom(true);
+    welcomeInputAnimationRef.current?.cancel();
+  };
+
   // 외부(GNB 헤더 등)에서 트리거하는 새 대화 이벤트 수신
   useEffect(() => {
     const handleGlobalNewChat = () => handleNewChat();
@@ -335,14 +343,6 @@ export default function OzicChat() {
     setTurns(newTurns);
 
     await runStream(apiMessages, newTurns.length - 1);
-  };
-
-  const handleNewChat = () => {
-    abortRef.current?.abort();
-    setTurns([]);
-    setInput("");
-    setStickToBottom(true);
-    welcomeInputAnimationRef.current?.cancel();
   };
 
   const handleStop = () => abortRef.current?.abort();
