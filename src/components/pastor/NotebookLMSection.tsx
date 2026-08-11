@@ -121,7 +121,7 @@ export default function NotebookLMSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mx-auto mb-6 max-w-3xl"
+          className="mx-auto mb-16 max-w-3xl"
         >
           <div data-glass className="relative group overflow-hidden rounded-2xl p-5 text-left border-2 border-brand-gold/55 bg-white/92 sm:bg-white/70 dark:bg-[#111827]/95 dark:sm:bg-[#111827]/80 backdrop-blur-none sm:backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
             <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-gold to-amber-500" />
@@ -139,17 +139,17 @@ export default function NotebookLMSection() {
               </div>
             </div>
           </div>
-        </motion.div>
 
-        <div className="mb-16 flex w-full justify-center">
-          <button
-            type="button"
-            onClick={() => setIsNoticeOpen(true)}
-            className="cursor-pointer rounded-lg border-2 border-brand-burgundy bg-white/90 px-5 py-2.5 text-sm font-extrabold text-brand-burgundy transition-transform hover:scale-105 dark:bg-[#3A281C]/90 dark:text-brand-burgundy-light"
-          >
-            ⚠️ AI 사용 시 주의사항
-          </button>
-        </div>
+          <div className="mt-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setIsNoticeOpen(true)}
+              className="cursor-pointer rounded-lg border-2 border-brand-burgundy bg-white/90 px-5 py-2.5 text-sm font-extrabold text-brand-burgundy transition-transform hover:scale-105 dark:bg-[#3A281C]/90 dark:text-brand-burgundy-light"
+            >
+              ⚠️ AI 사용 시 주의사항
+            </button>
+          </div>
+        </motion.div>
 
         {/* 2열 고해상도 글래스모피즘 카드 그리드 - '목사님 주요 저서(BooksSection)'와 100% 완전히 동일한 애니메이션 구조 */}
         <div className="grid grid-cols-2 gap-3 sm:gap-8 md:grid-cols-2 lg:gap-10 max-w-6xl mx-auto">
