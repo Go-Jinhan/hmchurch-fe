@@ -172,8 +172,8 @@ function handleMockRequest<T>(path: string, options: RequestInit): T {
     );
   }
 
-  const users: any[] = JSON.parse(localStorage.getItem("dev_mock_users") || "[]");
-  const albums: any[] = JSON.parse(localStorage.getItem("dev_mock_albums") || "[]");
+  const users: AdminUser[] = JSON.parse(localStorage.getItem("dev_mock_users") || "[]");
+  const albums: AdminAlbum[] = JSON.parse(localStorage.getItem("dev_mock_albums") || "[]");
 
   // A. GET /admin/users
   if (path === "/admin/users" && (!options.method || options.method === "GET")) {
@@ -353,7 +353,7 @@ function handleMockRequest<T>(path: string, options: RequestInit): T {
     const { imageId } = JSON.parse(options.body as string);
     const updatedAlbums = albums.map((a) => {
       if (a.id === id) {
-        const img = a.images.find((i: any) => i.id === imageId);
+        const img = a.images.find((i: AdminAlbumImage) => i.id === imageId);
         return {
           ...a,
           thumbnailId: imageId,
@@ -412,7 +412,7 @@ function handleMockRequest<T>(path: string, options: RequestInit): T {
     const payload = JSON.parse(options.body as string);
     const updatedAlbums = albums.map((a) => {
       if (a.id === albumId) {
-        const imgs = a.images.map((img: any) => {
+        const imgs = a.images.map((img: AdminAlbumImage) => {
           if (img.id === imageId) {
             return { ...img, ...payload };
           }
@@ -424,7 +424,7 @@ function handleMockRequest<T>(path: string, options: RequestInit): T {
     });
     localStorage.setItem("dev_mock_albums", JSON.stringify(updatedAlbums));
     const album = updatedAlbums.find((a) => a.id === albumId);
-    return album?.images.find((img: any) => img.id === imageId) as T;
+    return album?.images.find((img: AdminAlbumImage) => img.id === imageId) as T;
   }
 
   // N. DELETE /admin/albums/:albumId/images/:imageId
@@ -438,7 +438,7 @@ function handleMockRequest<T>(path: string, options: RequestInit): T {
     const imageId = parts[5];
     const updatedAlbums = albums.map((a) => {
       if (a.id === albumId) {
-        const imgs = a.images.filter((img: any) => img.id !== imageId);
+        const imgs = a.images.filter((img: AdminAlbumImage) => img.id !== imageId);
         return {
           ...a,
           images: imgs,
