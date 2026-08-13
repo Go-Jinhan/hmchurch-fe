@@ -312,10 +312,30 @@ function ListMarker() {
   );
 }
 
+/** 표 셀 정렬 마커(:--, --:, :-:)를 읽어 text-align 값으로 변환한다 */
+type CellAlign = "left" | "center" | "right";
+
+/** "| a | b |" 형태의 한 줄을 셀 배열로 분리한다 */
+function parseTableRow(line: string): string[] {
+  let trimmed = line.trim();
+  if (trimmed.startsWith("|")) trimmed = trimmed.slice(1);
+  if (trimmed.endsWith("|")) trimmed = trimmed.slice(0, -1);
+  return trimmed.split("|").map((cell) => cell.trim());
+}
+
+/** 표 헤더 다음 줄에 오는 구분선(|---|:--:|--:|) 여부 판정 */
+function isTableSeparatorRow(line: string): boolean {
+  return /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
+}
+
 function renderMarkdown(content: string, sources?: OzicSource[], animateTokens = false): ReactNode[] {
   const blocks: ReactNode[] = [];
   const lines = content.split("\n");
   let listBuffer: string[] = [];
+  let orderedListBuffer: string[] = [];
+  let quoteBuffer: string[] = [];
+  let tableBuffer: string[][] = [];
+  let tableAlign: CellAlign[] = [];
 
   const flushList = (key: string) => {
     if (listBuffer.length === 0) return;
@@ -332,11 +352,92 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     listBuffer = [];
   };
 
+  const flushOrderedList = (key: string) => {
+    if (orderedListBuffer.length === 0) return;
+    blocks.push(
+      <ol key={key} className="my-1.5 space-y-1">
+        {orderedListBuffer.map((item, i) => (
+          <li key={i} className="flex items-start gap-2">
+            <span className="mt-px min-w-[1.1rem] shrink-0 text-right text-[13px] font-bold text-brand-gold-dark dark:text-brand-gold">
+              {i + 1}.
+            </span>
+            <span>{renderInline(item, `${key}-oli${i}`, sources, animateTokens)}</span>
+          </li>
+        ))}
+      </ol>,
+    );
+    orderedListBuffer = [];
+  };
+
+  const flushQuote = (key: string) => {
+    if (quoteBuffer.length === 0) return;
+    blocks.push(
+      <blockquote
+        key={key}
+        className="my-2 rounded-r-md border-l-[3px] border-brand-gold/50 bg-brand-gold/5 py-1.5 pl-3 pr-2 text-brand-navy-light/90 italic dark:border-brand-gold/35 dark:bg-brand-gold/5 dark:text-brand-grey/90"
+      >
+        {quoteBuffer.map((line, i) => (
+          <p key={i} className="my-0.5 first:mt-0 last:mb-0">
+            {renderInline(line, `${key}-q${i}`, sources, animateTokens)}
+          </p>
+        ))}
+      </blockquote>,
+    );
+    quoteBuffer = [];
+  };
+
+  const flushTable = (key: string) => {
+    if (tableBuffer.length === 0) return;
+    const [headerRow, ...bodyRows] = tableBuffer;
+    blocks.push(
+      <div
+        key={key}
+        className="my-2.5 overflow-x-auto rounded-lg border border-brand-gold/25 dark:border-brand-gold/15"
+      >
+        <table className="w-full min-w-max border-collapse text-left text-[13px] md:text-sm">
+          <thead>
+            <tr className="bg-brand-gold/10 dark:bg-brand-gold/10">
+              {headerRow.map((cell, ci) => (
+                <th
+                  key={ci}
+                  style={{ textAlign: tableAlign[ci] ?? "left" }}
+                  className="border-b border-brand-gold/25 px-2.5 py-1.5 font-bold text-brand-gold-dark dark:border-brand-gold/15 dark:text-brand-gold"
+                >
+                  {renderInline(cell, `${key}-th${ci}`, sources, animateTokens)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {bodyRows.map((row, ri) => (
+              <tr key={ri} className="border-b border-brand-gold/10 last:border-b-0 dark:border-brand-gold/10">
+                {row.map((cell, ci) => (
+                  <td key={ci} style={{ textAlign: tableAlign[ci] ?? "left" }} className="px-2.5 py-1.5 align-top">
+                    {renderInline(cell, `${key}-td${ri}-${ci}`, sources, animateTokens)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>,
+    );
+    tableBuffer = [];
+    tableAlign = [];
+  };
+
+  const flushAll = (key: string) => {
+    flushList(`ul-${key}`);
+    flushOrderedList(`ol-${key}`);
+    flushQuote(`bq-${key}`);
+    flushTable(`tb-${key}`);
+  };
+
   lines.forEach((line, i) => {
     // 제목 헤더 (# ~ ####) 파싱
     const headerMatch = line.match(/^(\#{1,4})\s+(.*)$/);
     if (headerMatch) {
-      flushList(`ul-${i}`);
+      flushAll(String(i));
       const level = headerMatch[1].length;
       const titleText = headerMatch[2];
       const inlineContent = renderInline(titleText, `h-${i}`, sources, animateTokens);
@@ -370,15 +471,65 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
       return;
     }
 
+    // 표: "| a | b |" 행이 이어지고, 첫 행 다음이 구분선(|---|:--:|)이면 표로 인식
+    const trimmedLine = line.trim();
+    if (trimmedLine.startsWith("|") && trimmedLine.length > 1 && trimmedLine.includes("|", 1)) {
+      if (tableBuffer.length > 0) {
+        if (tableBuffer.length === 1 && isTableSeparatorRow(trimmedLine)) {
+          tableAlign = parseTableRow(trimmedLine).map((cell): CellAlign => {
+            const left = cell.startsWith(":");
+            const right = cell.endsWith(":");
+            if (left && right) return "center";
+            if (right) return "right";
+            return "left";
+          });
+          return;
+        }
+        tableBuffer.push(parseTableRow(line));
+        return;
+      }
+      const nextLine = (lines[i + 1] ?? "").trim();
+      if (isTableSeparatorRow(nextLine)) {
+        flushList(`ul-${i}`);
+        flushOrderedList(`ol-${i}`);
+        flushQuote(`bq-${i}`);
+        tableBuffer.push(parseTableRow(line));
+        return;
+      }
+    }
+
+    // 순서 있는 목록 (1. 2. ...)
+    const orderedMatch = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (orderedMatch) {
+      flushList(`ul-${i}`);
+      flushQuote(`bq-${i}`);
+      flushTable(`tb-${i}`);
+      orderedListBuffer.push(orderedMatch[1]);
+      return;
+    }
+
+    // 인용문 (> ...)
+    const quoteMatch = line.match(/^\s*>\s?(.*)$/);
+    if (quoteMatch) {
+      flushList(`ul-${i}`);
+      flushOrderedList(`ol-${i}`);
+      flushTable(`tb-${i}`);
+      quoteBuffer.push(quoteMatch[1]);
+      return;
+    }
+
     const listMatch = line.match(/^\s*[-*]\s+(.*)$/);
     if (listMatch) {
+      flushOrderedList(`ol-${i}`);
+      flushQuote(`bq-${i}`);
+      flushTable(`tb-${i}`);
       listBuffer.push(listMatch[1]);
       return;
     }
 
     // 구분선(---, ***, ___ 3개 이상) — 시스템 프롬프트로 지양시켰지만 방어적으로 처리
     if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
-      flushList(`ul-${i}`);
+      flushAll(String(i));
       blocks.push(
         <hr
           key={`hr-${i}`}
@@ -388,7 +539,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
       return;
     }
 
-    flushList(`ul-${i}`);
+    flushAll(String(i));
     if (line.trim()) {
       blocks.push(
         <p key={`p-${i}`} className="my-2 first:mt-0 last:mb-0">
@@ -397,7 +548,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
       );
     }
   });
-  flushList("ul-end");
+  flushAll("end");
   return blocks;
 }
 
