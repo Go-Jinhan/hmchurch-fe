@@ -670,27 +670,29 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
 
       if (level === 1) {
         blocks.push(
-          <h1 key={`h1-${i}`} className="mt-5 mb-3.5 first:mt-1 text-[19px] sm:text-[22px] md:text-[24px] font-black tracking-tight text-brand-navy dark:text-brand-beige border-b-2 border-brand-gold/30 pb-2.5 flex items-center gap-2.5">
+          <h1 key={`h1-${i}`} className="mt-5 mb-4 first:mt-1 text-[19px] sm:text-[22px] md:text-[24px] font-black tracking-tight text-brand-navy dark:text-brand-beige border-b-2 border-brand-gold/40 pb-3 flex items-center gap-2.5">
+            <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-brand-gold/15 text-brand-gold-dark dark:text-brand-gold shrink-0 shadow-xs border border-brand-gold/30 text-sm sm:text-base font-bold">
+              ✦
+            </span>
             <span>{inlineContent}</span>
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={`h2-${i}`} className="mt-7 mb-3 text-[17px] sm:text-[19px] md:text-[21px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige flex items-center gap-2.5">
-            <span className="h-5 sm:h-6 w-1.5 rounded-full bg-gradient-to-b from-brand-gold to-brand-gold-dark shrink-0 shadow-sm" />
+          <h2 key={`h2-${i}`} className="mt-8 sm:mt-9 mb-3.5 pt-4 border-t border-brand-gold/25 first:mt-1 first:pt-0 first:border-t-0 flex items-center gap-2.5 rounded-r-xl border-l-[3.5px] border-brand-gold bg-gradient-to-r from-brand-gold/18 via-brand-gold/6 to-transparent px-3.5 py-2 text-[16.5px] sm:text-[18.5px] md:text-[20px] font-black tracking-tight text-brand-navy dark:text-brand-beige shadow-xs">
             <span>{inlineContent}</span>
           </h2>,
         );
       } else if (level === 3) {
         blocks.push(
-          <h3 key={`h3-${i}`} className="mt-5 sm:mt-6 mb-2 flex items-center gap-2 text-[15px] sm:text-[17px] md:text-[18px] font-bold tracking-tight text-brand-navy dark:text-brand-beige">
-            <span className="h-3.5 sm:h-4 w-1 sm:w-1.5 rounded-full bg-brand-gold shrink-0" />
+          <h3 key={`h3-${i}`} className="mt-5 sm:mt-6 mb-2.5 ml-1 sm:ml-1.5 flex items-center gap-2.5 text-[15px] sm:text-[16.5px] md:text-[17.5px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige">
+            <span className="h-2.5 w-2.5 rounded-full bg-brand-gold ring-4 ring-brand-gold/20 shrink-0" />
             <span>{inlineContent}</span>
           </h3>,
         );
       } else {
         blocks.push(
-          <h4 key={`h4-${i}`} className="mt-5 sm:mt-6 mb-2.5 flex items-center gap-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-bold text-brand-gold-dark dark:text-brand-gold">
+          <h4 key={`h4-${i}`} className="mt-4 sm:mt-5 mb-2 ml-2 sm:ml-3 flex items-center gap-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-bold text-brand-gold-dark dark:text-brand-gold">
             <span className="inline-flex h-2 w-2 rounded-xs bg-brand-gold rotate-45 shrink-0 shadow-xs" />
             <span>{inlineContent}</span>
           </h4>,
@@ -991,7 +993,7 @@ function LoadingStateMessage() {
   }, []);
 
   return (
-    <div className="flex items-center gap-2.5 py-0.5 text-xs sm:text-[13.5px] font-medium text-brand-navy-light/90 dark:text-brand-grey/90">
+    <div className="flex items-center gap-2.5 py-0.5 text-xs sm:text-[13.5px] font-medium text-brand-navy-light/90 dark:text-brand-grey/90 whitespace-nowrap">
       <span className="inline-flex items-center gap-1 shrink-0">
         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:0ms]" />
         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:150ms]" />
@@ -1060,7 +1062,7 @@ export default function MessageBubble({
       data-glass
       className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/90 via-white/80 to-brand-gold/[0.05] px-4 py-3.5 text-[14px] leading-[1.75] text-brand-navy shadow-md backdrop-blur-md sm:px-5 sm:py-4.5 sm:text-[14.5px] sm:leading-[1.8] md:px-6 md:py-5 md:text-[15px] md:leading-[1.85] dark:border-brand-gold/20 dark:from-[#3A281C]/90 dark:via-[#352418]/85 dark:to-brand-gold/[0.04] dark:text-brand-beige ${
         isStreaming && !content && !error
-          ? "w-fit min-w-[240px] sm:min-w-[270px]"
+          ? "w-fit transition-all duration-300 ease-in-out"
           : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
       }`}
     >
