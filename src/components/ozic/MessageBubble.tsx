@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check, Copy, ExternalLink, Pencil, RotateCcw } from "lucide-react";
 import { buildSourceLink } from "@/lib/ozicApi";
 import { SourceCardItem, SourceIcon } from "./SourceCards";
@@ -10,41 +11,49 @@ import OnlineChannelCards, { SingleChannelCard } from "./OnlineChannelCards";
 import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
 import type { OzicSource } from "@/lib/ozicApi";
 
-interface TooltipPos {
-  tooltipDirection: "above" | "below";
-  horizontalMode: "screen-center" | "left" | "center" | "right";
-  offsetX: number;
+interface FixedTooltipStyle extends React.CSSProperties {
+  position: "fixed";
+  left: number;
+  width: number;
+  top?: number;
+  bottom?: number;
+  zIndex: number;
 }
 
-function computeTooltipPosition(triggerEl: HTMLElement, tooltipWidth = 250): TooltipPos {
-  const triggerRect = triggerEl.getBoundingClientRect();
+function computeFixedTooltipStyle(triggerEl: HTMLElement, desiredWidth = 280): FixedTooltipStyle {
+  const rect = triggerEl.getBoundingClientRect();
   const screenWidth = window.innerWidth;
   const screenHeight = window.innerHeight;
 
-  const tooltipDirection: "above" | "below" = triggerRect.top < screenHeight / 2 ? "below" : "above";
-  const badgeCenterX = triggerRect.left + triggerRect.width / 2;
-  const screenCenterX = screenWidth / 2;
+  const safeMargin = 12;
+  const width = Math.min(desiredWidth, screenWidth - safeMargin * 2);
 
-  // 모바일 화면(< 540px)에서는 툴팁이 화면 좌우로 감치거나 너무 바짝 붙지 않게 항상 화면 정중앙에 배치한다
-  if (screenWidth < 540) {
-    const offsetX = screenCenterX - badgeCenterX;
+  const badgeCenterX = rect.left + rect.width / 2;
+  const idealLeft = badgeCenterX - width / 2;
+  const maxLeft = screenWidth - width - safeMargin;
+  const left = Math.max(safeMargin, Math.min(idealLeft, maxLeft));
+
+  const spaceBelow = screenHeight - rect.bottom;
+  const spaceAbove = rect.top;
+  const placeAbove = spaceBelow < 220 && spaceAbove > spaceBelow;
+
+  if (placeAbove) {
     return {
-      tooltipDirection,
-      horizontalMode: "screen-center",
-      offsetX,
+      position: "fixed",
+      left,
+      bottom: screenHeight - rect.top + 6,
+      width,
+      zIndex: 9999,
+    };
+  } else {
+    return {
+      position: "fixed",
+      left,
+      top: rect.bottom + 6,
+      width,
+      zIndex: 9999,
     };
   }
-
-  // 데스크톱 / 넓은 화면(>= 540px)에서는 버튼 위치 기준 정렬
-  const tooltipHalfWidth = tooltipWidth / 2;
-  if (triggerRect.left < tooltipHalfWidth + 16) {
-    return { tooltipDirection, horizontalMode: "left", offsetX: 0 };
-  }
-  if (screenWidth - triggerRect.right < tooltipHalfWidth + 16) {
-    return { tooltipDirection, horizontalMode: "right", offsetX: 0 };
-  }
-
-  return { tooltipDirection, horizontalMode: "center", offsetX: 0 };
 }
 
 /**
@@ -53,16 +62,16 @@ function computeTooltipPosition(triggerEl: HTMLElement, tooltipWidth = 250): Too
  */
 function CitationRef({ index, source }: { index: number; source?: OzicSource }) {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
-  const [tooltipPos, setTooltipPos] = useState<TooltipPos>({
-    tooltipDirection: "above",
-    horizontalMode: "screen-center",
-    offsetX: 0,
-  });
+  const [mounted, setMounted] = useState(false);
+  const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
   const triggerRef = useRef<HTMLSpanElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+  useEffect(() => {
+    setMounted(true);
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
   }, []);
 
   if (!source) {
@@ -71,11 +80,15 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
     );
   }
 
+  const updatePosition = () => {
+    if (triggerRef.current) {
+      setTooltipStyle(computeFixedTooltipStyle(triggerRef.current, 280));
+    }
+  };
+
   const openTooltip = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    if (triggerRef.current) {
-      setTooltipPos(computeTooltipPosition(triggerRef.current, 250));
-    }
+    updatePosition();
     setIsTooltipOpen(true);
   };
 
@@ -83,17 +96,35 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
     closeTimerRef.current = setTimeout(() => setIsTooltipOpen(false), 200);
   };
 
-  const horizontalClass =
-    tooltipPos.horizontalMode === "right"
-      ? "right-0"
-      : tooltipPos.horizontalMode === "left"
-      ? "left-0"
-      : "left-1/2 -translate-x-1/2";
+  useEffect(() => {
+    if (!isTooltipOpen) return;
 
-  const horizontalStyle =
-    tooltipPos.horizontalMode === "screen-center"
-      ? { transform: `translateX(calc(-50% + ${tooltipPos.offsetX}px))` }
-      : {};
+    const handleScrollOrResize = () => {
+      updatePosition();
+    };
+
+    window.addEventListener("resize", handleScrollOrResize);
+    window.addEventListener("scroll", handleScrollOrResize, true);
+
+    return () => {
+      window.removeEventListener("resize", handleScrollOrResize);
+      window.removeEventListener("scroll", handleScrollOrResize, true);
+    };
+  }, [isTooltipOpen]);
+
+  const tooltipElement = isTooltipOpen && mounted ? (
+    createPortal(
+      <span
+        style={tooltipStyle}
+        onMouseEnter={openTooltip}
+        onMouseLeave={closeTooltipSoon}
+        className="fixed z-[9999] shadow-2xl transition-opacity duration-150 visible opacity-100"
+      >
+        <SourceCardItem source={source} index={index} fill solid />
+      </span>,
+      document.body
+    )
+  ) : null;
 
   return (
     <span
@@ -113,20 +144,7 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
         <SourceIcon source={source.source} className="h-2.5 w-2.5" />
         {index}
       </a>
-      {/*
-        z-index를 답변 버블의 [data-glass]::after 광택 효과(z-30)보다 확실히 높게 둔다.
-        solid: 뒤 답변 텍스트가 비쳐 보이지 않도록 불투명 배경을 쓴다.
-      */}
-      <span
-        style={horizontalStyle}
-        className={`absolute z-[100] w-[250px] xs:w-72 sm:w-80 max-w-[calc(100vw-1.5rem)] shadow-2xl transition-opacity duration-150 ${horizontalClass} ${
-          tooltipPos.tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
-        } ${
-          isTooltipOpen ? "visible opacity-100" : "invisible opacity-0"
-        }`}
-      >
-        <SourceCardItem source={source} index={index} fill solid />
-      </span>
+      {tooltipElement}
     </span>
   );
 }
@@ -135,17 +153,16 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
 function CitationGroup({ indices, sources }: { indices: number[]; sources?: OzicSource[] }) {
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
   const [showAllSources, setShowAllSources] = useState(false);
-  const [tooltipPos, setTooltipPos] = useState<TooltipPos>({
-    tooltipDirection: "above",
-    horizontalMode: "screen-center",
-    offsetX: 0,
-  });
+  const [mounted, setMounted] = useState(false);
+  const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
   const triggerRef = useRef<HTMLSpanElement>(null);
-  const tooltipRef = useRef<HTMLSpanElement>(null);
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+  useEffect(() => {
+    setMounted(true);
+    return () => {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
   }, []);
 
   if (indices.length === 1) {
@@ -153,12 +170,16 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
     return <CitationRef index={index} source={sources?.[index - 1]} />;
   }
 
+  const updatePosition = () => {
+    if (triggerRef.current) {
+      setTooltipStyle(computeFixedTooltipStyle(triggerRef.current, 280));
+    }
+  };
+
   const showTooltip = () => {
     if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     setShowAllSources(false);
-    if (triggerRef.current) {
-      setTooltipPos(computeTooltipPosition(triggerRef.current, 250));
-    }
+    updatePosition();
     setIsTooltipVisible(true);
   };
 
@@ -169,42 +190,29 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
     }, 200);
   };
 
-  const horizontalClass =
-    tooltipPos.horizontalMode === "right"
-      ? "right-0"
-      : tooltipPos.horizontalMode === "left"
-      ? "left-0"
-      : "left-1/2 -translate-x-1/2";
+  useEffect(() => {
+    if (!isTooltipVisible) return;
 
-  const horizontalStyle =
-    tooltipPos.horizontalMode === "screen-center"
-      ? { transform: `translateX(calc(-50% + ${tooltipPos.offsetX}px))` }
-      : {};
+    const handleScrollOrResize = () => {
+      updatePosition();
+    };
 
-  return (
-    <span
-      ref={triggerRef}
-      className="relative inline-flex align-text-top"
-      onMouseEnter={showTooltip}
-      onMouseLeave={hideTooltipSoon}
-      onFocus={showTooltip}
-      onBlur={hideTooltipSoon}
-    >
+    window.addEventListener("resize", handleScrollOrResize);
+    window.addEventListener("scroll", handleScrollOrResize, true);
+
+    return () => {
+      window.removeEventListener("resize", handleScrollOrResize);
+      window.removeEventListener("scroll", handleScrollOrResize, true);
+    };
+  }, [isTooltipVisible]);
+
+  const tooltipElement = isTooltipVisible && mounted ? (
+    createPortal(
       <span
-        tabIndex={0}
-        aria-label={`출처 ${indices.length}개 보기`}
-        className="mx-0.5 inline-flex h-[18px] cursor-pointer items-center rounded-full border border-brand-gold/35 bg-brand-gold/10 px-1.5 text-[11px] font-bold leading-none text-brand-gold-dark dark:border-brand-gold/25 dark:bg-brand-gold/10 dark:text-brand-gold"
-      >
-        …
-      </span>
-      <span
-        ref={tooltipRef}
-        style={horizontalStyle}
-        className={`absolute z-[100] flex w-[250px] xs:w-72 sm:w-80 max-w-[calc(100vw-1.5rem)] max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-2xl transition-opacity duration-150 dark:bg-[#4A3524] ${horizontalClass} ${
-          tooltipPos.tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
-        } ${
-          isTooltipVisible ? "visible opacity-100" : "invisible opacity-0"
-        }`}
+        style={tooltipStyle}
+        onMouseEnter={showTooltip}
+        onMouseLeave={hideTooltipSoon}
+        className="fixed z-[9999] flex max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-2xl transition-opacity duration-150 dark:bg-[#4A3524] visible opacity-100"
       >
         {indices.slice(0, showAllSources ? undefined : CITATION_PREVIEW_COUNT).map((index, position) => {
           const source = sources?.[index - 1];
@@ -238,7 +246,28 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
             +{indices.length - CITATION_PREVIEW_COUNT}개 더 보기
           </button>
         )}
+      </span>,
+      document.body
+    )
+  ) : null;
+
+  return (
+    <span
+      ref={triggerRef}
+      className="relative inline-flex align-text-top"
+      onMouseEnter={showTooltip}
+      onMouseLeave={hideTooltipSoon}
+      onFocus={showTooltip}
+      onBlur={hideTooltipSoon}
+    >
+      <span
+        tabIndex={0}
+        aria-label={`출처 ${indices.length}개 보기`}
+        className="mx-0.5 inline-flex h-[18px] cursor-pointer items-center rounded-full border border-brand-gold/35 bg-brand-gold/10 px-1.5 text-[11px] font-bold leading-none text-brand-gold-dark dark:border-brand-gold/25 dark:bg-brand-gold/10 dark:text-brand-gold"
+      >
+        …
       </span>
+      {tooltipElement}
     </span>
   );
 }
@@ -634,28 +663,28 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
 
       if (level === 1) {
         blocks.push(
-          <h1 key={`h1-${i}`} className="mt-6 sm:mt-7 mb-3 text-lg sm:text-xl md:text-2xl font-black tracking-tight text-brand-navy dark:text-brand-beige border-b border-brand-gold/30 pb-2">
-            {inlineContent}
+          <h1 key={`h1-${i}`} className="mt-5 mb-3.5 first:mt-1 text-[19px] sm:text-[22px] md:text-[24px] font-black tracking-tight text-brand-navy dark:text-brand-beige border-b-2 border-brand-gold/30 pb-2.5 flex items-center gap-2.5">
+            <span>{inlineContent}</span>
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={`h2-${i}`} className="mt-6 sm:mt-7 mb-3 text-[17px] sm:text-[19px] md:text-[20px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige flex items-center gap-2.5">
-            <span className="h-4.5 sm:h-5 w-1.5 rounded-full bg-gradient-to-b from-brand-gold to-brand-gold-dark shrink-0 shadow-sm" />
+          <h2 key={`h2-${i}`} className="mt-7 mb-3 text-[17px] sm:text-[19px] md:text-[21px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige flex items-center gap-2.5">
+            <span className="h-5 sm:h-6 w-1.5 rounded-full bg-gradient-to-b from-brand-gold to-brand-gold-dark shrink-0 shadow-sm" />
             <span>{inlineContent}</span>
           </h2>,
         );
       } else if (level === 3) {
         blocks.push(
-          <h3 key={`h3-${i}`} className="mt-6 sm:mt-7 mb-2.5 sm:mb-3 flex items-center gap-2.5 text-[15.5px] sm:text-[17.5px] md:text-[18.5px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige">
-            <span className="h-4 sm:h-4.5 w-1.5 rounded-full bg-brand-gold shadow-sm shrink-0" />
+          <h3 key={`h3-${i}`} className="mt-5 sm:mt-6 mb-2 flex items-center gap-2 text-[15px] sm:text-[17px] md:text-[18px] font-bold tracking-tight text-brand-navy dark:text-brand-beige">
+            <span className="h-3.5 sm:h-4 w-1 sm:w-1.5 rounded-full bg-brand-gold shrink-0" />
             <span>{inlineContent}</span>
           </h3>,
         );
       } else {
         blocks.push(
-          <h4 key={`h4-${i}`} className="mt-5 sm:mt-6 mb-2.5 flex items-center gap-2 text-[14.5px] sm:text-[16px] md:text-[17px] font-bold text-brand-gold-dark dark:text-brand-gold">
-            <span className="inline-flex h-2 w-2 rounded-xs bg-brand-gold/80 rotate-45 shrink-0" />
+          <h4 key={`h4-${i}`} className="mt-4 mb-2 flex items-center gap-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-semibold text-brand-gold-dark dark:text-brand-gold">
+            <span className="inline-flex h-1.5 w-1.5 rounded-xs bg-brand-gold rotate-45 shrink-0" />
             <span>{inlineContent}</span>
           </h4>,
         );
