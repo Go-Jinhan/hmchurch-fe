@@ -762,8 +762,8 @@ body {
   );
   filter: blur(55px);
   animation:
-    ozic-aura-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-    ozic-aura-breathe 8s ease-in-out 1.4s infinite;
+    ozic-aura-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards,
+    ozic-aura-breathe 8s ease-in-out 2.1s infinite;
 }
 
 /* 다크모드: 샴페인 골드가 어두운 배경에서 화사하게 빛나도록 */

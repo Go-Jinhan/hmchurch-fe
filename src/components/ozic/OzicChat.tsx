@@ -363,13 +363,13 @@ export default function OzicChat() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="relative flex h-full w-full min-w-0 flex-col overflow-x-hidden overflow-y-hidden"
     >
-      {/* 첫 화면 배경 오라 — 입력창과 웰컴 타이틀 뒤에서 화사한 황금빛이 중앙에서부터 서서히 퍼져나간다 */}
+      {/* 첫 화면 배경 오라 — UI 요소들이 모두 등장한 후 가장 늦게 화사한 황금빛 오라가 서서히 피어난다 */}
       {isEmpty && (
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 0, scale: 0.45 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.6, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           <div className="ozic-aura" />
