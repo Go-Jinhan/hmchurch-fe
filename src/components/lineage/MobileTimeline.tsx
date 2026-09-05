@@ -73,11 +73,11 @@ function PersonRow({
         }`}
       />
 
-      {/* 라인 위의 노드 (데스크탑 DesktopTimeline.tsx 원본 코드 100% 동일 적용) */}
+      {/* 라인 위의 노드 (원 바깥쪽에 은은한 갈색 빛 아우라 조명 추가) */}
       <motion.div
         className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full pointer-events-auto cursor-pointer transition-all duration-300 ${
           active
-            ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_20px_rgba(212,175,55,0.85),0_0_30px_rgba(255,255,255,0.5)] opacity-100 scale-100"
+            ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_16px_5px_rgba(158,111,72,0.8),0_0_25px_rgba(212,175,55,0.65),0_0_35px_rgba(255,255,255,0.4)] opacity-100 scale-100"
             : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-35 scale-90"
         }`}
       >
