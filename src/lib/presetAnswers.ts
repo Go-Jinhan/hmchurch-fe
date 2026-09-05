@@ -83,8 +83,8 @@ const SERVICE_PRESET: PresetAnswer = {
 };
 
 const PASTOR_PRESET: PresetAnswer = {
-  question: "👨‍🏫 담임목사 소개",
-  content: `### 👨‍🏫 담임목사 신원균 목사 소개
+  question: "👨‍🏫 신원균 목사님 소개",
+  content: `### 👨‍🏫 신원균 목사님 소개
 
 장로교 정통 개혁주의 신학을 바탕으로 말씀과 교리를 전하시는 **신원균 담임목사님**의 학력 및 상세 이력입니다.
 
@@ -106,7 +106,7 @@ const PASTOR_PRESET: PresetAnswer = {
 
 ---
 
-[담임목사 소개 & 상세 이력 보기](/pastor)`,
+[신원균 목사님 소개 & 상세 이력 보기](/pastor)`,
 };
 
 const CHURCH_PRESET: PresetAnswer = {
