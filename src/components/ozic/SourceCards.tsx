@@ -109,8 +109,8 @@ export function SourceCardItem({
       href={buildSourceLink(source)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group cursor-pointer text-xs text-brand-navy-light transition-colors dark:text-brand-grey ${
-        `inline-flex items-start gap-1.5 rounded-lg border border-brand-gold/30 px-2.5 py-1.5 hover:border-brand-gold ${
+      className={`group cursor-pointer text-[11px] sm:text-xs text-brand-navy-light transition-colors dark:text-brand-grey ${
+        `inline-flex items-start gap-1.5 rounded-lg border border-brand-gold/30 px-2 py-1.5 sm:px-2.5 sm:py-1.5 hover:border-brand-gold ${
               fill ? "w-full" : "max-w-full"
             } ${
               solid
@@ -125,9 +125,9 @@ export function SourceCardItem({
       <span className="shrink-0 mt-0.5">
         <SourceIcon source={source.source} />
       </span>
-      <span className="min-w-0 flex-1 break-words leading-relaxed">{source.title}</span>
+      <span className="min-w-0 flex-1 break-words line-clamp-2 leading-relaxed">{source.title}</span>
       {source.source === "YOUTUBE" && source.startTime != null && (
-        <span className="shrink-0 rounded bg-brand-gold/15 px-1 font-mono text-[10px] text-brand-gold-dark dark:text-brand-gold mt-0.5">
+        <span className="shrink-0 rounded bg-brand-gold/15 px-1 font-mono text-[9.5px] sm:text-[10px] text-brand-gold-dark dark:text-brand-gold mt-0.5">
           ▶ {formatTimestamp(source.startTime)}
         </span>
       )}

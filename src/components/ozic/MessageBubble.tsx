@@ -17,7 +17,7 @@ import type { OzicSource } from "@/lib/ozicApi";
 function CitationRef({ index, source }: { index: number; source?: OzicSource }) {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
   const [tooltipDirection, setTooltipDirection] = useState<"above" | "below">("above");
-  const [horizontalDirection, setHorizontalDirection] = useState<"left" | "right">("left");
+  const [horizontalDirection, setHorizontalDirection] = useState<"left" | "center" | "right">("center");
   const triggerRef = useRef<HTMLSpanElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -35,8 +35,17 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     if (triggerRef.current) {
       const rect = triggerRef.current.getBoundingClientRect();
+      const screenWidth = window.innerWidth;
       setTooltipDirection(rect.top < window.innerHeight / 2 ? "below" : "above");
-      setHorizontalDirection(rect.left > window.innerWidth / 2 ? "right" : "left");
+
+      const tooltipHalfWidth = 130;
+      if (rect.left < tooltipHalfWidth + 12) {
+        setHorizontalDirection("left");
+      } else if (screenWidth - rect.right < tooltipHalfWidth + 12) {
+        setHorizontalDirection("right");
+      } else {
+        setHorizontalDirection("center");
+      }
     }
     setIsTooltipOpen(true);
   };
@@ -44,6 +53,13 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
   const closeTooltipSoon = () => {
     closeTimerRef.current = setTimeout(() => setIsTooltipOpen(false), 200);
   };
+
+  const horizontalClass =
+    horizontalDirection === "right"
+      ? "right-0"
+      : horizontalDirection === "center"
+      ? "left-1/2 -translate-x-1/2"
+      : "left-0";
 
   return (
     <span
@@ -68,9 +84,7 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
         solid: 뒤 답변 텍스트가 비쳐 보이지 않도록 불투명 배경을 쓴다.
       */}
       <span
-        className={`absolute z-[100] w-72 sm:w-80 max-w-[calc(100vw-3rem)] shadow-2xl transition-opacity duration-150 ${
-          horizontalDirection === "right" ? "right-0" : "left-0"
-        } ${
+        className={`absolute z-[100] w-[250px] xs:w-72 sm:w-80 max-w-[calc(100vw-2rem)] shadow-2xl transition-opacity duration-150 ${horizontalClass} ${
           tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
         } ${
           isTooltipOpen ? "visible opacity-100" : "invisible opacity-0"
@@ -87,7 +101,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
   const [showAllSources, setShowAllSources] = useState(false);
   const [tooltipDirection, setTooltipDirection] = useState<"above" | "below">("above");
-  const [horizontalDirection, setHorizontalDirection] = useState<"left" | "right">("left");
+  const [horizontalDirection, setHorizontalDirection] = useState<"left" | "center" | "right">("center");
   const triggerRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -114,7 +128,16 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
         (tooltipHeight > 260 && spaceBelow >= tooltipHeight) ||
         (spaceAbove < tooltipHeight && spaceBelow >= spaceAbove);
       setTooltipDirection(shouldOpenBelow ? "below" : "above");
-      setHorizontalDirection(triggerRect.left > window.innerWidth / 2 ? "right" : "left");
+
+      const screenWidth = window.innerWidth;
+      const tooltipHalfWidth = 130;
+      if (triggerRect.left < tooltipHalfWidth + 12) {
+        setHorizontalDirection("left");
+      } else if (screenWidth - triggerRect.right < tooltipHalfWidth + 12) {
+        setHorizontalDirection("right");
+      } else {
+        setHorizontalDirection("center");
+      }
     }
     setIsTooltipVisible(true);
   };
@@ -125,6 +148,13 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
       hideTimerRef.current = null;
     }, 200);
   };
+
+  const horizontalClass =
+    horizontalDirection === "right"
+      ? "right-0"
+      : horizontalDirection === "center"
+      ? "left-1/2 -translate-x-1/2"
+      : "left-0";
 
   return (
     <span
@@ -144,9 +174,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
       </span>
       <span
         ref={tooltipRef}
-        className={`absolute z-[100] flex w-72 sm:w-80 max-w-[calc(100vw-3rem)] max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-2xl transition-opacity duration-150 dark:bg-[#4A3524] ${
-          horizontalDirection === "right" ? "right-0" : "left-0"
-        } ${
+        className={`absolute z-[100] flex w-[250px] xs:w-72 sm:w-80 max-w-[calc(100vw-2rem)] max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-2xl transition-opacity duration-150 dark:bg-[#4A3524] ${horizontalClass} ${
           tooltipDirection === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5"
         } ${
           isTooltipVisible ? "visible opacity-100" : "invisible opacity-0"
@@ -160,7 +188,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
               href={buildSourceLink(source)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-brand-navy-light transition-colors hover:bg-brand-gold/10 dark:text-brand-grey"
+              className="flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] sm:text-xs text-brand-navy-light transition-colors hover:bg-brand-gold/10 dark:text-brand-grey"
             >
               <span className="shrink-0 font-bold text-brand-gold-dark dark:text-brand-gold">[{index}]</span>
               <SourceIcon source={source.source} className="h-3 w-3" />
@@ -169,7 +197,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
           ) : (
             <span
               key={`${index}-${position}`}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-brand-gold-dark dark:text-brand-gold"
+              className="rounded-lg px-2 py-1 text-[11px] sm:text-xs font-bold text-brand-gold-dark dark:text-brand-gold"
             >
               [{index}]
             </span>
@@ -179,7 +207,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
           <button
             type="button"
             onClick={() => setShowAllSources(true)}
-            className="self-start rounded-md px-2 py-1 text-[11px] font-bold text-brand-gold-dark transition-colors hover:bg-brand-gold/15 dark:text-brand-gold"
+            className="self-start rounded-md px-2 py-1 text-[10.5px] sm:text-[11px] font-bold text-brand-gold-dark transition-colors hover:bg-brand-gold/15 dark:text-brand-gold"
           >
             +{indices.length - CITATION_PREVIEW_COUNT}개 더 보기
           </button>
@@ -340,10 +368,19 @@ function renderInline(
   return nodes;
 }
 
-/** 리스트 항목 앞에 붙는 골드 도트 마커 (브라우저 기본 list-disc 대신 커스텀) */
+/** 리스트 항목 앞에 붙는 골드 도트 마커 */
 function ListMarker() {
   return (
-    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold-dark dark:bg-brand-gold" />
+    <span className="mt-2 flex h-2 w-2 shrink-0 items-center justify-center rounded-full bg-brand-gold shadow-[0_0_8px_rgba(158,111,72,0.45)] dark:shadow-[0_0_8px_rgba(234,208,185,0.35)]" />
+  );
+}
+
+/** 순서 있는 리스트 항목 앞에 붙는 원형 번호 뱃지 */
+function OrderMarker({ num }: { num: number }) {
+  return (
+    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-gold/20 text-[11px] font-black text-brand-gold-dark dark:bg-brand-gold/25 dark:text-brand-gold shadow-xs">
+      {num}
+    </span>
   );
 }
 
@@ -363,23 +400,42 @@ function isTableSeparatorRow(line: string): boolean {
   return /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 }
 
+interface ParsedListItem {
+  rawTitle: string;
+  subLines: string[];
+}
+
 function renderMarkdown(content: string, sources?: OzicSource[], animateTokens = false): ReactNode[] {
   const blocks: ReactNode[] = [];
   const lines = content.split("\n");
-  let listBuffer: string[] = [];
-  let orderedListBuffer: string[] = [];
+  let listBuffer: ParsedListItem[] = [];
+  let orderedListBuffer: ParsedListItem[] = [];
   let quoteBuffer: string[] = [];
   let tableBuffer: string[][] = [];
   let tableAlign: CellAlign[] = [];
+  let hasPendingEmptyLine = false;
 
   const flushList = (key: string) => {
     if (listBuffer.length === 0) return;
     blocks.push(
-      <ul key={key} className="my-1.5 space-y-1">
+      <ul key={key} className="my-3 sm:my-4 space-y-3.5 sm:space-y-4">
         {listBuffer.map((item, i) => (
-          <li key={i} className="flex items-start gap-2">
+          <li key={i} className="flex items-start gap-2.5 sm:gap-3 leading-relaxed">
             <ListMarker />
-            <span>{renderInline(item, `${key}-li${i}`, sources, animateTokens)}</span>
+            <div className="min-w-0 flex-1">
+              <div className="font-semibold text-brand-navy dark:text-brand-beige">
+                {renderInline(item.rawTitle, `${key}-li${i}`, sources, animateTokens)}
+              </div>
+              {item.subLines.length > 0 && (
+                <div className="mt-1.5 space-y-1.5 pl-0.5 text-[13px] sm:text-[14px] leading-relaxed text-brand-navy-light/95 dark:text-brand-beige/85">
+                  {item.subLines.map((sub, si) => (
+                    <p key={si} className="my-1 first:mt-0 last:mb-0">
+                      {renderInline(sub, `${key}-li${i}-s${si}`, sources, animateTokens)}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
           </li>
         ))}
       </ul>,
@@ -390,13 +446,24 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
   const flushOrderedList = (key: string) => {
     if (orderedListBuffer.length === 0) return;
     blocks.push(
-      <ol key={key} className="my-1.5 space-y-1">
+      <ol key={key} className="my-3 sm:my-4 space-y-3.5 sm:space-y-4">
         {orderedListBuffer.map((item, i) => (
-          <li key={i} className="flex items-start gap-2">
-            <span className="mt-px min-w-[1.1rem] shrink-0 text-right text-[13px] font-bold text-brand-gold-dark dark:text-brand-gold">
-              {i + 1}.
-            </span>
-            <span>{renderInline(item, `${key}-oli${i}`, sources, animateTokens)}</span>
+          <li key={i} className="flex items-start gap-2.5 sm:gap-3 leading-relaxed">
+            <OrderMarker num={i + 1} />
+            <div className="min-w-0 flex-1">
+              <div className="font-semibold text-brand-navy dark:text-brand-beige">
+                {renderInline(item.rawTitle, `${key}-oli${i}`, sources, animateTokens)}
+              </div>
+              {item.subLines.length > 0 && (
+                <div className="mt-1.5 space-y-1.5 pl-0.5 text-[13px] sm:text-[14px] leading-relaxed text-brand-navy-light/95 dark:text-brand-beige/85">
+                  {item.subLines.map((sub, si) => (
+                    <p key={si} className="my-1 first:mt-0 last:mb-0">
+                      {renderInline(sub, `${key}-oli${i}-s${si}`, sources, animateTokens)}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
           </li>
         ))}
       </ol>,
@@ -409,10 +476,10 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     blocks.push(
       <blockquote
         key={key}
-        className="my-2 rounded-r-md border-l-[3px] border-brand-gold/50 bg-brand-gold/5 py-1.5 pl-3 pr-2 text-brand-navy-light/90 italic dark:border-brand-gold/35 dark:bg-brand-gold/5 dark:text-brand-grey/90"
+        className="my-3.5 sm:my-4 rounded-r-xl rounded-l-sm border-l-4 border-brand-gold bg-gradient-to-r from-brand-gold/15 via-brand-gold/[0.04] to-transparent py-2.5 pl-4 pr-3 text-brand-navy-light/95 dark:text-brand-grey/95 italic shadow-xs"
       >
         {quoteBuffer.map((line, i) => (
-          <p key={i} className="my-0.5 first:mt-0 last:mb-0">
+          <p key={i} className="my-1 first:mt-0 last:mb-0 leading-relaxed font-medium">
             {renderInline(line, `${key}-q${i}`, sources, animateTokens)}
           </p>
         ))}
@@ -427,16 +494,16 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     blocks.push(
       <div
         key={key}
-        className="my-3 w-full max-w-full overflow-hidden rounded-xl border border-brand-gold/35 shadow-sm dark:border-brand-gold/25"
+        className="my-4 w-full max-w-full overflow-visible rounded-xl border border-brand-gold/35 shadow-sm dark:border-brand-gold/25"
       >
-        <table className="w-full border-collapse text-left text-[12.5px] sm:text-[13.5px] md:text-sm">
+        <table className="w-full border-collapse text-left text-[12px] sm:text-[13.5px] md:text-sm">
           <thead>
-            <tr className="bg-brand-gold/15 dark:bg-brand-gold/20 font-bold text-brand-gold-dark dark:text-brand-gold">
+            <tr className="bg-brand-gold/15 font-bold text-brand-gold-dark dark:bg-brand-gold/20 dark:text-brand-gold">
               {headerRow.map((cell, ci) => (
                 <th
                   key={ci}
                   style={{ textAlign: tableAlign[ci] ?? "left" }}
-                  className="border-b border-r border-brand-gold/35 dark:border-brand-gold/25 last:border-r-0 px-2.5 py-2 font-bold break-words [overflow-wrap:anywhere]"
+                  className="border-b border-r border-brand-gold/35 px-2.5 py-2 font-bold break-words [overflow-wrap:anywhere] first:rounded-tl-xl last:rounded-tr-xl last:border-r-0 sm:px-3 sm:py-2.5 dark:border-brand-gold/25"
                 >
                   {renderInline(cell, `${key}-th${ci}`, sources, animateTokens)}
                 </th>
@@ -447,13 +514,15 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
             {bodyRows.map((row, ri) => (
               <tr
                 key={ri}
-                className="border-b border-brand-gold/20 dark:border-brand-gold/15 last:border-b-0 hover:bg-brand-gold/[0.04] dark:hover:bg-brand-gold/[0.04] transition-colors"
+                className="border-b border-brand-gold/20 transition-colors hover:bg-brand-gold/[0.05] last:border-b-0 dark:border-brand-gold/15 dark:hover:bg-brand-gold/[0.04]"
               >
                 {row.map((cell, ci) => (
                   <td
                     key={ci}
                     style={{ textAlign: tableAlign[ci] ?? "left" }}
-                    className="border-r border-brand-gold/25 dark:border-brand-gold/15 last:border-r-0 px-2.5 py-2 align-top break-words [overflow-wrap:anywhere] leading-relaxed"
+                    className={`border-r border-brand-gold/25 px-2.5 py-2 align-top break-words [overflow-wrap:anywhere] leading-relaxed last:border-r-0 sm:px-3 sm:py-2.5 dark:border-brand-gold/15 ${
+                      ri === bodyRows.length - 1 ? "first:rounded-bl-xl last:rounded-br-xl" : ""
+                    }`}
                   >
                     {renderInline(cell, `${key}-td${ri}-${ci}`, sources, animateTokens)}
                   </td>
@@ -473,10 +542,11 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     flushOrderedList(`ol-${key}`);
     flushQuote(`bq-${key}`);
     flushTable(`tb-${key}`);
+    hasPendingEmptyLine = false;
   };
 
   lines.forEach((line, i) => {
-    // 제목 헤더 (# ~ ####) 파싱
+    // 1. 제목 헤더 (# ~ ####) 파싱
     const headerMatch = line.match(/^(\#{1,4})\s+(.*)$/);
     if (headerMatch) {
       flushAll(String(i));
@@ -486,26 +556,27 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
 
       if (level === 1) {
         blocks.push(
-          <h1 key={`h1-${i}`} className="mt-3 mb-1.5 text-base sm:text-lg md:text-xl font-extrabold text-brand-gold-dark dark:text-brand-gold border-b border-brand-gold/30 pb-1">
+          <h1 key={`h1-${i}`} className="mt-6 sm:mt-7 mb-3 text-lg sm:text-xl md:text-2xl font-black tracking-tight text-brand-navy dark:text-brand-beige border-b border-brand-gold/30 pb-2">
             {inlineContent}
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={`h2-${i}`} className="mt-2.5 mb-1.5 text-sm sm:text-base md:text-lg font-bold text-brand-gold-dark dark:text-brand-gold">
-            {inlineContent}
+          <h2 key={`h2-${i}`} className="mt-6 sm:mt-7 mb-3 text-[17px] sm:text-[19px] md:text-[20px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige flex items-center gap-2.5">
+            <span className="h-4.5 sm:h-5 w-1.5 rounded-full bg-gradient-to-b from-brand-gold to-brand-gold-dark shrink-0 shadow-sm" />
+            <span>{inlineContent}</span>
           </h2>,
         );
       } else if (level === 3) {
         blocks.push(
-          <h3 key={`h3-${i}`} className="mt-3 sm:mt-4 mb-1.5 sm:mb-2 flex items-center gap-1.5 sm:gap-2 text-[15px] sm:text-[17px] md:text-[18px] font-extrabold text-brand-navy dark:text-brand-beige">
-            <span className="h-3.5 sm:h-4 w-1 sm:w-1.5 rounded-full bg-brand-gold shrink-0" />
+          <h3 key={`h3-${i}`} className="mt-6 sm:mt-7 mb-2.5 sm:mb-3 flex items-center gap-2.5 text-[15.5px] sm:text-[17.5px] md:text-[18.5px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige">
+            <span className="h-4 sm:h-4.5 w-1.5 rounded-full bg-brand-gold shadow-sm shrink-0" />
             <span>{inlineContent}</span>
           </h3>,
         );
       } else {
         blocks.push(
-          <h4 key={`h4-${i}`} className="mt-2.5 sm:mt-3 mb-1 sm:mb-1.5 text-[13.5px] sm:text-[15px] md:text-[16px] font-bold text-brand-navy/90 dark:text-brand-grey">
+          <h4 key={`h4-${i}`} className="mt-4 sm:mt-5 mb-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-bold text-brand-gold-dark dark:text-brand-gold">
             {inlineContent}
           </h4>,
         );
@@ -513,7 +584,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
       return;
     }
 
-    // 표: "| a | b |" 행이 이어지고, 첫 행 다음이 구분선(|---|:--:|)이면 표로 인식
+    // 2. 표: "| a | b |" 행이 이어지고, 첫 행 다음이 구분선(|---|:--:|)이면 표로 인식
     const trimmedLine = line.trim();
     if (trimmedLine.startsWith("|") && trimmedLine.length > 1 && trimmedLine.includes("|", 1)) {
       if (tableBuffer.length > 0) {
@@ -532,25 +603,13 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
       }
       const nextLine = (lines[i + 1] ?? "").trim();
       if (isTableSeparatorRow(nextLine)) {
-        flushList(`ul-${i}`);
-        flushOrderedList(`ol-${i}`);
-        flushQuote(`bq-${i}`);
+        flushAll(String(i));
         tableBuffer.push(parseTableRow(line));
         return;
       }
     }
 
-    // 순서 있는 목록 (1. 2. ...)
-    const orderedMatch = line.match(/^\s*\d+[.)]\s+(.*)$/);
-    if (orderedMatch) {
-      flushList(`ul-${i}`);
-      flushQuote(`bq-${i}`);
-      flushTable(`tb-${i}`);
-      orderedListBuffer.push(orderedMatch[1]);
-      return;
-    }
-
-    // 인용문 (> ...)
+    // 3. 인용문 (> ...)
     const quoteMatch = line.match(/^\s*>\s?(.*)$/);
     if (quoteMatch) {
       flushList(`ul-${i}`);
@@ -560,35 +619,65 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
       return;
     }
 
-    const listMatch = line.match(/^\s*[-*]\s+(.*)$/);
-    if (listMatch) {
-      flushOrderedList(`ol-${i}`);
-      flushQuote(`bq-${i}`);
-      flushTable(`tb-${i}`);
-      listBuffer.push(listMatch[1]);
-      return;
-    }
-
-    // 구분선(---, ***, ___ 3개 이상) — 시스템 프롬프트로 지양시켰지만 방어적으로 처리
+    // 4. 구분선(---, ***, ___ 3개 이상)
     if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
       flushAll(String(i));
       blocks.push(
         <hr
           key={`hr-${i}`}
-          className="my-3 border-t border-brand-gold/25 dark:border-brand-gold/20"
+          className="my-5 sm:my-6 border-t border-brand-gold/25 dark:border-brand-gold/20"
         />,
       );
       return;
     }
 
-    flushAll(String(i));
-    if (line.trim()) {
-      blocks.push(
-        <p key={`p-${i}`} className="my-2 first:mt-0 last:mb-0">
-          {renderInline(line, `p-${i}`, sources, animateTokens)}
-        </p>,
-      );
+    // 5. 순서 있는 목록 (1. 2. ...)
+    const orderedMatch = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (orderedMatch) {
+      flushList(`ul-${i}`);
+      flushQuote(`bq-${i}`);
+      flushTable(`tb-${i}`);
+      hasPendingEmptyLine = false;
+      orderedListBuffer.push({ rawTitle: orderedMatch[1], subLines: [] });
+      return;
     }
+
+    // 6. 순서 없는 목록 ([-*] ...)
+    const listMatch = line.match(/^\s*[-*]\s+(.*)$/);
+    if (listMatch) {
+      flushOrderedList(`ol-${i}`);
+      flushQuote(`bq-${i}`);
+      flushTable(`tb-${i}`);
+      hasPendingEmptyLine = false;
+      listBuffer.push({ rawTitle: listMatch[1], subLines: [] });
+      return;
+    }
+
+    // 7. 빈 줄(공백행) 처리
+    if (!trimmedLine) {
+      hasPendingEmptyLine = true;
+      return;
+    }
+
+    // 8. 일반 텍스트인데, 직전 리스트 항목의 하위 문장인 경우 (빈 줄 없이 바로 이어짐)
+    if (!hasPendingEmptyLine) {
+      if (listBuffer.length > 0) {
+        listBuffer[listBuffer.length - 1].subLines.push(trimmedLine);
+        return;
+      }
+      if (orderedListBuffer.length > 0) {
+        orderedListBuffer[orderedListBuffer.length - 1].subLines.push(trimmedLine);
+        return;
+      }
+    }
+
+    // 9. 리스트 종료 후 일반 문단
+    flushAll(String(i));
+    blocks.push(
+      <p key={`p-${i}`} className="my-3 sm:my-3.5 leading-[1.75] sm:leading-[1.8] text-brand-navy/90 dark:text-brand-beige/90 first:mt-0 last:mb-0">
+        {renderInline(line, `p-${i}`, sources, animateTokens)}
+      </p>,
+    );
   });
   flushAll("end");
   return blocks;
@@ -777,7 +866,7 @@ export default function MessageBubble({
   return (
     <div
       data-glass
-      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-3 py-2 text-[13px] leading-[1.65] text-brand-navy shadow-sm backdrop-blur-md sm:px-4 sm:py-2.5 sm:text-[14px] sm:leading-[1.75] md:px-5 md:py-3.5 md:text-[15px] md:leading-[1.8] dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
+      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/90 via-white/80 to-brand-gold/[0.05] px-4 py-3.5 text-[14px] leading-[1.75] text-brand-navy shadow-md backdrop-blur-md sm:px-5 sm:py-4.5 sm:text-[14.5px] sm:leading-[1.8] md:px-6 md:py-5 md:text-[15px] md:leading-[1.85] dark:border-brand-gold/20 dark:from-[#3A281C]/90 dark:via-[#352418]/85 dark:to-brand-gold/[0.04] dark:text-brand-beige ${
         isStreaming && !content && !error
           ? "w-fit"
           : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
