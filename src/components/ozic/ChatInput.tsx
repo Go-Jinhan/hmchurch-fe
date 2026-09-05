@@ -14,16 +14,16 @@ interface ChatInputProps {
 }
 
 const MAX_LENGTH = 2000;
-const MOBILE_VIEWPORT_QUERY = "(max-width: 767px)";
+const COMPACT_VIEWPORT_QUERY = "(max-width: 1023px)";
 
-function subscribeToMobileViewport(callback: () => void) {
-  const mediaQuery = window.matchMedia(MOBILE_VIEWPORT_QUERY);
+function subscribeToCompactViewport(callback: () => void) {
+  const mediaQuery = window.matchMedia(COMPACT_VIEWPORT_QUERY);
   mediaQuery.addEventListener("change", callback);
   return () => mediaQuery.removeEventListener("change", callback);
 }
 
-function getMobileViewportSnapshot() {
-  return window.matchMedia(MOBILE_VIEWPORT_QUERY).matches;
+function getCompactViewportSnapshot() {
+  return window.matchMedia(COMPACT_VIEWPORT_QUERY).matches;
 }
 
 function getServerViewportSnapshot() {
@@ -38,9 +38,9 @@ export default function ChatInput({
   isStreaming,
   userHistory = [],
 }: ChatInputProps) {
-  const isMobileViewport = useSyncExternalStore(
-    subscribeToMobileViewport,
-    getMobileViewportSnapshot,
+  const isCompactViewport = useSyncExternalStore(
+    subscribeToCompactViewport,
+    getCompactViewportSnapshot,
     getServerViewportSnapshot,
   );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -155,11 +155,11 @@ export default function ChatInput({
           placeholder={
             isListening
               ? "듣고 있습니다. 말씀해 주세요..."
-              : isMobileViewport
-                ? "성경, 교리, 신학 관련 질문을 해보세요. (질문 및 답변은 저장되지 않습니다.)"
+              : isCompactViewport
+                ? "성경, 교리, 신학 질문을 해보세요. (질문·답변 미저장)"
                 : "성경, 교리, 신학 관련 질문들을 해보세요. (질문 및 답변은 저장되지 않습니다.)"
           }
-          className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-2 text-base leading-normal text-brand-navy outline-none placeholder:text-xs placeholder:leading-normal placeholder:text-brand-navy-light/40 md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto"
+          className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-2 text-base leading-normal text-brand-navy outline-none placeholder:truncate placeholder:text-xs placeholder:leading-normal placeholder:text-brand-navy-light/40 md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto overflow-hidden"
         />
         {/* 미지원 브라우저(사파리 등)에서는 버튼 자체를 숨긴다 */}
         {isMicSupported && (
