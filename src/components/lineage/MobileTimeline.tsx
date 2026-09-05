@@ -64,39 +64,39 @@ function PersonRow({
         </span>
       </div>
 
-      {/* 직선 가로 커넥터 — 활성화 시 더 두껍고 명확하게 두각을 나타냄 */}
+      {/* 직선 가로 커넥터 — 활성화 시 화사한 앰버 골드 빔으로 점등 */}
       <motion.div
         animate={active ? { scaleX: 1, opacity: 1 } : { scaleX: 0.45, opacity: 0.4 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
         className={`absolute left-[var(--rail)] top-[var(--node-top)] z-10 w-[var(--gap)] origin-left -translate-y-1/2 rounded-full transition-all duration-300 ${
-          active ? "h-[3.5px] bg-brand-gold shadow-[0_0_12px_3px_rgba(212,175,55,0.65)]" : "h-[2px] bg-brand-gold/30"
+          active ? "h-[3.5px] bg-[#F5C26B] shadow-[0_0_14px_4px_rgba(245,194,107,0.8)]" : "h-[2px] bg-brand-gold/30"
         }`}
       />
 
-      {/* 노드 교차점 조명 (라인과 노드가 만나는 점 쪽에 은은한 골드 빛 아우라 방사 — 이미지 37827.png 동기화) */}
+      {/* 노드 교차점 조명 (이미지 48991.png와 동일하게 교차점 주변으로 영롱한 골드 빛 아우라 방사) */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0, scale: 0.5 }}
         animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
         transition={{ duration: 0.4 }}
-        className="pointer-events-none absolute left-[var(--rail)] top-[var(--node-top)] z-15 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/35 blur-md shadow-[0_0_22px_8px_rgba(212,175,55,0.65)]"
+        className="pointer-events-none absolute left-[var(--rail)] top-[var(--node-top)] z-15 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C26B]/45 blur-md shadow-[0_0_24px_8px_rgba(245,194,107,0.85)]"
       />
 
-      {/* 라인 위의 이중 링 원형 노드 (이미지 37827.png와 100% 동일: 선명한 흰색 림 + 내부 어두운 빈 공간 + 중앙 퓨어 화이트 도트) */}
+      {/* 라인 위의 노드 (이미지 48991.png와 100% 동일: 밝고 눈부시게 빛나는 화이트-골드 펄 링 노드, 내부 칙칙한 검은색 완벽 제거) */}
       <motion.div
         animate={
           active
-            ? { scale: 1.25, backgroundColor: "#071326", borderColor: "#FFFFFF" }
+            ? { scale: 1.3, backgroundColor: "#FFFFFF", borderColor: "#E2B76D" }
             : { scale: 1, backgroundColor: "#071326", borderColor: "rgba(158,111,72,0.4)" }
         }
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4.5 w-4.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4.5 w-4.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[2.5px] transition-all duration-300 ${
           active
-            ? "border-white shadow-[0_0_16px_4px_rgba(212,175,55,0.7),0_0_8px_rgba(255,255,255,0.9)]"
+            ? "border-[#E2B76D] bg-white shadow-[0_0_15px_4px_rgba(255,255,255,1),0_0_24px_8px_rgba(245,194,107,0.85)]"
             : "border-brand-gold/40"
         }`}
       >
-        <div className={`rounded-full transition-all duration-300 ${active ? "h-1.5 w-1.5 bg-white shadow-[0_0_6px_rgba(255,255,255,1)]" : "h-1 w-1 bg-brand-gold/50"}`} />
+        <div className={`rounded-full transition-all duration-300 ${active ? "h-2 w-2 bg-white shadow-[0_0_8px_rgba(255,255,255,1)]" : "h-1 w-1 bg-brand-gold/50"}`} />
       </motion.div>
 
       {/* 신학자 카드 (기본 정보 노출, 클릭 시 모달 열기) */}
@@ -218,24 +218,24 @@ function YearMarkRow({ active, setRef, label, note }: RowSharedProps & { label: 
         initial={{ opacity: 0, scale: 0.5 }}
         animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
         transition={{ duration: 0.4 }}
-        className="pointer-events-none absolute left-[var(--rail)] top-[18px] z-15 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/30 blur-md shadow-[0_0_18px_5px_rgba(212,175,55,0.55)]"
+        className="pointer-events-none absolute left-[var(--rail)] top-[18px] z-15 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C26B]/40 blur-md shadow-[0_0_20px_6px_rgba(245,194,107,0.8)]"
       />
 
       {/* 라인 위의 노드 */}
       <motion.div
         animate={
           active
-            ? { scale: 1.2, backgroundColor: "#071326", borderColor: "#FFFFFF" }
+            ? { scale: 1.25, backgroundColor: "#FFFFFF", borderColor: "#E2B76D" }
             : { scale: 1, backgroundColor: "#071326", borderColor: "rgba(158,111,72,0.4)" }
         }
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[18px] z-20 flex h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+        className={`absolute left-[var(--rail)] top-[18px] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[2.5px] transition-all duration-300 ${
           active
-            ? "border-white shadow-[0_0_14px_3px_rgba(212,175,55,0.65),0_0_6px_rgba(255,255,255,0.8)]"
+            ? "border-[#E2B76D] bg-white shadow-[0_0_14px_4px_rgba(255,255,255,1),0_0_20px_6px_rgba(245,194,107,0.8)]"
             : "border-brand-gold/50 bg-brand-beige dark:bg-[#38261B]"
         }`}
       >
-        <div className={`rounded-full transition-all duration-300 ${active ? "h-1 w-1 bg-white shadow-[0_0_4px_rgba(255,255,255,1)]" : "h-0.5 w-0.5 bg-brand-gold/50"}`} />
+        <div className={`rounded-full transition-all duration-300 ${active ? "h-1.5 w-1.5 bg-white shadow-[0_0_6px_rgba(255,255,255,1)]" : "h-0.5 w-0.5 bg-brand-gold/50"}`} />
       </motion.div>
 
       {/* 우측 부가 표기 (예: 현재) */}
@@ -325,13 +325,13 @@ export default function MobileTimeline({ onPersonClick }: MobileTimelineProps) {
       {/* 세로 라인 트랙 (배경) — 첫 노드(연도 눈금) 지점부터 시작 */}
       <div
         aria-hidden="true"
-        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[4px] -translate-x-1/2 rounded-full bg-brand-gold/15"
+        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[5px] -translate-x-1/2 rounded-full bg-brand-gold/20"
       />
-      {/* 세로 라인 채움 (스크롤 연속 동기화 게이지) */}
+      {/* 세로 라인 채움 (스크롤 연속 동기화 게이지 — 이미지 48991.png와 동기화된 화사하게 빛나는 앰버 골드 빔) */}
       <motion.div
         aria-hidden="true"
         style={{ scaleY: scrollYProgress, transformOrigin: "top" }}
-        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[4px] -translate-x-1/2 rounded-full bg-brand-gold shadow-[0_0_14px_3px_rgba(212,175,55,0.85)]"
+        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[5px] -translate-x-1/2 rounded-full bg-[#FFE5A3] shadow-[0_0_18px_5px_rgba(245,194,107,0.9)]"
       />
 
       {MOBILE_TIMELINE_ITEMS.map((item: LineageTimelineItem, idx) => {
