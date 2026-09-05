@@ -427,16 +427,16 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     blocks.push(
       <div
         key={key}
-        className="my-2.5 overflow-x-auto rounded-lg border border-brand-gold/25 dark:border-brand-gold/15"
+        className="my-3 w-full max-w-full overflow-hidden rounded-xl border border-brand-gold/35 shadow-sm dark:border-brand-gold/25"
       >
-        <table className="w-full min-w-max border-collapse text-left text-[13px] md:text-sm">
+        <table className="w-full border-collapse text-left text-[12.5px] sm:text-[13.5px] md:text-sm">
           <thead>
-            <tr className="bg-brand-gold/10 dark:bg-brand-gold/10">
+            <tr className="bg-brand-gold/15 dark:bg-brand-gold/20 font-bold text-brand-gold-dark dark:text-brand-gold">
               {headerRow.map((cell, ci) => (
                 <th
                   key={ci}
                   style={{ textAlign: tableAlign[ci] ?? "left" }}
-                  className="border-b border-brand-gold/25 px-2.5 py-1.5 font-bold text-brand-gold-dark dark:border-brand-gold/15 dark:text-brand-gold"
+                  className="border-b border-r border-brand-gold/35 dark:border-brand-gold/25 last:border-r-0 px-2.5 py-2 font-bold break-words [overflow-wrap:anywhere]"
                 >
                   {renderInline(cell, `${key}-th${ci}`, sources, animateTokens)}
                 </th>
@@ -445,9 +445,16 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
           </thead>
           <tbody>
             {bodyRows.map((row, ri) => (
-              <tr key={ri} className="border-b border-brand-gold/10 last:border-b-0 dark:border-brand-gold/10">
+              <tr
+                key={ri}
+                className="border-b border-brand-gold/20 dark:border-brand-gold/15 last:border-b-0 hover:bg-brand-gold/[0.04] dark:hover:bg-brand-gold/[0.04] transition-colors"
+              >
                 {row.map((cell, ci) => (
-                  <td key={ci} style={{ textAlign: tableAlign[ci] ?? "left" }} className="px-2.5 py-1.5 align-top">
+                  <td
+                    key={ci}
+                    style={{ textAlign: tableAlign[ci] ?? "left" }}
+                    className="border-r border-brand-gold/25 dark:border-brand-gold/15 last:border-r-0 px-2.5 py-2 align-top break-words [overflow-wrap:anywhere] leading-relaxed"
+                  >
                     {renderInline(cell, `${key}-td${ri}-${ci}`, sources, animateTokens)}
                   </td>
                 ))}
