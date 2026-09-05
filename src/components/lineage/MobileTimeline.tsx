@@ -64,25 +64,25 @@ function PersonRow({
         </span>
       </div>
 
-      {/* 직선 가로 커넥터 (게이지가 좌표에 닿으면 색/길이 변화, 곡선 없음) — 노드보다 아래 z */}
+      {/* 직선 가로 커넥터 — 활성화 시 더 두껍고 명확하게 두각을 나타냄 */}
       <motion.div
-        animate={active ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.45, opacity: 0.4 }}
+        animate={active ? { scaleX: 1, opacity: 1 } : { scaleX: 0.45, opacity: 0.4 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-10 h-[2px] w-[var(--gap)] origin-left -translate-y-1/2 rounded-full ${
-          active ? "bg-brand-gold shadow-[0_0_10px_2px_rgba(158,111,72,0.45)]" : "bg-brand-gold/30"
+        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-10 w-[var(--gap)] origin-left -translate-y-1/2 rounded-full transition-all duration-300 ${
+          active ? "h-[3.5px] bg-brand-gold shadow-[0_0_12px_3px_rgba(212,175,55,0.65)]" : "h-[2px] bg-brand-gold/30"
         }`}
       />
 
-      {/* 라인 위의 노드 — 커넥터보다 위 z (데스크탑 nodeVariants.active와 동일 색상 및 그림자) */}
+      {/* 라인 위의 노드 — 커넥터보다 위 z (활성화 시 흰색 림 + 두꺼운 선으로 명확히 연출) */}
       <motion.div
         animate={
           active
-            ? { scale: 1.2, backgroundColor: "#9e6f48", borderColor: "#9e6f48" }
+            ? { scale: 1.25, backgroundColor: "#9e6f48", borderColor: "#FFFFFF" }
             : { scale: 1, backgroundColor: "#071326", borderColor: "rgba(158,111,72,0.4)" }
         }
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border ${
-          active ? "shadow-[0_0_14px_4px_rgba(158,111,72,0.6)]" : ""
+        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 ${
+          active ? "border-white shadow-[0_0_16px_5px_rgba(158,111,72,0.7)]" : "border-brand-gold/40"
         }`}
       >
         <div className="h-1.5 w-1.5 rounded-full bg-white" />
@@ -162,10 +162,10 @@ function EraRow({ active, setRef, label }: RowSharedProps & { label: string }) {
 
       {/* 라인 위의 마름모 노드 — 점선/뱃지보다 위 z */}
       <motion.div
-        animate={active ? { scale: 1.15 } : { scale: 1 }}
+        animate={active ? { scale: 1.2 } : { scale: 1 }}
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[18px] z-20 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border transition-colors duration-500 ${
-          active ? "border-[#9e6f48] bg-[#9e6f48] shadow-[0_0_12px_3px_rgba(158,111,72,0.5)]" : "border-brand-gold/40 bg-brand-beige dark:bg-[#38261B]"
+        className={`absolute left-[var(--rail)] top-[18px] z-20 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-2 transition-colors duration-500 ${
+          active ? "border-white bg-[#9e6f48] shadow-[0_0_14px_4px_rgba(158,111,72,0.6)]" : "border-brand-gold/40 bg-brand-beige dark:bg-[#38261B]"
         }`}
       />
 
@@ -203,10 +203,10 @@ function YearMarkRow({ active, setRef, label, note }: RowSharedProps & { label: 
 
       {/* 라인 위의 노드 */}
       <motion.div
-        animate={active ? { scale: 1.15 } : { scale: 1 }}
+        animate={active ? { scale: 1.2 } : { scale: 1 }}
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[18px] z-20 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-colors duration-500 ${
-          active ? "border-[#9e6f48] bg-[#9e6f48] shadow-[0_0_12px_3px_rgba(158,111,72,0.5)]" : "border-brand-gold/50 bg-brand-beige dark:bg-[#38261B]"
+        className={`absolute left-[var(--rail)] top-[18px] z-20 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors duration-500 ${
+          active ? "border-white bg-[#9e6f48] shadow-[0_0_14px_4px_rgba(158,111,72,0.6)]" : "border-brand-gold/50 bg-brand-beige dark:bg-[#38261B]"
         }`}
       />
 
@@ -297,13 +297,13 @@ export default function MobileTimeline({ onPersonClick }: MobileTimelineProps) {
       {/* 세로 라인 트랙 (배경) — 첫 노드(연도 눈금) 지점부터 시작 */}
       <div
         aria-hidden="true"
-        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[3px] -translate-x-1/2 rounded-full bg-brand-gold/12"
+        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[4px] -translate-x-1/2 rounded-full bg-brand-gold/15"
       />
       {/* 세로 라인 채움 (스크롤 연속 동기화 게이지) */}
       <motion.div
         aria-hidden="true"
         style={{ scaleY: scrollYProgress, transformOrigin: "top" }}
-        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[3px] -translate-x-1/2 rounded-full bg-brand-gold shadow-[0_0_15px_rgba(212,175,55,0.7)]"
+        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[4px] -translate-x-1/2 rounded-full bg-brand-gold shadow-[0_0_14px_3px_rgba(212,175,55,0.85)]"
       />
 
       {MOBILE_TIMELINE_ITEMS.map((item: LineageTimelineItem, idx) => {
