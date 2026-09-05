@@ -240,18 +240,6 @@ export default function Header() {
                   e.stopPropagation();
                   window.dispatchEvent(new CustomEvent("ozic-new-chat"));
                 }}
-                className="cursor-pointer rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm transition-all hover:bg-white dark:bg-[#4A3524] dark:text-brand-gold dark:hover:bg-[#5A422E]"
-                title="새 대화 시작"
-              >
-                BETA
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  window.dispatchEvent(new CustomEvent("ozic-new-chat"));
-                }}
                 className="flex items-center gap-1 rounded-full border border-brand-gold/40 bg-[#FBF5EB] px-2 py-0.5 text-[10px] font-bold text-brand-navy-light shadow-sm transition-all hover:bg-white dark:bg-[#4A3524] dark:text-brand-grey dark:hover:bg-[#5A422E]"
                 title="새 대화 시작"
               >
