@@ -73,19 +73,30 @@ function PersonRow({
         }`}
       />
 
-      {/* 라인 위의 노드 — 커넥터보다 위 z (활성화 시 흰색 림 + 두꺼운 선으로 명확히 연출) */}
+      {/* 노드 교차점 조명 (라인과 노드가 만나는 점 쪽에 은은한 골드 빛 아우라 방사 — 이미지 37827.png 동기화) */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
+        transition={{ duration: 0.4 }}
+        className="pointer-events-none absolute left-[var(--rail)] top-[var(--node-top)] z-15 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/35 blur-md shadow-[0_0_22px_8px_rgba(212,175,55,0.65)]"
+      />
+
+      {/* 라인 위의 이중 링 원형 노드 (이미지 37827.png와 100% 동일: 선명한 흰색 림 + 내부 어두운 빈 공간 + 중앙 퓨어 화이트 도트) */}
       <motion.div
         animate={
           active
-            ? { scale: 1.25, backgroundColor: "#9e6f48", borderColor: "#FFFFFF" }
+            ? { scale: 1.25, backgroundColor: "#071326", borderColor: "#FFFFFF" }
             : { scale: 1, backgroundColor: "#071326", borderColor: "rgba(158,111,72,0.4)" }
         }
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 ${
-          active ? "border-white shadow-[0_0_16px_5px_rgba(158,111,72,0.7)]" : "border-brand-gold/40"
+        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4.5 w-4.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+          active
+            ? "border-white shadow-[0_0_16px_4px_rgba(212,175,55,0.7),0_0_8px_rgba(255,255,255,0.9)]"
+            : "border-brand-gold/40"
         }`}
       >
-        <div className="h-1.5 w-1.5 rounded-full bg-white" />
+        <div className={`rounded-full transition-all duration-300 ${active ? "h-1.5 w-1.5 bg-white shadow-[0_0_6px_rgba(255,255,255,1)]" : "h-1 w-1 bg-brand-gold/50"}`} />
       </motion.div>
 
       {/* 신학자 카드 (기본 정보 노출, 클릭 시 모달 열기) */}
@@ -201,14 +212,31 @@ function YearMarkRow({ active, setRef, label, note }: RowSharedProps & { label: 
         </span>
       </div>
 
+      {/* 노드 교차점 조명 */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
+        transition={{ duration: 0.4 }}
+        className="pointer-events-none absolute left-[var(--rail)] top-[18px] z-15 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/30 blur-md shadow-[0_0_18px_5px_rgba(212,175,55,0.55)]"
+      />
+
       {/* 라인 위의 노드 */}
       <motion.div
-        animate={active ? { scale: 1.2 } : { scale: 1 }}
+        animate={
+          active
+            ? { scale: 1.2, backgroundColor: "#071326", borderColor: "#FFFFFF" }
+            : { scale: 1, backgroundColor: "#071326", borderColor: "rgba(158,111,72,0.4)" }
+        }
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[18px] z-20 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors duration-500 ${
-          active ? "border-white bg-[#9e6f48] shadow-[0_0_14px_4px_rgba(158,111,72,0.6)]" : "border-brand-gold/50 bg-brand-beige dark:bg-[#38261B]"
+        className={`absolute left-[var(--rail)] top-[18px] z-20 flex h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+          active
+            ? "border-white shadow-[0_0_14px_3px_rgba(212,175,55,0.65),0_0_6px_rgba(255,255,255,0.8)]"
+            : "border-brand-gold/50 bg-brand-beige dark:bg-[#38261B]"
         }`}
-      />
+      >
+        <div className={`rounded-full transition-all duration-300 ${active ? "h-1 w-1 bg-white shadow-[0_0_4px_rgba(255,255,255,1)]" : "h-0.5 w-0.5 bg-brand-gold/50"}`} />
+      </motion.div>
 
       {/* 우측 부가 표기 (예: 현재) */}
       {note && (
