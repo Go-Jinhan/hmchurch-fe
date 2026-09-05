@@ -1,9 +1,366 @@
 [
   {
-    "id": "album_1",
+    "id": "12ab3603-fc00-4b7b-b09f-80d89b7fad5b",
+    "title": "수련회 1 ㅡ양평 솦속의 아침",
+    "date": "작성일\n2026.08.31",
+    "category": "RETREAT",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/12ab3603-fc00-4b7b-b09f-80d89b7fad5b/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/12ab3603-fc00-4b7b-b09f-80d89b7fad5b/1.jpg",
+        "caption": "수련회 1 ㅡ양평 솦속의 아침 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/12ab3603-fc00-4b7b-b09f-80d89b7fad5b/2.jpg",
+        "caption": "수련회 1 ㅡ양평 솦속의 아침 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/12ab3603-fc00-4b7b-b09f-80d89b7fad5b/3.jpg",
+        "caption": "수련회 1 ㅡ양평 솦속의 아침 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/12ab3603-fc00-4b7b-b09f-80d89b7fad5b/4.jpg",
+        "caption": "수련회 1 ㅡ양평 솦속의 아침 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/12ab3603-fc00-4b7b-b09f-80d89b7fad5b/5.jpg",
+        "caption": "수련회 1 ㅡ양평 솦속의 아침 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "1b57f4cf-9dd0-4559-bb0f-392d8966a917",
+    "title": "2026 여름수련회 경제특강",
+    "date": "작성일\n2026.08.30",
+    "category": "RETREAT",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1b57f4cf-9dd0-4559-bb0f-392d8966a917/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1b57f4cf-9dd0-4559-bb0f-392d8966a917/1.jpg",
+        "caption": "2026 여름수련회 경제특강 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1b57f4cf-9dd0-4559-bb0f-392d8966a917/2.jpg",
+        "caption": "2026 여름수련회 경제특강 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1b57f4cf-9dd0-4559-bb0f-392d8966a917/3.jpg",
+        "caption": "2026 여름수련회 경제특강 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1b57f4cf-9dd0-4559-bb0f-392d8966a917/4.jpg",
+        "caption": "2026 여름수련회 경제특강 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1b57f4cf-9dd0-4559-bb0f-392d8966a917/5.jpg",
+        "caption": "2026 여름수련회 경제특강 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "f728e62a-50fd-40ba-8bdd-cab848ae1cfe",
+    "title": "2026 여름 수련회 운동회",
+    "date": "작성일\n2026.08.30",
+    "category": "RETREAT",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f728e62a-50fd-40ba-8bdd-cab848ae1cfe/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f728e62a-50fd-40ba-8bdd-cab848ae1cfe/1.jpg",
+        "caption": "2026 여름 수련회 운동회 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f728e62a-50fd-40ba-8bdd-cab848ae1cfe/2.jpg",
+        "caption": "2026 여름 수련회 운동회 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f728e62a-50fd-40ba-8bdd-cab848ae1cfe/3.jpg",
+        "caption": "2026 여름 수련회 운동회 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f728e62a-50fd-40ba-8bdd-cab848ae1cfe/4.jpg",
+        "caption": "2026 여름 수련회 운동회 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f728e62a-50fd-40ba-8bdd-cab848ae1cfe/5.jpg",
+        "caption": "2026 여름 수련회 운동회 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "84b74d7f-d2ac-435e-abce-f10c8068e828",
+    "title": "2026 여름수련회 바베큐파티",
+    "date": "작성일\n2026.08.30",
+    "category": "RETREAT",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/84b74d7f-d2ac-435e-abce-f10c8068e828/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/84b74d7f-d2ac-435e-abce-f10c8068e828/1.jpg",
+        "caption": "2026 여름수련회 바베큐파티 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/84b74d7f-d2ac-435e-abce-f10c8068e828/2.jpg",
+        "caption": "2026 여름수련회 바베큐파티 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/84b74d7f-d2ac-435e-abce-f10c8068e828/3.jpg",
+        "caption": "2026 여름수련회 바베큐파티 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/84b74d7f-d2ac-435e-abce-f10c8068e828/4.jpg",
+        "caption": "2026 여름수련회 바베큐파티 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/84b74d7f-d2ac-435e-abce-f10c8068e828/5.jpg",
+        "caption": "2026 여름수련회 바베큐파티 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "65d9675c-bef3-4484-bfc4-eedfc786fbc6",
+    "title": "2026 여름수련회 자기소개",
+    "date": "작성일\n2026.08.30",
+    "category": "RETREAT",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/65d9675c-bef3-4484-bfc4-eedfc786fbc6/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/65d9675c-bef3-4484-bfc4-eedfc786fbc6/1.jpg",
+        "caption": "2026 여름수련회 자기소개 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/65d9675c-bef3-4484-bfc4-eedfc786fbc6/2.jpg",
+        "caption": "2026 여름수련회 자기소개 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/65d9675c-bef3-4484-bfc4-eedfc786fbc6/3.jpg",
+        "caption": "2026 여름수련회 자기소개 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/65d9675c-bef3-4484-bfc4-eedfc786fbc6/4.jpg",
+        "caption": "2026 여름수련회 자기소개 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/65d9675c-bef3-4484-bfc4-eedfc786fbc6/5.jpg",
+        "caption": "2026 여름수련회 자기소개 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "e15d34ce-33a0-443b-8da2-2602299e474d",
+    "title": "2026 여름수련회 청년 미팅",
+    "date": "작성일\n2026.08.30",
+    "category": "RETREAT",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e15d34ce-33a0-443b-8da2-2602299e474d/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e15d34ce-33a0-443b-8da2-2602299e474d/1.jpg",
+        "caption": "2026 여름수련회 청년 미팅 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e15d34ce-33a0-443b-8da2-2602299e474d/2.jpg",
+        "caption": "2026 여름수련회 청년 미팅 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e15d34ce-33a0-443b-8da2-2602299e474d/3.jpg",
+        "caption": "2026 여름수련회 청년 미팅 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e15d34ce-33a0-443b-8da2-2602299e474d/4.jpg",
+        "caption": "2026 여름수련회 청년 미팅 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e15d34ce-33a0-443b-8da2-2602299e474d/5.jpg",
+        "caption": "2026 여름수련회 청년 미팅 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "5dfeeb2a-97d9-4bb8-85ab-7bb33f1cf853",
+    "title": "등록ㆍ입교식ㅡ최서영ㆍ최서윤ㆍ신원호ㆍ어정근",
+    "date": "작성일\n2026.08.16",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/5dfeeb2a-97d9-4bb8-85ab-7bb33f1cf853/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/5dfeeb2a-97d9-4bb8-85ab-7bb33f1cf853/1.jpg",
+        "caption": "등록ㆍ입교식ㅡ최서영ㆍ최서윤ㆍ신원호ㆍ어정근 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/5dfeeb2a-97d9-4bb8-85ab-7bb33f1cf853/2.jpg",
+        "caption": "등록ㆍ입교식ㅡ최서영ㆍ최서윤ㆍ신원호ㆍ어정근 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/5dfeeb2a-97d9-4bb8-85ab-7bb33f1cf853/3.jpg",
+        "caption": "등록ㆍ입교식ㅡ최서영ㆍ최서윤ㆍ신원호ㆍ어정근 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/5dfeeb2a-97d9-4bb8-85ab-7bb33f1cf853/4.jpg",
+        "caption": "등록ㆍ입교식ㅡ최서영ㆍ최서윤ㆍ신원호ㆍ어정근 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/5dfeeb2a-97d9-4bb8-85ab-7bb33f1cf853/5.jpg",
+        "caption": "등록ㆍ입교식ㅡ최서영ㆍ최서윤ㆍ신원호ㆍ어정근 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "129b48e9-0334-413c-8e9d-cc76534089d2",
+    "title": "생신 축하ㅡ목사님",
+    "date": "작성일\n2026.08.16",
+    "category": "CHURCH_NEWS",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/129b48e9-0334-413c-8e9d-cc76534089d2/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/129b48e9-0334-413c-8e9d-cc76534089d2/1.jpg",
+        "caption": "생신 축하ㅡ목사님 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/129b48e9-0334-413c-8e9d-cc76534089d2/2.jpg",
+        "caption": "생신 축하ㅡ목사님 사진 2"
+      }
+    ]
+  },
+  {
+    "id": "53c2fee8-ef53-4a1d-b0bb-4cd593b552f7",
+    "title": "등록ㆍ학습 서약식ㅡ손지현ㆍ백수영",
+    "date": "작성일\n2026.07.26",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/53c2fee8-ef53-4a1d-b0bb-4cd593b552f7/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/53c2fee8-ef53-4a1d-b0bb-4cd593b552f7/1.jpg",
+        "caption": "등록ㆍ학습 서약식ㅡ손지현ㆍ백수영 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/53c2fee8-ef53-4a1d-b0bb-4cd593b552f7/2.jpg",
+        "caption": "등록ㆍ학습 서약식ㅡ손지현ㆍ백수영 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/53c2fee8-ef53-4a1d-b0bb-4cd593b552f7/3.jpg",
+        "caption": "등록ㆍ학습 서약식ㅡ손지현ㆍ백수영 사진 3"
+      }
+    ]
+  },
+  {
+    "id": "4c3b81e2-84ee-4e79-801f-13c3ada3e137",
+    "title": "등록 ㆍ입교식 ㅡ 허기창 김지혜 정진실 김정도",
+    "date": "작성일\n2026.07.19",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4c3b81e2-84ee-4e79-801f-13c3ada3e137/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4c3b81e2-84ee-4e79-801f-13c3ada3e137/1.jpg",
+        "caption": "등록 ㆍ입교식 ㅡ 허기창 김지혜 정진실 김정도 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4c3b81e2-84ee-4e79-801f-13c3ada3e137/2.jpg",
+        "caption": "등록 ㆍ입교식 ㅡ 허기창 김지혜 정진실 김정도 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4c3b81e2-84ee-4e79-801f-13c3ada3e137/3.jpg",
+        "caption": "등록 ㆍ입교식 ㅡ 허기창 김지혜 정진실 김정도 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4c3b81e2-84ee-4e79-801f-13c3ada3e137/4.jpg",
+        "caption": "등록 ㆍ입교식 ㅡ 허기창 김지혜 정진실 김정도 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4c3b81e2-84ee-4e79-801f-13c3ada3e137/5.jpg",
+        "caption": "등록 ㆍ입교식 ㅡ 허기창 김지혜 정진실 김정도 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "300a4698-9e14-4f16-b1b8-c2ced566c54c",
+    "title": "주일풍경",
+    "date": "작성일\n2026.06.28",
+    "category": "CHURCH_NEWS",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/300a4698-9e14-4f16-b1b8-c2ced566c54c/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/300a4698-9e14-4f16-b1b8-c2ced566c54c/1.jpg",
+        "caption": "주일풍경 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/300a4698-9e14-4f16-b1b8-c2ced566c54c/2.jpg",
+        "caption": "주일풍경 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/300a4698-9e14-4f16-b1b8-c2ced566c54c/3.jpg",
+        "caption": "주일풍경 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/300a4698-9e14-4f16-b1b8-c2ced566c54c/4.jpg",
+        "caption": "주일풍경 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/300a4698-9e14-4f16-b1b8-c2ced566c54c/5.jpg",
+        "caption": "주일풍경 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "fcf15f5d-e38e-44d4-a862-fddd7c12acf2",
+    "title": "음식나눔ㅡ2차",
+    "date": "작성일\n2026.06.28",
+    "category": "FOOD_SHARING",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/fcf15f5d-e38e-44d4-a862-fddd7c12acf2/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/fcf15f5d-e38e-44d4-a862-fddd7c12acf2/1.jpg",
+        "caption": "음식나눔ㅡ2차 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/fcf15f5d-e38e-44d4-a862-fddd7c12acf2/2.jpg",
+        "caption": "음식나눔ㅡ2차 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/fcf15f5d-e38e-44d4-a862-fddd7c12acf2/3.jpg",
+        "caption": "음식나눔ㅡ2차 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/fcf15f5d-e38e-44d4-a862-fddd7c12acf2/4.jpg",
+        "caption": "음식나눔ㅡ2차 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/fcf15f5d-e38e-44d4-a862-fddd7c12acf2/5.jpg",
+        "caption": "음식나눔ㅡ2차 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "363e0656-e359-4ed7-a6b9-0747d74050bd",
+    "title": "등록식 ㆍ성찬주일ㅡ성시은ㆍ김병주/박지민",
+    "date": "작성일\n2026.06.28",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/363e0656-e359-4ed7-a6b9-0747d74050bd/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/363e0656-e359-4ed7-a6b9-0747d74050bd/1.jpg",
+        "caption": "등록식 ㆍ성찬주일ㅡ성시은ㆍ김병주/박지민 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/363e0656-e359-4ed7-a6b9-0747d74050bd/2.jpg",
+        "caption": "등록식 ㆍ성찬주일ㅡ성시은ㆍ김병주/박지민 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/363e0656-e359-4ed7-a6b9-0747d74050bd/3.jpg",
+        "caption": "등록식 ㆍ성찬주일ㅡ성시은ㆍ김병주/박지민 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/363e0656-e359-4ed7-a6b9-0747d74050bd/4.jpg",
+        "caption": "등록식 ㆍ성찬주일ㅡ성시은ㆍ김병주/박지민 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/363e0656-e359-4ed7-a6b9-0747d74050bd/5.jpg",
+        "caption": "등록식 ㆍ성찬주일ㅡ성시은ㆍ김병주/박지민 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "d2281120-c441-4cde-a88b-68761b79f368",
     "title": "새가족부가 생겼습니다,수고에 감사합니다 ~",
     "date": "작성일\n2026.06.14",
-    "category": "REGISTRATION",
+    "category": "CHURCH_NEWS",
     "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_1/1.jpg",
     "images": [
       {
@@ -25,7 +382,7 @@
     ]
   },
   {
-    "id": "album_2",
+    "id": "1856ae63-d582-44c9-92a3-817700692d20",
     "title": "입교ㆍ등록식ㅡ신정희.김주혁.박상혁.윤예지",
     "date": "작성일\n2026.05.31",
     "category": "REGISTRATION",
@@ -54,7 +411,7 @@
     ]
   },
   {
-    "id": "album_3",
+    "id": "23cfbfed-166a-4a6e-bca4-99bb8179db63",
     "title": "청년2부 저녁 교제",
     "date": "작성일\n2026.05.25",
     "category": "FELLOWSHIP",
@@ -71,7 +428,7 @@
     ]
   },
   {
-    "id": "album_4",
+    "id": "b7f1fd3b-432f-4186-97ff-9b141f1dd8c6",
     "title": "등록ㆍ입교식ㅡ전유경ㆍ양이정",
     "date": "작성일\n2026.05.10",
     "category": "REGISTRATION",
@@ -92,7 +449,7 @@
     ]
   },
   {
-    "id": "album_5",
+    "id": "731ed858-d640-456d-b230-e814442fb05c",
     "title": "야외정원ㅡ삼겹살 식사",
     "date": "작성일\n2026.04.26",
     "category": "FOOD_SHARING",
@@ -121,36 +478,7 @@
     ]
   },
   {
-    "id": "album_6",
-    "title": "성찬식",
-    "date": "작성일\n2026.04.26",
-    "category": "COMMUNION",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/1.jpg",
-        "caption": "성찬식 사진 1"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/2.jpg",
-        "caption": "성찬식 사진 2"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/3.jpg",
-        "caption": "성찬식 사진 3"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/4.jpg",
-        "caption": "성찬식 사진 4"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/5.jpg",
-        "caption": "성찬식 사진 5"
-      }
-    ]
-  },
-  {
-    "id": "album_7",
+    "id": "3c668df9-5e83-46b5-af11-e81771d0dd4b",
     "title": "등록ㆍ입교식ㅡ양동주,이계형ㆍ정진희",
     "date": "작성일\n2026.04.26",
     "category": "REGISTRATION",
@@ -179,7 +507,36 @@
     ]
   },
   {
-    "id": "album_8",
+    "id": "3d74bb9f-6e66-407d-8aee-8b7202d8b112",
+    "title": "성찬식",
+    "date": "작성일\n2026.04.26",
+    "category": "COMMUNION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/1.jpg",
+        "caption": "성찬식 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/2.jpg",
+        "caption": "성찬식 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/3.jpg",
+        "caption": "성찬식 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/4.jpg",
+        "caption": "성찬식 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_6/5.jpg",
+        "caption": "성찬식 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "e13d2edf-5823-484a-9c5b-fcfcb2e1ad33",
     "title": "등록식 ㅡ 박일환/김은영,신인자,김동성/임해영, 김현도, 이정현, 박두환/김태영, 이주원",
     "date": "작성일\n2026.04.12",
     "category": "REGISTRATION",
@@ -208,36 +565,7 @@
     ]
   },
   {
-    "id": "album_9",
-    "title": "주일풍경ㅡ교리공부",
-    "date": "작성일\n2026.03.29",
-    "category": "DOCTRINE_STUDY",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/1.jpg",
-        "caption": "주일풍경ㅡ교리공부 사진 1"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/2.jpg",
-        "caption": "주일풍경ㅡ교리공부 사진 2"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/3.jpg",
-        "caption": "주일풍경ㅡ교리공부 사진 3"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/4.jpg",
-        "caption": "주일풍경ㅡ교리공부 사진 4"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/5.jpg",
-        "caption": "주일풍경ㅡ교리공부 사진 5"
-      }
-    ]
-  },
-  {
-    "id": "album_10",
+    "id": "98cdb8f3-7c28-4d12-a678-dad3ea78c63c",
     "title": "음식나눔 1차",
     "date": "작성일\n2026.03.29",
     "category": "FOOD_SHARING",
@@ -266,7 +594,36 @@
     ]
   },
   {
-    "id": "album_11",
+    "id": "b7bfbd97-9255-4226-b403-3eed73066f88",
+    "title": "주일풍경ㅡ교리공부",
+    "date": "작성일\n2026.03.29",
+    "category": "DOCTRINE_STUDY",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/1.jpg",
+        "caption": "주일풍경ㅡ교리공부 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/2.jpg",
+        "caption": "주일풍경ㅡ교리공부 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/3.jpg",
+        "caption": "주일풍경ㅡ교리공부 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/4.jpg",
+        "caption": "주일풍경ㅡ교리공부 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_9/5.jpg",
+        "caption": "주일풍경ㅡ교리공부 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "da41d9a5-782a-4583-bf44-81d0b86a65b3",
     "title": "정운ㆍ최수정 결혼식",
     "date": "작성일\n2026.03.14",
     "category": "FELLOWSHIP",
@@ -295,7 +652,28 @@
     ]
   },
   {
-    "id": "album_12",
+    "id": "aee75e5d-35c0-4d0f-a0b1-62e67f8ac94d",
+    "title": "임명ㅡ김재현 집사",
+    "date": "작성일\n2026.02.22",
+    "category": "CHURCH_NEWS",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_13/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_13/1.jpg",
+        "caption": "임명ㅡ김재현 집사 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_13/2.jpg",
+        "caption": "임명ㅡ김재현 집사 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_13/3.jpg",
+        "caption": "임명ㅡ김재현 집사 사진 3"
+      }
+    ]
+  },
+  {
+    "id": "d04add3f-8f2d-4eb3-b179-7ede06cb6a01",
     "title": "성찬주일",
     "date": "작성일\n2026.02.22",
     "category": "COMMUNION",
@@ -324,28 +702,7 @@
     ]
   },
   {
-    "id": "album_13",
-    "title": "임명ㅡ김재현 집사",
-    "date": "작성일\n2026.02.22",
-    "category": "CHURCH_NEWS",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_13/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_13/1.jpg",
-        "caption": "임명ㅡ김재현 집사 사진 1"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_13/2.jpg",
-        "caption": "임명ㅡ김재현 집사 사진 2"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_13/3.jpg",
-        "caption": "임명ㅡ김재현 집사 사진 3"
-      }
-    ]
-  },
-  {
-    "id": "album_14",
+    "id": "2af16829-2340-43a0-9b0e-6b101cc72700",
     "title": "결혼청원ㅡ정운ㆍ최수정",
     "date": "작성일\n2026.02.17",
     "category": "FELLOWSHIP",
@@ -370,7 +727,7 @@
     ]
   },
   {
-    "id": "album_15",
+    "id": "fbf6d725-2a78-4ab3-a93c-7e217b04bb9a",
     "title": "수련회 사진 (아이들이 찍은 ㅎㅎㅎ)",
     "date": "작성일\n2026.02.09",
     "category": "RETREAT",
@@ -399,7 +756,7 @@
     ]
   },
   {
-    "id": "album_16",
+    "id": "bf54adcd-4f69-4842-a774-6ba0a8582f05",
     "title": "동계수련회를 은혜중에 잘 마쳤습니다 ~^^",
     "date": "작성일\n2026.02.09",
     "category": "RETREAT",
@@ -428,7 +785,7 @@
     ]
   },
   {
-    "id": "album_17",
+    "id": "58747a28-8e0a-49a6-af7f-08aae9f713ed",
     "title": "등록 입교식ㅡ진재용ㆍ이명연ㆍ김진곤ㆍ정운ㆍ최수정",
     "date": "작성일\n2026.02.08",
     "category": "REGISTRATION",
@@ -457,7 +814,7 @@
     ]
   },
   {
-    "id": "album_18",
+    "id": "6b31a245-e44f-4ad0-b239-13907fde291a",
     "title": "한마음 독서모임",
     "date": "작성일\n2026.01.31",
     "category": "DOCTRINE_STUDY",
@@ -470,7 +827,7 @@
     ]
   },
   {
-    "id": "album_19",
+    "id": "8962d279-a005-4e61-8704-e8696e5feab7",
     "title": "등록식ㅡ김태호ㆍ강슬기ㆍ길우영",
     "date": "작성일\n2026.01.25",
     "category": "REGISTRATION",
@@ -487,20 +844,28 @@
     ]
   },
   {
-    "id": "album_20",
-    "title": "제기차기",
+    "id": "b9ed053c-f1b2-4e20-839d-d8b2d786b048",
+    "title": "26.1.4주일ㅡ집사.리더들 임명",
     "date": "작성일\n2026.01.04",
-    "category": "FELLOWSHIP",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_20/1.jpg",
+    "category": "CHURCH_NEWS",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_23/1.jpg",
     "images": [
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_20/1.jpg",
-        "caption": "제기차기 사진 1"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_23/1.jpg",
+        "caption": "26.1.4주일ㅡ집사.리더들 임명 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_23/2.jpg",
+        "caption": "26.1.4주일ㅡ집사.리더들 임명 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_23/3.png",
+        "caption": "26.1.4주일ㅡ집사.리더들 임명 사진 3"
       }
     ]
   },
   {
-    "id": "album_21",
+    "id": "885d3b84-4d40-49d8-9f90-756bf2a335d3",
     "title": "윶놀이",
     "date": "작성일\n2026.01.04",
     "category": "FELLOWSHIP",
@@ -529,10 +894,23 @@
     ]
   },
   {
-    "id": "album_22",
+    "id": "a2da2c42-44e8-4561-8028-8a3727da5da8",
+    "title": "제기차기",
+    "date": "작성일\n2026.01.04",
+    "category": "FELLOWSHIP",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_20/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_20/1.jpg",
+        "caption": "제기차기 사진 1"
+      }
+    ]
+  },
+  {
+    "id": "bf5e5977-3546-452c-8951-893c401dd604",
     "title": "각부서별 모임",
     "date": "작성일\n2026.01.04",
-    "category": "CHURCH_NEWS",
+    "category": "FELLOWSHIP",
     "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_22/1.jpg",
     "images": [
       {
@@ -558,28 +936,28 @@
     ]
   },
   {
-    "id": "album_23",
-    "title": "26.1.4주일ㅡ집사.리더들 임명",
-    "date": "작성일\n2026.01.04",
-    "category": "CHURCH_NEWS",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_23/1.jpg",
+    "id": "4578299a-41d9-4a89-9bd1-7cf405476404",
+    "title": "등록식ㅡ김평강 김남희",
+    "date": "작성일\n2025.12.28",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_28/1.jpg",
     "images": [
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_23/1.jpg",
-        "caption": "26.1.4주일ㅡ집사.리더들 임명 사진 1"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_28/1.jpg",
+        "caption": "등록식ㅡ김평강 김남희 사진 1"
       },
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_23/2.jpg",
-        "caption": "26.1.4주일ㅡ집사.리더들 임명 사진 2"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_28/2.jpg",
+        "caption": "등록식ㅡ김평강 김남희 사진 2"
       },
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_23/3.png",
-        "caption": "26.1.4주일ㅡ집사.리더들 임명 사진 3"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_28/3.jpg",
+        "caption": "등록식ㅡ김평강 김남희 사진 3"
       }
     ]
   },
   {
-    "id": "album_24",
+    "id": "a9a97941-e051-427b-9c12-a1a33fc2d7bb",
     "title": "음식나눔ㅡ4차",
     "date": "작성일\n2025.12.28",
     "category": "FOOD_SHARING",
@@ -608,7 +986,45 @@
     ]
   },
   {
-    "id": "album_25",
+    "id": "4b7731c5-c088-4d1c-b32d-4e0aed38f406",
+    "title": "시상식ㅡ25년도 묵상글",
+    "date": "작성일\n2025.12.28",
+    "category": "CHURCH_NEWS",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_27/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_27/1.jpg",
+        "caption": "시상식ㅡ25년도 묵상글 사진 1"
+      }
+    ]
+  },
+  {
+    "id": "81f13226-464d-419a-a033-13c463357dd0",
+    "title": "교리반 리더들 수고해 주셔서 감사합니다",
+    "date": "작성일\n2025.12.28",
+    "category": "DOCTRINE_STUDY",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/1.jpg",
+        "caption": "교리반 리더들 수고해 주셔서 감사합니다 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/2.jpg",
+        "caption": "교리반 리더들 수고해 주셔서 감사합니다 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/3.jpg",
+        "caption": "교리반 리더들 수고해 주셔서 감사합니다 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/4.jpg",
+        "caption": "교리반 리더들 수고해 주셔서 감사합니다 사진 4"
+      }
+    ]
+  },
+  {
+    "id": "f904eaae-67d4-4f6c-8f69-bce18f29d6d5",
     "title": "25년 마지막 성찬식",
     "date": "작성일\n2025.12.28",
     "category": "COMMUNION",
@@ -637,69 +1053,10 @@
     ]
   },
   {
-    "id": "album_26",
-    "title": "교리반 리더들 수고해 주셔서 감사합니다",
-    "date": "작성일\n2025.12.28",
-    "category": "DOCTRINE_STUDY",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/1.jpg",
-        "caption": "교리반 리더들 수고해 주셔서 감사합니다 사진 1"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/2.jpg",
-        "caption": "교리반 리더들 수고해 주셔서 감사합니다 사진 2"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/3.jpg",
-        "caption": "교리반 리더들 수고해 주셔서 감사합니다 사진 3"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_26/4.jpg",
-        "caption": "교리반 리더들 수고해 주셔서 감사합니다 사진 4"
-      }
-    ]
-  },
-  {
-    "id": "album_27",
-    "title": "시상식ㅡ25년도 묵상글",
-    "date": "작성일\n2025.12.28",
-    "category": "CHURCH_NEWS",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_27/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_27/1.jpg",
-        "caption": "시상식ㅡ25년도 묵상글 사진 1"
-      }
-    ]
-  },
-  {
-    "id": "album_28",
-    "title": "등록식ㅡ김평강 김남희",
-    "date": "작성일\n2025.12.28",
-    "category": "REGISTRATION",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_28/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_28/1.jpg",
-        "caption": "등록식ㅡ김평강 김남희 사진 1"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_28/2.jpg",
-        "caption": "등록식ㅡ김평강 김남희 사진 2"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_28/3.jpg",
-        "caption": "등록식ㅡ김평강 김남희 사진 3"
-      }
-    ]
-  },
-  {
-    "id": "album_29",
+    "id": "498123ca-c1f6-4cf2-8678-d7076ef99630",
     "title": "성탄절 청년 1, 2부 모임",
     "date": "작성일\n2025.12.26",
-    "category": "WORSHIP",
+    "category": "FELLOWSHIP",
     "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_29/1.jpg",
     "images": [
       {
@@ -725,36 +1082,7 @@
     ]
   },
   {
-    "id": "album_30",
-    "title": "정성구교수님ㅡ카이퍼와 이승만",
-    "date": "작성일\n2025.12.21",
-    "category": "CHURCH_NEWS",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/1.jpg",
-        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 1"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/2.jpg",
-        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 2"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/3.jpg",
-        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 3"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/4.jpg",
-        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 4"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/5.jpg",
-        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 5"
-      }
-    ]
-  },
-  {
-    "id": "album_31",
+    "id": "1854bf04-cd22-4793-9e5a-7e30f1adccd2",
     "title": "등록식ㅡ김태현ㆍ송선옥ㆍ김준희ㆍ홍영기ㆍ이진이ㆍ신동명ㆍ김다은",
     "date": "작성일\n2025.12.21",
     "category": "REGISTRATION",
@@ -783,7 +1111,36 @@
     ]
   },
   {
-    "id": "album_32",
+    "id": "6e87f6e6-a595-4b8f-9538-66308448fef5",
+    "title": "정성구교수님ㅡ카이퍼와 이승만",
+    "date": "작성일\n2025.12.21",
+    "category": "WORSHIP",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/1.jpg",
+        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/2.jpg",
+        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/3.jpg",
+        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/4.jpg",
+        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_30/5.jpg",
+        "caption": "정성구교수님ㅡ카이퍼와 이승만 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "3b6b00f7-dca4-499a-912b-ca24c4a50d8b",
     "title": "김장Day",
     "date": "작성일\n2025.11.22",
     "category": "FOOD_SHARING",
@@ -812,7 +1169,7 @@
     ]
   },
   {
-    "id": "album_33",
+    "id": "d8ca4d71-d697-4063-aa20-fdcaf1b8c214",
     "title": "점심섬김ㅡ박신웅집사님",
     "date": "작성일\n2025.11.02",
     "category": "FOOD_SHARING",
@@ -841,7 +1198,7 @@
     ]
   },
   {
-    "id": "album_34",
+    "id": "bba52596-a348-491b-95c1-fe396411586b",
     "title": "성찬주일의 은혜",
     "date": "작성일\n2025.10.26",
     "category": "COMMUNION",
@@ -870,7 +1227,7 @@
     ]
   },
   {
-    "id": "album_35",
+    "id": "62c2c731-9ce1-4f55-acfb-072f7fca2e4e",
     "title": "등록식ㅡ김숙자, 이진용, 김연정, 조휘일, 김용우, 나정애, 지은지",
     "date": "작성일\n2025.10.19",
     "category": "REGISTRATION",
@@ -899,7 +1256,7 @@
     ]
   },
   {
-    "id": "album_36",
+    "id": "05947570-0d3f-41a1-9571-9287fea2b896",
     "title": "경동노회 추계 정기노회ㅡ한마음교회당",
     "date": "작성일\n2025.10.15",
     "category": "CHURCH_NEWS",
@@ -928,7 +1285,7 @@
     ]
   },
   {
-    "id": "album_37",
+    "id": "8468bc97-81b1-4c66-91e7-700e8bdaf7a6",
     "title": "등록식ㅡ최경예ㆍ김다정ㆍ성기림ㆍ이하은ㆍ이찬영",
     "date": "작성일\n2025.09.28",
     "category": "REGISTRATION",
@@ -957,7 +1314,7 @@
     ]
   },
   {
-    "id": "album_38",
+    "id": "278e9360-f765-440a-80fd-30ba5709fd87",
     "title": "음식나눔 3차",
     "date": "작성일\n2025.09.28",
     "category": "FOOD_SHARING",
@@ -986,7 +1343,32 @@
     ]
   },
   {
-    "id": "album_39",
+    "id": "124a9458-ac1c-4d9a-9210-1448f5d29715",
+    "title": "등록식ㅡ이재관ㆍ노경수 성도님",
+    "date": "작성일\n2025.08.24",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/1.jpg",
+        "caption": "등록식ㅡ이재관ㆍ노경수 성도님 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/2.jpg",
+        "caption": "등록식ㅡ이재관ㆍ노경수 성도님 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/3.jpg",
+        "caption": "등록식ㅡ이재관ㆍ노경수 성도님 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/4.jpg",
+        "caption": "등록식ㅡ이재관ㆍ노경수 성도님 사진 4"
+      }
+    ]
+  },
+  {
+    "id": "4fbbec31-d6f4-4de7-bd9e-821ce6bbb40a",
     "title": "청년2부 모임",
     "date": "작성일\n2025.08.24",
     "category": "CHURCH_NEWS",
@@ -1015,32 +1397,7 @@
     ]
   },
   {
-    "id": "album_40",
-    "title": "등록식ㅡ이재관ㆍ노경수 성도님",
-    "date": "작성일\n2025.08.24",
-    "category": "REGISTRATION",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/1.jpg",
-        "caption": "등록식ㅡ이재관ㆍ노경수 성도님 사진 1"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/2.jpg",
-        "caption": "등록식ㅡ이재관ㆍ노경수 성도님 사진 2"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/3.jpg",
-        "caption": "등록식ㅡ이재관ㆍ노경수 성도님 사진 3"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_40/4.jpg",
-        "caption": "등록식ㅡ이재관ㆍ노경수 성도님 사진 4"
-      }
-    ]
-  },
-  {
-    "id": "album_41",
+    "id": "61915c1a-fefa-4d1c-b477-138367e45245",
     "title": "목사님 생신 및 조직신학4년 영상 완성🥳",
     "date": "작성일\n2025.08.17",
     "category": "CHURCH_NEWS",
@@ -1061,24 +1418,7 @@
     ]
   },
   {
-    "id": "album_42",
-    "title": "수련회 사진중 후기",
-    "date": "작성일\n2025.08.04",
-    "category": "RETREAT",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_42/1.jpg",
-    "images": [
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_42/1.jpg",
-        "caption": "수련회 사진중 후기 사진 1"
-      },
-      {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_42/2.jpg",
-        "caption": "수련회 사진중 후기 사진 2"
-      }
-    ]
-  },
-  {
-    "id": "album_43",
+    "id": "5d8ad805-a311-4814-ac00-4b385fd02a85",
     "title": "여름수련회 ㅡ 양평 (더큰나무펜션)25.8.2~3",
     "date": "작성일\n2025.08.04",
     "category": "RETREAT",
@@ -1107,7 +1447,24 @@
     ]
   },
   {
-    "id": "album_44",
+    "id": "666b41e2-16a1-45d5-9a13-f928a9f9aaa6",
+    "title": "수련회 사진중 후기",
+    "date": "작성일\n2025.08.04",
+    "category": "RETREAT",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_42/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_42/1.jpg",
+        "caption": "수련회 사진중 후기 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_42/2.jpg",
+        "caption": "수련회 사진중 후기 사진 2"
+      }
+    ]
+  },
+  {
+    "id": "843f7bd4-2971-4b11-8b32-3f5fb9c5af2b",
     "title": "2025년 여름수련회",
     "date": "작성일\n2025.08.03",
     "category": "RETREAT",
@@ -1136,10 +1493,10 @@
     ]
   },
   {
-    "id": "album_45",
+    "id": "092dc58a-154e-4e2e-aad7-b252adcbcc33",
     "title": "유아세례ㅡ김시운, 오우재",
     "date": "작성일\n2025.07.06",
-    "category": "REGISTRATION",
+    "category": "WORSHIP",
     "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_45/1.jpg",
     "images": [
       {
@@ -1165,7 +1522,7 @@
     ]
   },
   {
-    "id": "album_46",
+    "id": "b864271b-016d-4a1f-bf48-76bd6ec2cbaf",
     "title": "성찬식ㆍ음식나눔",
     "date": "작성일\n2025.06.29",
     "category": "COMMUNION",
@@ -1194,7 +1551,7 @@
     ]
   },
   {
-    "id": "album_47",
+    "id": "5ccdc7b0-15a9-4151-ba74-66db0fc48a9a",
     "title": "등록식ㅡ이종윤ㆍ오재상ㆍ김은채",
     "date": "작성일\n2025.06.22",
     "category": "REGISTRATION",
@@ -1219,10 +1576,10 @@
     ]
   },
   {
-    "id": "album_48",
+    "id": "3ef0e9e4-5578-49eb-9d2a-5eed6ce129c0",
     "title": "주일풍경ㅡ예배 ㆍ신랑신부기도ㆍ유아세례교육",
     "date": "작성일\n2025.06.15",
-    "category": "REGISTRATION",
+    "category": "WORSHIP",
     "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_48/1.jpg",
     "images": [
       {
@@ -1248,7 +1605,7 @@
     ]
   },
   {
-    "id": "album_49",
+    "id": "9d5eafa3-fd98-4873-8266-76acf24a9bb3",
     "title": "박효빈ㆍ허수진 결혼식",
     "date": "작성일\n2025.06.14",
     "category": "FELLOWSHIP",
@@ -1277,7 +1634,7 @@
     ]
   },
   {
-    "id": "album_50",
+    "id": "59f7727a-ad7a-4feb-b544-d3667e53dd47",
     "title": "청년1부 사랑스런 교제~",
     "date": "작성일\n2025.06.06",
     "category": "FELLOWSHIP",
@@ -1306,7 +1663,7 @@
     ]
   },
   {
-    "id": "album_51",
+    "id": "8fcddbf9-56ff-458d-a32d-f917cc44833c",
     "title": "군입대ㅡ박하람",
     "date": "작성일\n2025.05.18",
     "category": "CHURCH_NEWS",
@@ -1323,7 +1680,7 @@
     ]
   },
   {
-    "id": "album_52",
+    "id": "e538d256-6294-4fbe-84ee-18ea1baae31b",
     "title": "등록식ㅡ채사무엘,임은정",
     "date": "작성일\n2025.05.18",
     "category": "REGISTRATION",
@@ -1352,10 +1709,10 @@
     ]
   },
   {
-    "id": "album_53",
+    "id": "1f668dea-3188-4b71-a9b3-5d484b75fd02",
     "title": "아이들",
     "date": "작성일\n2025.05.04",
-    "category": "CHURCH_NEWS",
+    "category": "FELLOWSHIP",
     "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_53/1.jpg",
     "images": [
       {
@@ -1381,7 +1738,7 @@
     ]
   },
   {
-    "id": "album_54",
+    "id": "1e5064fc-72fe-4468-97f7-eb8dd6a60172",
     "title": "결혼청혼ㅡ박효빈ㆍ허수진",
     "date": "작성일\n2025.05.04",
     "category": "FELLOWSHIP",
@@ -1410,7 +1767,36 @@
     ]
   },
   {
-    "id": "album_55",
+    "id": "5d31146d-5c4c-4ce8-a190-9e630c83bc01",
+    "title": "성찬식 (25.4.27주일)",
+    "date": "작성일\n2025.04.27",
+    "category": "COMMUNION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/1.jpg",
+        "caption": "성찬식 (25.4.27주일) 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/2.jpg",
+        "caption": "성찬식 (25.4.27주일) 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/3.jpg",
+        "caption": "성찬식 (25.4.27주일) 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/4.jpg",
+        "caption": "성찬식 (25.4.27주일) 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/5.jpg",
+        "caption": "성찬식 (25.4.27주일) 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "4ec37e5b-e02d-47f3-8b18-c8d1d8c55893",
     "title": "야외정원 ㅡ 삼겹살식사",
     "date": "작성일\n2025.04.27",
     "category": "FOOD_SHARING",
@@ -1439,31 +1825,347 @@
     ]
   },
   {
-    "id": "album_56",
-    "title": "성찬식 (25.4.27주일)",
-    "date": "작성일\n2025.04.27",
-    "category": "COMMUNION",
-    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/1.jpg",
+    "id": "0246cf94-d211-4dff-aef6-4b7c9ad9a1eb",
+    "title": "등록식ㅡ양시온,김숙희",
+    "date": "작성일\n2025.04.20",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0246cf94-d211-4dff-aef6-4b7c9ad9a1eb/1.jpg",
     "images": [
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/1.jpg",
-        "caption": "성찬식 (25.4.27주일) 사진 1"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0246cf94-d211-4dff-aef6-4b7c9ad9a1eb/1.jpg",
+        "caption": "등록식ㅡ양시온,김숙희 사진 1"
       },
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/2.jpg",
-        "caption": "성찬식 (25.4.27주일) 사진 2"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0246cf94-d211-4dff-aef6-4b7c9ad9a1eb/2.jpg",
+        "caption": "등록식ㅡ양시온,김숙희 사진 2"
       },
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/3.jpg",
-        "caption": "성찬식 (25.4.27주일) 사진 3"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0246cf94-d211-4dff-aef6-4b7c9ad9a1eb/3.jpg",
+        "caption": "등록식ㅡ양시온,김숙희 사진 3"
       },
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/4.jpg",
-        "caption": "성찬식 (25.4.27주일) 사진 4"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0246cf94-d211-4dff-aef6-4b7c9ad9a1eb/4.jpg",
+        "caption": "등록식ㅡ양시온,김숙희 사진 4"
       },
       {
-        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/album_56/5.jpg",
-        "caption": "성찬식 (25.4.27주일) 사진 5"
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0246cf94-d211-4dff-aef6-4b7c9ad9a1eb/5.jpg",
+        "caption": "등록식ㅡ양시온,김숙희 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "336ca7e0-3113-49f0-97bb-344ba0e3a7cf",
+    "title": "음식나눔1차",
+    "date": "작성일\n2025.03.30",
+    "category": "FOOD_SHARING",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/336ca7e0-3113-49f0-97bb-344ba0e3a7cf/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/336ca7e0-3113-49f0-97bb-344ba0e3a7cf/1.jpg",
+        "caption": "음식나눔1차 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/336ca7e0-3113-49f0-97bb-344ba0e3a7cf/2.jpg",
+        "caption": "음식나눔1차 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/336ca7e0-3113-49f0-97bb-344ba0e3a7cf/3.jpg",
+        "caption": "음식나눔1차 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/336ca7e0-3113-49f0-97bb-344ba0e3a7cf/4.jpg",
+        "caption": "음식나눔1차 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/336ca7e0-3113-49f0-97bb-344ba0e3a7cf/5.jpg",
+        "caption": "음식나눔1차 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "3d9f6d33-5e1a-4f91-8b7c-6b14b17b7a79",
+    "title": "등록식ㅡ조현상",
+    "date": "작성일\n2025.03.16",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/3d9f6d33-5e1a-4f91-8b7c-6b14b17b7a79/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/3d9f6d33-5e1a-4f91-8b7c-6b14b17b7a79/1.jpg",
+        "caption": "등록식ㅡ조현상 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/3d9f6d33-5e1a-4f91-8b7c-6b14b17b7a79/2.jpg",
+        "caption": "등록식ㅡ조현상 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/3d9f6d33-5e1a-4f91-8b7c-6b14b17b7a79/3.jpg",
+        "caption": "등록식ㅡ조현상 사진 3"
+      }
+    ]
+  },
+  {
+    "id": "3876199d-dc01-4184-8e20-a50fd0c927d9",
+    "title": "추운날 예배당에 오신 성도님들,모두 감사합니다!!",
+    "date": "작성일\n2025.02.09",
+    "category": "WORSHIP",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/3876199d-dc01-4184-8e20-a50fd0c927d9/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/3876199d-dc01-4184-8e20-a50fd0c927d9/1.jpg",
+        "caption": "추운날 예배당에 오신 성도님들,모두 감사합니다!! 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/3876199d-dc01-4184-8e20-a50fd0c927d9/2.jpg",
+        "caption": "추운날 예배당에 오신 성도님들,모두 감사합니다!! 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/3876199d-dc01-4184-8e20-a50fd0c927d9/3.jpg",
+        "caption": "추운날 예배당에 오신 성도님들,모두 감사합니다!! 사진 3"
+      }
+    ]
+  },
+  {
+    "id": "72178356-3835-4f39-8887-4a5bac9f416b",
+    "title": "주일풍경ㅡ소요리문답",
+    "date": "작성일\n2025.02.02",
+    "category": "DOCTRINE_STUDY",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/72178356-3835-4f39-8887-4a5bac9f416b/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/72178356-3835-4f39-8887-4a5bac9f416b/1.jpg",
+        "caption": "주일풍경ㅡ소요리문답 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/72178356-3835-4f39-8887-4a5bac9f416b/2.jpg",
+        "caption": "주일풍경ㅡ소요리문답 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/72178356-3835-4f39-8887-4a5bac9f416b/3.jpg",
+        "caption": "주일풍경ㅡ소요리문답 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/72178356-3835-4f39-8887-4a5bac9f416b/4.jpg",
+        "caption": "주일풍경ㅡ소요리문답 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/72178356-3835-4f39-8887-4a5bac9f416b/5.jpg",
+        "caption": "주일풍경ㅡ소요리문답 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "10ab8a26-c8b7-4af7-8863-4a2b440e8691",
+    "title": "등록식ㅡ김종환ㆍ이생하 박효빈ㆍ허수진",
+    "date": "작성일\n2025.02.02",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/10ab8a26-c8b7-4af7-8863-4a2b440e8691/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/10ab8a26-c8b7-4af7-8863-4a2b440e8691/1.jpg",
+        "caption": "등록식ㅡ김종환ㆍ이생하 박효빈ㆍ허수진 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/10ab8a26-c8b7-4af7-8863-4a2b440e8691/2.jpg",
+        "caption": "등록식ㅡ김종환ㆍ이생하 박효빈ㆍ허수진 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/10ab8a26-c8b7-4af7-8863-4a2b440e8691/3.jpg",
+        "caption": "등록식ㅡ김종환ㆍ이생하 박효빈ㆍ허수진 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/10ab8a26-c8b7-4af7-8863-4a2b440e8691/4.jpg",
+        "caption": "등록식ㅡ김종환ㆍ이생하 박효빈ㆍ허수진 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/10ab8a26-c8b7-4af7-8863-4a2b440e8691/5.jpg",
+        "caption": "등록식ㅡ김종환ㆍ이생하 박효빈ㆍ허수진 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "1a352ad6-a3ba-4db7-8c89-d473ca47ad3b",
+    "title": "주일풍경ㅡ윷놀이, 각부서별 모임",
+    "date": "작성일\n2025.01.12",
+    "category": "FELLOWSHIP",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1a352ad6-a3ba-4db7-8c89-d473ca47ad3b/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1a352ad6-a3ba-4db7-8c89-d473ca47ad3b/1.jpg",
+        "caption": "주일풍경ㅡ윷놀이, 각부서별 모임 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1a352ad6-a3ba-4db7-8c89-d473ca47ad3b/2.jpg",
+        "caption": "주일풍경ㅡ윷놀이, 각부서별 모임 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1a352ad6-a3ba-4db7-8c89-d473ca47ad3b/3.jpg",
+        "caption": "주일풍경ㅡ윷놀이, 각부서별 모임 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1a352ad6-a3ba-4db7-8c89-d473ca47ad3b/4.jpg",
+        "caption": "주일풍경ㅡ윷놀이, 각부서별 모임 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/1a352ad6-a3ba-4db7-8c89-d473ca47ad3b/5.jpg",
+        "caption": "주일풍경ㅡ윷놀이, 각부서별 모임 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "0a5ed468-42fb-469a-a4dd-a01722bcd3cf",
+    "title": "집사임명식ㆍ출산축하ㆍ교리반리더세움",
+    "date": "작성일\n2025.01.05",
+    "category": "DOCTRINE_STUDY",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0a5ed468-42fb-469a-a4dd-a01722bcd3cf/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0a5ed468-42fb-469a-a4dd-a01722bcd3cf/1.jpg",
+        "caption": "집사임명식ㆍ출산축하ㆍ교리반리더세움 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0a5ed468-42fb-469a-a4dd-a01722bcd3cf/2.jpg",
+        "caption": "집사임명식ㆍ출산축하ㆍ교리반리더세움 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0a5ed468-42fb-469a-a4dd-a01722bcd3cf/3.jpg",
+        "caption": "집사임명식ㆍ출산축하ㆍ교리반리더세움 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0a5ed468-42fb-469a-a4dd-a01722bcd3cf/4.jpg",
+        "caption": "집사임명식ㆍ출산축하ㆍ교리반리더세움 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/0a5ed468-42fb-469a-a4dd-a01722bcd3cf/5.jpg",
+        "caption": "집사임명식ㆍ출산축하ㆍ교리반리더세움 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "e9fdf7bb-9215-458f-bb0c-f3a0b6a5c131",
+    "title": "김범수형제님&김시연자매님 출산장려금 및 선물 증정🌷",
+    "date": "작성일\n2025.01.05",
+    "category": "CHURCH_NEWS",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e9fdf7bb-9215-458f-bb0c-f3a0b6a5c131/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e9fdf7bb-9215-458f-bb0c-f3a0b6a5c131/1.jpg",
+        "caption": "김범수형제님&김시연자매님 출산장려금 및 선물 증정🌷 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e9fdf7bb-9215-458f-bb0c-f3a0b6a5c131/2.jpg",
+        "caption": "김범수형제님&김시연자매님 출산장려금 및 선물 증정🌷 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e9fdf7bb-9215-458f-bb0c-f3a0b6a5c131/3.jpg",
+        "caption": "김범수형제님&김시연자매님 출산장려금 및 선물 증정🌷 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e9fdf7bb-9215-458f-bb0c-f3a0b6a5c131/4.jpg",
+        "caption": "김범수형제님&김시연자매님 출산장려금 및 선물 증정🌷 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/e9fdf7bb-9215-458f-bb0c-f3a0b6a5c131/5.jpg",
+        "caption": "김범수형제님&김시연자매님 출산장려금 및 선물 증정🌷 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "4f4ad824-b23b-4c17-bbef-fc7b39e31ece",
+    "title": "한마음공부방 시상식",
+    "date": "작성일\n2024.12.29",
+    "category": "DOCTRINE_STUDY",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4f4ad824-b23b-4c17-bbef-fc7b39e31ece/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4f4ad824-b23b-4c17-bbef-fc7b39e31ece/1.jpg",
+        "caption": "한마음공부방 시상식 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4f4ad824-b23b-4c17-bbef-fc7b39e31ece/2.jpg",
+        "caption": "한마음공부방 시상식 사진 2"
+      }
+    ]
+  },
+  {
+    "id": "f85c0e31-9127-42fe-8f51-8682e2d4c386",
+    "title": "서로가 선물 🎁",
+    "date": "작성일\n2024.12.29",
+    "category": "CHURCH_NEWS",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f85c0e31-9127-42fe-8f51-8682e2d4c386/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f85c0e31-9127-42fe-8f51-8682e2d4c386/1.jpg",
+        "caption": "서로가 선물 🎁 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f85c0e31-9127-42fe-8f51-8682e2d4c386/2.jpg",
+        "caption": "서로가 선물 🎁 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f85c0e31-9127-42fe-8f51-8682e2d4c386/3.jpg",
+        "caption": "서로가 선물 🎁 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/f85c0e31-9127-42fe-8f51-8682e2d4c386/4.jpg",
+        "caption": "서로가 선물 🎁 사진 4"
+      }
+    ]
+  },
+  {
+    "id": "4971ddfc-6fc1-4f36-be42-a58bd06f430e",
+    "title": "24년 등록식(배진한)ㆍ성찬식",
+    "date": "작성일\n2024.12.29",
+    "category": "REGISTRATION",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4971ddfc-6fc1-4f36-be42-a58bd06f430e/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4971ddfc-6fc1-4f36-be42-a58bd06f430e/1.jpg",
+        "caption": "24년 등록식(배진한)ㆍ성찬식 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4971ddfc-6fc1-4f36-be42-a58bd06f430e/2.jpg",
+        "caption": "24년 등록식(배진한)ㆍ성찬식 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4971ddfc-6fc1-4f36-be42-a58bd06f430e/3.jpg",
+        "caption": "24년 등록식(배진한)ㆍ성찬식 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4971ddfc-6fc1-4f36-be42-a58bd06f430e/4.jpg",
+        "caption": "24년 등록식(배진한)ㆍ성찬식 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/4971ddfc-6fc1-4f36-be42-a58bd06f430e/5.jpg",
+        "caption": "24년 등록식(배진한)ㆍ성찬식 사진 5"
+      }
+    ]
+  },
+  {
+    "id": "82103bff-e082-4dab-8a3e-5b65497c0e6a",
+    "title": "24년 음식나눔 ㆍ공동의회",
+    "date": "작성일\n2024.12.29",
+    "category": "FOOD_SHARING",
+    "thumbnail": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/82103bff-e082-4dab-8a3e-5b65497c0e6a/1.jpg",
+    "images": [
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/82103bff-e082-4dab-8a3e-5b65497c0e6a/1.jpg",
+        "caption": "24년 음식나눔 ㆍ공동의회 사진 1"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/82103bff-e082-4dab-8a3e-5b65497c0e6a/2.jpg",
+        "caption": "24년 음식나눔 ㆍ공동의회 사진 2"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/82103bff-e082-4dab-8a3e-5b65497c0e6a/3.jpg",
+        "caption": "24년 음식나눔 ㆍ공동의회 사진 3"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/82103bff-e082-4dab-8a3e-5b65497c0e6a/4.jpg",
+        "caption": "24년 음식나눔 ㆍ공동의회 사진 4"
+      },
+      {
+        "url": "https://pub-c138ffdb7b314ceab80e72ed0a2178a6.r2.dev/albums/82103bff-e082-4dab-8a3e-5b65497c0e6a/5.jpg",
+        "caption": "24년 음식나눔 ㆍ공동의회 사진 5"
       }
     ]
   }
