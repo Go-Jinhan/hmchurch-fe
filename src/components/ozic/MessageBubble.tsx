@@ -470,13 +470,16 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
   const blocks: ReactNode[] = [];
   const lines = content.split("\n");
   let listBuffer: ParsedListItem[] = [];
+  let listBaseIndent = -1;
   let orderedListBuffer: ParsedListItem[] = [];
+  let orderedListBaseIndent = -1;
   let quoteBuffer: string[] = [];
   let tableBuffer: string[][] = [];
   let tableAlign: CellAlign[] = [];
   let hasPendingEmptyLine = false;
 
   const flushList = (key: string) => {
+    listBaseIndent = -1;
     if (listBuffer.length === 0) return;
     blocks.push(
       <ul key={key} className="my-3.5 sm:my-4 space-y-3.5 sm:space-y-4">
@@ -484,7 +487,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
           <li key={i} className="flex items-start gap-2.5 sm:gap-3 leading-relaxed">
             <ListMarker />
             <div className="min-w-0 flex-1">
-              <div className="font-semibold text-brand-navy dark:text-brand-beige">
+              <div className="font-medium text-brand-navy dark:text-brand-beige">
                 {renderInline(item.rawTitle, `${key}-li${i}`, sources, animateTokens)}
               </div>
               {item.subLines.length > 0 && (
@@ -528,6 +531,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
   };
 
   const flushOrderedList = (key: string) => {
+    orderedListBaseIndent = -1;
     if (orderedListBuffer.length === 0) return;
     blocks.push(
       <ol key={key} className="my-3.5 sm:my-4 space-y-3.5 sm:space-y-4">
@@ -535,7 +539,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
           <li key={i} className="flex items-start gap-2.5 sm:gap-3 leading-relaxed">
             <OrderMarker num={i + 1} />
             <div className="min-w-0 flex-1">
-              <div className="font-semibold text-brand-navy dark:text-brand-beige">
+              <div className="font-medium text-brand-navy dark:text-brand-beige">
                 {renderInline(item.rawTitle, `${key}-oli${i}`, sources, animateTokens)}
               </div>
               {item.subLines.length > 0 && (
@@ -653,12 +657,15 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
   };
 
   lines.forEach((line, i) => {
+    // 0. 불릿/번호 기호 뒤에 헤딩(#)이 붙은 비정상 마크다운 (* #### 제목, - ### 제목 등) 정규화
+    const normalizedLine = line.replace(/^\s*(?:[-*]|\d+[.)])\s+(\#{1,4}\s+.*)$/, "$1");
+
     // 1. 제목 헤더 (# ~ ####) 파싱
-    const headerMatch = line.match(/^(\#{1,4})\s+(.*)$/);
+    const headerMatch = normalizedLine.match(/^(\#{1,4})\s+(.*)$/);
     if (headerMatch) {
       flushAll(String(i));
       const level = headerMatch[1].length;
-      const titleText = headerMatch[2];
+      const titleText = headerMatch[2].replace(/^#+\s*/, "");
       const inlineContent = renderInline(titleText, `h-${i}`, sources, animateTokens);
 
       if (level === 1) {
@@ -683,8 +690,8 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
         );
       } else {
         blocks.push(
-          <h4 key={`h4-${i}`} className="mt-4 mb-2 flex items-center gap-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-semibold text-brand-gold-dark dark:text-brand-gold">
-            <span className="inline-flex h-1.5 w-1.5 rounded-xs bg-brand-gold rotate-45 shrink-0" />
+          <h4 key={`h4-${i}`} className="mt-5 sm:mt-6 mb-2.5 flex items-center gap-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-bold text-brand-gold-dark dark:text-brand-gold">
+            <span className="inline-flex h-2 w-2 rounded-xs bg-brand-gold rotate-45 shrink-0 shadow-xs" />
             <span>{inlineContent}</span>
           </h4>,
         );
@@ -739,49 +746,59 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
       return;
     }
 
-    // 5. 들여쓰기된 중첩 리스트 항목 판별 (공백 2칸 이상)
-    const nestedMatch = line.match(/^(\s{2,})([-*]|\d+[.)])\s+(.*)$/);
-    if (nestedMatch) {
-      const nestedContent = nestedMatch[3];
-      if (listBuffer.length > 0) {
-        listBuffer[listBuffer.length - 1].nestedItems.push({ rawTitle: nestedContent, subLines: [] });
-        return;
-      }
-      if (orderedListBuffer.length > 0) {
-        orderedListBuffer[orderedListBuffer.length - 1].nestedItems.push({ rawTitle: nestedContent, subLines: [] });
-        return;
-      }
-    }
-
-    // 6. 최상위 순서 있는 목록 (1. 2. ...)
-    const orderedMatch = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    // 5. 순서 있는 목록 (1. 2. ...)
+    const orderedMatch = line.match(/^(\s*)(\d+[.)])\s+(.*)$/);
     if (orderedMatch) {
       flushList(`ul-${i}`);
       flushQuote(`bq-${i}`);
       flushTable(`tb-${i}`);
       hasPendingEmptyLine = false;
-      orderedListBuffer.push({ rawTitle: orderedMatch[1], subLines: [], nestedItems: [] });
+
+      const indentLen = orderedMatch[1].length;
+      const content = orderedMatch[3].replace(/^#+\s*/, "");
+
+      if (orderedListBuffer.length === 0) {
+        orderedListBaseIndent = indentLen;
+        orderedListBuffer.push({ rawTitle: content, subLines: [], nestedItems: [] });
+      } else if (orderedListBaseIndent >= 0 && indentLen >= orderedListBaseIndent + 2) {
+        orderedListBuffer[orderedListBuffer.length - 1].nestedItems.push({ rawTitle: content, subLines: [] });
+      } else {
+        if (indentLen < orderedListBaseIndent) orderedListBaseIndent = indentLen;
+        orderedListBuffer.push({ rawTitle: content, subLines: [], nestedItems: [] });
+      }
       return;
     }
 
-    // 7. 최상위 순서 없는 목록 ([-*] ...)
-    const listMatch = line.match(/^\s*[-*]\s+(.*)$/);
+    // 6. 순서 없는 목록 ([-*] ...)
+    const listMatch = line.match(/^(\s*)([-*])\s+(.*)$/);
     if (listMatch) {
       flushOrderedList(`ol-${i}`);
       flushQuote(`bq-${i}`);
       flushTable(`tb-${i}`);
       hasPendingEmptyLine = false;
-      listBuffer.push({ rawTitle: listMatch[1], subLines: [], nestedItems: [] });
+
+      const indentLen = listMatch[1].length;
+      const content = listMatch[3].replace(/^#+\s*/, "");
+
+      if (listBuffer.length === 0) {
+        listBaseIndent = indentLen;
+        listBuffer.push({ rawTitle: content, subLines: [], nestedItems: [] });
+      } else if (listBaseIndent >= 0 && indentLen >= listBaseIndent + 2) {
+        listBuffer[listBuffer.length - 1].nestedItems.push({ rawTitle: content, subLines: [] });
+      } else {
+        if (indentLen < listBaseIndent) listBaseIndent = indentLen;
+        listBuffer.push({ rawTitle: content, subLines: [], nestedItems: [] });
+      }
       return;
     }
 
-    // 8. 빈 줄(공백행) 처리
+    // 7. 빈 줄(공백행) 처리
     if (!trimmedLine) {
       hasPendingEmptyLine = true;
       return;
     }
 
-    // 9. 일반 텍스트인데, 직전 리스트 항목의 하위 문장인 경우 (빈 줄 없이 바로 이어짐)
+    // 8. 일반 텍스트인데, 직전 리스트 항목의 하위 문장인 경우 (빈 줄 없이 바로 이어짐)
     if (!hasPendingEmptyLine) {
       if (listBuffer.length > 0) {
         const lastItem = listBuffer[listBuffer.length - 1];
@@ -803,7 +820,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
       }
     }
 
-    // 10. 리스트 종료 후 일반 문단
+    // 9. 리스트 종료 후 일반 문단
     flushAll(String(i));
     blocks.push(
       <p key={`p-${i}`} className="my-3 sm:my-3.5 leading-[1.75] sm:leading-[1.8] text-brand-navy/90 dark:text-brand-beige/90 first:mt-0 last:mb-0">
@@ -948,6 +965,48 @@ interface MessageBubbleProps {
   onEdit?: (newContent: string) => void;
 }
 
+const LOADING_MESSAGES = [
+  "자료 조사 중입니다...",
+  "관련 설교와 문서를 분석하는 중...",
+  "조금만 기다려주세요...",
+  "답변 내용을 정돈하고 있습니다...",
+  "이제 곧 답변이 나옵니다...",
+];
+
+function LoadingStateMessage() {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => {
+        setIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
+        setVisible(true);
+      }, 250);
+    }, 2500);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="flex items-center gap-2.5 py-0.5 text-xs sm:text-[13.5px] font-medium text-brand-navy-light/90 dark:text-brand-grey/90">
+      <span className="inline-flex items-center gap-1 shrink-0">
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:0ms]" />
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:150ms]" />
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:300ms]" />
+      </span>
+      <span
+        className={`transition-opacity duration-300 ${
+          visible ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {LOADING_MESSAGES[index]}
+      </span>
+    </div>
+  );
+}
+
 export default function MessageBubble({
   role,
   content,
@@ -1000,18 +1059,14 @@ export default function MessageBubble({
       data-glass
       className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/90 via-white/80 to-brand-gold/[0.05] px-4 py-3.5 text-[14px] leading-[1.75] text-brand-navy shadow-md backdrop-blur-md sm:px-5 sm:py-4.5 sm:text-[14.5px] sm:leading-[1.8] md:px-6 md:py-5 md:text-[15px] md:leading-[1.85] dark:border-brand-gold/20 dark:from-[#3A281C]/90 dark:via-[#352418]/85 dark:to-brand-gold/[0.04] dark:text-brand-beige ${
         isStreaming && !content && !error
-          ? "w-fit"
+          ? "w-fit min-w-[210px] sm:min-w-[240px]"
           : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
       }`}
     >
       {content ? (
         renderMarkdown(content, sources, isStreaming)
       ) : isStreaming ? (
-        <span className="inline-flex gap-1 py-1">
-          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:0ms]" />
-          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:150ms]" />
-          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-gold [animation-delay:300ms]" />
-        </span>
+        <LoadingStateMessage />
       ) : null}
       {content && isStreaming && (
         <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
