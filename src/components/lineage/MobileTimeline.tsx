@@ -56,32 +56,38 @@ function PersonRow({
     <div ref={setRef} className="relative pb-12 pl-[calc(var(--rail)+var(--gap))] sm:pb-16">
       {/* 좌측 거터: 출생연도 */}
       <div className="absolute left-0 top-[var(--node-top)] flex w-[calc(var(--rail)-22px)] -translate-y-1/2 flex-col items-end pr-1 text-right leading-none">
-        <span className={`text-xs font-bold tracking-wider transition-colors duration-500 sm:text-sm ${active ? "text-brand-gold/90" : "text-brand-navy-light/45 dark:text-brand-grey/45"}`}>
+        <span className={`text-xs font-bold tracking-wider transition-colors duration-500 sm:text-sm ${active ? "text-[#FFA834] dark:text-[#F5D089] drop-shadow-[0_0_12px_rgba(255,168,52,0.9)]" : "text-brand-navy-light/45 dark:text-brand-grey/45"}`}>
           A.D.
         </span>
-        <span className={`mt-1.5 text-lg font-extrabold tabular-nums transition-colors duration-500 sm:text-2xl ${active ? "text-brand-gold" : "text-brand-navy-light/55 dark:text-brand-grey/55"}`}>
+        <span className={`mt-1.5 text-lg font-extrabold tabular-nums transition-colors duration-500 sm:text-2xl ${active ? "text-[#FFA834] dark:text-[#F5D089] drop-shadow-[0_0_16px_rgba(255,168,52,1)]" : "text-brand-navy-light/55 dark:text-brand-grey/55"}`}>
           {person.birthYear}
         </span>
       </div>
 
       {/* 직선 가로 커넥터 (게이지가 좌표에 닿으면 색/길이 변화, 곡선 없음) — 노드보다 아래 z */}
       <motion.div
-        animate={active ? { scaleX: 1, opacity: 0.9 } : { scaleX: 0.45, opacity: 0.4 }}
+        animate={active ? { scaleX: 1, opacity: 1 } : { scaleX: 0.45, opacity: 0.4 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-10 h-[2px] w-[var(--gap)] origin-left -translate-y-1/2 rounded-full ${
-          active ? "bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.7)]" : "bg-brand-gold/30"
+        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-10 h-[2.5px] w-[var(--gap)] origin-left -translate-y-1/2 rounded-full ${
+          active ? "bg-[#FFA834] dark:bg-[#F5D089] shadow-[0_0_18px_5px_rgba(255,168,52,0.9),0_0_25px_rgba(255,255,255,0.8)]" : "bg-brand-gold/30"
         }`}
       />
 
       {/* 라인 위의 노드 — 커넥터보다 위 z */}
       <motion.div
-        animate={active ? { scale: 1.15, backgroundColor: "#9e6f48", borderColor: "#9e6f48" } : { scale: 1, backgroundColor: "#071326", borderColor: "rgba(158,111,72,0.4)" }}
+        animate={
+          active
+            ? { scale: 1.25, backgroundColor: "#FFA834", borderColor: "#FFFFFF" }
+            : { scale: 1, backgroundColor: "#071326", borderColor: "rgba(158,111,72,0.4)" }
+        }
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border ${
-          active ? "shadow-[0_0_14px_4px_rgba(158,111,72,0.6)]" : ""
+        className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 ${
+          active
+            ? "border-white dark:border-white/90 bg-gradient-to-br from-[#FFA834] via-amber-300 to-brand-gold shadow-[0_0_20px_5px_rgba(255,168,52,0.95),0_0_30px_8px_rgba(255,255,255,0.8)]"
+            : ""
         }`}
       >
-        <div className="h-1.5 w-1.5 rounded-full bg-white" />
+        <div className={`rounded-full transition-all duration-300 ${active ? "h-2 w-2 bg-white shadow-[0_0_8px_rgba(255,255,255,1)]" : "h-1.5 w-1.5 bg-white/70"}`} />
       </motion.div>
 
       {/* 신학자 카드 (기본 정보 노출, 클릭 시 모달 열기) */}
@@ -98,18 +104,21 @@ function PersonRow({
           initial={{ opacity: 0 }}
           animate={{ opacity: active ? 1 : 0 }}
           transition={{ duration: 0.6 }}
-          className="pointer-events-none absolute -inset-1 -z-10 rounded-[24px] bg-brand-gold/12 blur-xl"
+          className="pointer-events-none absolute -inset-2 -z-10 rounded-[28px] bg-gradient-to-r from-[#FFA834]/40 via-amber-400/35 to-brand-gold/40 blur-2xl"
         />
 
         <motion.div
           animate={
             active
-              ? { borderColor: "rgba(158,111,72,0.5)", boxShadow: "0 0 20px 2px rgba(158,111,72,0.15)" }
+              ? {
+                  borderColor: "rgba(255, 168, 52, 0.9)",
+                  boxShadow: "0 0 45px 10px rgba(255, 168, 52, 0.45), 0 0 70px 20px rgba(255, 255, 255, 0.35)",
+                }
               : { borderColor: "rgba(158,111,72,0.25)", boxShadow: "0 10px 30px rgba(0,0,0,0.12)" }
           }
           transition={{ duration: 0.5 }}
           data-glass="glow"
-          className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#4A3527] transition-all hover:border-brand-gold/45"
+          className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#4A3527] transition-all hover:border-brand-gold/60"
         >
           {/* 상단 이미지 및 기본 정보 */}
           <div className="flex flex-row gap-4 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
@@ -149,16 +158,16 @@ function EraRow({ active, setRef, label }: RowSharedProps & { label: string }) {
       {/* 전체 폭 점선 구분선 (뱃지 뒤) */}
       <div
         className={`absolute left-[var(--rail)] right-0 top-[18px] -translate-y-1/2 border-t border-dashed transition-colors duration-500 ${
-          active ? "border-brand-gold/55" : "border-brand-gold/55"
+          active ? "border-[#FFA834] drop-shadow-[0_0_8px_rgba(255,168,52,0.8)]" : "border-brand-gold/45"
         }`}
       />
 
       {/* 라인 위의 마름모 노드 — 점선/뱃지보다 위 z */}
       <motion.div
-        animate={active ? { scale: 1.1 } : { scale: 1 }}
+        animate={active ? { scale: 1.2 } : { scale: 1 }}
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[18px] z-20 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border transition-colors duration-500 ${
-          active ? "border-brand-gold bg-brand-gold shadow-[0_0_10px_3px_rgba(158,111,72,0.5)]" : "border-brand-gold/40 bg-brand-beige dark:bg-[#38261B]"
+        className={`absolute left-[var(--rail)] top-[18px] z-20 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-2 transition-colors duration-500 ${
+          active ? "border-white bg-[#FFA834] shadow-[0_0_18px_6px_rgba(255,168,52,0.95),0_0_25px_rgba(255,255,255,0.8)]" : "border-brand-gold/40 bg-brand-beige dark:bg-[#38261B]"
         }`}
       />
 
@@ -167,14 +176,14 @@ function EraRow({ active, setRef, label }: RowSharedProps & { label: string }) {
         initial={{ borderColor: "rgba(158,111,72,0.25)", color: "rgba(158,111,72,0.7)", boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }}
         animate={
           active
-            ? { borderColor: "#9e6f48", color: "#9e6f48", boxShadow: "0 0 22px 4px rgba(158,111,72,0.4)" }
+            ? { borderColor: "#FFA834", color: "#FFA834", boxShadow: "0 0 25px 6px rgba(255, 168, 52, 0.55), inset 0 0 10px rgba(255, 168, 52, 0.3)" }
             : { borderColor: "rgba(158,111,72,0.25)", color: "rgba(158,111,72,0.7)", boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }
         }
         transition={{ type: "spring", stiffness: 120, damping: 12 }}
         data-glass
         className="relative z-10 inline-flex items-center gap-1.5 rounded-full border bg-brand-beige/80 px-3.5 py-1.5 text-[10px] font-bold tracking-widest shadow-sm ring-1 ring-inset ring-white/30 backdrop-blur-md dark:bg-[#38261B]/80 dark:ring-white/8 md:text-xs"
       >
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-gold" />
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FFA834] shadow-[0_0_8px_rgba(255,168,52,1)]" />
         {label}
       </motion.span>
     </div>
@@ -186,28 +195,28 @@ function YearMarkRow({ active, setRef, label, note }: RowSharedProps & { label: 
     <div ref={setRef} className="relative pb-12 pl-[calc(var(--rail)+var(--gap))] sm:pb-16">
       {/* 좌측 거터: 연도 */}
       <div className="absolute left-0 top-[18px] flex w-[calc(var(--rail)-22px)] -translate-y-1/2 flex-col items-end pr-1 text-right leading-none">
-        <span className={`text-[11px] font-bold tracking-wider transition-colors duration-500 sm:text-xs ${active ? "text-brand-gold/90" : "text-brand-navy-light/45 dark:text-brand-grey/45"}`}>
+        <span className={`text-[11px] font-bold tracking-wider transition-colors duration-500 sm:text-xs ${active ? "text-[#FFA834] dark:text-[#F5D089] drop-shadow-[0_0_12px_rgba(255,168,52,0.9)]" : "text-brand-navy-light/45 dark:text-brand-grey/45"}`}>
           A.D.
         </span>
-        <span className={`mt-1 text-base font-extrabold tabular-nums transition-colors duration-500 sm:text-xl ${active ? "text-brand-gold" : "text-brand-navy-light/55 dark:text-brand-grey/55"}`}>
+        <span className={`mt-1 text-base font-extrabold tabular-nums transition-colors duration-500 sm:text-xl ${active ? "text-[#FFA834] dark:text-[#F5D089] drop-shadow-[0_0_16px_rgba(255,168,52,1)]" : "text-brand-navy-light/55 dark:text-brand-grey/55"}`}>
           {label}
         </span>
       </div>
 
       {/* 라인 위의 노드 */}
       <motion.div
-        animate={active ? { scale: 1.1 } : { scale: 1 }}
+        animate={active ? { scale: 1.25 } : { scale: 1 }}
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
-        className={`absolute left-[var(--rail)] top-[18px] z-20 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors duration-500 ${
-          active ? "border-brand-gold bg-brand-gold shadow-[0_0_10px_3px_rgba(158,111,72,0.5)]" : "border-brand-gold/50 bg-brand-beige dark:bg-[#38261B]"
+        className={`absolute left-[var(--rail)] top-[18px] z-20 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors duration-500 ${
+          active ? "border-white bg-[#FFA834] shadow-[0_0_18px_6px_rgba(255,168,52,0.9),0_0_25px_rgba(255,255,255,0.8)]" : "border-brand-gold/50 bg-brand-beige dark:bg-[#38261B]"
         }`}
       />
 
       {/* 우측 부가 표기 (예: 현재) */}
       {note && (
         <span
-          className={`absolute left-[calc(var(--rail)+var(--gap))] top-[18px] z-10 -translate-y-1/2 rounded-full border border-brand-gold/40 bg-brand-gold/10 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-brand-gold transition-opacity duration-500 ${
-            active ? "opacity-100" : "opacity-60"
+          className={`absolute left-[calc(var(--rail)+var(--gap))] top-[18px] z-10 -translate-y-1/2 rounded-full border border-[#FFA834] bg-[#FFA834]/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#FFA834] transition-all duration-500 ${
+            active ? "opacity-100 shadow-[0_0_12px_rgba(255,168,52,0.6)]" : "opacity-60"
           }`}
         >
           {note}
@@ -296,7 +305,7 @@ export default function MobileTimeline({ onPersonClick }: MobileTimelineProps) {
       <motion.div
         aria-hidden="true"
         style={{ scaleY: scrollYProgress, transformOrigin: "top" }}
-        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[3px] -translate-x-1/2 rounded-full bg-brand-gold shadow-[0_0_15px_rgba(212,175,55,0.7)]"
+        className="absolute bottom-6 left-[var(--rail)] top-[calc(1.5rem+18px)] w-[3.5px] -translate-x-1/2 rounded-full bg-gradient-to-b from-brand-gold via-amber-300 to-[#FFA834] shadow-[0_0_20px_rgba(255,168,52,0.95),0_0_35px_rgba(255,255,255,0.6)]"
       />
 
       {MOBILE_TIMELINE_ITEMS.map((item: LineageTimelineItem, idx) => {
