@@ -968,6 +968,7 @@ interface MessageBubbleProps {
 const LOADING_MESSAGES = [
   "자료 조사 중입니다...",
   "관련 설교와 문서를 분석하는 중...",
+  "더 좋은 답변을 위해 생각 중입니다...",
   "조금만 기다려주세요...",
   "답변 내용을 정돈하고 있습니다...",
   "이제 곧 답변이 나옵니다...",
@@ -1059,7 +1060,7 @@ export default function MessageBubble({
       data-glass
       className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/90 via-white/80 to-brand-gold/[0.05] px-4 py-3.5 text-[14px] leading-[1.75] text-brand-navy shadow-md backdrop-blur-md sm:px-5 sm:py-4.5 sm:text-[14.5px] sm:leading-[1.8] md:px-6 md:py-5 md:text-[15px] md:leading-[1.85] dark:border-brand-gold/20 dark:from-[#3A281C]/90 dark:via-[#352418]/85 dark:to-brand-gold/[0.04] dark:text-brand-beige ${
         isStreaming && !content && !error
-          ? "w-fit min-w-[210px] sm:min-w-[240px]"
+          ? "w-fit min-w-[240px] sm:min-w-[270px]"
           : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
       }`}
     >
