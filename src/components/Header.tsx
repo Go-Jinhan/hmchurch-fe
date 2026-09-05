@@ -233,9 +233,18 @@ export default function Header() {
           </span>
           {pathname?.startsWith("/ozic") && (
             <div className="flex items-center gap-1.5 shrink-0 ml-1">
-              <span className="rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm dark:bg-[#4A3524] dark:text-brand-gold">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  window.dispatchEvent(new CustomEvent("ozic-new-chat"));
+                }}
+                className="cursor-pointer rounded-full border border-brand-gold/45 bg-[#FBF5EB] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-brand-gold-dark shadow-sm transition-all hover:bg-white dark:bg-[#4A3524] dark:text-brand-gold dark:hover:bg-[#5A422E]"
+                title="새 대화 시작"
+              >
                 BETA
-              </span>
+              </button>
               <button
                 type="button"
                 onClick={(e) => {
