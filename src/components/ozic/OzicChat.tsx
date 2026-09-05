@@ -363,13 +363,19 @@ export default function OzicChat() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="relative flex h-full w-full min-w-0 flex-col overflow-x-hidden overflow-y-hidden"
     >
-      {/* 첫 화면 배경 오라 — 입력창과 웰컴 타이틀 뒤에서 화사한 황금빛이 서서히 피어난다 */}
+      {/* 첫 화면 배경 오라 — 입력창과 웰컴 타이틀 뒤에서 화사한 황금빛이 중앙에서부터 서서히 퍼져나간다 */}
       {isEmpty && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.45 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
           <div className="ozic-aura" />
           {/* 중앙 화사한 핀포인트 코어 글로우 (prod 스타일 샴페인 황금 빛번짐) */}
           <div className="absolute left-1/2 top-[35%] h-[360px] w-[580px] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#FDE8CB] via-[#EBB881]/60 to-transparent blur-[70px] dark:from-[#EAD0B9]/40 dark:via-[#A8764B]/25" />
-        </div>
+        </motion.div>
       )}
 
       {/* 메시지 영역 — 첫 화면에서는 웰컴 콘텐츠를 화면 상중단(중앙)으로 균형 있게 끌어올린다 */}
@@ -389,7 +395,11 @@ export default function OzicChat() {
         >
           {isEmpty ? (
             <div className="flex flex-col items-center text-center">
-              <div>
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+              >
                 <h1 className="text-xl font-black tracking-tight sm:text-2xl md:text-3xl">
                   <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] bg-clip-text text-transparent dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A]">
                     OZic AI에서 질문해보세요.
@@ -400,10 +410,15 @@ export default function OzicChat() {
                   신원균 목사님의 유튜브 설교 영상과 네이버 카페 자료를 바탕으로 답변해주는
                   한마음개혁교회 AI Agent입니다.
                 </p>
-              </div>
+              </motion.div>
 
               {/* 헬퍼 버튼 무리 — 교회 안내 질문과 신학/교리 질문을 위/아래 두 섹터로 분리하고 각 3개+3개 완벽 대칭 렌더링 */}
-              <div className="mt-5 sm:mt-7 md:mt-8 flex flex-col items-center gap-4 sm:gap-6">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+                className="mt-5 sm:mt-7 md:mt-8 flex flex-col items-center gap-4 sm:gap-6"
+              >
                 {/* 상단: 교회 안내 질문 그룹 (3개 + 3개 대칭) */}
                 <div className="flex flex-col items-center gap-1.5 sm:gap-2">
                   <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
@@ -459,7 +474,7 @@ export default function OzicChat() {
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           ) : (
             turns.map((turn, i) => {
@@ -574,7 +589,12 @@ export default function OzicChat() {
             <ArrowDown className="h-4 w-4" />
           </button>
         )}
-        <div className="mx-auto max-w-3xl">
+        <motion.div
+          initial={isEmpty ? { opacity: 0, y: 14 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
+          className="mx-auto max-w-3xl"
+        >
           {/* 첫 화면에서는 입력창 바로 위에 크고 눈에 띄는 주의사항 버튼을 노출 */}
           {isEmpty && (
             <div className="mb-4 sm:mb-5 flex justify-center">
@@ -614,7 +634,7 @@ export default function OzicChat() {
               </button>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
 
       {/*
