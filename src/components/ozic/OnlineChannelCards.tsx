@@ -71,24 +71,24 @@ export function SingleChannelCard({ name }: { name: ChannelIconName }) {
       target="_blank"
       rel="noopener noreferrer"
       data-glass
-      className={`group relative my-2.5 flex items-start gap-3.5 rounded-2xl p-4 text-left bg-white/75 dark:bg-[#4A3527]/75 backdrop-blur-md border border-brand-gold/40 dark:border-white/10 shadow-sm transition-all duration-200 hover:scale-[1.01] hover:border-brand-gold hover:shadow-md ${item.accent} no-underline`}
+      className={`group relative my-2 flex items-start gap-2.5 sm:gap-3.5 rounded-2xl p-3 sm:p-4 text-left bg-white/75 dark:bg-[#4A3527]/75 backdrop-blur-md border border-brand-gold/40 dark:border-white/10 shadow-sm transition-all duration-200 hover:scale-[1.01] hover:border-brand-gold hover:shadow-md ${item.accent} no-underline`}
     >
       <div
         data-glass
-        className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-gold/40 bg-white/90 p-1.5 shadow-sm transition-transform duration-200 group-hover:scale-105 dark:border-white/10 dark:bg-white/10"
+        className="relative flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-brand-gold/40 bg-white/90 p-1.5 shadow-sm transition-transform duration-200 group-hover:scale-105 dark:border-white/10 dark:bg-white/10"
       >
-        <ChannelIcon name={item.icon} className="h-7 w-7" />
+        <ChannelIcon name={item.icon} className="h-5 w-5 sm:h-7 sm:w-7" />
       </div>
       <div className="flex flex-col flex-1 min-w-0">
-        <div className="flex items-center justify-between gap-1">
-          <h4 className={`text-base font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+          <h4 className={`text-sm sm:text-base font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
             {item.name}
           </h4>
-          <span className="text-[11px] font-mono text-brand-navy-light/60 dark:text-brand-grey/50">
+          <span className="text-[10px] sm:text-[11px] font-mono text-brand-navy-light/60 dark:text-brand-grey/50 break-all">
             {item.value}
           </span>
         </div>
-        <p className="mt-1 text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
+        <p className="mt-1 text-[11px] sm:text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
           {item.detail}
         </p>
       </div>
@@ -98,7 +98,7 @@ export function SingleChannelCard({ name }: { name: ChannelIconName }) {
 
 export default function OnlineChannelCards() {
   return (
-    <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full">
+    <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 w-full">
       {CHANNELS.map((item) => (
         <a
           key={item.name}
@@ -106,24 +106,24 @@ export default function OnlineChannelCards() {
           target="_blank"
           rel="noopener noreferrer"
           data-glass
-          className={`group relative flex items-start gap-3.5 rounded-2xl p-4 text-left bg-white/70 dark:bg-[#4A3527]/70 backdrop-blur-md border border-brand-gold/40 dark:border-white/10 shadow-sm transition-all duration-200 hover:scale-[1.01] hover:border-brand-gold hover:shadow-md ${item.accent} no-underline`}
+          className={`group relative flex items-start gap-2.5 sm:gap-3.5 rounded-2xl p-3 sm:p-4 text-left bg-white/70 dark:bg-[#4A3527]/70 backdrop-blur-md border border-brand-gold/40 dark:border-white/10 shadow-sm transition-all duration-200 hover:scale-[1.01] hover:border-brand-gold hover:shadow-md ${item.accent} no-underline`}
         >
           <div
             data-glass
-            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-gold/40 bg-white/90 p-1.5 shadow-sm transition-transform duration-200 group-hover:scale-105 dark:border-white/10 dark:bg-white/10"
+            className="relative flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-brand-gold/40 bg-white/90 p-1.5 shadow-sm transition-transform duration-200 group-hover:scale-105 dark:border-white/10 dark:bg-white/10"
           >
-            <ChannelIcon name={item.icon} className="h-7 w-7" />
+            <ChannelIcon name={item.icon} className="h-5 w-5 sm:h-7 sm:w-7" />
           </div>
           <div className="flex flex-col flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-1">
-              <h4 className={`text-base font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+              <h4 className={`text-sm sm:text-base font-bold text-brand-navy dark:text-brand-grey transition-colors ${item.textHover}`}>
                 {item.name}
               </h4>
-              <span className="text-[11px] font-mono text-brand-navy-light/60 dark:text-brand-grey/50">
+              <span className="text-[10px] sm:text-[11px] font-mono text-brand-navy-light/60 dark:text-brand-grey/50 break-all">
                 {item.value}
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80 line-clamp-2">
+            <p className="mt-1 text-[11px] sm:text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80 line-clamp-2">
               {item.detail}
             </p>
           </div>

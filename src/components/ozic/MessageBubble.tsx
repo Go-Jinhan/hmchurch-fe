@@ -479,26 +479,26 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
 
       if (level === 1) {
         blocks.push(
-          <h1 key={`h1-${i}`} className="mt-3 mb-1.5 text-lg font-extrabold text-brand-gold-dark dark:text-brand-gold border-b border-brand-gold/30 pb-1 md:text-xl">
+          <h1 key={`h1-${i}`} className="mt-3 mb-1.5 text-base sm:text-lg md:text-xl font-extrabold text-brand-gold-dark dark:text-brand-gold border-b border-brand-gold/30 pb-1">
             {inlineContent}
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={`h2-${i}`} className="mt-2.5 mb-1.5 text-base font-bold text-brand-gold-dark dark:text-brand-gold md:text-lg">
+          <h2 key={`h2-${i}`} className="mt-2.5 mb-1.5 text-sm sm:text-base md:text-lg font-bold text-brand-gold-dark dark:text-brand-gold">
             {inlineContent}
           </h2>,
         );
       } else if (level === 3) {
         blocks.push(
-          <h3 key={`h3-${i}`} className="mt-4 mb-2 flex items-center gap-2 text-[18px] font-extrabold text-brand-navy dark:text-brand-beige">
-            <span className="h-4 w-1.5 rounded-full bg-brand-gold shrink-0" />
+          <h3 key={`h3-${i}`} className="mt-3 sm:mt-4 mb-1.5 sm:mb-2 flex items-center gap-1.5 sm:gap-2 text-[15px] sm:text-[17px] md:text-[18px] font-extrabold text-brand-navy dark:text-brand-beige">
+            <span className="h-3.5 sm:h-4 w-1 sm:w-1.5 rounded-full bg-brand-gold shrink-0" />
             <span>{inlineContent}</span>
           </h3>,
         );
       } else {
         blocks.push(
-          <h4 key={`h4-${i}`} className="mt-3 mb-1.5 text-[16px] font-bold text-brand-navy/90 dark:text-brand-grey">
+          <h4 key={`h4-${i}`} className="mt-2.5 sm:mt-3 mb-1 sm:mb-1.5 text-[13.5px] sm:text-[15px] md:text-[16px] font-bold text-brand-navy/90 dark:text-brand-grey">
             {inlineContent}
           </h4>,
         );
@@ -749,7 +749,7 @@ export default function MessageBubble({
 
     return (
       <div className="group/msg flex min-w-0 flex-col items-end">
-        <div className="ozic-fade-in max-w-[88%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-3.5 py-2 text-[14px] leading-relaxed text-white shadow-md md:px-4 md:py-2.5 md:text-[15px] dark:bg-brand-gold dark:text-[#2C1D13]">
+        <div className="ozic-fade-in max-w-[88%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-3 py-1.5 text-[13px] leading-relaxed text-white shadow-md sm:px-3.5 sm:py-2 sm:text-[14px] md:px-4 md:py-2.5 md:text-[15px] dark:bg-brand-gold dark:text-[#2C1D13]">
           <p className="whitespace-pre-wrap break-words">{content}</p>
         </div>
         <div className={ACTION_ROW_CLASS}>
@@ -770,7 +770,7 @@ export default function MessageBubble({
   return (
     <div
       data-glass
-      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-3.5 py-2.5 text-[14px] leading-[1.75] text-brand-navy shadow-sm backdrop-blur-md md:px-5 md:py-3.5 md:text-[15px] md:leading-[1.8] dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
+      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/85 to-brand-gold/[0.04] px-3 py-2 text-[13px] leading-[1.65] text-brand-navy shadow-sm backdrop-blur-md sm:px-4 sm:py-2.5 sm:text-[14px] sm:leading-[1.75] md:px-5 md:py-3.5 md:text-[15px] md:leading-[1.8] dark:border-brand-gold/15 dark:from-[#3A281C]/85 dark:to-brand-gold/[0.03] dark:text-brand-beige ${
         isStreaming && !content && !error
           ? "w-fit"
           : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
