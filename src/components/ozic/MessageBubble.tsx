@@ -438,8 +438,8 @@ function ListMarker() {
 /** 순서 있는 리스트 항목 앞에 붙는 원형 번호 뱃지 */
 function OrderMarker({ num }: { num: number }) {
   return (
-    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-gold/20 text-[11px] font-black text-brand-gold-dark dark:bg-brand-gold/25 dark:text-brand-gold shadow-xs">
-      {num}
+    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-gold/20 text-[11px] font-black leading-none tracking-normal text-brand-gold-dark dark:bg-brand-gold/25 dark:text-brand-gold shadow-xs">
+      <span className="flex items-center justify-center leading-none text-center">{num}</span>
     </span>
   );
 }
@@ -670,7 +670,9 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     if (headerMatch) {
       flushAll(String(i));
       const level = headerMatch[1].length;
-      const titleText = headerMatch[2].replace(/^#+\s*/, "");
+      let titleText = headerMatch[2].replace(/^#+\s*/, "");
+      // '1)' 처럼 닫는 괄호 번호가 오면 단정한 '1.' 마침표 번호로 자동 정규화
+      titleText = titleText.replace(/^(\d+)\)\s*/, "$1. ");
       const inlineContent = renderInline(titleText, `h-${i}`, sources, animateTokens);
 
       if (level === 1) {
@@ -687,12 +689,27 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
           </h2>,
         );
       } else if (level === 3) {
-        blocks.push(
-          <h3 key={`h3-${i}`} className="mt-5 sm:mt-6 mb-2 flex items-center gap-2 text-[15px] sm:text-[17px] md:text-[18px] font-bold tracking-tight text-brand-navy dark:text-brand-beige">
-            <span className="h-3.5 sm:h-4 w-1 sm:w-1.5 rounded-full bg-brand-gold shrink-0" />
-            <span>{inlineContent}</span>
-          </h3>,
-        );
+        // H3 앞머리에 번호('1)', '1.', '1' 등)가 있으면 원형 숫자 뱃지로 표시
+        const numMatch = titleText.match(/^(\d+)[.)]?\s+(.*)$/);
+        if (numMatch) {
+          const num = numMatch[1];
+          const cleanTitle = numMatch[2];
+          blocks.push(
+            <h3 key={`h3-${i}`} className="mt-5 sm:mt-6 mb-2 flex items-center gap-2 text-[15px] sm:text-[17px] md:text-[18px] font-bold tracking-tight text-brand-navy dark:text-brand-beige">
+              <span className="inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-brand-gold/25 text-[11.5px] sm:text-[12px] font-black leading-none tracking-normal text-brand-gold-dark dark:bg-brand-gold/20 dark:text-brand-gold border border-brand-gold/35 shadow-2xs">
+                <span className="flex items-center justify-center leading-none text-center">{num}</span>
+              </span>
+              <span>{renderInline(cleanTitle, `h-${i}`, sources, animateTokens)}</span>
+            </h3>,
+          );
+        } else {
+          blocks.push(
+            <h3 key={`h3-${i}`} className="mt-5 sm:mt-6 mb-2 flex items-center gap-2 text-[15px] sm:text-[17px] md:text-[18px] font-bold tracking-tight text-brand-navy dark:text-brand-beige">
+              <span className="w-3 sm:w-3.5 h-1 sm:h-1.5 rounded-full bg-brand-gold shrink-0" />
+              <span>{renderInline(titleText, `h-${i}`, sources, animateTokens)}</span>
+            </h3>,
+          );
+        }
       } else {
         blocks.push(
           <h4 key={`h4-${i}`} className="mt-5 mb-2.5 flex items-center gap-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-bold text-brand-gold-dark dark:text-brand-gold">
