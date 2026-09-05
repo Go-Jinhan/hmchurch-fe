@@ -4,70 +4,87 @@ export interface PresetAnswer {
 }
 
 /**
- * 메인 웰컴 화면에 렌더링될 헬퍼 질문 칩 버튼들 목록
+ * 메인 웰컴 화면에 렌더링될 헬퍼 질문 칩 버튼들 목록 (6개 / 6개 완벽 대칭)
  */
-export const SUGGESTED_HELPER_CHIPS = [
-  // 1. 교회 정보 관련 칩 (API 미호출 프리셋 응답)
-  "📍 위치 및 연락처",
-  "⏰ 주일 및 평일 예배시간 안내",
-  "👨‍🏫 담임목사님(신원균 목사) 소개",
-  "⛪ 교회 소개",
+export const CHURCH_INFO_CHIPS = [
+  "📍 위치 및 주차 안내",
+  "⏰ 주일 및 평일 예배시간",
+  "👨‍🏫 신원균 목사님 소개",
+  "⛪ 교회 및 교단 소개",
   "🌐 공식 온라인 채널 안내",
+  "📞 연락처 및 상담",
+];
 
-  // 2. 신학/교리 관련 칩 (실제 LLM API & DB RAG 검색 호출)
+export const THEOLOGY_CHIPS = [
   "이신칭의란 무엇인가요?",
-  "웨스트민스터 신앙고백서는 어떤 문서인가요?",
+  "웨스트민스터 신앙고백서란?",
   "7대 교리는 무엇인가요?",
   "성찬의 의미는 무엇인가요?",
   "십계명의 의미는 무엇인가요?",
+  "장로교 개혁주의 신학이란?",
 ];
 
-/**
- * API 호출 없이 0원/0ms 초고속 정적 모범 답변을 제공할 질문 사전
- * 신학 교리 관련 질문은 여기에 등록하지 않으므로 자동으로 실제 API를 타게 됩니다.
- */
-export const PRESET_ANSWERS: Record<string, PresetAnswer> = {
-  "📍 위치 및 연락처": {
-    question: "📍 위치 및 연락처",
-    content: `### 📍 한마음개혁교회 위치 및 연락처 안내
+export const SUGGESTED_HELPER_CHIPS = [
+  ...CHURCH_INFO_CHIPS,
+  ...THEOLOGY_CHIPS,
+];
 
-분당 한마음개혁교회의 정확한 위치 및 담임목사님 연락처 안내입니다.
+const LOCATION_PRESET: PresetAnswer = {
+  question: "📍 위치 및 주차 안내",
+  content: `### 📍 한마음개혁교회 위치 및 주차 안내
+
+분당 한마음개혁교회의 정확한 위치 및 지하 주차장 이용 안내입니다.
 
 #### ⛪ 교회 위치 및 주소
-- **도로명 주소**: 경기 성남시 분당구 야탑로 243, 부건프라자 501호
-- **지번 주소**: 성남시 분당구 야탑3동 174-6 (부건프라자 501호)
+- **도로명 주소**: \`경기 성남시 분당구 야탑로 243, 부건프라자 501호\`
+- **지번 주소**: \`성남시 분당구 야탑3동 174-6 (부건프라자 501호)\`
 
-#### 📞 연락처
-- **대표 연락처**: \`010 - 5130 - 6803\` (신원균 목사님)
+#### 🚗 주차 안내
+- **부건프라자 건물 지하 주차장**을 이용하실 수 있습니다.
+- 주차 관련 상세 안내 및 오시는 길은 아래 링크를 참고해 주세요.
 
 ---
 
 [오시는 길 & 상세 연락처 안내 페이지 보기](/contact)`,
-  },
+};
 
-  "⏰ 주일 및 평일 예배시간 안내": {
-    question: "⏰ 주일 및 평일 예배시간 안내",
-    content: `### ⏰ 한마음개혁교회 예배 시간표 안내
+const CONTACT_PRESET: PresetAnswer = {
+  question: "📞 연락처 및 상담",
+  content: `### 📞 한마음개혁교회 연락처 및 상담 안내
+
+교회 방문, 신앙 상담, 교리 질문 등 궁금하신 점은 담임목사님께 직접 연락하시거나 네이버 카페 Q&A 게시판을 통해 언제든 편하게 질문해 주세요.
+
+#### 📱 담임목사님 직통 연락처
+- **신원균 목사님**: \`010-5130-6803\`
+
+#### 💬 네이버 카페 Q&A 질문 게시판
+- 질문 게시판을 통해 온라인으로 교리 및 신앙 질의응답을 자유롭게 나누실 수 있습니다.
+
+[편하게 질문하기 (네이버 카페 Q&A)](https://cafe.naver.com/f-e/cafes/20136214/menus/145?viewType=L)`,
+};
+
+const SERVICE_PRESET: PresetAnswer = {
+  question: "⏰ 예배시간 안내",
+  content: `### ⏰ 한마음개혁교회 예배 시간표 안내
 
 하나님의 말씀과 정통 교리로 예배하는 한마음개혁교회의 예배 시간 안내입니다.
 
 #### ☀️ 주일 예배
 - **주일 오전예배**: 매주 주일 **오전 11:00** (본당)
-- **주일 오후예배 & 교리공부**: 매주 주일 **오후 2:00** (본당)
-  - *웨스트민스터 대요리문답 및 조직신학 교리강해 진행*
+- **교리공부**: 매주 주일 **오후 1:50 ~ 2:20** (본당)
+- **주일 오후예배**: 매주 주일 **오후 2:30** (본당)
 
-#### 🌙 평일 예배 및 기도회
+#### 🌙 평일 예배
 - **수요예배**: 매주 수요일 **오후 8:00** (온라인 / 본당)
-- **금요기도회**: 매주 금요일 **오후 8:30** (본당)
 
 ---
 
 [예배 안내 & 전체 시간표 페이지 보기](/services)`,
-  },
+};
 
-  "👨‍🏫 담임목사님(신원균 목사) 소개": {
-    question: "👨‍🏫 담임목사님(신원균 목사) 소개",
-    content: `### 👨‍🏫 담임목사 신원균 목사 소개
+const PASTOR_PRESET: PresetAnswer = {
+  question: "👨‍🏫 담임목사 소개",
+  content: `### 👨‍🏫 담임목사 신원균 목사 소개
 
 장로교 정통 개혁주의 신학을 바탕으로 말씀과 교리를 전하시는 **신원균 담임목사님**의 학력 및 상세 이력입니다.
 
@@ -90,11 +107,11 @@ export const PRESET_ANSWERS: Record<string, PresetAnswer> = {
 ---
 
 [담임목사 소개 & 상세 이력 보기](/pastor)`,
-  },
+};
 
-  "⛪ 교회 소개": {
-    question: "⛪ 교회 소개",
-    content: `### ⛪ 교회 소개 및 신학적 관점
+const CHURCH_PRESET: PresetAnswer = {
+  question: "⛪ 교회 소개",
+  content: `### ⛪ 교회 소개 및 신학적 관점
 
 한마음개혁교회는 **하나님의 절대 주권**과 **성경의 완전 무오성**을 믿으며, 역사적 개혁신학의 전통 위에 서 있는 장로교 정통 개혁교회입니다.
 
@@ -110,11 +127,11 @@ export const PRESET_ANSWERS: Record<string, PresetAnswer> = {
 ---
 
 [교회 소개 페이지 보기](/about)`,
-  },
+};
 
-  "🌐 공식 온라인 채널 안내": {
-    question: "🌐 공식 온라인 채널 안내",
-    content: `### 🌐 한마음개혁교회 공식 온라인 채널 안내
+const CHANNEL_PRESET: PresetAnswer = {
+  question: "🌐 공식 온라인 채널 안내",
+  content: `### 🌐 한마음개혁교회 공식 온라인 채널 안내
 
 해외와 지방에 계셔도 언제든 온라인 채널을 통해 설교 영상 및 교제, 문의를 이어가실 수 있습니다.
 
@@ -147,5 +164,29 @@ export const PRESET_ANSWERS: Record<string, PresetAnswer> = {
 - **계정**: \`@hanmaeumch_reformed\`
 
 [CHANNEL_CARD](instagram)`,
-  },
+};
+
+/**
+ * API 호출 없이 0원/0ms 초고속 정적 모범 답변을 제공할 질문 사전
+ */
+export const PRESET_ANSWERS: Record<string, PresetAnswer> = {
+  "📍 위치 및 연락처": LOCATION_PRESET,
+  "📍 위치 및 주차 안내": LOCATION_PRESET,
+
+  "📞 연락처 및 상담": CONTACT_PRESET,
+  "📞 대표 연락처 및 상담": CONTACT_PRESET,
+  "연락처 및 상담": CONTACT_PRESET,
+
+  "⏰ 주일 및 평일 예배시간 안내": SERVICE_PRESET,
+  "⏰ 주일 및 평일 예배시간": SERVICE_PRESET,
+
+  "👨‍🏫 담임목사님(신원균 목사) 소개": PASTOR_PRESET,
+  "👨‍🏫 담임목사(신원균 목사) 소개": PASTOR_PRESET,
+  "👨‍🏫 신원균 목사님 소개": PASTOR_PRESET,
+  "신원균 목사님 소개": PASTOR_PRESET,
+
+  "⛪ 교회 소개": CHURCH_PRESET,
+  "⛪ 교회 및 교단 소개": CHURCH_PRESET,
+
+  "🌐 공식 온라인 채널 안내": CHANNEL_PRESET,
 };

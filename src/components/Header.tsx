@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronUp, Moon, RotateCcw, Sparkles, SunMedium } from "lucide-react";
+import { ChevronDown, ChevronUp, Moon, RotateCcw, SunMedium } from "lucide-react";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -633,10 +633,12 @@ export default function Header() {
                     href="/ozic"
                     onClick={() => setIsMobileMenuOpen(false)}
                     data-glass
-                    className="relative isolate overflow-hidden w-full flex items-center justify-center gap-1.5 py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
+                    className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
                   >
-                    <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-brand-gold" aria-hidden="true" />
                     <span>OZic AI</span>
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-white/45 dark:bg-white/12 border border-white/60 dark:border-white/20 ring-1 ring-inset ring-white/40 dark:ring-white/10 backdrop-blur-md backdrop-saturate-150 shadow-[0_1.5px_4px_rgba(88,63,47,0.15)] dark:shadow-[0_1.5px_4px_rgba(0,0,0,0.3)] text-[11px] font-black text-brand-navy dark:text-brand-grey select-none">
+                      <span className="leading-none -mt-[0.5px]">?</span>
+                    </span>
                   </Link>
                 </div>
               </motion.div>

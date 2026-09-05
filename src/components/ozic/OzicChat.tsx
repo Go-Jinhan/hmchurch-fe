@@ -13,7 +13,7 @@ import SourceCards from "./SourceCards";
 import ChatInput from "./ChatInput";
 import AiNoticeModal from "./AiNoticeModal";
 
-import { PRESET_ANSWERS, SUGGESTED_HELPER_CHIPS } from "@/lib/presetAnswers";
+import { PRESET_ANSWERS, CHURCH_INFO_CHIPS, THEOLOGY_CHIPS } from "@/lib/presetAnswers";
 
 interface ChatTurn {
   role: "user" | "model";
@@ -362,7 +362,7 @@ export default function OzicChat() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <div className="ozic-aura" />
           {/* 중앙 화사한 핀포인트 코어 글로우 (prod 스타일 샴페인 황금 빛번짐) */}
-          <div className="absolute left-1/2 top-[38%] h-[360px] w-[580px] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#FDE8CB] via-[#EBB881]/60 to-transparent blur-[70px] dark:from-[#EAD0B9]/40 dark:via-[#A8764B]/25" />
+          <div className="absolute left-1/2 top-[35%] h-[360px] w-[580px] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#FDE8CB] via-[#EBB881]/60 to-transparent blur-[70px] dark:from-[#EAD0B9]/40 dark:via-[#A8764B]/25" />
         </div>
       )}
 
@@ -377,7 +377,7 @@ export default function OzicChat() {
         <div
           className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-hidden ${
             isEmpty
-              ? "my-auto translate-y-6 gap-4 py-2 pb-6 sm:translate-y-8 sm:gap-6 sm:pb-8"
+              ? "my-auto translate-y-1 sm:translate-y-2 gap-4 py-2 pb-4 sm:gap-6 sm:pb-6"
               : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
           }`}
         >
@@ -386,7 +386,7 @@ export default function OzicChat() {
               <div>
                 <h1 className="text-xl font-black tracking-tight sm:text-2xl md:text-3xl">
                   <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] bg-clip-text text-transparent dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A]">
-                    OZic에서 질문해보세요.
+                    OZic AI에서 질문해보세요.
                   </span>
                 </h1>
                 {/* 배경 오라 위에 얹히므로 대비를 충분히 확보한다 */}
@@ -396,18 +396,63 @@ export default function OzicChat() {
                 </p>
               </div>
 
-              {/* 헬퍼 버튼 무리 — 상단 Title 영역과 하단 인풋 창 사이 수직 중앙에 알맞게 오도록 마진 배치 */}
-              <div className="mt-5 sm:mt-7 md:mt-8 flex flex-wrap justify-center gap-1.5 sm:gap-2">
-                {SUGGESTED_HELPER_CHIPS.map((question) => (
-                  <button
-                    key={question}
-                    type="button"
-                    onClick={() => handleSend(question)}
-                    className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
-                  >
-                    {question}
-                  </button>
-                ))}
+              {/* 헬퍼 버튼 무리 — 교회 안내 질문과 신학/교리 질문을 위/아래 두 섹터로 분리하고 각 3개+3개 완벽 대칭 렌더링 */}
+              <div className="mt-5 sm:mt-7 md:mt-8 flex flex-col items-center gap-4 sm:gap-6">
+                {/* 상단: 교회 안내 질문 그룹 (3개 + 3개 대칭) */}
+                <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                    {CHURCH_INFO_CHIPS.slice(0, 3).map((question) => (
+                      <button
+                        key={question}
+                        type="button"
+                        onClick={() => handleSend(question)}
+                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                      >
+                        {question}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                    {CHURCH_INFO_CHIPS.slice(3, 6).map((question) => (
+                      <button
+                        key={question}
+                        type="button"
+                        onClick={() => handleSend(question)}
+                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                      >
+                        {question}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 하단: 신학 및 교리 질문 그룹 (3개 + 3개 대칭) */}
+                <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                    {THEOLOGY_CHIPS.slice(0, 3).map((question) => (
+                      <button
+                        key={question}
+                        type="button"
+                        onClick={() => handleSend(question)}
+                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                      >
+                        {question}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                    {THEOLOGY_CHIPS.slice(3, 6).map((question) => (
+                      <button
+                        key={question}
+                        type="button"
+                        onClick={() => handleSend(question)}
+                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                      >
+                        {question}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           ) : (
@@ -466,6 +511,26 @@ export default function OzicChat() {
                         <RegenerateButton onClick={handleRegenerate} />
                       </div>
                     )}
+                  {/* 일반 헬퍼 질문 답변 하단에 나머지 다른 일반 헬퍼 질문 버튼들 배치 (답변 박스 외곽선에 더욱 바짝 밀착) */}
+                  {turn.role === "model" &&
+                    turn.content &&
+                    !(isStreaming && isLastModelTurn) &&
+                    i > 0 &&
+                    turns[i - 1]?.role === "user" &&
+                    CHURCH_INFO_CHIPS.includes(turns[i - 1].content) && (
+                      <div className="mt-1 flex flex-wrap gap-1.5 sm:gap-2">
+                        {CHURCH_INFO_CHIPS.filter((chip) => chip !== turns[i - 1].content).map((otherChip) => (
+                          <button
+                            key={otherChip}
+                            type="button"
+                            onClick={() => handleSend(otherChip)}
+                            className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                          >
+                            {otherChip}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                 </>
               );
 
@@ -506,7 +571,7 @@ export default function OzicChat() {
         <div className="mx-auto max-w-3xl">
           {/* 첫 화면에서는 입력창 바로 위에 크고 눈에 띄는 주의사항 버튼을 노출 */}
           {isEmpty && (
-            <div className="mb-3 flex justify-center">
+            <div className="mb-4 sm:mb-5 flex justify-center">
               <button
                 type="button"
                 onClick={() => setIsNoticeOpen(true)}
@@ -527,12 +592,12 @@ export default function OzicChat() {
           {/* 입력창 바로 아래 안내 문구 — 질문 이후(!isEmpty)에는 우측 끝에 주의사항 버튼을 함께 노출 */}
           {isEmpty ? (
             <p className="mt-2 text-center text-[11px] text-brand-navy-light/75 dark:text-brand-grey/70">
-              OZic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
+              OZic AI는 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
             </p>
           ) : (
             <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-3 text-[11px]">
               <p className="text-brand-navy-light/50 dark:text-brand-grey/50">
-                OZic은 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
+                OZic AI는 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
               </p>
               <button
                 type="button"
@@ -547,10 +612,10 @@ export default function OzicChat() {
       </div>
 
       {/*
-        첫 화면 전용 하단 스페이서. 모바일은 스페이서를 제거해 긴 웰컴 콘텐츠가
-        잘리지 않도록 하고, 태블릿 이상에서만 화면 폭에 맞춰 위치를 조정한다.
+        첫 화면 전용 하단 스페이서. 모바일 및 태블릿은 스페이서를 제거해 입력창이 화면 가장 아래(바닥)로 내려가도록 하고,
+        데스크톱 모드(md 이상)에서만 입력창 위치가 은은하게 떠오르도록 스페이서를 적용한다.
       */}
-      {isEmpty && <div className="hidden min-h-0 min-[600px]:block min-[600px]:flex-[0.55] md:flex-[0.8]" aria-hidden="true" />}
+      {isEmpty && <div className="hidden min-h-0 md:block md:flex-[0.55]" aria-hidden="true" />}
 
       <AiNoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
     </div>

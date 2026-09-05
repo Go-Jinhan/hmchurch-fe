@@ -205,6 +205,38 @@ function renderStreamingText(text: string, keyPrefix: string): ReactNode[] {
   );
 }
 
+/** 백틱(`code`) 텍스트를 클릭하면 즉시 클립보드로 복사되는 텍스트 컴포넌트 (박스 테두리 없이 진한 텍스트 스타일) */
+function CopyableCode({ codeText }: { codeText: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!codeText) return;
+    navigator.clipboard.writeText(codeText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      title="클릭 시 복사됩니다"
+      aria-label={`${codeText} 복사`}
+      className="group/copy-code relative inline-flex items-center gap-1.5 cursor-pointer font-bold text-brand-gold-dark dark:text-brand-gold hover:underline underline-offset-4 transition-colors select-all"
+    >
+      <span className="font-extrabold tracking-tight">{codeText}</span>
+      {copied ? (
+        <span className="inline-flex items-center gap-0.5 text-xs font-black text-emerald-600 dark:text-emerald-400 no-underline animate-in fade-in duration-200">
+          <Check className="h-3.5 w-3.5 stroke-[3]" /> 복사됨!
+        </span>
+      ) : (
+        <Copy className="h-3.5 w-3.5 opacity-60 group-hover/copy-code:opacity-100 transition-opacity no-underline" />
+      )}
+    </button>
+  );
+}
+
 function renderInline(
   text: string,
   keyPrefix: string,
@@ -212,12 +244,15 @@ function renderInline(
   animateTokens = false,
 ): ReactNode[] {
   const nodes: ReactNode[] = [];
-  // **굵게**, OZic 이름, ![alt](src) 이미지, [1, 2] 인용 배지, 또는 [버튼 텍스트](url) 링크 박스 분리
-  const pattern = /(\*\*[^*]+\*\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\))/g;
+  // `백틱코드`, **굵게**, OZic 이름, ![alt](src) 이미지, [1, 2] 인용 배지, 또는 [버튼 텍스트](url) 링크 박스 분리
+  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\))/g;
   const parts = text.split(pattern);
 
   parts.forEach((part, i) => {
-    if (/^\*\*[^*]+\*\*$/.test(part)) {
+    if (/^`[^`]+`$/.test(part)) {
+      const codeText = part.slice(1, -1);
+      nodes.push(<CopyableCode key={`${keyPrefix}-${i}`} codeText={codeText} />);
+    } else if (/^\*\*[^*]+\*\*$/.test(part)) {
       nodes.push(
         <strong key={`${keyPrefix}-${i}`} className="font-bold">
           {part.slice(2, -2)}

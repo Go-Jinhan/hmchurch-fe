@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Footer from "@/components/Footer";
-import FaqWidget from "@/components/faq/FaqWidget";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 
 const Header = dynamic(() => import("@/components/Header"), { ssr: false });
@@ -40,7 +39,6 @@ export default function SiteShell({
       <Header />
       <main className="flex-1 flex flex-col min-w-0 max-w-full overflow-x-clip">{children}</main>
       <Footer />
-      <FaqWidget />
     </AuthProvider>
   );
 }
