@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowDown, RotateCcw } from "lucide-react";
 import { streamOzicChat, type OzicMessage, type OzicSource } from "@/lib/ozicApi";
 import MessageBubble, {
@@ -356,7 +357,12 @@ export default function OzicChat() {
     .map((t) => t.content);
 
   return (
-    <div className="relative flex h-full w-full min-w-0 flex-col overflow-x-hidden overflow-y-hidden">
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="relative flex h-full w-full min-w-0 flex-col overflow-x-hidden overflow-y-hidden"
+    >
       {/* 첫 화면 배경 오라 — 입력창과 웰컴 타이틀 뒤에서 화사한 황금빛이 서서히 피어난다 */}
       {isEmpty && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -618,6 +624,6 @@ export default function OzicChat() {
       {isEmpty && <div className="hidden min-h-0 md:block md:flex-[0.55]" aria-hidden="true" />}
 
       <AiNoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
-    </div>
+    </motion.div>
   );
 }
