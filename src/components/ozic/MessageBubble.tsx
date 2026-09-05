@@ -8,6 +8,7 @@ import { SourceCardItem, SourceIcon } from "./SourceCards";
 import NotebookCard from "./NotebookCard";
 import ErrorFallback from "./ErrorFallback";
 import OnlineChannelCards, { SingleChannelCard } from "./OnlineChannelCards";
+import PastorProfileDetail from "./PastorProfileDetail";
 import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
 import type { OzicSource } from "@/lib/ozicApi";
 
@@ -398,6 +399,10 @@ function renderInline(
           nodes.push(
             <SingleChannelCard key={`${keyPrefix}-${i}`} name={href as ChannelIconName} />,
           );
+        } else if (linkText === "PASTOR_PROFILE_DETAIL") {
+          nodes.push(
+            <PastorProfileDetail key={`${keyPrefix}-${i}`} />,
+          );
         } else {
           const isExternal = href.startsWith("http://") || href.startsWith("https://");
           nodes.push(
@@ -423,10 +428,10 @@ function renderInline(
   return nodes;
 }
 
-/** 리스트 항목 앞에 붙는 골드 도트 마커 */
+/** 리스트 항목 앞에 붙는 골드 도트 마커 (하위 설명용 차분한 미니 불릿) */
 function ListMarker() {
   return (
-    <span className="mt-2 flex h-2 w-2 shrink-0 items-center justify-center rounded-full bg-brand-gold shadow-[0_0_8px_rgba(158,111,72,0.45)] dark:shadow-[0_0_8px_rgba(234,208,185,0.35)]" />
+    <span className="mt-2 flex h-1.5 w-1.5 shrink-0 items-center justify-center rounded-full bg-brand-gold/80 dark:bg-brand-gold/70" />
   );
 }
 
@@ -605,16 +610,16 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     blocks.push(
       <div
         key={key}
-        className="my-4 w-full max-w-full overflow-visible rounded-xl border border-brand-gold/35 shadow-sm dark:border-brand-gold/25"
+        className="my-4.5 w-full max-w-full overflow-x-auto rounded-xl border border-brand-gold/30 bg-brand-gold/[0.03] shadow-xs dark:border-brand-gold/25 dark:bg-brand-gold/[0.02]"
       >
-        <table className="w-full border-collapse text-left text-[12px] sm:text-[13.5px] md:text-sm">
+        <table className="w-full min-w-[320px] border-collapse text-left text-[12.5px] sm:text-[13.5px] md:text-sm">
           <thead>
             <tr className="bg-brand-gold/15 font-bold text-brand-gold-dark dark:bg-brand-gold/20 dark:text-brand-gold">
               {headerRow.map((cell, ci) => (
                 <th
                   key={ci}
                   style={{ textAlign: tableAlign[ci] ?? "left" }}
-                  className="border-b border-r border-brand-gold/35 px-2.5 py-2 font-bold break-words [overflow-wrap:anywhere] first:rounded-tl-xl last:rounded-tr-xl last:border-r-0 sm:px-3 sm:py-2.5 dark:border-brand-gold/25"
+                  className="border-b border-r border-brand-gold/30 px-3 py-2.5 font-extrabold break-words [overflow-wrap:anywhere] first:rounded-tl-xl last:rounded-tr-xl last:border-r-0 sm:px-3.5 sm:py-3 dark:border-brand-gold/25"
                 >
                   {renderInline(cell, `${key}-th${ci}`, sources, animateTokens)}
                 </th>
@@ -670,30 +675,28 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
 
       if (level === 1) {
         blocks.push(
-          <h1 key={`h1-${i}`} className="mt-5 mb-4 first:mt-1 text-[19px] sm:text-[22px] md:text-[24px] font-black tracking-tight text-brand-navy dark:text-brand-beige border-b-2 border-brand-gold/40 pb-3 flex items-center gap-2.5">
-            <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-brand-gold/15 text-brand-gold-dark dark:text-brand-gold shrink-0 shadow-xs border border-brand-gold/30 text-sm sm:text-base font-bold">
-              ✦
-            </span>
+          <h1 key={`h1-${i}`} className="mt-5 mb-3.5 first:mt-1 text-[19px] sm:text-[22px] md:text-[24px] font-black tracking-tight text-brand-navy dark:text-brand-beige border-b-2 border-brand-gold/30 pb-2.5 flex items-center gap-2.5">
             <span>{inlineContent}</span>
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={`h2-${i}`} className="mt-8 sm:mt-9 mb-3.5 pt-4 border-t border-brand-gold/25 first:mt-1 first:pt-0 first:border-t-0 flex items-center gap-2.5 rounded-r-xl border-l-[3.5px] border-brand-gold bg-gradient-to-r from-brand-gold/18 via-brand-gold/6 to-transparent px-3.5 py-2 text-[16.5px] sm:text-[18.5px] md:text-[20px] font-black tracking-tight text-brand-navy dark:text-brand-beige shadow-xs">
+          <h2 key={`h2-${i}`} className="mt-7 mb-3 text-[17px] sm:text-[19px] md:text-[21px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige flex items-center gap-2.5">
+            <span className="h-5 sm:h-6 w-1.5 rounded-full bg-gradient-to-b from-brand-gold to-brand-gold-dark shrink-0 shadow-sm" />
             <span>{inlineContent}</span>
           </h2>,
         );
       } else if (level === 3) {
         blocks.push(
-          <h3 key={`h3-${i}`} className="mt-5 sm:mt-6 mb-2.5 ml-1 sm:ml-1.5 flex items-center gap-2.5 text-[15px] sm:text-[16.5px] md:text-[17.5px] font-extrabold tracking-tight text-brand-navy dark:text-brand-beige">
-            <span className="h-2.5 w-2.5 rounded-full bg-brand-gold ring-4 ring-brand-gold/20 shrink-0" />
+          <h3 key={`h3-${i}`} className="mt-5 sm:mt-6 mb-2 flex items-center gap-2 text-[15px] sm:text-[17px] md:text-[18px] font-bold tracking-tight text-brand-navy dark:text-brand-beige">
+            <span className="h-3.5 sm:h-4 w-1 sm:w-1.5 rounded-full bg-brand-gold shrink-0" />
             <span>{inlineContent}</span>
           </h3>,
         );
       } else {
         blocks.push(
-          <h4 key={`h4-${i}`} className="mt-4 sm:mt-5 mb-2 ml-2 sm:ml-3 flex items-center gap-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-bold text-brand-gold-dark dark:text-brand-gold">
-            <span className="inline-flex h-2 w-2 rounded-xs bg-brand-gold rotate-45 shrink-0 shadow-xs" />
+          <h4 key={`h4-${i}`} className="mt-5 mb-2.5 flex items-center gap-2 text-[14px] sm:text-[15.5px] md:text-[16px] font-bold text-brand-gold-dark dark:text-brand-gold">
+            <span className="inline-flex h-2.5 w-2.5 rounded-xs bg-brand-gold rotate-45 shrink-0 shadow-[0_0_8px_rgba(158,111,72,0.45)] dark:shadow-[0_0_8px_rgba(234,208,185,0.4)]" />
             <span>{inlineContent}</span>
           </h4>,
         );

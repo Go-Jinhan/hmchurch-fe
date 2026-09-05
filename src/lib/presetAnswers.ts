@@ -104,6 +104,8 @@ const PASTOR_PRESET: PresetAnswer = {
 - **대표 저서**: 『질문하는 십대, 대답하는 개혁신학』, 『웨스트민스터 5가지 표준문서 번역 및 해설』, 『개혁주의 성례론과 어린이 성례에 대한 비판적 평가』 등
 - **주요 논문**: "칼빈이 제시한 율법의 3용법이 개혁주의 신앙고백서에 끼친 영향 고찰", "스코틀랜드 제2치리서가 웨스트민스터 정치형식에 끼친 영향" 등 다수
 
+[PASTOR_PROFILE_DETAIL](all)
+
 ---
 
 [목사님 소개 및 상세 이력 보기](/pastor)`,
@@ -184,6 +186,11 @@ export const PRESET_ANSWERS: Record<string, PresetAnswer> = {
   "👨‍🏫 담임목사(신원균 목사) 소개": PASTOR_PRESET,
   "👨‍🏫 신원균 목사님 소개": PASTOR_PRESET,
   "신원균 목사님 소개": PASTOR_PRESET,
+  "신원균 목사님 이력": PASTOR_PRESET,
+  "신원균 목사님 경력": PASTOR_PRESET,
+  "신원균 목사": PASTOR_PRESET,
+  "목사님 소개": PASTOR_PRESET,
+  "목사님 이력": PASTOR_PRESET,
 
   "⛪ 교회 소개": CHURCH_PRESET,
   "⛪ 교회 및 교단 소개": CHURCH_PRESET,
