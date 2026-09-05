@@ -106,7 +106,7 @@ const PASTOR_PRESET: PresetAnswer = {
 
 ---
 
-[신원균 목사님 소개 & 상세 이력 보기](/pastor)`,
+[목사님 소개 및 상세 이력 보기](/pastor)`,
 };
 
 const CHURCH_PRESET: PresetAnswer = {
