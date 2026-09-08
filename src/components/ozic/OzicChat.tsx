@@ -669,7 +669,8 @@ export default function OzicChat() {
                   {turn.role === "model" && turn.sources && turn.sources.length > 0 && (
                     <SourceCards
                       sources={turn.sources}
-                      isStreaming={isStreaming && isLastModelTurn && !turn.isContinuation}
+                      isStreaming={isStreaming && isLastModelTurn}
+                      isContinuation={turn.isContinuation}
                       actions={
                         showActions ? (
                           <div className={INLINE_ACTION_ROW_CLASS}>

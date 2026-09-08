@@ -177,10 +177,12 @@ const SOURCE_REVEAL_INTERVAL_MS = 700;
 export default function SourceCards({
   sources,
   isStreaming = false,
+  isContinuation = false,
   actions,
 }: {
   sources: OzicSource[];
   isStreaming?: boolean;
+  isContinuation?: boolean;
   /** 참고 자료 토글 오른쪽에 함께 배치할 답변 액션 */
   actions?: ReactNode;
 }) {
@@ -217,10 +219,16 @@ export default function SourceCards({
         aria-live="polite"
         className="ozic-fade-in flex flex-col gap-1.5 text-xs text-brand-navy-light/65 dark:text-brand-grey/65"
       >
-        <span className="font-semibold">참고 자료를 살펴보고 있습니다</span>
+        <span className="font-semibold">
+          {isContinuation ? "이전 답변을 이어서 작성하고 있습니다" : "참고 자료를 살펴보고 있습니다"}
+        </span>
         <div className="flex flex-wrap items-center gap-2">
-          <SourceCardItem source={currentSource} index={currentSourceIndex + 1} />
-          <span className="font-medium text-brand-gold-dark dark:text-brand-gold">학습 중입니다…</span>
+          {currentSource && (
+            <SourceCardItem source={currentSource} index={currentSourceIndex + 1} />
+          )}
+          <span className="font-medium text-brand-gold-dark dark:text-brand-gold">
+            {isContinuation ? "이어서 작성 중입니다…" : "학습 중입니다…"}
+          </span>
         </div>
       </div>
     );
