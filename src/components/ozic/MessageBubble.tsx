@@ -328,12 +328,24 @@ function renderInline(
   animateTokens = false,
 ): ReactNode[] {
   const nodes: ReactNode[] = [];
-  // `백틱코드`, **굵게**, OZic 이름, ![alt](src) 이미지, [1, 2] 인용 배지, 또는 [버튼 텍스트](url) 링크 박스 분리
-  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\))/g;
+  // `백틱코드`, **굵게**, OZic 이름, ![alt](src) 이미지, [1, 2] 인용 배지, [버튼 텍스트](url) 링크 박스, 또는 <br/> 줄바꿈 태그 분리
+  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\)|<\/?(?:br|BR)\s*\/?>)/g;
   const parts = text.split(pattern);
 
-  parts.forEach((part, i) => {
-    if (/^`[^`]+`$/.test(part)) {
+  let lastWasBr = false;
+  parts.forEach((rawPart, i) => {
+    let part = rawPart;
+    if (lastWasBr) {
+      // <br /> 바로 다음 줄의 선두 공백을 제거하여 줄바꿈 후 들여쓰기 불일치 방지
+      part = part.replace(/^[ \t]+/, "");
+    }
+    if (!part) return;
+    lastWasBr = false;
+
+    if (/^<\/?(?:br|BR)\s*\/?>$/i.test(part)) {
+      nodes.push(<br key={`${keyPrefix}-${i}`} />);
+      lastWasBr = true;
+    } else if (/^`[^`]+`$/.test(part)) {
       const codeText = part.slice(1, -1);
       nodes.push(<CopyableCode key={`${keyPrefix}-${i}`} codeText={codeText} />);
     } else if (/^\*\*[^*]+\*\*$/.test(part)) {

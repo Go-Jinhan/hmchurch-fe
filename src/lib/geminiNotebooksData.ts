@@ -74,3 +74,59 @@ export const GEMINI_NOTEBOOKS_DATA: GeminiNotebookItem[] = [
     docCount: 39,
   },
 ];
+
+/**
+ * 백엔드 이벤트 누락이나 네트워크 지연 시 프론트엔드에서 즉시 보완하는 안전망 노트북 추천 함수 (항상 1~2개 보장)
+ */
+export function getFallbackNotebookIds(question: string): string[] {
+  const q = (question || "").replace(/\s+/g, "").toLowerCase();
+
+  // 1. 신조 및 교리문답
+  if (
+    /(웨스트민스터|신앙고백|요리문답|소요리|대요리|교리문답|하이델베르크|도르트|벨직|사도신경|십계명|주기도문)/.test(
+      q,
+    )
+  ) {
+    return ["catechism", "systematic-theology"];
+  }
+
+  // 2. 기독교 강요 및 칼빈
+  if (/(기독교강요|칼빈|칼뱅|칼빈주의)/.test(q)) {
+    return ["institutes", "catechism"];
+  }
+
+  // 3. 조직신학 / 7대 교리
+  if (
+    /(조직신학|7대교리|칭의|이신칭의|성화|영화|구원|예정|삼위일체|신론|인간론|기독론|교회론|종말론|성례|세례|성찬|언약)/.test(
+      q,
+    )
+  ) {
+    return ["systematic-theology", "catechism"];
+  }
+
+  // 4. 구약
+  if (
+    /(구약|모세오경|창세기|출애굽|레위기|민수기|신명기|여호수아|사사기|룻기|사무엘|열왕기|역대|에스라|느헤미야|에스더|욥기|시편|잠언|전도서|아가|이사야|예레미야|에스겔|다니엘|호세아|요엘|아모스|요나|미가|하박국|말라기|아브라함|모세|다윗|솔로몬)/.test(
+      q,
+    )
+  ) {
+    return ["old-testament", "new-testament"];
+  }
+
+  // 5. 신약
+  if (
+    /(신약|복음서|마태|마가|누가|요한복음|사도행전|로마서|고린도|갈라디아|에베소|빌립보|골로새|데살로니가|디모데|디도|빌레몬|히브리|야고보|베드로|요한일서|요한계시록|바울)/.test(
+      q,
+    )
+  ) {
+    return ["new-testament", "systematic-theology"];
+  }
+
+  // 6. 교회사 / 신앙생활 / 청교도
+  if (/(교회사|청교도|시편찬송|대신교단|결혼|가정|직업|경제|십일조|헌금|주일성수)/.test(q)) {
+    return ["reformed-etc", "catechism"];
+  }
+
+  // 7. 기본값: 장로교 정통 개혁주의 핵심 두 축
+  return ["catechism", "systematic-theology"];
+}

@@ -65,6 +65,8 @@ export default function Header() {
   const pathname = usePathname();
   const [shouldShow, setShouldShow] = useState(pathname !== "/");
   const [isAddressCopied, setIsAddressCopied] = useState(false);
+  const [showNewChatTooltip, setShowNewChatTooltip] = useState(false);
+  const [isTooltipHovered, setIsTooltipHovered] = useState(false);
 
   const copyAddress = async () => {
     if (navigator.clipboard) {
@@ -151,6 +153,39 @@ export default function Header() {
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
+  // /ozic 페이지 진입 시 "새 대화 시 클릭!" 가이드 말풍선 툴팁을 주기적으로 노출
+  useEffect(() => {
+    if (!pathname?.startsWith("/ozic")) {
+      setShowNewChatTooltip(false);
+      return;
+    }
+
+    let hideTimer: NodeJS.Timeout | null = null;
+
+    // 페이지 진입 후 2초 뒤 첫 등장 (5초간 유지)
+    const initialShowTimer = setTimeout(() => {
+      setShowNewChatTooltip(true);
+      hideTimer = setTimeout(() => {
+        setShowNewChatTooltip(false);
+      }, 5000);
+    }, 2000);
+
+    // 이후 25초마다 5초간 주기적으로 노출
+    const interval = setInterval(() => {
+      setShowNewChatTooltip(true);
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        setShowNewChatTooltip(false);
+      }, 5000);
+    }, 25000);
+
+    return () => {
+      clearTimeout(initialShowTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+      clearInterval(interval);
+    };
+  }, [pathname]);
+
   return (
     <>
       <header
@@ -232,20 +267,52 @@ export default function Header() {
             대한예수교장로회(대신)
           </span>
           {pathname?.startsWith("/ozic") && (
-            <div className="flex items-center gap-1.5 shrink-0 ml-1">
+            <div
+              className="relative flex items-center gap-1.5 shrink-0 ml-1"
+              onMouseEnter={() => setIsTooltipHovered(true)}
+              onMouseLeave={() => setIsTooltipHovered(false)}
+            >
               <button
                 type="button"
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
+                  setShowNewChatTooltip(false);
+                  setIsTooltipHovered(false);
                   window.dispatchEvent(new CustomEvent("ozic-new-chat"));
                 }}
-                className="flex items-center gap-1 rounded-full border border-brand-gold/40 bg-[#FBF5EB] px-2 py-0.5 text-[10px] font-bold text-brand-navy-light shadow-sm transition-all hover:bg-white dark:bg-[#4A3524] dark:text-brand-grey dark:hover:bg-[#5A422E]"
+                className="flex items-center gap-1 rounded-full border border-brand-gold/40 bg-[#FBF5EB] px-2 py-0.5 text-[10px] font-bold text-brand-navy-light shadow-sm transition-all hover:bg-white dark:bg-[#4A3524] dark:text-brand-grey dark:hover:bg-[#5A422E] cursor-pointer"
                 title="새 대화 시작"
               >
                 <RotateCcw className="h-2.5 w-2.5" />
                 <span>새 대화</span>
               </button>
+
+              {/* 새 대화 가이드 말풍선 (힌트 툴팁) */}
+              <AnimatePresence>
+                {(showNewChatTooltip || isTooltipHovered) && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -4, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                    transition={{ duration: 0.22, ease: "easeOut" }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setShowNewChatTooltip(false);
+                      setIsTooltipHovered(false);
+                      window.dispatchEvent(new CustomEvent("ozic-new-chat"));
+                    }}
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50 flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-bold text-white dark:text-[#2A1B12] bg-[#583F2F] dark:bg-brand-gold rounded-md shadow-md cursor-pointer whitespace-nowrap hover:scale-[1.02] transition-transform"
+                    title="클릭 시 새 대화가 시작됩니다"
+                  >
+                    {/* 말꼬리 화살표 */}
+                    <span className="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-[#583F2F] dark:border-b-brand-gold" />
+
+                    <span>새 대화 시 클릭!</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           )}
         </Link>
