@@ -239,7 +239,7 @@ export default function OzicChat() {
     }
   };
 
-  /** F5 새로고침 당시 스트리밍 중이었던 대화를 자동으로 감지하여 멈춘 답변부터 이어서/다시 생성한다 */
+  /** F5 새로고침 당시 스트리밍 중이었던 대화를 자동으로 감지하여 멈춘 답변부터 이어서 계속 출력한다 */
   const resumeInterruptedStream = async (restoredTurns: ChatTurn[]) => {
     if (restoredTurns.length === 0) return;
 
@@ -248,10 +248,14 @@ export default function OzicChat() {
 
     let targetModelIndex: number;
     let userQuestion: string | undefined;
+    let partialContent = "";
+    const existingSources = lastTurn?.role === "model" ? lastTurn.sources : undefined;
+    const existingNotebookIds = lastTurn?.role === "model" ? lastTurn.notebookIds : undefined;
 
     if (lastTurn.role === "model") {
       targetModelIndex = lastIndex;
       userQuestion = restoredTurns[lastIndex - 1]?.content;
+      partialContent = lastTurn.content || "";
     } else {
       targetModelIndex = restoredTurns.length;
       userQuestion = lastTurn.content;
@@ -259,11 +263,19 @@ export default function OzicChat() {
 
     if (!userQuestion) return;
 
-    // 답변 턴을 비워서 새 답변으로 채울 수 있도록 초기화
+    // 이미 일부 출력된 본문이 있는지 확인 (5자 이상이면 이전 지점부터 이어서 작성)
+    const isContinuation = partialContent.trim().length >= 5;
+
+    // 답변 턴을 초기화하되, 이어서 작성할 경우 이미 출력되었던 본문 및 출처 카드를 화면에 유지한다
     setTurns((prev) => {
       const next = [...prev];
       if (lastTurn.role === "model") {
-        next[targetModelIndex] = { role: "model", content: "", sources: undefined, error: undefined };
+        next[targetModelIndex] = {
+          role: "model",
+          content: isContinuation ? partialContent : "",
+          sources: existingSources,
+          notebookIds: existingNotebookIds,
+        };
       } else {
         next.push({ role: "model", content: "" });
       }
@@ -281,7 +293,7 @@ export default function OzicChat() {
       setIsStreaming(true);
       sessionStorage.setItem(STORAGE_KEY_STREAMING, "true");
       const fullText = preset.content;
-      let currentIndex = 0;
+      let currentIndex = isContinuation ? Math.min(partialContent.length, fullText.length) : 0;
 
       const interval = setInterval(() => {
         currentIndex += 5;
@@ -309,11 +321,29 @@ export default function OzicChat() {
     const priorTurnsCount = lastTurn.role === "model" ? lastIndex - 1 : lastIndex;
     const priorTurns = restoredTurns.slice(0, priorTurnsCount);
 
+    const apiMessagesHistory: OzicMessage[] = priorTurns
+      .filter((t) => t.content && !t.error)
+      .map((t) => ({ role: t.role, content: t.content }));
+
+    let currentQuestionPayload = userQuestion;
+    if (isContinuation) {
+      currentQuestionPayload = `[원래 질문]: ${userQuestion}
+
+[이전 답변 출력 내용 (네트워크/새로고침으로 중단됨)]:
+"${partialContent}"
+
+[지침]:
+이전에 위 [원래 질문]에 대해 답변을 생성하던 중 새로고침/네트워크 렉으로 인해 답변이 [이전 답변 출력 내용]에서 중단되었습니다.
+[이전 답변 출력 내용]의 마지막 문맥 바로 뒤에 이어질 내용(다음 단어/문장)부터 작성해 주세요.
+주의사항:
+1. "안녕하세요", "오직입니다", "[원래 질문]" 등의 인사말, 서두, 질문 재언급을 절대로 하지 마십시오.
+2. 이미 출력된 [이전 답변 출력 내용]의 텍스트를 절대로 다시 중복해서 쓰지 마십시오.
+3. 끊긴 지점 바로 다음 단어부터 이어지는 자연스러운 문장만 곧바로 출력하십시오.`;
+    }
+
     const apiMessages: OzicMessage[] = [
-      ...priorTurns
-        .filter((t) => t.content && !t.error)
-        .map((t) => ({ role: t.role, content: t.content })),
-      { role: "user" as const, content: userQuestion },
+      ...apiMessagesHistory,
+      { role: "user" as const, content: currentQuestionPayload },
     ].slice(-MAX_REQUEST_MESSAGES);
 
     await runStream(apiMessages, targetModelIndex);
