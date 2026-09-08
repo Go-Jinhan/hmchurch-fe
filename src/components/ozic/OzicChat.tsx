@@ -38,6 +38,8 @@ const SUGGESTED_QUESTIONS = [
 const STICK_TO_BOTTOM_THRESHOLD = 50;
 /** 스트림 델타를 한 프레임에 표시할 최대 글자 수 — 덩어리 출력 대신 부드러운 타이핑 효과 */
 const STREAM_CHARS_PER_FRAME = 3;
+const STORAGE_KEY_TURNS = "OZIC_CHAT_TURNS";
+const STORAGE_KEY_STREAMING = "OZIC_CHAT_IS_STREAMING";
 
 export default function OzicChat() {
   const [turns, setTurns] = useState<ChatTurn[]>([]);
@@ -45,6 +47,7 @@ export default function OzicChat() {
   const [isStreaming, setIsStreaming] = useState(false);
   const [stickToBottom, setStickToBottom] = useState(true);
   const [isNoticeOpen, setIsNoticeOpen] = useState(false);
+  const [isRestored, setIsRestored] = useState(false);
   /** 첫 대화 전 — 웰컴 화면과 입력창을 화면 중앙에 배치한다 */
   const isEmpty = turns.length === 0;
 
@@ -100,6 +103,8 @@ export default function OzicChat() {
     setInput("");
     setStickToBottom(true);
     welcomeInputAnimationRef.current?.cancel();
+    sessionStorage.removeItem(STORAGE_KEY_TURNS);
+    sessionStorage.removeItem(STORAGE_KEY_STREAMING);
   };
 
   // 외부(GNB 헤더 등)에서 트리거하는 새 대화 이벤트 수신
@@ -202,6 +207,7 @@ export default function OzicChat() {
   /** 지정된 인덱스의 model turn을 스트리밍 이벤트로 채우는 공통 로직 */
   const runStream = async (apiMessages: OzicMessage[], targetIndex: number) => {
     setIsStreaming(true);
+    sessionStorage.setItem(STORAGE_KEY_STREAMING, "true");
     setStickToBottom(true);
     const controller = new AbortController();
     abortRef.current = controller;
@@ -228,9 +234,130 @@ export default function OzicChat() {
     } finally {
       await drainQueuedDeltas();
       setIsStreaming(false);
+      sessionStorage.setItem(STORAGE_KEY_STREAMING, "false");
       abortRef.current = null;
     }
   };
+
+  /** F5 새로고침 당시 스트리밍 중이었던 대화를 자동으로 감지하여 멈춘 답변부터 이어서/다시 생성한다 */
+  const resumeInterruptedStream = async (restoredTurns: ChatTurn[]) => {
+    if (restoredTurns.length === 0) return;
+
+    const lastIndex = restoredTurns.length - 1;
+    const lastTurn = restoredTurns[lastIndex];
+
+    let targetModelIndex: number;
+    let userQuestion: string | undefined;
+
+    if (lastTurn.role === "model") {
+      targetModelIndex = lastIndex;
+      userQuestion = restoredTurns[lastIndex - 1]?.content;
+    } else {
+      targetModelIndex = restoredTurns.length;
+      userQuestion = lastTurn.content;
+    }
+
+    if (!userQuestion) return;
+
+    // 답변 턴을 비워서 새 답변으로 채울 수 있도록 초기화
+    setTurns((prev) => {
+      const next = [...prev];
+      if (lastTurn.role === "model") {
+        next[targetModelIndex] = { role: "model", content: "", sources: undefined, error: undefined };
+      } else {
+        next.push({ role: "model", content: "" });
+      }
+      return next;
+    });
+
+    setStickToBottom(true);
+    requestAnimationFrame(() => {
+      scrollToBottom();
+    });
+
+    // Preset answer 검사
+    const preset = PRESET_ANSWERS[userQuestion];
+    if (preset) {
+      setIsStreaming(true);
+      sessionStorage.setItem(STORAGE_KEY_STREAMING, "true");
+      const fullText = preset.content;
+      let currentIndex = 0;
+
+      const interval = setInterval(() => {
+        currentIndex += 5;
+        if (currentIndex >= fullText.length) {
+          clearInterval(interval);
+          setTurns((prev) => {
+            const next = [...prev];
+            next[targetModelIndex] = { role: "model", content: fullText };
+            return next;
+          });
+          setIsStreaming(false);
+          sessionStorage.setItem(STORAGE_KEY_STREAMING, "false");
+        } else {
+          const partial = fullText.slice(0, currentIndex);
+          setTurns((prev) => {
+            const next = [...prev];
+            next[targetModelIndex] = { role: "model", content: partial };
+            return next;
+          });
+        }
+      }, 16);
+      return;
+    }
+
+    const priorTurnsCount = lastTurn.role === "model" ? lastIndex - 1 : lastIndex;
+    const priorTurns = restoredTurns.slice(0, priorTurnsCount);
+
+    const apiMessages: OzicMessage[] = [
+      ...priorTurns
+        .filter((t) => t.content && !t.error)
+        .map((t) => ({ role: t.role, content: t.content })),
+      { role: "user" as const, content: userQuestion },
+    ].slice(-MAX_REQUEST_MESSAGES);
+
+    await runStream(apiMessages, targetModelIndex);
+  };
+
+  // 1. Mount 시 sessionStorage에서 대화 이력 및 F5 새로고침 이전 스트리밍 진행 여부 복원
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY_TURNS);
+      const wasStreaming = sessionStorage.getItem(STORAGE_KEY_STREAMING) === "true";
+      sessionStorage.removeItem(STORAGE_KEY_STREAMING); // 복원 후 플래그 해제
+
+      if (saved) {
+        const parsedTurns: ChatTurn[] = JSON.parse(saved);
+        if (Array.isArray(parsedTurns) && parsedTurns.length > 0) {
+          setTurns(parsedTurns);
+          requestAnimationFrame(() => {
+            scrollToBottom();
+          });
+
+          // F5 새로고침 당시 답변이 생성 중(렉/중단)이었던 경우, 해당 시점 답변 자동 재개/출력
+          if (wasStreaming) {
+            setTimeout(() => {
+              resumeInterruptedStream(parsedTurns);
+            }, 100);
+          }
+        }
+      }
+    } catch (e) {
+      console.error("Failed to restore chat state from sessionStorage:", e);
+    } finally {
+      setIsRestored(true);
+    }
+  }, []);
+
+  // 2. turns가 변경될 때마다 sessionStorage에 저장 (단, 마운트 시 복원이 완료된 후에만 저장)
+  useEffect(() => {
+    if (!isRestored) return;
+    if (turns.length === 0) {
+      sessionStorage.removeItem(STORAGE_KEY_TURNS);
+    } else {
+      sessionStorage.setItem(STORAGE_KEY_TURNS, JSON.stringify(turns));
+    }
+  }, [turns, isRestored]);
 
   const handleSend = async (question?: string) => {
     const content = (question ?? input).trim();
@@ -259,6 +386,7 @@ export default function OzicChat() {
     const preset = PRESET_ANSWERS[content];
     if (preset) {
       setIsStreaming(true);
+      sessionStorage.setItem(STORAGE_KEY_STREAMING, "true");
       const fullText = preset.content;
       let currentIndex = 0;
 
@@ -275,6 +403,7 @@ export default function OzicChat() {
             return next;
           });
           setIsStreaming(false);
+          sessionStorage.setItem(STORAGE_KEY_STREAMING, "false");
         } else {
           const partial = fullText.slice(0, currentIndex);
           setTurns((prev) => {
