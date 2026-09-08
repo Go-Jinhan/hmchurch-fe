@@ -15,6 +15,7 @@ import ChatInput from "./ChatInput";
 import AiNoticeModal from "./AiNoticeModal";
 
 import { PRESET_ANSWERS, CHURCH_INFO_CHIPS, THEOLOGY_CHIPS } from "@/lib/presetAnswers";
+import { getFallbackNotebookIds } from "@/lib/geminiNotebooksData";
 
 interface ChatTurn {
   role: "user" | "model";
@@ -22,6 +23,7 @@ interface ChatTurn {
   sources?: OzicSource[];
   notebookIds?: string[];
   error?: string;
+  isContinuation?: boolean;
 }
 
 /** 백엔드로 보낼 이력 메시지 수 제한 (서버도 최근 6개만 사용) */
@@ -233,6 +235,13 @@ export default function OzicChat() {
       }
     } finally {
       await drainQueuedDeltas();
+      // 백엔드 이벤트 지연이나 누락 시 프론트엔드 안전망: 질문 주제 기반으로 1~2개 노트북 보장
+      const lastUserMsg = apiMessages[apiMessages.length - 1]?.content ?? "";
+      updateTurnAt(targetIndex, (t) => {
+        if (t.notebookIds && t.notebookIds.length > 0) return t;
+        const fallbackIds = getFallbackNotebookIds(lastUserMsg);
+        return { ...t, notebookIds: fallbackIds };
+      });
       setIsStreaming(false);
       sessionStorage.setItem(STORAGE_KEY_STREAMING, "false");
       abortRef.current = null;
@@ -275,9 +284,10 @@ export default function OzicChat() {
           content: isContinuation ? partialContent : "",
           sources: existingSources,
           notebookIds: existingNotebookIds,
+          isContinuation: isContinuation,
         };
       } else {
-        next.push({ role: "model", content: "" });
+        next.push({ role: "model", content: "", isContinuation: false });
       }
       return next;
     });
@@ -429,6 +439,7 @@ export default function OzicChat() {
             next[targetModelIndex] = {
               role: "model",
               content: fullText,
+              notebookIds: getFallbackNotebookIds(content),
             };
             return next;
           });
@@ -658,7 +669,7 @@ export default function OzicChat() {
                   {turn.role === "model" && turn.sources && turn.sources.length > 0 && (
                     <SourceCards
                       sources={turn.sources}
-                      isStreaming={isStreaming && isLastModelTurn}
+                      isStreaming={isStreaming && isLastModelTurn && !turn.isContinuation}
                       actions={
                         showActions ? (
                           <div className={INLINE_ACTION_ROW_CLASS}>
