@@ -68,7 +68,18 @@ export async function streamOzicChat(
   });
 
   if (!response.ok || !response.body) {
-    throw new Error(`요청 실패 (HTTP ${response.status})`);
+    let errorDetail = `요청 실패 (HTTP ${response.status})`;
+    try {
+      const errJson = await response.json();
+      if (errJson?.message) {
+        errorDetail = Array.isArray(errJson.message)
+          ? errJson.message.join(", ")
+          : String(errJson.message);
+      }
+    } catch {
+      // response가 JSON이 아니거나 파싱 실패 시 기본 상태 코드 메시지 사용
+    }
+    throw new Error(errorDetail);
   }
 
   const reader = response.body.getReader();

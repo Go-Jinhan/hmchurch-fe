@@ -13,7 +13,7 @@ interface ChatInputProps {
   userHistory?: string[];
 }
 
-const MAX_LENGTH = 2000;
+const MAX_LENGTH = 10000;
 const COMPACT_VIEWPORT_QUERY = "(max-width: 1023px)";
 
 function subscribeToCompactViewport(callback: () => void) {

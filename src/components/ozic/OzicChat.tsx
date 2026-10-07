@@ -228,9 +228,14 @@ export default function OzicChat() {
       );
     } catch (error) {
       if ((error as Error).name !== "AbortError") {
+        const rawMessage = (error as Error).message || "";
+        const errorMsg =
+          rawMessage && !rawMessage.includes("Failed to fetch")
+            ? rawMessage
+            : "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
         updateTurnAt(targetIndex, (t) => ({
           ...t,
-          error: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+          error: errorMsg,
         }));
       }
     } finally {
@@ -337,10 +342,17 @@ export default function OzicChat() {
 
     let currentQuestionPayload = userQuestion;
     if (isContinuation) {
+      // 모델이 직전 문맥을 파악하고 자연스럽게 이어 쓰기 위해 필요한 것은 끊기기 직전의 마지막 내용입니다.
+      // 본문 전체가 과도하게 길어지면 페이로드 한도 초과 및 토큰 낭비가 발생하므로 마지막 800자로 안전하게 발췌합니다.
+      const safePartialContext =
+        partialContent.length > 800
+          ? `... (앞 내용 생략) ...\n${partialContent.slice(-800)}`
+          : partialContent;
+
       currentQuestionPayload = `[원래 질문]: ${userQuestion}
 
 [이전 답변 출력 내용 (네트워크/새로고침으로 중단됨)]:
-"${partialContent}"
+"${safePartialContext}"
 
 [지침]:
 이전에 위 [원래 질문]에 대해 답변을 생성하던 중 새로고침/네트워크 렉으로 인해 답변이 [이전 답변 출력 내용]에서 중단되었습니다.
