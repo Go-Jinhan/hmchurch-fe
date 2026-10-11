@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bug, X, Send, Check, Loader2 } from "lucide-react";
+import { Bug, X, Send, Check, Loader2, Image as ImageIcon, Trash2 } from "lucide-react";
 
 interface BugReportModalProps {
   isOpen: boolean;
@@ -19,9 +19,12 @@ export default function BugReportModal({
   errorInfo,
 }: BugReportModalProps) {
   const [content, setContent] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // 모달 열릴 때 body 스크롤 잠금
   useEffect(() => {
@@ -46,6 +49,54 @@ export default function BugReportModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
+  const processImageFile = (file: File) => {
+    if (!file.type.startsWith("image/")) {
+      alert("이미지 파일만 첨부할 수 있습니다.");
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      alert("이미지 용량은 최대 8MB까지 첨부할 수 있습니다.");
+      return;
+    }
+    setImageFile(file);
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      processImageFile(file);
+    }
+  };
+
+  const handleRemoveImage = () => {
+    setImageFile(null);
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImagePreview(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  // 클립보드 붙여넣기(Ctrl+V / Cmd+V)로 스크린샷 즉시 첨부 지원
+  useEffect(() => {
+    const handlePaste = (e: ClipboardEvent) => {
+      if (!isOpen) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith("image/")) {
+          const file = items[i].getAsFile();
+          if (file) {
+            processImageFile(file);
+            break;
+          }
+        }
+      }
+    };
+    window.addEventListener("paste", handlePaste);
+    return () => window.removeEventListener("paste", handlePaste);
+  }, [isOpen, imagePreview]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!content.trim() || isSubmitting) return;
@@ -54,16 +105,28 @@ export default function BugReportModal({
     setSubmitError("");
 
     try {
+      const formData = new FormData();
+      formData.append("content", content.trim());
+      if (imageFile) {
+        formData.append("image", imageFile);
+      }
+      if (errorInfo?.message) {
+        formData.append("errorMessage", errorInfo.message);
+      }
+      if (errorInfo?.digest) {
+        formData.append("errorDigest", errorInfo.digest);
+      }
+      if (typeof window !== "undefined") {
+        formData.append("pageUrl", window.location.href);
+        formData.append("clientTime", new Date().toISOString());
+      }
+      if (typeof navigator !== "undefined") {
+        formData.append("userAgent", navigator.userAgent);
+      }
+
       const res = await fetch("/api/bug-report", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          content: content.trim(),
-          errorMessage: errorInfo?.message,
-          errorDigest: errorInfo?.digest,
-          pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
-          userAgent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
-        }),
+        body: formData,
       });
 
       const data = await res.json();
@@ -75,6 +138,7 @@ export default function BugReportModal({
       setTimeout(() => {
         setIsSubmitted(false);
         setContent("");
+        handleRemoveImage();
         onClose();
       }, 2500);
     } catch (err: unknown) {
@@ -155,13 +219,65 @@ export default function BugReportModal({
                     버그 및 오류 발생 상황 <span className="text-red-500">*</span>
                   </label>
                   <textarea
-                    rows={5}
+                    rows={4}
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     placeholder="어떤 질문을 하던 중이었는지, 어떤 문제가 발생했는지 자유롭게 적어주세요. 개인정보나 연락처는 적지 않으셔도 괜찮습니다."
                     className="w-full resize-none rounded-xl border border-brand-gold/30 bg-white/70 p-3 text-xs leading-relaxed text-brand-navy placeholder:text-brand-navy-light/40 focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold dark:border-white/12 dark:bg-[#2C1D13]/70 dark:text-white dark:placeholder:text-brand-grey/40"
                     required
                   />
+
+                  {/* 스크린샷 이미지 첨부 및 미리보기 */}
+                  {imagePreview ? (
+                    <div className="mt-2.5 overflow-hidden rounded-2xl border border-brand-gold/35 bg-brand-gold/10 p-2 dark:border-white/12 dark:bg-white/5">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={imagePreview}
+                          alt="첨부 스크린샷 미리보기"
+                          className="h-14 w-14 rounded-xl object-cover border border-black/10 dark:border-white/10"
+                        />
+                        <div className="flex-1 min-w-0 text-left">
+                          <p className="truncate text-xs font-bold text-brand-navy dark:text-white">
+                            {imageFile?.name || "첨부 이미지"}
+                          </p>
+                          <p className="text-[11px] text-brand-navy-light/70 dark:text-brand-grey/70">
+                            {imageFile ? `${(imageFile.size / 1024).toFixed(1)} KB` : ""} · 스크린샷 첨부됨
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleRemoveImage}
+                          className="rounded-full p-1.5 text-brand-navy-light/70 hover:bg-black/10 hover:text-red-600 dark:text-brand-grey/70 dark:hover:bg-white/10 dark:hover:text-red-400 transition-colors cursor-pointer"
+                          title="이미지 삭제"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-2 flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        data-glass
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-brand-gold/35 bg-white/50 px-3 py-1.5 text-[11px] font-semibold text-brand-navy-light hover:border-brand-gold hover:text-brand-gold dark:border-white/12 dark:bg-white/[0.06] dark:text-brand-grey dark:hover:text-brand-gold transition-colors cursor-pointer"
+                      >
+                        <ImageIcon className="h-3.5 w-3.5" />
+                        <span>스크린샷 첨부 (또는 붙여넣기)</span>
+                      </button>
+                      <span className="text-[10px] text-brand-navy-light/50 dark:text-brand-grey/50">
+                        선택 사항 · 최대 8MB
+                      </span>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                        className="hidden"
+                      />
+                    </div>
+                  )}
+
                   <p className="mt-1.5 text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60">
                     이메일이나 전화번호 등 개인정보는 일체 요구하거나 수집하지 않습니다.
                   </p>
