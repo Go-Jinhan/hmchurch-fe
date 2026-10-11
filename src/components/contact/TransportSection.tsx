@@ -234,7 +234,7 @@ export default function TransportSection() {
                             </li>
                             <li className="flex items-start gap-2">
                               <span className="shrink-0 text-sm text-brand-gold font-bold">•</span>
-                              <span>주차 가능구역 안내: 안내도 내 <strong className="font-medium text-brand-gold">빨간 실선</strong>으로 표시된 곳이 주차 가능한 구역입니다. (단, <strong className="font-medium text-red-500 dark:text-red-400">X 표시</strong>가 된 곳은 빌라 입구이므로 차량을 세우지 마세요.)</span>
+                              <span>주차 가능구역 안내: 안내도 내 <strong className="font-medium text-brand-gold">빨간 실선</strong>으로 표시된 곳이 주차 가능한 구역입니다. (<strong className="font-medium text-red-500 dark:text-red-400">X 표시</strong>가 된 곳은 주차 불가 지역입니다.)</span>
                             </li>
                           </ul>
                         </div>
