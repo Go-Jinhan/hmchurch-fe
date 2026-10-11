@@ -883,12 +883,13 @@ body {
   overflow-y: hidden;
   white-space: nowrap;
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--brand-gold) 50%, transparent) transparent;
-  padding-bottom: 1px;
+  scrollbar-color: color-mix(in srgb, var(--brand-gold) 35%, transparent) transparent;
+  padding-top: 1px;
+  padding-bottom: 4px;
 }
 
 .ozic-citation-scroll::-webkit-scrollbar {
-  height: 3.5px;
+  height: 2px;
 }
 
 .ozic-citation-scroll::-webkit-scrollbar-track {
@@ -896,11 +897,11 @@ body {
 }
 
 .ozic-citation-scroll::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--brand-gold) 50%, transparent);
+  background: color-mix(in srgb, var(--brand-gold) 35%, transparent);
   border-radius: 999px;
 }
 
 .ozic-citation-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-gold);
+  background: color-mix(in srgb, var(--brand-gold) 75%, transparent);
 }
 
