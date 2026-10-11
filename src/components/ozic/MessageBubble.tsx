@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Check, Copy, ExternalLink, Pencil, RotateCcw } from "lucide-react";
 import { buildSourceLink } from "@/lib/ozicApi";
@@ -11,6 +11,15 @@ import OnlineChannelCards, { SingleChannelCard } from "./OnlineChannelCards";
 import PastorProfileDetail from "./PastorProfileDetail";
 import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
 import type { OzicSource } from "@/lib/ozicApi";
+
+const emptySubscribe = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+}
 
 interface FixedTooltipStyle extends React.CSSProperties {
   position: "fixed";
@@ -63,23 +72,16 @@ function computeFixedTooltipStyle(triggerEl: HTMLElement, desiredWidth = 280): F
  */
 function CitationRef({ index, source }: { index: number; source?: OzicSource }) {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const isClient = useIsClient();
   const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
   const triggerRef = useRef<HTMLSpanElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setMounted(true);
     return () => {
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
   }, []);
-
-  if (!source) {
-    return (
-      <sup className="ml-0.5 font-bold text-brand-gold-dark dark:text-brand-gold">[{index}]</sup>
-    );
-  }
 
   const updatePosition = () => {
     if (triggerRef.current) {
@@ -113,7 +115,14 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
     };
   }, [isTooltipOpen]);
 
-  const tooltipElement = isTooltipOpen && mounted ? (
+  // Hook 선언 이후에 조건부 조기 리턴을 수행하여 React Hook 규칙을 보장한다
+  if (!source) {
+    return (
+      <sup className="ml-0.5 font-bold text-brand-gold-dark dark:text-brand-gold">[{index}]</sup>
+    );
+  }
+
+  const tooltipElement = isTooltipOpen && isClient ? (
     createPortal(
       <span
         style={tooltipStyle}
@@ -150,26 +159,20 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
   );
 }
 
-/** 여러 출처가 한 번에 인용되면 번호 대신 줄임표를 보여 주고, 호버 시 출처 목록을 연다. */
-function CitationGroup({ indices, sources }: { indices: number[]; sources?: OzicSource[] }) {
+/** 여러 출처가 한 번에 인용될 때 렌더링되는 서브 컴포넌트 (Hook 순서 안전 보장) */
+function MultipleCitationGroup({ indices, sources }: { indices: number[]; sources?: OzicSource[] }) {
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
   const [showAllSources, setShowAllSources] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const isClient = useIsClient();
   const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
   const triggerRef = useRef<HTMLSpanElement>(null);
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setMounted(true);
     return () => {
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     };
   }, []);
-
-  if (indices.length === 1) {
-    const index = indices[0];
-    return <CitationRef index={index} source={sources?.[index - 1]} />;
-  }
 
   const updatePosition = () => {
     if (triggerRef.current) {
@@ -207,7 +210,7 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
     };
   }, [isTooltipVisible]);
 
-  const tooltipElement = isTooltipVisible && mounted ? (
+  const tooltipElement = isTooltipVisible && isClient ? (
     createPortal(
       <span
         style={tooltipStyle}
@@ -271,6 +274,15 @@ function CitationGroup({ indices, sources }: { indices: number[]; sources?: Ozic
       {tooltipElement}
     </span>
   );
+}
+
+/** 여러 출처가 한 번에 인용되면 번호 대신 줄임표를 보여 주고, 호버 시 출처 목록을 연다. */
+function CitationGroup({ indices, sources }: { indices: number[]; sources?: OzicSource[] }) {
+  if (indices.length === 1) {
+    const index = indices[0];
+    return <CitationRef index={index} source={sources?.[index - 1]} />;
+  }
+  return <MultipleCitationGroup indices={indices} sources={sources} />;
 }
 
 /**
@@ -1099,7 +1111,14 @@ export default function MessageBubble({
       }`}
     >
       {content ? (
-        renderMarkdown(content, sources, isStreaming)
+        (() => {
+          try {
+            return renderMarkdown(content, sources, isStreaming);
+          } catch (renderErr) {
+            console.error("[MessageBubble] renderMarkdown failed, falling back to plain text:", renderErr);
+            return <p className="whitespace-pre-wrap leading-relaxed">{content}</p>;
+          }
+        })()
       ) : isStreaming ? (
         <LoadingStateMessage />
       ) : null}

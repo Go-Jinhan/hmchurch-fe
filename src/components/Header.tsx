@@ -156,8 +156,8 @@ export default function Header() {
   // /ozic 페이지 진입 시 "새 대화 시 클릭!" 가이드 말풍선 툴팁을 주기적으로 노출
   useEffect(() => {
     if (!pathname?.startsWith("/ozic")) {
-      setShowNewChatTooltip(false);
-      return;
+      const resetTimer = setTimeout(() => setShowNewChatTooltip(false), 0);
+      return () => clearTimeout(resetTimer);
     }
 
     let hideTimer: NodeJS.Timeout | null = null;
