@@ -15,7 +15,11 @@ import ChatInput from "./ChatInput";
 import AiNoticeModal from "./AiNoticeModal";
 
 import { PRESET_ANSWERS, CHURCH_INFO_CHIPS, THEOLOGY_CHIPS } from "@/lib/presetAnswers";
-import { getFallbackNotebookIds } from "@/lib/geminiNotebooksData";
+import {
+  getFallbackNotebookIds,
+  isChurchInfoQuestion,
+  isTheologyQuestion,
+} from "@/lib/geminiNotebooksData";
 
 interface ChatTurn {
   role: "user" | "model";
@@ -255,7 +259,11 @@ export default function OzicChat() {
           onSources: (items) => updateTurnAt(targetIndex, (t) => ({ ...t, sources: items })),
           onDelta: (text) => queueDelta(targetIndex, text),
           onReset: () => resetDelta(targetIndex),
-          onNotebook: (ids) => updateTurnAt(targetIndex, (t) => ({ ...t, notebookIds: ids })),
+          onNotebook: (ids) => {
+            const lastUserMsg = apiMessages[apiMessages.length - 1]?.content ?? "";
+            if (!isTheologyQuestion(lastUserMsg)) return;
+            updateTurnAt(targetIndex, (t) => ({ ...t, notebookIds: ids }));
+          },
           onError: (message) => {
             // 이미 화면에 의미 있는 본문이 출력되고 있는 중이라면,
             // 사소한 끝자락 에러로 인해 답변 전체를 ErrorFallback으로 덮어쓰지 않는다
@@ -292,11 +300,16 @@ export default function OzicChat() {
       }
     } finally {
       await drainQueuedDeltas();
-      // 백엔드 이벤트 지연이나 누락 시 프론트엔드 안전망: 질문 주제 기반으로 1~2개 노트북 보장
+      // 백엔드 이벤트 지연이나 누락 시 프론트엔드 안전망: 질문 주제 기반으로 신학/교리 노트북 보장
       const lastUserMsg = apiMessages[apiMessages.length - 1]?.content ?? "";
       updateTurnAt(targetIndex, (t) => {
+        // 인사, 역할/자기소개, 교회 일반 안내 등 신학 지식 질문이 아닌 경우 노트북 버튼 노출 차단
+        if (!isTheologyQuestion(lastUserMsg)) {
+          return { ...t, notebookIds: undefined };
+        }
         if (t.notebookIds && t.notebookIds.length > 0) return t;
         const fallbackIds = getFallbackNotebookIds(lastUserMsg);
+        if (fallbackIds.length === 0) return { ...t, notebookIds: undefined };
         return { ...t, notebookIds: fallbackIds };
       });
       setIsStreaming(false);
@@ -520,7 +533,6 @@ export default function OzicChat() {
             next[targetModelIndex] = {
               role: "model",
               content: fullText,
-              notebookIds: getFallbackNotebookIds(content),
             };
             return next;
           });
@@ -785,14 +797,39 @@ export default function OzicChat() {
                       </div>
                     )}
                   {/* 일반 헬퍼 질문 답변 하단에 나머지 다른 일반 헬퍼 질문 버튼들 배치 (답변 박스 외곽선에 더욱 바짝 밀착) */}
-                  {turn.role === "model" &&
-                    turn.content &&
-                    !(isStreaming && isLastModelTurn) &&
-                    i > 0 &&
-                    turns[i - 1]?.role === "user" &&
-                    CHURCH_INFO_CHIPS.includes(turns[i - 1].content) && (
+                  {(() => {
+                    if (
+                      turn.role !== "model" ||
+                      !turn.content ||
+                      (isStreaming && isLastModelTurn) ||
+                      i === 0 ||
+                      turns[i - 1]?.role !== "user"
+                    ) {
+                      return null;
+                    }
+
+                    const userMsg = turns[i - 1].content;
+                    const isChurchMsg =
+                      CHURCH_INFO_CHIPS.includes(userMsg) ||
+                      Boolean(PRESET_ANSWERS[userMsg]) ||
+                      isChurchInfoQuestion(userMsg);
+
+                    if (!isChurchMsg) return null;
+
+                    const activeChip = CHURCH_INFO_CHIPS.find(
+                      (chip) =>
+                        chip === userMsg ||
+                        chip.replace(/^[^\s]+\s+/, "") === userMsg ||
+                        userMsg.includes(chip.replace(/^[^\s]+\s+/, "")),
+                    );
+
+                    const otherChips = CHURCH_INFO_CHIPS.filter(
+                      (chip) => chip !== userMsg && chip !== activeChip,
+                    );
+
+                    return (
                       <div className="mt-1 flex flex-wrap gap-1.5 sm:gap-2">
-                        {CHURCH_INFO_CHIPS.filter((chip) => chip !== turns[i - 1].content).map((otherChip) => (
+                        {otherChips.map((otherChip) => (
                           <button
                             key={otherChip}
                             type="button"
@@ -803,7 +840,8 @@ export default function OzicChat() {
                           </button>
                         ))}
                       </div>
-                    )}
+                    );
+                  })()}
                 </>
               );
 
