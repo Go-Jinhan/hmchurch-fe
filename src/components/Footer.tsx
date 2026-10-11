@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, SunMedium } from "lucide-react";
+import { Moon, SunMedium, Bug } from "lucide-react";
+import BugReportModal from "@/components/common/BugReportModal";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -69,6 +70,7 @@ export default function Footer() {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [isNameCopied, setIsNameCopied] = useState(false);
   const [isAccountCopied, setIsAccountCopied] = useState(false);
+  const [isBugModalOpen, setIsBugModalOpen] = useState(false);
   const { theme, mounted, toggleTheme } = useTheme();
 
   // 어드민 페이지에서는 Footer를 숨깁니다.
@@ -132,6 +134,7 @@ export default function Footer() {
   };
 
   return (
+    <>
     <footer className="relative z-30 bg-brand-grey dark:bg-[#3F2C20] text-brand-navy-light/70 dark:text-brand-grey/90 pt-24 pb-24 md:pt-32 md:pb-28 px-6 md:px-12">
       {/*
         상단 페이드 존: 위 섹션 위로 겹쳐 올라가서 "투명 → 푸터색"으로 번지게 한다.
@@ -287,28 +290,43 @@ export default function Footer() {
 
           {/* 온라인 채널 (데스크톱에서는 위에 테마 전환 버튼 노출) */}
           <div className="flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="테마 전환"
-              aria-pressed={mounted && theme === "dark"}
-              data-glass
-              className="hidden xl:inline-flex relative isolate overflow-hidden cursor-pointer items-center gap-2.5 self-end rounded-full border border-brand-gold/35 bg-white/40 dark:border-white/12 dark:bg-white/[0.06] px-3 py-1.5 text-brand-navy-light transition-all duration-300 hover:border-brand-gold/50"
-            >
-              <SunMedium
-                aria-hidden="true"
-                className={`h-3.5 w-3.5 transition-colors ${
-                  mounted && theme === "light" ? "text-brand-gold" : "text-brand-navy-light/50 dark:text-brand-grey/50"
-                }`}
-              />
-              <span className="h-3 w-px bg-brand-gold/20" />
-              <Moon
-                aria-hidden="true"
-                className={`h-3.5 w-3.5 transition-colors ${
-                  mounted && theme === "dark" ? "text-brand-gold" : "text-brand-navy-light/50 dark:text-brand-grey/50"
-                }`}
-              />
-            </button>
+            <div className="flex items-center gap-2 self-end">
+              {/* 버그 제보 버튼 */}
+              <button
+                type="button"
+                onClick={() => setIsBugModalOpen(true)}
+                aria-label="버그 제보"
+                data-glass
+                className="hidden xl:inline-flex relative isolate overflow-hidden cursor-pointer items-center gap-1.5 rounded-full border border-brand-gold/35 bg-white/40 dark:border-white/12 dark:bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold text-brand-navy-light dark:text-brand-grey transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+              >
+                <Bug className="h-3 w-3 text-amber-600 dark:text-amber-400" />
+                <span>버그 제보</span>
+              </button>
+
+              {/* 테마 전환 버튼 */}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="테마 전환"
+                aria-pressed={mounted && theme === "dark"}
+                data-glass
+                className="hidden xl:inline-flex relative isolate overflow-hidden cursor-pointer items-center gap-2.5 rounded-full border border-brand-gold/35 bg-white/40 dark:border-white/12 dark:bg-white/[0.06] px-3 py-1.5 text-brand-navy-light transition-all duration-300 hover:border-brand-gold/50"
+              >
+                <SunMedium
+                  aria-hidden="true"
+                  className={`h-3.5 w-3.5 transition-colors ${
+                    mounted && theme === "light" ? "text-brand-gold" : "text-brand-navy-light/50 dark:text-brand-grey/50"
+                  }`}
+                />
+                <span className="h-3 w-px bg-brand-gold/20" />
+                <Moon
+                  aria-hidden="true"
+                  className={`h-3.5 w-3.5 transition-colors ${
+                    mounted && theme === "dark" ? "text-brand-gold" : "text-brand-navy-light/50 dark:text-brand-grey/50"
+                  }`}
+                />
+              </button>
+            </div>
 
             <div className="flex items-center gap-x-3 text-xs">
               <span className="font-bold text-brand-navy dark:text-brand-grey mr-1 whitespace-nowrap">온라인 채널:</span>
@@ -354,5 +372,7 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    <BugReportModal isOpen={isBugModalOpen} onClose={() => setIsBugModalOpen(false)} />
+    </>
   );
 }

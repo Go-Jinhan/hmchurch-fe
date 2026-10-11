@@ -12,6 +12,7 @@ import {
   UserPlus,
   BookOpen,
   Sparkles,
+  Bug,
 } from "lucide-react";
 
 type StatusIconName =
@@ -23,7 +24,8 @@ type StatusIconName =
   | "retry"
   | "user-plus"
   | "book-open"
-  | "sparkles";
+  | "sparkles"
+  | "bug";
 
 type StatusAction = {
   label: string;
@@ -42,6 +44,7 @@ const ICONS = {
   "user-plus": UserPlus,
   "book-open": BookOpen,
   sparkles: Sparkles,
+  bug: Bug,
 } as const;
 
 type StatusPageProps = {
@@ -52,6 +55,7 @@ type StatusPageProps = {
   imageCaption: string;
   primaryAction: StatusAction;
   secondaryAction?: StatusAction;
+  extraAction?: StatusAction;
   quickLinks?: StatusAction[];
   bottomContent?: React.ReactNode;
 };
@@ -117,6 +121,7 @@ export default function StatusPage({
   imageCaption,
   primaryAction,
   secondaryAction,
+  extraAction,
   quickLinks = DEFAULT_QUICK_LINKS,
   bottomContent,
 }: StatusPageProps) {
@@ -167,10 +172,13 @@ export default function StatusPage({
               {description}
             </div>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <StatusButton action={primaryAction} variant="primary" />
               {secondaryAction && (
                 <StatusButton action={secondaryAction} variant="secondary" />
+              )}
+              {extraAction && (
+                <StatusButton action={extraAction} variant="secondary" />
               )}
             </div>
 
