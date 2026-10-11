@@ -6,7 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import HeroCursorGlow from "@/components/hero/HeroCursorGlow";
 
 const DOOR_ANIM_KEY = "hmchurch_door_anim_last_seen";
-const DOOR_ANIM_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24시간
+const DOOR_ANIM_COOLDOWN_MS = 3 * 60 * 1000; // 3분
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
