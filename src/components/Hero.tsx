@@ -5,19 +5,53 @@ import { createPortal } from "react-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import HeroCursorGlow from "@/components/hero/HeroCursorGlow";
 
+const DOOR_ANIM_KEY = "hmchurch_door_anim_last_seen";
+const DOOR_ANIM_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24시간
+
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [showDoorAnimation, setShowDoorAnimation] = useState(false);
 
   useEffect(() => {
     // document.body 포털은 클라이언트 마운트 뒤에만 렌더링한다.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
-    const timer = setTimeout(() => {
+
+    try {
+      const lastSeen = localStorage.getItem(DOOR_ANIM_KEY);
+      const now = Date.now();
+
+      if (lastSeen && now - parseInt(lastSeen, 10) < DOOR_ANIM_COOLDOWN_MS) {
+        // 최근 24시간 이내에 이미 애니메이션을 보았으므로 문 애니메이션 생략
+        setIsLoaded(true);
+        setShowDoorAnimation(false);
+        return;
+      }
+
+      // 최초 접속 또는 쿨다운 만료 시 문 애니메이션 실행
+      setShowDoorAnimation(true);
+      localStorage.setItem(DOOR_ANIM_KEY, now.toString());
+
+      const openTimer = setTimeout(() => {
+        setIsLoaded(true);
+      }, 600);
+
+      // 문 열림 애니메이션 종료 후 DOM에서 포털 제거 (성능 최적화)
+      const cleanupTimer = setTimeout(() => {
+        setShowDoorAnimation(false);
+      }, 3000);
+
+      return () => {
+        clearTimeout(openTimer);
+        clearTimeout(cleanupTimer);
+      };
+    } catch {
+      // localStorage 접근 불가 환경(시크릿 모드 예외 등) 대비 폴백
       setIsLoaded(true);
-    }, 600);
-    return () => clearTimeout(timer);
+      setShowDoorAnimation(false);
+    }
   }, []);
 
   // 스틱키 고정 구간(런웨이)의 진행도를 0~1 로 추적한다.
@@ -68,6 +102,7 @@ export default function Hero() {
             context를 탈출 → 로딩 시 모든 fixed 요소(헤더/FAQ 버튼) 위에 표시
            ======================================================== */}
         {mounted &&
+          showDoorAnimation &&
           createPortal(
             <>
               {/* 왼쪽 문 */}
