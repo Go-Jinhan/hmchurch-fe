@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bug, X, Send, Copy, Check } from "lucide-react";
+import { Bug, X, Send, Copy, Check, Loader2 } from "lucide-react";
 
 interface BugReportModalProps {
   isOpen: boolean;
@@ -21,13 +21,16 @@ export default function BugReportModal({
   const [content, setContent] = useState("");
   const [contact, setContact] = useState("");
   const [copied, setCopied] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   // 모달 열릴 때 body 스크롤 잠금
   useEffect(() => {
     if (isOpen) {
       const original = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+      setSubmitError("");
       return () => {
         document.body.style.overflow = original;
       };
@@ -66,20 +69,46 @@ export default function BugReportModal({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!content.trim()) {
-      alert("버그 내용을 입력해 주세요.");
-      return;
+    if (!content.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const res = await fetch("/api/bug-report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: content.trim(),
+          contact: contact.trim(),
+          errorMessage: errorInfo?.message,
+          errorDigest: errorInfo?.digest,
+          pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
+          userAgent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "전송에 실패했습니다.");
+      }
+
+      setIsSubmitted(true);
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setContent("");
+        setContact("");
+        onClose();
+      }, 2500);
+    } catch (err: unknown) {
+      console.error("[Bug Report Error]:", err);
+      const msg = err instanceof Error ? err.message : "디스코드 전송에 실패했습니다.";
+      setSubmitError(msg);
+    } finally {
+      setIsSubmitting(false);
     }
-    // 일단 UI 폼만 준비하고 추후 기능 개발 예정
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setContent("");
-      setContact("");
-      onClose();
-    }, 2000);
   };
 
   return (
@@ -186,21 +215,38 @@ export default function BugReportModal({
                   />
                 </div>
 
+                {submitError && (
+                  <div className="rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-xs text-red-600 dark:text-red-400">
+                    ⚠️ {submitError}
+                  </div>
+                )}
+
                 {/* Footer buttons */}
                 <div className="flex items-center justify-end gap-2.5 pt-2">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="rounded-xl border border-brand-gold/30 px-4 py-2.5 text-xs font-semibold text-brand-navy hover:bg-black/5 dark:border-white/10 dark:text-brand-grey dark:hover:bg-white/5 cursor-pointer"
+                    disabled={isSubmitting}
+                    className="rounded-xl border border-brand-gold/30 px-4 py-2.5 text-xs font-semibold text-brand-navy hover:bg-black/5 dark:border-white/10 dark:text-brand-grey dark:hover:bg-white/5 cursor-pointer disabled:opacity-50"
                   >
                     취소
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-brand-gold px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-brand-gold-dark dark:text-[#20140F] cursor-pointer"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-brand-gold px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-brand-gold-dark dark:text-[#20140F] cursor-pointer disabled:opacity-60"
                   >
-                    <Send className="h-3.5 w-3.5" />
-                    제보하기
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        전송 중...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-3.5 w-3.5" />
+                        제보하기
+                      </>
+                    )}
                   </button>
                 </div>
               </form>
