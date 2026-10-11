@@ -10,6 +10,8 @@ import {
   MapPin,
   RotateCcw,
   UserPlus,
+  BookOpen,
+  Sparkles,
 } from "lucide-react";
 
 type StatusIconName =
@@ -19,7 +21,9 @@ type StatusIconName =
   | "login"
   | "map-pin"
   | "retry"
-  | "user-plus";
+  | "user-plus"
+  | "book-open"
+  | "sparkles";
 
 type StatusAction = {
   label: string;
@@ -36,13 +40,15 @@ const ICONS = {
   "map-pin": MapPin,
   retry: RotateCcw,
   "user-plus": UserPlus,
+  "book-open": BookOpen,
+  sparkles: Sparkles,
 } as const;
 
 type StatusPageProps = {
   status: string;
   eyebrow: string;
   title: string;
-  description: string;
+  description: React.ReactNode;
   imageCaption: string;
   primaryAction: StatusAction;
   secondaryAction?: StatusAction;
@@ -155,9 +161,9 @@ export default function StatusPage({
           </div>
 
           <div className="order-3 lg:order-none">
-            <p className="max-w-2xl text-base leading-8 text-brand-navy-light dark:text-brand-grey/80 md:text-lg lg:mt-6">
+            <div className="max-w-2xl text-base leading-8 text-brand-navy-light dark:text-brand-grey/80 md:text-lg lg:mt-6 space-y-3">
               {description}
-            </p>
+            </div>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <StatusButton action={primaryAction} variant="primary" />
