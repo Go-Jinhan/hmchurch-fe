@@ -1,5 +1,40 @@
 import { getApiUrl } from "./api";
 
+export const OZIC_REQUEST_TOO_LARGE_MESSAGE =
+  "대화 내용이 너무 길어 요청을 보낼 수 없습니다. 새 대화를 시작하거나 질문을 줄여 다시 시도해 주세요.";
+
+const MAX_REQUEST_BYTES = 3 * 1024 * 1024;
+const HISTORY_TRIM_BYTES = Math.floor(MAX_REQUEST_BYTES * 0.9);
+const MAX_MESSAGE_LENGTH = 20000;
+const OMITTED_HISTORY_PREFIX = "[이전 답변 앞부분 생략]\n";
+
+/** 요청 본문의 실제 UTF-8 크기를 기준으로 오래된 대화부터 제외한다. */
+export function prepareOzicMessages(messages: OzicMessage[]): OzicMessage[] {
+  const prepared = messages.map((message) =>
+    message.role === "model" && message.content.length > MAX_MESSAGE_LENGTH
+      ? {
+          ...message,
+          content:
+            OMITTED_HISTORY_PREFIX +
+            message.content.slice(-(MAX_MESSAGE_LENGTH - OMITTED_HISTORY_PREFIX.length)),
+        }
+      : message,
+  );
+  const requestBytes = () =>
+    new TextEncoder().encode(JSON.stringify({ messages: prepared })).byteLength;
+
+  while (prepared.length > 1 && requestBytes() > HISTORY_TRIM_BYTES) {
+    prepared.shift();
+  }
+  while (prepared.length > 1 && prepared[0].role !== "user") {
+    prepared.shift();
+  }
+  if (requestBytes() > MAX_REQUEST_BYTES) {
+    throw new Error(OZIC_REQUEST_TOO_LARGE_MESSAGE);
+  }
+  return prepared;
+}
+
 export interface OzicMessage {
   role: "user" | "model";
   content: string;
@@ -60,12 +95,17 @@ export async function streamOzicChat(
   handlers: OzicStreamHandlers,
   signal: AbortSignal,
 ): Promise<void> {
+  const preparedMessages = prepareOzicMessages(messages);
   const response = await fetch(getApiUrl("/ozic/chat"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ messages }),
+    body: JSON.stringify({ messages: preparedMessages }),
     signal,
   });
+
+  if (response.status === 413) {
+    throw new Error(OZIC_REQUEST_TOO_LARGE_MESSAGE);
+  }
 
   if (!response.ok || !response.body) {
     let errorDetail = `요청 실패 (HTTP ${response.status})`;

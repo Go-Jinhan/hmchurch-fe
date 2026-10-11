@@ -1,5 +1,6 @@
 import { ArrowUpRight, Cpu } from "lucide-react";
 import { GEMINI_NOTEBOOKS_DATA } from "@/lib/geminiNotebooksData";
+import { OZIC_REQUEST_TOO_LARGE_MESSAGE } from "@/lib/ozicApi";
 
 /**
  * OZic 답변 생성이 실패했을 때 답변 말풍선 안에 보여 주는 대체 화면.
@@ -7,7 +8,24 @@ import { GEMINI_NOTEBOOKS_DATA } from "@/lib/geminiNotebooksData";
  * 계속 질문할 수 있도록 안내한다. 카드 디자인은 성공 답변 말미의
  * NotebookCard(단일 추천)와 동일한 톤을 6개로 확장한 것이다.
  */
-export default function ErrorFallback() {
+export default function ErrorFallback({ error }: { error?: string }) {
+  if (error === OZIC_REQUEST_TOO_LARGE_MESSAGE) {
+    return (
+      <div className="mt-1 flex flex-col gap-3">
+        <p className="text-[13px] leading-relaxed text-brand-navy-light/85 dark:text-brand-grey/85">
+          {OZIC_REQUEST_TOO_LARGE_MESSAGE}
+        </p>
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("ozic-new-chat"))}
+          className="self-start rounded-xl border border-brand-gold/40 px-3 py-2 text-xs font-semibold text-brand-gold-dark dark:text-brand-gold"
+        >
+          새 대화 시작
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-1 flex flex-col gap-3">
       <p className="text-[13px] leading-relaxed text-brand-navy-light/85 dark:text-brand-grey/85">

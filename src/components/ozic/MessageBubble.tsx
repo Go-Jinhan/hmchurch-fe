@@ -1143,7 +1143,7 @@ export default function MessageBubble({
       )}
       {error && (
         <div className={content ? "mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10" : ""}>
-          <ErrorFallback />
+          <ErrorFallback error={error} />
         </div>
       )}
       {/*
