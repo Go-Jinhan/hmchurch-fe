@@ -62,6 +62,77 @@ export default function ChatInput({
     textareaRef.current?.focus();
   }, []);
 
+  // 입력창에 포커스가 없을 때 사용자가 타이핑을 시작하면 자동으로 포커스 이동
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      // 이미 입력창에 포커스가 있으면 브라우저 기본 타이핑 동작 수행
+      if (document.activeElement === textareaRef.current) return;
+
+      // 다른 편집 가능한 요소(input, select, 다른 textarea 등)에 포커스가 있으면 방해하지 않음
+      const active = document.activeElement as HTMLElement | null;
+      if (
+        active &&
+        (active.tagName === "INPUT" ||
+          active.tagName === "TEXTAREA" ||
+          active.tagName === "SELECT" ||
+          active.isContentEditable)
+      ) {
+        return;
+      }
+
+      // 모달/다이얼로그가 열려 있으면 포커스를 가로채지 않음
+      if (document.querySelector('[role="dialog"]')) return;
+
+      // 브라우저/OS 시스템 단축키(Ctrl, Cmd, Alt 조합)는 무시 (단, Shift는 문자 입력에 쓰이므로 허용)
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      // 기능 키, 내비게이션 키, 스크롤 키 등은 타이핑이 아니므로 무시
+      if (
+        e.key === "Escape" ||
+        e.key === "Tab" ||
+        e.key === "Enter" ||
+        e.key === "Backspace" ||
+        e.key === "Delete" ||
+        e.key.startsWith("Arrow") ||
+        e.key.startsWith("Page") ||
+        e.key === "Home" ||
+        e.key === "End" ||
+        /^F\d+$/.test(e.key) ||
+        e.key === "CapsLock" ||
+        e.key === "Shift" ||
+        e.key === "Control" ||
+        e.key === "Alt" ||
+        e.key === "Meta"
+      ) {
+        return;
+      }
+
+      // 스페이스바는 빈 화면에서 페이지 스크롤 동작을 유지하도록 단독 입력 제외
+      if (e.key === " " || e.code === "Space") return;
+
+      // 유효한 타이핑 문자인지 확인 (일반 문자 또는 한글 IME 키코드)
+      const isPrintableChar = e.key.length === 1;
+      const isImeKey =
+        e.key === "Process" ||
+        e.isComposing ||
+        e.code.startsWith("Key") ||
+        e.code.startsWith("Digit") ||
+        e.code.startsWith("Numpad");
+
+      if (!isPrintableChar && !isImeKey) return;
+
+      const textarea = textareaRef.current;
+      if (!textarea) return;
+
+      textarea.focus();
+      const len = textarea.value.length;
+      textarea.setSelectionRange(len, len);
+    };
+
+    window.addEventListener("keydown", handleGlobalKeyDown);
+    return () => window.removeEventListener("keydown", handleGlobalKeyDown);
+  }, []);
+
   const adjustHeight = useCallback(() => {
     const el = textareaRef.current;
     if (!el) return;
