@@ -85,7 +85,7 @@ function CitationRef({ index, source }: { index: number; source?: OzicSource }) 
 
   const updatePosition = () => {
     if (triggerRef.current) {
-      setTooltipStyle(computeFixedTooltipStyle(triggerRef.current, 280));
+      setTooltipStyle(computeFixedTooltipStyle(triggerRef.current, 320));
     }
   };
 
@@ -176,7 +176,7 @@ function MultipleCitationGroup({ indices, sources }: { indices: number[]; source
 
   const updatePosition = () => {
     if (triggerRef.current) {
-      setTooltipStyle(computeFixedTooltipStyle(triggerRef.current, 280));
+      setTooltipStyle(computeFixedTooltipStyle(triggerRef.current, 340));
     }
   };
 
@@ -216,7 +216,7 @@ function MultipleCitationGroup({ indices, sources }: { indices: number[]; source
         style={tooltipStyle}
         onMouseEnter={showTooltip}
         onMouseLeave={hideTooltipSoon}
-        className="fixed z-[9999] flex max-h-56 flex-col gap-1 overflow-y-auto rounded-xl bg-[#FBF5EB] p-1.5 shadow-2xl transition-opacity duration-150 dark:bg-[#4A3524] visible opacity-100"
+        className="fixed z-[9999] flex max-h-60 flex-col gap-1 overflow-y-auto rounded-xl border border-brand-gold/25 bg-[#FBF5EB] p-2 shadow-2xl backdrop-blur-md transition-opacity duration-150 dark:border-brand-gold/15 dark:bg-[#4A3524] visible opacity-100"
       >
         {indices.slice(0, showAllSources ? undefined : CITATION_PREVIEW_COUNT).map((index, position) => {
           const source = sources?.[index - 1];
@@ -226,11 +226,27 @@ function MultipleCitationGroup({ indices, sources }: { indices: number[]; source
               href={buildSourceLink(source)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] sm:text-xs text-brand-navy-light transition-colors hover:bg-brand-gold/10 dark:text-brand-grey"
+              title={source.title}
+              className="group flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-brand-navy-light transition-colors hover:bg-brand-gold/15 dark:text-brand-grey dark:hover:bg-brand-gold/20"
             >
               <span className="shrink-0 font-bold text-brand-gold-dark dark:text-brand-gold">[{index}]</span>
-              <SourceIcon source={source.source} className="h-3 w-3" />
-              <span className="truncate whitespace-nowrap">{source.title}</span>
+              <SourceIcon source={source.source} className="h-3 w-3 shrink-0" />
+              <span
+                className="ozic-citation-scroll min-w-0 flex-1 text-brand-navy dark:text-brand-beige"
+                onWheel={(e) => {
+                  const el = e.currentTarget;
+                  if (el.scrollWidth > el.clientWidth && e.deltaY !== 0) {
+                    const isAtLeft = el.scrollLeft <= 0;
+                    const isAtRight = Math.ceil(el.scrollLeft + el.clientWidth) >= el.scrollWidth;
+                    if ((e.deltaY > 0 && !isAtRight) || (e.deltaY < 0 && !isAtLeft)) {
+                      el.scrollLeft += e.deltaY;
+                      e.stopPropagation();
+                    }
+                  }
+                }}
+              >
+                {source.title}
+              </span>
             </a>
           ) : (
             <span

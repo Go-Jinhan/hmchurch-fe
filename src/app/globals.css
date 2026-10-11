@@ -876,3 +876,31 @@ body {
     transition: none;
   }
 }
+
+/* 출처 툴팁 내 긴 제목 가로 스크롤 */
+.ozic-citation-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand-gold) 50%, transparent) transparent;
+  padding-bottom: 1px;
+}
+
+.ozic-citation-scroll::-webkit-scrollbar {
+  height: 3.5px;
+}
+
+.ozic-citation-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ozic-citation-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brand-gold) 50%, transparent);
+  border-radius: 999px;
+}
+
+.ozic-citation-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-gold);
+}
+

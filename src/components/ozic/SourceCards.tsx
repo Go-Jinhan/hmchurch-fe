@@ -125,7 +125,7 @@ export function SourceCardItem({
       <span className="shrink-0 mt-0.5">
         <SourceIcon source={source.source} />
       </span>
-      <span className="min-w-0 flex-1 break-words line-clamp-2 leading-relaxed">{source.title}</span>
+      <span className="min-w-0 flex-1 break-words line-clamp-2 leading-relaxed" title={source.title}>{source.title}</span>
       {source.source === "YOUTUBE" && source.startTime != null && (
         <span className="shrink-0 rounded bg-brand-gold/15 px-1 font-mono text-[9.5px] sm:text-[10px] text-brand-gold-dark dark:text-brand-gold mt-0.5">
           ▶ {formatTimestamp(source.startTime)}
