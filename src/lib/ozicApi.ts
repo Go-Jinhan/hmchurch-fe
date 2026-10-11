@@ -87,26 +87,31 @@ export async function streamOzicChat(
   let buffer = "";
 
   const dispatch = (line: string) => {
-    if (!line.trim()) return;
-    const event = JSON.parse(line) as OzicStreamEvent;
-    switch (event.type) {
-      case "sources":
-        handlers.onSources(event.items);
-        break;
-      case "delta":
-        handlers.onDelta(event.text);
-        break;
-      case "reset":
-        handlers.onReset();
-        break;
-      case "notebook":
-        handlers.onNotebook(event.ids ?? [event.id]);
-        break;
-      case "error":
-        handlers.onError(event.message);
-        break;
-      case "done":
-        break;
+    const trimmed = line.trim();
+    if (!trimmed) return;
+    try {
+      const event = JSON.parse(trimmed) as OzicStreamEvent;
+      switch (event.type) {
+        case "sources":
+          handlers.onSources(event.items);
+          break;
+        case "delta":
+          handlers.onDelta(event.text);
+          break;
+        case "reset":
+          handlers.onReset();
+          break;
+        case "notebook":
+          handlers.onNotebook(event.ids ?? [event.id]);
+          break;
+        case "error":
+          handlers.onError(event.message);
+          break;
+        case "done":
+          break;
+      }
+    } catch {
+      // 스트림 끝부분의 잘린 JSON 조각이나 개행 오류로 전체 스트림이 중단되지 않도록 방어
     }
   };
 

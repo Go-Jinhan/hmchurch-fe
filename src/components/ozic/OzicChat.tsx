@@ -154,8 +154,17 @@ export default function OzicChat() {
     const targetIndex = deltaTargetRef.current;
     if (targetIndex === null) return;
 
-    const nextText = pendingDeltaRef.current.slice(0, STREAM_CHARS_PER_FRAME);
-    pendingDeltaRef.current = pendingDeltaRef.current.slice(STREAM_CHARS_PER_FRAME);
+    // 대기 큐 크기에 따라 적응형으로 속도 조절 (대용량 답변 시 지연 누적 방지)
+    const queueLength = pendingDeltaRef.current.length;
+    const step =
+      queueLength > 800
+        ? Math.min(24, STREAM_CHARS_PER_FRAME * 8)
+        : queueLength > 300
+        ? Math.min(12, STREAM_CHARS_PER_FRAME * 4)
+        : STREAM_CHARS_PER_FRAME;
+
+    const nextText = pendingDeltaRef.current.slice(0, step);
+    pendingDeltaRef.current = pendingDeltaRef.current.slice(step);
     if (nextText) {
       updateTurnAt(targetIndex, (turn) => ({ ...turn, content: turn.content + nextText }));
     }
@@ -222,7 +231,17 @@ export default function OzicChat() {
           onDelta: (text) => queueDelta(targetIndex, text),
           onReset: () => resetDelta(targetIndex),
           onNotebook: (ids) => updateTurnAt(targetIndex, (t) => ({ ...t, notebookIds: ids })),
-          onError: (message) => updateTurnAt(targetIndex, (t) => ({ ...t, error: message })),
+          onError: (message) => {
+            // 이미 화면에 의미 있는 본문이 출력되고 있는 중이라면,
+            // 사소한 끝자락 에러로 인해 답변 전체를 ErrorFallback으로 덮어쓰지 않는다
+            updateTurnAt(targetIndex, (t) => {
+              if (t.content.trim().length >= 30 || pendingDeltaRef.current.length >= 30) {
+                console.warn("[OZic] Stream onError ignored as partial content exists:", message);
+                return t;
+              }
+              return { ...t, error: message };
+            });
+          },
         },
         controller.signal,
       );
@@ -233,10 +252,18 @@ export default function OzicChat() {
           rawMessage && !rawMessage.includes("Failed to fetch")
             ? rawMessage
             : "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
-        updateTurnAt(targetIndex, (t) => ({
-          ...t,
-          error: errorMsg,
-        }));
+        // 본문이 이미 30자 이상 출력되었거나 대기 큐에 남아 있는 경우,
+        // 스트림 끝부분의 사소한 네트워크/버퍼 예외로 인해 전체 답변을 에러 화면으로 날리지 않고 정상 보존한다
+        updateTurnAt(targetIndex, (t) => {
+          if (t.content.trim().length >= 30 || pendingDeltaRef.current.length >= 30) {
+            console.warn("[OZic] Stream catch ignored as partial content exists:", error);
+            return t;
+          }
+          return {
+            ...t,
+            error: errorMsg,
+          };
+        });
       }
     } finally {
       await drainQueuedDeltas();
@@ -590,7 +617,7 @@ export default function OzicChat() {
                 {/* 배경 오라 위에 얹히므로 대비를 충분히 확보한다 */}
                 <p className="mt-1 max-w-md text-xs font-medium leading-relaxed text-brand-navy sm:mt-2 sm:text-[15px] dark:text-brand-beige/95">
                   신원균 목사님의 유튜브 설교 영상과 네이버 카페 자료를 바탕으로 답변해주는
-                  한마음개혁교회 AI Agent입니다.
+                  한마음개혁교회 AI 챗봇입니다.
                 </p>
               </motion.div>
 
