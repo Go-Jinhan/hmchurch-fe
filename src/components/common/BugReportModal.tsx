@@ -222,7 +222,7 @@ export default function BugReportModal({
                     rows={4}
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
-                    placeholder="어떤 질문을 하던 중이었는지, 어떤 문제가 발생했는지 자유롭게 적어주세요. 개인정보나 연락처는 적지 않으셔도 괜찮습니다."
+                    placeholder={`어떤 버그가 발생하였는지 상세하게 알려주세요.\n\n(예: 질문 입력 후 답변 생성이 멈췄어요, 버튼을 눌러도 반응이 없어요 등)`}
                     className="w-full resize-none rounded-xl border border-brand-gold/30 bg-white/70 p-3 text-xs leading-relaxed text-brand-navy placeholder:text-brand-navy-light/40 focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold dark:border-white/12 dark:bg-[#2C1D13]/70 dark:text-white dark:placeholder:text-brand-grey/40"
                     required
                   />
@@ -277,10 +277,6 @@ export default function BugReportModal({
                       />
                     </div>
                   )}
-
-                  <p className="mt-1.5 text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60">
-                    이메일이나 전화번호 등 개인정보는 일체 요구하거나 수집하지 않습니다.
-                  </p>
                 </div>
 
                 {submitError && (
