@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Info, X } from "lucide-react";
 import { ALL_BOOKS } from "@/data/pastorBooks";
@@ -75,6 +75,27 @@ type DetailedProfileModalProps = {
 export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfileModalProps) {
   const [activeTab, setActiveTab] = useState<ProfileTab>("career");
 
+  // 모달 오픈 시 배경(body) 스크롤 방지
+  useEffect(() => {
+    if (isOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [isOpen]);
+
+  // ESC 키로 모달 닫기
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
@@ -83,7 +104,7 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 overscroll-contain"
         >
           {/* Backdrop */}
           <div
@@ -96,31 +117,33 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            data-glass="modal" className="relative w-full max-w-4xl max-h-[90vh] bg-brand-beige/88 dark:bg-[#20140D]/88 border border-white/45 ring-1 ring-inset ring-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+            data-glass="modal"
+            className="relative w-full max-w-4xl max-h-[90vh] bg-brand-beige/90 dark:bg-[#20140D]/90 border border-white/45 ring-1 ring-inset ring-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-3xl shadow-2xl overflow-hidden flex flex-col overscroll-contain"
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-brand-navy-light/20">
+            {/* Modal Header (고정 영역) */}
+            <div className="flex items-center justify-between p-5 md:p-6 border-b border-brand-gold/10 bg-white/50 dark:bg-brand-navy-light/20 shrink-0">
               <h2 className="text-xl font-bold text-brand-navy dark:text-white flex items-center gap-2">
                 <Info className="text-brand-gold" size={20} />
                 상세 이력 및 학술 활동
               </h2>
               <button
                 onClick={onClose}
-                data-glass className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full border border-brand-gold/55 bg-white/45 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8"
+                data-glass
+                className="relative p-2 text-brand-navy-light/70 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:text-white transition-colors rounded-full border border-brand-gold/55 bg-white/45 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md dark:border-white/12 dark:bg-white/[0.06] dark:ring-white/8 cursor-pointer"
+                aria-label="모달 닫기"
               >
                 <X size={24} />
               </button>
             </div>
 
-            {/* Modal Body */}
-            <div className="overflow-y-auto p-6 md:p-10 custom-scrollbar">
-              {/* Tab Headers */}
-              <div className="flex flex-wrap justify-center border-b border-brand-gold/55 dark:border-brand-gold/10 mb-10 max-w-2xl mx-auto gap-2">
+            {/* Modal Tabs Bar (고정 상단 메뉴 - 내용 스크롤과 무관하게 상단에 항상 고정) */}
+            <div className="shrink-0 border-b border-brand-gold/15 dark:border-white/10 bg-white/40 dark:bg-[#20140D]/70 backdrop-blur-md px-4 md:px-8 pt-2">
+              <div className="flex justify-center max-w-2xl mx-auto gap-2">
                 {PROFILE_TABS.map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-4 md:px-6 py-3 text-xs md:text-sm font-bold tracking-wide transition-all relative ${
+                    className={`px-4 md:px-6 py-3 text-xs md:text-sm font-bold tracking-wide transition-all relative cursor-pointer ${
                       activeTab === tab.id
                         ? "text-brand-gold dark:text-brand-gold"
                         : "text-brand-navy-light/60 dark:text-brand-grey/50 hover:text-brand-navy dark:hover:text-brand-grey"
@@ -137,6 +160,10 @@ export default function DetailedProfileModal({ isOpen, onClose }: DetailedProfil
                   </button>
                 ))}
               </div>
+            </div>
+
+            {/* Modal Body (아래 내용만 스크롤) */}
+            <div className="overflow-y-auto p-5 md:p-8 custom-scrollbar flex-1 min-h-0 overscroll-contain">
 
               {/* Tab Content */}
               <AnimatePresence mode="wait">
