@@ -39,7 +39,7 @@ export default function OzicError({ error, reset }: OzicErrorProps) {
               일시적인 시스템 오류로 대화가 중단되었습니다. 잦은 오류로 불편을 드려 죄송합니다.
             </p>
             <div className="rounded-xl border border-brand-gold/30 bg-brand-gold/10 px-4 py-3 text-xs sm:text-sm leading-relaxed text-brand-navy dark:border-brand-gold/20 dark:bg-brand-gold/5 dark:text-brand-beige">
-              💡 <strong>안내:</strong> OZic AI는 무료 API를 기반으로 운영되는 무료 서비스로, 간혹 오류가 발생할 수 있으니 너그러운 양해를 부탁드립니다. 지속적인 문제 발생 시 아래 버튼을 통해 개발자에게 버그 내용을 보내주시기 바랍니다. 빠른 시일 내에 수정하도록 하겠습니다.
+              💡 <strong>안내:</strong> OZic AI는 무료 API를 기반으로 운영되는 무료 서비스로, 간혹 오류가 발생할 수 있으니 너그러운 양해를 부탁드립니다. 지속적인 문제 발생 시 아래 버튼을 통해 개발자에게 익명으로 버그 내용을 보내주시기 바랍니다. 빠른 시일 내에 수정하도록 하겠습니다.
             </div>
           </div>
         }
@@ -55,7 +55,7 @@ export default function OzicError({ error, reset }: OzicErrorProps) {
           icon: "home",
         }}
         extraAction={{
-          label: "버그 내용 제보하기",
+          label: "익명으로 버그 제보",
           onClick: () => setIsBugModalOpen(true),
           icon: "bug",
         }}

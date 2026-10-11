@@ -295,12 +295,12 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => setIsBugModalOpen(true)}
-                aria-label="버그 제보"
+                aria-label="익명 버그 제보"
                 data-glass
                 className="hidden xl:inline-flex relative isolate overflow-hidden cursor-pointer items-center gap-1.5 rounded-full border border-brand-gold/35 bg-white/40 dark:border-white/12 dark:bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold text-brand-navy-light dark:text-brand-grey transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
               >
                 <Bug className="h-3 w-3 text-amber-600 dark:text-amber-400" />
-                <span>버그 제보</span>
+                <span>익명 버그 제보</span>
               </button>
 
               {/* 테마 전환 버튼 */}

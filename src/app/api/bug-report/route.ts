@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 
 interface BugReportPayload {
   content: string;
-  contact?: string;
   errorMessage?: string;
   errorDigest?: string;
   pageUrl?: string;
@@ -13,7 +12,7 @@ export async function POST(request: Request) {
   try {
     const body: BugReportPayload = await request.json();
 
-    const { content, contact, errorMessage, errorDigest, pageUrl, userAgent } = body;
+    const { content, errorMessage, errorDigest, pageUrl, userAgent } = body;
 
     if (!content || !content.trim()) {
       return NextResponse.json(
@@ -64,8 +63,8 @@ export async function POST(request: Request) {
     }
 
     fields.push({
-      name: "👤 연락처 / 이메일",
-      value: contact?.trim() ? contact.trim().slice(0, 100) : "미입력",
+      name: "🔒 제보 방식",
+      value: "익명 제보 (개인정보 미수집)",
       inline: true,
     });
 
@@ -88,13 +87,13 @@ export async function POST(request: Request) {
       avatar_url: "https://reformedchurch.or.kr/apple-icon.png",
       embeds: [
         {
-          title: "🚨 새로운 버그 및 오류 제보가 접수되었습니다",
+          title: "🚨 새로운 익명 버그 제보가 접수되었습니다",
           color: 0xe09b55, // 샴페인 골드 / 앰버 계열
-          description: "OZic AI 또는 웹사이트 이용 중 발생한 오류 리포트입니다.",
+          description: "OZic AI 또는 웹사이트 이용 중 사용자가 익명으로 전달한 오류 리포트입니다.",
           fields,
           timestamp: new Date().toISOString(),
           footer: {
-            text: "Hanmaum Reformed Church · Bug Tracker",
+            text: "Hanmaum Reformed Church · Anonymous Bug Tracker",
           },
         },
       ],

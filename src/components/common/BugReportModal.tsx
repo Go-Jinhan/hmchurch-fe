@@ -19,7 +19,6 @@ export default function BugReportModal({
   errorInfo,
 }: BugReportModalProps) {
   const [content, setContent] = useState("");
-  const [contact, setContact] = useState("");
   const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -50,12 +49,11 @@ export default function BugReportModal({
 
   const handleCopy = async () => {
     const text = [
-      `[버그 리포트 정보]`,
+      `[익명 버그 리포트 정보]`,
       `일시: ${new Date().toLocaleString("ko-KR")}`,
       errorInfo?.message ? `에러: ${errorInfo.message}` : null,
       errorInfo?.digest ? `ID: ${errorInfo.digest}` : null,
       content.trim() ? `내용: ${content.trim()}` : null,
-      contact.trim() ? `연락처: ${contact.trim()}` : null,
     ]
       .filter(Boolean)
       .join("\n");
@@ -82,7 +80,6 @@ export default function BugReportModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           content: content.trim(),
-          contact: contact.trim(),
           errorMessage: errorInfo?.message,
           errorDigest: errorInfo?.digest,
           pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
@@ -99,7 +96,6 @@ export default function BugReportModal({
       setTimeout(() => {
         setIsSubmitted(false);
         setContent("");
-        setContact("");
         onClose();
       }, 2500);
     } catch (err: unknown) {
@@ -142,10 +138,10 @@ export default function BugReportModal({
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-brand-navy dark:text-white">
-                    개발자에게 버그 내용 제보하기
+                    개발자에게 익명으로 버그 제보하기
                   </h3>
                   <p className="text-xs text-brand-navy-light/70 dark:text-brand-grey/70">
-                    빠른 시일 내에 확인하여 수정하도록 하겠습니다.
+                    연락처나 개인정보 없이 발생한 오류 내용만 안전하게 전달됩니다.
                   </p>
                 </div>
               </div>
@@ -170,7 +166,7 @@ export default function BugReportModal({
                   소중한 제보 감사합니다!
                 </h4>
                 <p className="text-xs text-brand-navy-light/80 dark:text-brand-grey/80">
-                  개발자에게 내용이 전달되었습니다. 빠르게 개선하겠습니다.
+                  개발자에게 익명으로 전달되었습니다. 빠르게 확인 후 개선하겠습니다.
                 </p>
               </div>
             ) : (
@@ -189,30 +185,25 @@ export default function BugReportModal({
                 )}
 
                 <div>
-                  <label className="block text-xs font-bold text-brand-navy dark:text-brand-beige mb-1.5">
-                    버그 및 오류 발생 상황 <span className="text-red-500">*</span>
-                  </label>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-xs font-bold text-brand-navy dark:text-brand-beige">
+                      버그 및 오류 발생 상황 <span className="text-red-500">*</span>
+                    </label>
+                    <span className="text-[11px] font-medium text-amber-600/90 dark:text-amber-400/90">
+                      🔒 100% 익명 보장
+                    </span>
+                  </div>
                   <textarea
-                    rows={4}
+                    rows={5}
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
-                    placeholder="어떤 질문을 하던 중이었는지, 어떤 문제가 발생했는지 자유롭게 적어주세요."
+                    placeholder="어떤 질문을 하던 중이었는지, 어떤 문제가 발생했는지 자유롭게 적어주세요. 개인정보나 연락처는 적지 않으셔도 괜찮습니다."
                     className="w-full resize-none rounded-xl border border-brand-gold/30 bg-white/70 p-3 text-xs leading-relaxed text-brand-navy placeholder:text-brand-navy-light/40 focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold dark:border-white/12 dark:bg-[#2C1D13]/70 dark:text-white dark:placeholder:text-brand-grey/40"
                     required
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-brand-navy dark:text-brand-beige mb-1.5">
-                    연락처 또는 이메일 (선택)
-                  </label>
-                  <input
-                    type="text"
-                    value={contact}
-                    onChange={(e) => setContact(e.target.value)}
-                    placeholder="결과 안내나 추가 확인이 필요할 경우 남겨주세요."
-                    className="w-full rounded-xl border border-brand-gold/30 bg-white/70 px-3 py-2.5 text-xs text-brand-navy placeholder:text-brand-navy-light/40 focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold dark:border-white/12 dark:bg-[#2C1D13]/70 dark:text-white dark:placeholder:text-brand-grey/40"
-                  />
+                  <p className="mt-1.5 text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60">
+                    이메일이나 전화번호 등 개인정보는 일체 요구하거나 수집하지 않습니다.
+                  </p>
                 </div>
 
                 {submitError && (
@@ -244,7 +235,7 @@ export default function BugReportModal({
                     ) : (
                       <>
                         <Send className="h-3.5 w-3.5" />
-                        제보하기
+                        익명으로 제보하기
                       </>
                     )}
                   </button>
