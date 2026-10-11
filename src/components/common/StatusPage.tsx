@@ -53,6 +53,7 @@ type StatusPageProps = {
   primaryAction: StatusAction;
   secondaryAction?: StatusAction;
   quickLinks?: StatusAction[];
+  bottomContent?: React.ReactNode;
 };
 
 const DEFAULT_QUICK_LINKS: StatusAction[] = [
@@ -117,6 +118,7 @@ export default function StatusPage({
   primaryAction,
   secondaryAction,
   quickLinks = DEFAULT_QUICK_LINKS,
+  bottomContent,
 }: StatusPageProps) {
   return (
     <section className="relative isolate flex min-h-[calc(100vh-5rem)] items-center overflow-hidden bg-brand-beige px-6 py-32 dark:bg-[#2A1B12] md:px-12">
@@ -172,26 +174,34 @@ export default function StatusPage({
               )}
             </div>
 
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {quickLinks.map((item) => {
-                const Icon = ICONS[item.icon ?? "arrow-right"];
+            {bottomContent ? (
+              <div className="mt-10">{bottomContent}</div>
+            ) : quickLinks && quickLinks.length > 0 ? (
+              <div className="mt-12 grid gap-4 md:grid-cols-3">
+                {quickLinks.map((item) => {
+                  const Icon = ICONS[item.icon ?? "arrow-right"];
 
-                return (
-                  <Link
-                    key={`${item.href}-${item.label}`}
-                    href={item.href ?? "/"}
-                    data-glass className="group relative rounded-2xl bg-white/45 p-5 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 transition hover:-translate-y-1 hover:border-brand-gold/50 hover:bg-white/70 hover:shadow-lg hover:shadow-brand-navy/5 dark:bg-[#3F2C20]/55 dark:hover:bg-[#4A3527]/70"
-                  >
-                    <span data-glass className="relative flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/12 text-brand-gold border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 transition group-hover:bg-brand-gold group-hover:text-white">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h2 className="mt-4 text-base font-bold text-brand-navy dark:text-brand-grey">
-                      {item.label}
-                    </h2>
-                  </Link>
-                );
-              })}
-            </div>
+                  return (
+                    <Link
+                      key={`${item.href}-${item.label}`}
+                      href={item.href ?? "/"}
+                      data-glass
+                      className="group relative rounded-2xl bg-white/45 p-5 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 transition hover:-translate-y-1 hover:border-brand-gold/50 hover:bg-white/70 hover:shadow-lg hover:shadow-brand-navy/5 dark:bg-[#3F2C20]/55 dark:hover:bg-[#4A3527]/70"
+                    >
+                      <span
+                        data-glass
+                        className="relative flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/12 text-brand-gold border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 transition group-hover:bg-brand-gold group-hover:text-white"
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h2 className="mt-4 text-base font-bold text-brand-navy dark:text-brand-grey">
+                        {item.label}
+                      </h2>
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>
