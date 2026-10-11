@@ -22,10 +22,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "분당한마음개혁교회",
-  description: "장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
+  description: "정통 장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
   openGraph: {
     title: "분당한마음개혁교회",
-    description: "장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
+    description: "정통 장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
     url: siteUrl,
     images: [
       {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "분당한마음개혁교회",
-    description: "장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
+    description: "정통 장로교 개혁주의를 표방하는 분당한마음개혁교회입니다.",
     images: ["/images/hmchurch-img.jpg"],
   },
 };
