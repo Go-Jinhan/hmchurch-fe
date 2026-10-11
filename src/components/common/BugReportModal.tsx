@@ -141,7 +141,7 @@ export default function BugReportModal({
                     개발자에게 익명으로 버그 제보하기
                   </h3>
                   <p className="text-xs text-brand-navy-light/70 dark:text-brand-grey/70">
-                    연락처나 개인정보 없이 발생한 오류 내용만 안전하게 전달됩니다.
+                    버그 제보는 개발자에게 큰 힘이 됩니다. 개인정보 없이 안전하게 전달됩니다.
                   </p>
                 </div>
               </div>
