@@ -180,7 +180,32 @@ export default function OzicChat() {
     pendingDeltaDrainRef.current = null;
   };
 
+  const flushQueuedDeltas = () => {
+    const targetIndex = deltaTargetRef.current;
+    const remaining = pendingDeltaRef.current;
+    if (targetIndex !== null && remaining) {
+      pendingDeltaRef.current = "";
+      if (deltaFrameRef.current !== null) {
+        cancelAnimationFrame(deltaFrameRef.current);
+        deltaFrameRef.current = null;
+      }
+      deltaTargetRef.current = null;
+      updateTurnAt(targetIndex, (turn) => ({ ...turn, content: turn.content + remaining }));
+      pendingDeltaDrainRef.current?.();
+      pendingDeltaDrainRef.current = null;
+    }
+  };
+
   const queueDelta = (targetIndex: number, text: string) => {
+    // 사용자가 다른 탭이나 다른 프로그램을 보고 있는 경우:
+    // requestAnimationFrame은 백그라운드에서 브라우저에 의해 일시 정지되므로,
+    // 대기 큐에 지연시키지 않고 곧바로 본문에 반영하여 백그라운드에서도 답변이 쉬지 않고 완성되게 한다.
+    if (typeof document !== "undefined" && document.hidden) {
+      flushQueuedDeltas();
+      updateTurnAt(targetIndex, (turn) => ({ ...turn, content: turn.content + text }));
+      return;
+    }
+
     pendingDeltaRef.current += text;
     deltaTargetRef.current = targetIndex;
     if (deltaFrameRef.current === null) {
@@ -426,6 +451,23 @@ export default function OzicChat() {
     } finally {
       setIsRestored(true);
     }
+  }, []);
+
+  // 사용자가 다른 탭이나 다른 프로그램으로 전환하거나 다시 돌아올 때 처리
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        // 다른 탭으로 이동 시: requestAnimationFrame 정지에 대비해 대기 큐를 즉시 본문에 플러시
+        flushQueuedDeltas();
+      } else {
+        // 다시 탭으로 복귀 시: 혹시 남아있는 큐를 비우고 스크롤을 최하단으로 정돈
+        flushQueuedDeltas();
+        scrollToBottom();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, []);
 
   // 2. turns가 변경될 때마다 sessionStorage에 저장 (단, 마운트 시 복원이 완료된 후에만 저장)
