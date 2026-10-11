@@ -48,7 +48,7 @@ export default function ErrorFallback() {
       <div className="flex items-start gap-1.5 pt-3 text-[11px] font-semibold leading-relaxed text-brand-gold-dark dark:text-brand-gold mt-1 border-t border-brand-gold/15 dark:border-brand-gold/10">
         <span className="shrink-0" aria-hidden="true">⚠️</span>
         <span>
-          OZic은 정확하지 않을 수 있으니, 출처 참고 자료를 다시 한 번 자세히 확인해 주시고
+          OZic AI는 정확하지 않을 수 있으니, 출처 참고 자료를 다시 한 번 자세히 확인해 주시고
           중요한 질문은 신원균 목사님께 직접 상담받으시길 권장합니다.
         </span>
       </div>

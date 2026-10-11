@@ -1184,7 +1184,7 @@ export default function MessageBubble({
           >
             <span className="shrink-0" aria-hidden="true">⚠️</span>
             <span>
-              OZic은 정확하지 않을 수 있으니, 출처 참고 자료를 다시 한 번 자세히 확인해 주시고
+              OZic AI는 정확하지 않을 수 있으니, 출처 참고 자료를 다시 한 번 자세히 확인해 주시고
               중요한 질문은 신원균 목사님께 직접 상담받으시길 권장합니다.
             </span>
           </div>

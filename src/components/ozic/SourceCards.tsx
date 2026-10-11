@@ -264,7 +264,7 @@ export default function SourceCards({
         </button>
         <span className="order-last flex basis-full items-start gap-1 text-left text-[11px] font-medium leading-relaxed text-brand-navy-light/55 sm:order-none sm:min-w-0 sm:flex-1 sm:basis-auto sm:items-center dark:text-brand-grey/55">
           <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-gold-dark sm:mt-0 dark:text-brand-gold" />
-          OZic이의 답변은 참고용입니다. 첨부된 참고 자료를 주의 깊게 확인하시기 바랍니다.
+          OZic AI의 답변은 참고용입니다. 첨부된 참고 자료를 주의 깊게 확인하시기 바랍니다.
         </span>
         {actions && <div className="ml-auto shrink-0">{actions}</div>}
       </div>
