@@ -92,6 +92,20 @@ export async function POST(request: Request) {
       });
     }
 
+    const now = new Date();
+    const kstDateString = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    }).format(now);
+    const unixTimestamp = Math.floor(now.getTime() / 1000);
+
     const discordPayload = {
       username: "한마음개혁교회 버그 리포트",
       avatar_url: "https://reformedchurch.or.kr/apple-icon.png",
@@ -99,9 +113,9 @@ export async function POST(request: Request) {
         {
           title: "🚨 새로운 익명 버그 제보가 접수되었습니다",
           color: 0xe09b55, // 샴페인 골드 / 앰버 계열
-          description: "OZic AI 또는 웹사이트 이용 중 사용자가 익명으로 전달한 오류 리포트입니다.\n\u200b",
+          description: `OZic AI 또는 웹사이트 이용 중 사용자가 익명으로 전달한 오류 리포트입니다.\n\n⏰ **접수 일시:** \`${kstDateString}\` (<t:${unixTimestamp}:R>)\n\u200b`,
           fields,
-          timestamp: new Date().toISOString(),
+          timestamp: now.toISOString(),
           footer: {
             text: "Hanmaum Reformed Church · Anonymous Bug Tracker",
           },
