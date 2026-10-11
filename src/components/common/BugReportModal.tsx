@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bug, X, Send, Copy, Check, Loader2 } from "lucide-react";
+import { Bug, X, Send, Check, Loader2 } from "lucide-react";
 
 interface BugReportModalProps {
   isOpen: boolean;
@@ -19,7 +19,6 @@ export default function BugReportModal({
   errorInfo,
 }: BugReportModalProps) {
   const [content, setContent] = useState("");
-  const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -46,26 +45,6 @@ export default function BugReportModal({
     }
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
-
-  const handleCopy = async () => {
-    const text = [
-      `[익명 버그 리포트 정보]`,
-      `일시: ${new Date().toLocaleString("ko-KR")}`,
-      errorInfo?.message ? `에러: ${errorInfo.message}` : null,
-      errorInfo?.digest ? `ID: ${errorInfo.digest}` : null,
-      content.trim() ? `내용: ${content.trim()}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      alert("클립보드 복사에 실패했습니다.");
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -171,28 +150,10 @@ export default function BugReportModal({
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                {errorInfo?.message && (
-                  <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-3 text-xs font-mono text-red-600 dark:text-red-400 flex items-start justify-between gap-2">
-                    <span className="line-clamp-2">{errorInfo.message}</span>
-                    <button
-                      type="button"
-                      onClick={handleCopy}
-                      className="shrink-0 text-brand-gold hover:underline font-bold"
-                    >
-                      {copied ? "복사됨" : "복사"}
-                    </button>
-                  </div>
-                )}
-
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-brand-navy dark:text-brand-beige">
-                      버그 및 오류 발생 상황 <span className="text-red-500">*</span>
-                    </label>
-                    <span className="text-[11px] font-medium text-amber-600/90 dark:text-amber-400/90">
-                      🔒 100% 익명 보장
-                    </span>
-                  </div>
+                  <label className="block text-xs font-bold text-brand-navy dark:text-brand-beige mb-1.5">
+                    버그 및 오류 발생 상황 <span className="text-red-500">*</span>
+                  </label>
                   <textarea
                     rows={5}
                     value={content}

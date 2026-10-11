@@ -38,18 +38,26 @@ export async function POST(request: Request) {
     }
 
     // 디스코드 Embed 필드 구성
-    const fields = [
-      {
-        name: "📝 사용자 상황 설명",
-        value: content.trim().slice(0, 1024),
-        inline: false,
-      },
-    ];
+    const fields = [];
 
+    // 1. 사용자 상황 설명 (인용 블록 + 하단 여백)
+    const quoteContent = content
+      .trim()
+      .split("\n")
+      .map((line) => `> ${line}`)
+      .join("\n");
+
+    fields.push({
+      name: "📝 사용자 상황 설명",
+      value: `${quoteContent}\n\u200b`,
+      inline: false,
+    });
+
+    // 2. 자동 수집된 시스템 에러 (OZic AI 등에서 에러 발생 시 자동 첨부)
     if (errorMessage) {
       fields.push({
-        name: "🔍 에러 메시지",
-        value: `\`\`\`${errorMessage.slice(0, 950)}\`\`\``,
+        name: "⚠️ 시스템 에러 로그 (자동 수집)",
+        value: `\`\`\`fix\n${errorMessage.slice(0, 950)}\n\`\`\`\n\u200b`,
         inline: false,
       });
     }
@@ -57,27 +65,29 @@ export async function POST(request: Request) {
     if (errorDigest) {
       fields.push({
         name: "🆔 Error Digest",
-        value: `\`${errorDigest}\``,
+        value: `\`${errorDigest}\`\n\u200b`,
         inline: true,
       });
     }
 
+    // 3. 제보 방식 및 발생 위치 (인라인 필드 + 여백)
     fields.push({
       name: "🔒 제보 방식",
-      value: "익명 제보 (개인정보 미수집)",
+      value: `익명 제보 (개인정보 미수집)\n\u200b`,
       inline: true,
     });
 
     fields.push({
       name: "🌐 발생 위치",
-      value: pageUrl || "/ozic",
+      value: `${pageUrl || "/ozic"}\n\u200b`,
       inline: true,
     });
 
+    // 4. 브라우저 환경 (코드 블록)
     if (userAgent) {
       fields.push({
         name: "💻 브라우저 환경",
-        value: userAgent.slice(0, 500),
+        value: `\`\`\`yaml\n${userAgent.slice(0, 500)}\n\`\`\``,
         inline: false,
       });
     }
@@ -89,7 +99,7 @@ export async function POST(request: Request) {
         {
           title: "🚨 새로운 익명 버그 제보가 접수되었습니다",
           color: 0xe09b55, // 샴페인 골드 / 앰버 계열
-          description: "OZic AI 또는 웹사이트 이용 중 사용자가 익명으로 전달한 오류 리포트입니다.",
+          description: "OZic AI 또는 웹사이트 이용 중 사용자가 익명으로 전달한 오류 리포트입니다.\n\u200b",
           fields,
           timestamp: new Date().toISOString(),
           footer: {
