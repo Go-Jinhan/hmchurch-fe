@@ -5,8 +5,9 @@ import { createPortal } from "react-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import HeroCursorGlow from "@/components/hero/HeroCursorGlow";
 
-const DOOR_ANIM_KEY = "hmchurch_door_anim_last_seen";
-const DOOR_ANIM_COOLDOWN_MS = 3 * 60 * 1000; // 3분
+const DOOR_ANIM_KEY = "hmchurch_door_anim_state";
+const MAX_SEEN_COUNT = 2; // 최대 2회까지 노출
+const DOOR_ANIM_COOLDOWN_MS = 1 * 60 * 1000; // 1분 쿨타임
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,20 +21,41 @@ export default function Hero() {
     setMounted(true);
 
     try {
-      const lastSeen = localStorage.getItem(DOOR_ANIM_KEY);
+      const rawState = localStorage.getItem(DOOR_ANIM_KEY);
       const now = Date.now();
+      let state: { count: number; lastSeen: number } = { count: 0, lastSeen: 0 };
 
-      if (lastSeen && now - parseInt(lastSeen, 10) < DOOR_ANIM_COOLDOWN_MS) {
-        // 최근 24시간 이내에 이미 애니메이션을 보았으므로 문 애니메이션 생략
+      if (rawState) {
+        try {
+          state = JSON.parse(rawState);
+        } catch {
+          const oldTimestamp = parseInt(rawState, 10);
+          if (!isNaN(oldTimestamp)) {
+            state = { count: 1, lastSeen: oldTimestamp };
+          }
+        }
+      }
+
+      // 쿨타임(1분)이 지났다면 노출 카운트 리셋
+      if (now - state.lastSeen >= DOOR_ANIM_COOLDOWN_MS) {
+        state.count = 0;
+      }
+
+      // 2회 노출되었고 아직 1분이 지나지 않았다면 애니메이션 생략 (쿨다운 중)
+      if (state.count >= MAX_SEEN_COUNT) {
         setIsLoaded(true);
         setShowDoorAnimation(false);
         return;
       }
 
-      // 최초 접속 또는 쿨다운 만료 시 문 애니메이션 실행
-      setShowDoorAnimation(true);
-      localStorage.setItem(DOOR_ANIM_KEY, now.toString());
+      // 애니메이션 노출 (카운트 1 증가 및 마지막 노출 시각 저장)
+      const nextCount = state.count + 1;
+      localStorage.setItem(
+        DOOR_ANIM_KEY,
+        JSON.stringify({ count: nextCount, lastSeen: now })
+      );
 
+      setShowDoorAnimation(true);
       const openTimer = setTimeout(() => {
         setIsLoaded(true);
       }, 600);
