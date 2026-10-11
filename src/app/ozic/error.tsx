@@ -55,7 +55,7 @@ export default function OzicError({ error, reset }: OzicErrorProps) {
           icon: "home",
         }}
         extraAction={{
-          label: "익명으로 버그 제보",
+          label: "버그 제보",
           onClick: () => setIsBugModalOpen(true),
           icon: "bug",
         }}
