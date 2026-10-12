@@ -49,13 +49,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const webhookUrl =
-      process.env.DISCORD_WEBHOOK_URL ||
-      process.env.DISCORD_WEBHOOK ||
-      process.env.DISCORD_URL;
+    const webhookUrl = process.env.DISCORD_BUG_REPORT_WEBHOOK_URL;
 
     if (!webhookUrl) {
-      console.error("[Bug Report] DISCORD_WEBHOOK_URL 환경변수가 설정되지 않았습니다.");
+      console.error("[Bug Report] DISCORD_BUG_REPORT_WEBHOOK_URL 환경변수가 설정되지 않았습니다.");
       return NextResponse.json(
         {
           success: false,
@@ -144,6 +141,7 @@ export async function POST(request: Request) {
 
     const discordPayload = {
       username: "한마음개혁교회 버그 리포트",
+      allowed_mentions: { parse: [] },
       avatar_url: "https://reformedchurch.or.kr/apple-icon.png",
       embeds: [
         {
