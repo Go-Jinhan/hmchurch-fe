@@ -9,6 +9,7 @@ import {
   westminsterConfession,
 } from '@/data/doctrines';
 import PageHeader from '@/components/common/PageHeader';
+import AncientBookHub from '@/components/doctrines/AncientBookHub';
 import { Search, BookOpen, Scroll, CheckCircle2, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
 
 export default function DoctrinesHubPage() {
@@ -84,8 +85,13 @@ export default function DoctrinesHubPage() {
         subtitle="성경의 진리를 가장 명쾌하고 순전하게 요약한 개혁주의 표준문서들을 배우고 암송합니다."
       />
 
-      {/* 2. 통합 검색 바 */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-16 md:pt-20">
+      {/* 2. 인터랙티브 펼쳐진 고서 도서관 허브 (The Grand Open Book) */}
+      <section className="pt-10 md:pt-14">
+        <AncientBookHub />
+      </section>
+
+      {/* 3. 통합 검색 바 */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
         <div
           data-glass
           className="p-4 sm:p-5 rounded-2xl md:rounded-3xl bg-white/80 dark:bg-[#3F2C20]/80 border border-brand-gold/30 shadow-md"
