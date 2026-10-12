@@ -198,72 +198,74 @@ export default function Header() {
       } transition-all duration-500`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 md:gap-3 group">
-          <img
-            src="/images/church-logo-img.png"
-            alt="분당한마음개혁교회 로고"
-            className="h-8 md:h-9 w-auto object-contain dark:brightness-95"
-          />
-          <div className="flex flex-col text-left max-lg:items-center max-lg:text-center w-[130px] min-[400px]:w-[140px] md:w-auto">
-            {/* 모바일에서는 글자를 쪼개서 w-full justify-between으로 꽉 채움, 데스크톱에서는 기존과 동일하게 tracking 적용 */}
-            <span className="hidden md:inline-block text-base lg:text-lg font-bold tracking-[0.27em] lg:tracking-[0.24em] text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap leading-tight">
-              분당한마음개혁교회
-            </span>
-            <div className="flex md:hidden w-full justify-between text-[13px] max-[390px]:text-[11.5px] min-[400px]:text-sm font-bold text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold leading-tight">
-              {"분당한마음개혁교회".split("").map((char, i) => (
-                <span key={i}>{char}</span>
-              ))}
-            </div>
-            
-            <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:hidden">
-              HANMAUM REFORMED CHURCH
-            </span>
-            {/* md 이상 lg 미만 (태블릿): 우측에 한글 교단명이 노출되므로 아래에는 영어만 꽉 차게 노출 (우측 자간 여백 대응 pr-[0.27em] 추가) */}
-            <div className="hidden md:flex lg:hidden mt-1.5 h-3 justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none w-full pr-[0.27em]">
-              {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
-                <span key={i} className={char === " " ? "w-[2.5px]" : ""}>
-                  {char === " " ? "\u00A0" : char}
-                </span>
-              ))}
-            </div>
+        <div className="flex items-center gap-2.5 md:gap-3">
+          <Link href="/" className="flex items-center gap-2.5 md:gap-3 group">
+            <img
+              src="/images/church-logo-img.png"
+              alt="분당한마음개혁교회 로고"
+              className="h-8 md:h-9 w-auto object-contain dark:brightness-95"
+            />
+            <div className="flex flex-col text-left max-lg:items-center max-lg:text-center w-[130px] min-[400px]:w-[140px] md:w-auto">
+              {/* 모바일에서는 글자를 쪼개서 w-full justify-between으로 꽉 채움, 데스크톱에서는 기존과 동일하게 tracking 적용 */}
+              <span className="hidden md:inline-block text-base lg:text-lg font-bold tracking-[0.27em] lg:tracking-[0.24em] text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold whitespace-nowrap leading-tight">
+                분당한마음개혁교회
+              </span>
+              <div className="flex md:hidden w-full justify-between text-[13px] max-[390px]:text-[11.5px] min-[400px]:text-sm font-bold text-brand-navy dark:text-brand-grey transition-colors group-hover:text-brand-gold leading-tight">
+                {"분당한마음개혁교회".split("").map((char, i) => (
+                  <span key={i}>{char}</span>
+                ))}
+              </div>
+              
+              <span className="text-[9.5px] max-[390px]:text-[8.5px] min-[400px]:text-[10px] md:text-[10px] lg:text-[11px] font-semibold tracking-wider text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 whitespace-nowrap leading-none mt-0.5 md:mt-1 w-full text-center max-lg:hidden">
+                HANMAUM REFORMED CHURCH
+              </span>
+              {/* md 이상 lg 미만 (태블릿): 우측에 한글 교단명이 노출되므로 아래에는 영어만 꽉 차게 노출 (우측 자간 여백 대응 pr-[0.27em] 추가) */}
+              <div className="hidden md:flex lg:hidden mt-1.5 h-3 justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none w-full pr-[0.27em]">
+                {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
+                  <span key={i} className={char === " " ? "w-[2.5px]" : ""}>
+                    {char === " " ? "\u00A0" : char}
+                  </span>
+                ))}
+              </div>
 
-            {/* md 미만 (모바일): 우측 한글 교단명이 사라지므로 아래 텍스트가 한글 <-> 영어로 스크롤 전환됨 */}
-            <div className="md:hidden mt-1.5 h-3 flex items-center justify-center relative overflow-visible w-full">
-              <AnimatePresence mode="popLayout">
-                {isScrolled ? (
-                  <motion.div
-                    key="english-sub-mobile"
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 4 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute w-full flex justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none"
-                  >
-                    {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
-                      <span key={i} className={char === " " ? "w-[2.5px]" : ""}>
-                        {char === " " ? "\u00A0" : char}
-                      </span>
-                    ))}
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="korean-sub-mobile"
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 4 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute w-full flex justify-between text-[10px] max-[390px]:text-[9px] min-[400px]:text-[11.2px] font-bold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none"
-                  >
-                    {"대한예수교장로회(대신)".split("").map((char, i) => (
-                      <span key={i}>{char}</span>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* md 미만 (모바일): 우측 한글 교단명이 사라지므로 아래 텍스트가 한글 <-> 영어로 스크롤 전환됨 */}
+              <div className="md:hidden mt-1.5 h-3 flex items-center justify-center relative overflow-visible w-full">
+                <AnimatePresence mode="popLayout">
+                  {isScrolled ? (
+                    <motion.div
+                      key="english-sub-mobile"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="absolute w-full flex justify-between text-[7px] max-[390px]:text-[6.2px] min-[400px]:text-[7.5px] font-semibold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none"
+                    >
+                      {"HANMAUM REFORMED CHURCH".split("").map((char, i) => (
+                        <span key={i} className={char === " " ? "w-[2.5px]" : ""}>
+                          {char === " " ? "\u00A0" : char}
+                        </span>
+                      ))}
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="korean-sub-mobile"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="absolute w-full flex justify-between text-[10px] max-[390px]:text-[9px] min-[400px]:text-[11.2px] font-bold text-brand-navy-light/80 dark:text-brand-grey/80 transition-colors group-hover:text-brand-gold/90 leading-none"
+                    >
+                      {"대한예수교장로회(대신)".split("").map((char, i) => (
+                        <span key={i}>{char}</span>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
-          </div>
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold group-hover:scale-150 transition-transform hidden md:inline-block"></span>
-          <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden md:inline-block">
+          </Link>
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-gold hidden md:inline-block"></span>
+          <span className="text-[10px] md:text-xs text-brand-navy-light dark:text-brand-grey/90 font-bold tracking-widest hidden md:inline-block select-none cursor-default">
             대한예수교장로회(대신)
           </span>
           {pathname?.startsWith("/ozic") && (
@@ -315,7 +317,7 @@ export default function Header() {
               </AnimatePresence>
             </div>
           )}
-        </Link>
+        </div>
 
         {/* Desktop Navigation & Theme Switcher */}
         <div className="hidden lg:flex items-center gap-8">
