@@ -324,18 +324,32 @@ export default function OzicChat() {
       }
     } finally {
       await drainQueuedDeltas();
-      // 백엔드 이벤트 지연이나 누락 시 프론트엔드 안전망: 질문 주제 기반으로 신학/교리 노트북 보장
+      // 백엔드 이벤트 지연이나 누락 시 프론트엔드 안전망:
+      // 1) 출처 안전망: 후속 질문/심화 요청 등으로 백엔드가 새 출처를 방출하지 않았지만 이전 문맥 지식을 활용한 경우 이전 출처 상속
+      // 2) 노트북 안전망: 질문 주제 기반으로 신학/교리 노트북 보장
       const lastUserMsg = apiMessages[apiMessages.length - 1]?.content ?? "";
       updateTurnAt(targetIndex, (t) => {
         if (!t) return t;
+        const updatedTurn = { ...t };
+
+        if (!updatedTurn.sources || updatedTurn.sources.length === 0) {
+          for (let pIdx = targetIndex - 1; pIdx >= 0; pIdx--) {
+            const prevTurn = turns[pIdx];
+            if (prevTurn && prevTurn.role === "model" && prevTurn.sources && prevTurn.sources.length > 0) {
+              updatedTurn.sources = prevTurn.sources;
+              break;
+            }
+          }
+        }
+
         // 인사, 역할/자기소개, 교회 일반 안내 등 신학 지식 질문이 아닌 경우 노트북 버튼 노출 차단
         if (!isTheologyQuestion(lastUserMsg)) {
-          return { ...t, notebookIds: undefined };
+          return { ...updatedTurn, notebookIds: undefined };
         }
-        if (t.notebookIds && t.notebookIds.length > 0) return t;
+        if (updatedTurn.notebookIds && updatedTurn.notebookIds.length > 0) return updatedTurn;
         const fallbackIds = getFallbackNotebookIds(lastUserMsg);
-        if (fallbackIds.length === 0) return { ...t, notebookIds: undefined };
-        return { ...t, notebookIds: fallbackIds };
+        if (fallbackIds.length === 0) return { ...updatedTurn, notebookIds: undefined };
+        return { ...updatedTurn, notebookIds: fallbackIds };
       });
       setIsStreaming(false);
       sessionStorage.setItem(STORAGE_KEY_STREAMING, "false");
@@ -767,13 +781,26 @@ export default function OzicChat() {
               const isLastModelTurn = turn.role === "model" && i === turns.length - 1;
               const showActions = turn.role === "model" && turn.content && !isStreaming;
 
+              // 현재 모델 턴에 출처가 없더라도, 이전 대화에서 전달된 출처가 있거나 후속 질문인 경우
+              // 이전 모델 턴의 출처를 탐색하여 인라인 인용 뱃지 및 출처 카드가 항상 온전하게 표시되도록 연계
+              let effectiveSources = turn.sources;
+              if (turn.role === "model" && (!effectiveSources || effectiveSources.length === 0)) {
+                for (let prevIdx = i - 1; prevIdx >= 0; prevIdx--) {
+                  const candidate = turns[prevIdx];
+                  if (candidate && candidate.role === "model" && candidate.sources && candidate.sources.length > 0) {
+                    effectiveSources = candidate.sources;
+                    break;
+                  }
+                }
+              }
+
               const turnBody = (
                 <>
                   <MessageBubble
                     role={turn.role}
                     content={turn.content}
                     isStreaming={isStreaming && isLastModelTurn}
-                    sources={turn.sources}
+                    sources={effectiveSources}
                     notebookIds={turn.notebookIds}
                     error={turn.error}
                     onEdit={
@@ -782,9 +809,9 @@ export default function OzicChat() {
                         : undefined
                     }
                   />
-                  {turn.role === "model" && turn.sources && turn.sources.length > 0 && (
+                  {turn.role === "model" && effectiveSources && effectiveSources.length > 0 && (
                     <SourceCards
-                      sources={turn.sources}
+                      sources={effectiveSources}
                       isStreaming={isStreaming && isLastModelTurn}
                       isContinuation={turn.isContinuation}
                       actions={
@@ -800,7 +827,7 @@ export default function OzicChat() {
                     />
                   )}
                   {/* 출처가 없을 때만 답변 바로 아래에 액션 행을 둔다. */}
-                  {showActions && (!turn.sources || turn.sources.length === 0) && (
+                  {showActions && (!effectiveSources || effectiveSources.length === 0) && (
                     <div className={ACTION_ROW_CLASS}>
                       <CopyButton text={turn.content} />
                       {canRegenerate && isLastModelTurn && (
