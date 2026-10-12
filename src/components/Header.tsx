@@ -482,43 +482,7 @@ export default function Header() {
               transition={{ type: "spring", bounce: 0, duration: 0.35 }}
               className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige/85 dark:bg-brand-navy/85 backdrop-blur-2xl backdrop-saturate-150 z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto overscroll-y-contain touch-pan-y shadow-2xl border-l border-white/25 dark:border-white/10"
             >
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.05 }}
-                className="mb-6 flex items-center justify-end"
-              >
-                {/*
-                  isolate: ::before 광택이 배경 위에 깔리도록 스태킹 컨텍스트 생성
-                  overflow-hidden: 광택이 pill 곡률 밖으로 삐져나오지 않게 클리핑
-                  메뉴 패널이 이미 backdrop-blur-2xl 이라 중첩 backdrop-filter 는 제거했다
-                  (iOS Safari 에서 중첩 시 블러 레이어가 각진 형태로 버튼 밖까지 번진다)
-                */}
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  data-glass
-                  className="relative isolate overflow-hidden inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
-                  aria-label="테마 전환"
-                  aria-pressed={mounted && theme === "dark"}
-                >
-                  <SunMedium
-                    aria-hidden="true"
-                    className={`h-4 w-4 transition-colors ${
-                      mounted && theme === "light" ? "text-brand-gold" : "text-brand-navy-light/60 dark:text-brand-grey/60"
-                    }`}
-                  />
-                  <span className="h-3.5 w-px bg-brand-gold/20" />
-                  <Moon
-                    aria-hidden="true"
-                    className={`h-4 w-4 transition-colors ${
-                      mounted && theme === "dark" ? "text-brand-gold" : "text-brand-navy-light/60 dark:text-brand-grey/60"
-                    }`}
-                  />
-                </button>
-              </motion.div>
-
-              {/* 메뉴 목록 */}
+              {/* 메뉴 목록 & 관련 링크 */}
               <div className="flex flex-col gap-5">
                 {NAV_ITEMS.map((item, index) => {
                   const isActive = pathname === item.href;
@@ -535,7 +499,7 @@ export default function Header() {
                     >
                       <div
                         className={`border-brand-gold/10 dark:border-brand-grey/10 ${
-                          isLastItem ? "pb-5" : "border-b"
+                          isLastItem ? "pb-4 border-b" : "border-b"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-4 py-3">
@@ -608,14 +572,63 @@ export default function Header() {
                     </motion.div>
                   );
                 })}
+
+                {/* 빠른 바로가기 링크 버튼 ('찾아오시는 길' 아래 쪽에 위치) */}
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: NAV_ITEMS.length * 0.05 }}
+                  className="grid grid-cols-2 gap-2 pt-1"
+                >
+                  {PRIMARY_ONLINE_LINKS.map((link) => {
+                    const iconName =
+                      link.shortLabel === "카페"
+                        ? "naverCafe"
+                        : link.shortLabel === "유튜브"
+                        ? "youtube"
+                        : link.shortLabel === "밴드"
+                        ? "naverBand"
+                        : link.shortLabel === "페이스북"
+                        ? "facebook"
+                        : link.shortLabel === "인스타"
+                        ? "instagram"
+                        : "message";
+
+                    return (
+                      // 메뉴 패널이 이미 backdrop-blur-2xl 이므로 중첩 블러 없이
+                      // 반투명 배경 + 흰 보더/링으로 유리감을 낸다 (isolate 는 ::before 광택용)
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-glass
+                        className="relative isolate overflow-hidden w-full flex items-center justify-center gap-1.5 py-2.5 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] border border-white/50 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold font-bold rounded-full text-[11px] tracking-wider transition-all duration-300 hover:border-brand-gold/50"
+                      >
+                        <ChannelIcon name={iconName} className="h-3.5 w-3.5 rounded-[4px] flex-shrink-0" />
+                        <span>{link.shortLabel}</span>
+                      </a>
+                    );
+                  })}
+
+                  {/* OZic AI 바로가기 */}
+                  <Link
+                    href="/ozic"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    data-glass
+                    className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
+                  >
+                    <span>OZic AI</span>
+                  </Link>
+                </motion.div>
               </div>
 
-              {/* 하단 정보 및 유틸리티 버튼 */}
+              {/* 하단 정보 및 화이트/다크모드 버튼 */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="flex flex-col gap-5 border-t border-brand-gold/55 dark:border-brand-gold/10 pt-6 mt-auto"
+                className="flex flex-col gap-5 border-t border-brand-gold/55 dark:border-brand-gold/10 pt-6 mt-8"
               >
                 {/* 로고 이미지 추가 및 한글 교단명을 교회명 하단에 배치 */}
                 <div className="flex items-center gap-2.5">
@@ -685,48 +698,38 @@ export default function Header() {
                   </div>
                 </div>
 
-                {/* 빠른 바로가기 링크 버튼 */}
-                <div className="grid grid-cols-2 gap-2">
-                  {PRIMARY_ONLINE_LINKS.map((link) => {
-                    const iconName =
-                      link.shortLabel === "카페"
-                        ? "naverCafe"
-                        : link.shortLabel === "유튜브"
-                        ? "youtube"
-                        : link.shortLabel === "밴드"
-                        ? "naverBand"
-                        : link.shortLabel === "페이스북"
-                        ? "facebook"
-                        : link.shortLabel === "인스타"
-                        ? "instagram"
-                        : "message";
-
-                    return (
-                      // 메뉴 패널이 이미 backdrop-blur-2xl 이므로 중첩 블러 없이
-                      // 반투명 배경 + 흰 보더/링으로 유리감을 낸다 (isolate 는 ::before 광택용)
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-glass
-                        className="relative isolate overflow-hidden w-full flex items-center justify-center gap-1.5 py-2.5 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] border border-white/50 dark:border-white/12 ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold font-bold rounded-full text-[11px] tracking-wider transition-all duration-300 hover:border-brand-gold/50"
-                      >
-                        <ChannelIcon name={iconName} className="h-3.5 w-3.5 rounded-[4px] flex-shrink-0" />
-                        <span>{link.shortLabel}</span>
-                      </a>
-                    );
-                  })}
-
-                  {/* OZic AI 바로가기 */}
-                  <Link
-                    href="/ozic"
-                    onClick={() => setIsMobileMenuOpen(false)}
+                {/* 화이트/다크모드 버튼 (가장 아래 쪽에 위치) */}
+                <div className="flex items-center justify-between pt-2 border-t border-brand-gold/15 dark:border-brand-gold/10">
+                  <span className="text-xs font-semibold text-brand-navy-light/70 dark:text-brand-grey/70">
+                    화면 모드
+                  </span>
+                  {/*
+                    isolate: ::before 광택이 배경 위에 깔리도록 스태킹 컨텍스트 생성
+                    overflow-hidden: 광택이 pill 곡률 밖으로 삐져나오지 않게 클리핑
+                    메뉴 패널이 이미 backdrop-blur-2xl 이라 중첩 backdrop-filter 는 제거했다
+                  */}
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
                     data-glass
-                    className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
+                    className="relative isolate overflow-hidden inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
+                    aria-label="테마 전환"
+                    aria-pressed={mounted && theme === "dark"}
                   >
-                    <span>OZic AI</span>
-                  </Link>
+                    <SunMedium
+                      aria-hidden="true"
+                      className={`h-4 w-4 transition-colors ${
+                        mounted && theme === "light" ? "text-brand-gold" : "text-brand-navy-light/60 dark:text-brand-grey/60"
+                      }`}
+                    />
+                    <span className="h-3.5 w-px bg-brand-gold/20" />
+                    <Moon
+                      aria-hidden="true"
+                      className={`h-4 w-4 transition-colors ${
+                        mounted && theme === "dark" ? "text-brand-gold" : "text-brand-navy-light/60 dark:text-brand-grey/60"
+                      }`}
+                    />
+                  </button>
                 </div>
               </motion.div>
             </motion.div>
