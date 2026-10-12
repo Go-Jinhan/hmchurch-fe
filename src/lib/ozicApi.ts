@@ -68,6 +68,31 @@ export interface OzicStreamHandlers {
   onError: (message: string) => void;
 }
 
+const STORAGE_KEY_SESSION_ID = "OZIC_SESSION_ID";
+
+export function getOrCreateSessionId(): string {
+  if (typeof window === "undefined") return "server-session";
+  let sessionId = localStorage.getItem(STORAGE_KEY_SESSION_ID);
+  if (!sessionId) {
+    sessionId =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `sess_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    localStorage.setItem(STORAGE_KEY_SESSION_ID, sessionId);
+  }
+  return sessionId;
+}
+
+export function resetSessionId(): string {
+  if (typeof window === "undefined") return "server-session";
+  const newSessionId =
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `sess_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+  localStorage.setItem(STORAGE_KEY_SESSION_ID, newSessionId);
+  return newSessionId;
+}
+
 /** 출처 링크 생성 — YouTube는 타임스탬프 파라미터를 붙인다 */
 export function buildSourceLink(source: OzicSource): string {
   if (source.source === "YOUTUBE" && source.startTime != null) {
@@ -94,12 +119,20 @@ export async function streamOzicChat(
   messages: OzicMessage[],
   handlers: OzicStreamHandlers,
   signal: AbortSignal,
+  sessionId?: string,
 ): Promise<void> {
   const preparedMessages = prepareOzicMessages(messages);
+  const activeSessionId = sessionId || getOrCreateSessionId();
   const response = await fetch(getApiUrl("/ozic/chat"), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ messages: preparedMessages }),
+    headers: {
+      "Content-Type": "application/json",
+      "x-session-id": activeSessionId,
+    },
+    body: JSON.stringify({
+      messages: preparedMessages,
+      sessionId: activeSessionId,
+    }),
     signal,
   });
 

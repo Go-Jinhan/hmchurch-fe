@@ -227,8 +227,8 @@ export default function ChatInput({
             isListening
               ? "듣고 있습니다. 말씀해 주세요..."
               : isCompactViewport
-                ? "성경, 교리, 신학 질문을 해보세요."
-                : "성경, 교리, 신학 관련 질문들을 해보세요."
+                ? "궁금한 점을 질문해 보세요 (개인정보 입력 주의)"
+                : "성경, 교리, 신학 관련 질문들을 해보세요 (개인정보 입력 주의)"
           }
           className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-2 text-base leading-normal text-brand-navy outline-none placeholder:truncate placeholder:text-xs placeholder:leading-normal placeholder:text-brand-navy-light/40 md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto overflow-hidden"
         />

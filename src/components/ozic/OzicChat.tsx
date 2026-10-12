@@ -3,7 +3,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, RotateCcw } from "lucide-react";
-import { streamOzicChat, type OzicMessage, type OzicSource } from "@/lib/ozicApi";
+import {
+  streamOzicChat,
+  type OzicMessage,
+  type OzicSource,
+  resetSessionId,
+} from "@/lib/ozicApi";
 import MessageBubble, {
   ACTION_ROW_CLASS,
   CopyButton,
@@ -134,6 +139,7 @@ export default function OzicChat() {
     setTurns([]);
     setInput("");
     setStickToBottom(true);
+    resetSessionId();
     sessionStorage.removeItem(STORAGE_KEY_TURNS);
     sessionStorage.removeItem(STORAGE_KEY_STREAMING);
   };
