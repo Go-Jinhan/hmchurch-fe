@@ -15,6 +15,7 @@ import {
 import SectionFade from "@/components/common/SectionFade";
 
 const TRANSCRIPT_URL = "/videos/pastor-intro-final.ko.vtt";
+const POSTER_URL = "/videos/pastor-intro-poster.jpg";
 const PLAYBACK_RATES = [1, 1.25, 1.5, 2] as const;
 
 type TranscriptCue = {
@@ -582,6 +583,7 @@ export default function IntroVideoSection() {
                 crossOrigin="anonymous"
                 playsInline
                 preload="metadata"
+                poster={POSTER_URL}
                 onLoadedMetadata={handleLoadedMetadata}
                 onTimeUpdate={handleTimeUpdate}
                 onPlay={handlePlay}
