@@ -214,13 +214,23 @@ export default function IntroVideoSection() {
 
     const containerRect = container.getBoundingClientRect();
     const cueRect = cue.getBoundingClientRect();
-    const containerCenter = containerRect.top + containerRect.height / 2;
-    const cueCenter = cueRect.top + cueRect.height / 2;
-    const nextScrollTop = container.scrollTop + cueCenter - containerCenter;
+
+    const isMobile = window.innerWidth < 1024;
+
+    let nextScrollTop: number;
+    if (isMobile) {
+      // 모바일: 현재 활성화된 자막이 스크립트 박스 최상단에 오도록 스크롤 (p-3 패딩 12px 감안)
+      nextScrollTop = container.scrollTop + (cueRect.top - containerRect.top) - 12;
+    } else {
+      // 데스크톱: 컨테이너 중앙 정렬 유지
+      const containerCenter = containerRect.top + containerRect.height / 2;
+      const cueCenter = cueRect.top + cueRect.height / 2;
+      nextScrollTop = container.scrollTop + cueCenter - containerCenter;
+    }
 
     container.scrollTo({
       top: Math.max(0, nextScrollTop),
-      behavior: "auto",
+      behavior: isMobile ? "smooth" : "auto",
     });
   }, [activeIndex, transcript.length]);
 
