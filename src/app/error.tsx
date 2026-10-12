@@ -1,13 +1,18 @@
 "use client";
 
+import { useEffect } from "react";
+import { reportBrowserError } from "@/lib/monitoring/browser";
+
 import StatusPage from "@/components/common/StatusPage";
 
 export default function Error({
+  error,
   unstable_retry,
 }: {
   error: Error & { digest?: string };
   unstable_retry: () => void;
 }) {
+  useEffect(() => { reportBrowserError(error); }, [error]);
   return (
     <StatusPage
       status="500"
