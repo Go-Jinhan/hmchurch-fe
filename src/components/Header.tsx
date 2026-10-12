@@ -119,6 +119,27 @@ export default function Header() {
     setIsMobileMenuOpen(true);
   };
 
+  // 모바일 메뉴 열림 시 뒷배경(body/html) 스크롤 차단
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const originalBodyOverflow = document.body.style.overflow;
+    const originalHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = originalBodyOverflow;
+      document.documentElement.style.overflow = originalHtmlOverflow;
+    };
+  }, [isMobileMenuOpen]);
+
+  // 페이지 이동 시 열려 있는 모바일 메뉴 자동 닫기
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
+
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 50) {
@@ -383,21 +404,23 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="relative group/ozic-tooltip">
-            {/* 툴팁 뱃지 — 헤더가 화면 최상단에 고정돼 있어 버튼 아래쪽으로 노출 */}
-            <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 text-[11px] font-semibold text-white dark:text-[#2A1B12] bg-[#583F2F] dark:bg-brand-gold rounded-md opacity-0 -translate-y-1 group-hover/ozic-tooltip:opacity-100 group-hover/ozic-tooltip:translate-y-0 transition-all duration-300 pointer-events-none whitespace-nowrap z-30 shadow-md">
-              분당한마음개혁교회 AI 챗봇입니다
-              {/* 말꼬리 화살표 */}
-              <span className="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-[#583F2F] dark:border-b-brand-gold" />
-            </span>
+          {!pathname?.startsWith("/ozic") && (
+            <div className="relative group/ozic-tooltip">
+              {/* 툴팁 뱃지 — 헤더가 화면 최상단에 고정돼 있어 버튼 아래쪽으로 노출 */}
+              <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 text-[11px] font-semibold text-white dark:text-[#2A1B12] bg-[#583F2F] dark:bg-brand-gold rounded-md opacity-0 -translate-y-1 group-hover/ozic-tooltip:opacity-100 group-hover/ozic-tooltip:translate-y-0 transition-all duration-300 pointer-events-none whitespace-nowrap z-30 shadow-md">
+                분당한마음개혁교회 AI 챗봇입니다
+                {/* 말꼬리 화살표 */}
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-[#583F2F] dark:border-b-brand-gold" />
+              </span>
 
-            <Link
-              href="/ozic"
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold/45 bg-gradient-to-br from-white/70 via-white/35 to-white/15 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-navy shadow-[0_2px_8px_rgba(88,63,47,0.12)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md transition-all duration-300 hover:border-brand-gold/60 hover:text-brand-gold dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] dark:text-brand-grey dark:ring-white/8 dark:hover:text-brand-gold"
-            >
-              OZic AI
-            </Link>
-          </div>
+              <Link
+                href="/ozic"
+                className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold/45 bg-gradient-to-br from-white/70 via-white/35 to-white/15 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-navy shadow-[0_2px_8px_rgba(88,63,47,0.12)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md transition-all duration-300 hover:border-brand-gold/60 hover:text-brand-gold dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] dark:text-brand-grey dark:ring-white/8 dark:hover:text-brand-gold"
+              >
+                OZic AI
+              </Link>
+            </div>
+          )}
 
           <DesktopAuth
             mounted={mounted}
@@ -440,23 +463,24 @@ export default function Header() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
-            {/* 배경 딤드 레이어 */}
+            {/* 배경 딤드 레이어 (배경 터치 제스처 시 뒤쪽 스크롤 원천 차단) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/45 backdrop-blur-xs z-30 lg:hidden"
+              onTouchMove={(e) => e.preventDefault()}
+              className="fixed inset-0 bg-black/45 backdrop-blur-xs z-30 lg:hidden touch-none"
             />
 
-            {/* 실제 메뉴 패널 (오른쪽 배치, 왼쪽 여백 - 드래그 제스처 제거로 흔들림 방지) */}
+            {/* 실제 메뉴 패널 (오른쪽 배치, overscroll-y-contain 및 touch-pan-y로 메뉴 자체만 스크롤되도록 제어) */}
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige/85 dark:bg-brand-navy/85 backdrop-blur-2xl backdrop-saturate-150 z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto shadow-2xl border-l border-white/25 dark:border-white/10"
+              className="fixed right-0 top-0 bottom-0 w-[80%] sm:w-[70%] max-w-[400px] h-full bg-brand-beige/85 dark:bg-brand-navy/85 backdrop-blur-2xl backdrop-saturate-150 z-40 lg:hidden flex flex-col justify-between px-6 pt-24 pb-16 overflow-y-auto overscroll-y-contain touch-pan-y shadow-2xl border-l border-white/25 dark:border-white/10"
             >
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
@@ -702,9 +726,6 @@ export default function Header() {
                     className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
                   >
                     <span>OZic AI</span>
-                    <span className="absolute right-3 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-white/45 dark:bg-white/12 border border-white/60 dark:border-white/20 ring-1 ring-inset ring-white/40 dark:ring-white/10 backdrop-blur-md backdrop-saturate-150 shadow-[0_1.5px_4px_rgba(88,63,47,0.15)] dark:shadow-[0_1.5px_4px_rgba(0,0,0,0.3)] text-[11px] font-black text-brand-navy dark:text-brand-grey select-none">
-                      <span className="leading-none -mt-[0.5px]">?</span>
-                    </span>
                   </Link>
                 </div>
               </motion.div>
