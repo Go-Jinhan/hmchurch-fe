@@ -66,6 +66,7 @@ export default function OzicChat() {
   const deltaFrameRef = useRef<number | null>(null);
   const deltaTargetRef = useRef<number | null>(null);
   const pendingDeltaDrainRef = useRef<(() => void) | null>(null);
+  const presetIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // 첫 질문을 보낼 때 중앙의 입력창이 하단으로 즉시 점프하지 않도록,
   // 브라우저 Web Animations API로 현재 위치에서 새 위치까지 직접 이동시킨다.
@@ -104,11 +105,33 @@ export default function OzicChat() {
   }, [turns, stickToBottom]);
 
   const handleNewChat = () => {
+    // 1. 진행 중인 네트워크 스트림 및 타이머/애니메이션 전면 취소
     abortRef.current?.abort();
+    abortRef.current = null;
+    setIsStreaming(false);
+
+    if (presetIntervalRef.current) {
+      clearInterval(presetIntervalRef.current);
+      presetIntervalRef.current = null;
+    }
+
+    pendingDeltaRef.current = "";
+    deltaTargetRef.current = null;
+    if (deltaFrameRef.current !== null) {
+      cancelAnimationFrame(deltaFrameRef.current);
+      deltaFrameRef.current = null;
+    }
+    pendingDeltaDrainRef.current?.();
+    pendingDeltaDrainRef.current = null;
+
+    welcomeInputTopRef.current = null;
+    welcomeInputAnimationRef.current?.cancel();
+    welcomeInputAnimationRef.current = null;
+
+    // 2. 상태 및 세션 스토리지 안전 초기화
     setTurns([]);
     setInput("");
     setStickToBottom(true);
-    welcomeInputAnimationRef.current?.cancel();
     sessionStorage.removeItem(STORAGE_KEY_TURNS);
     sessionStorage.removeItem(STORAGE_KEY_STREAMING);
   };
@@ -148,6 +171,7 @@ export default function OzicChat() {
 
   const updateTurnAt = (index: number, updater: (turn: ChatTurn) => ChatTurn) => {
     setTurns((prev) => {
+      if (!prev || index < 0 || index >= prev.length || !prev[index]) return prev;
       const next = [...prev];
       next[index] = updater(next[index]);
       return next;
@@ -303,6 +327,7 @@ export default function OzicChat() {
       // 백엔드 이벤트 지연이나 누락 시 프론트엔드 안전망: 질문 주제 기반으로 신학/교리 노트북 보장
       const lastUserMsg = apiMessages[apiMessages.length - 1]?.content ?? "";
       updateTurnAt(targetIndex, (t) => {
+        if (!t) return t;
         // 인사, 역할/자기소개, 교회 일반 안내 등 신학 지식 질문이 아닌 경우 노트북 버튼 노출 차단
         if (!isTheologyQuestion(lastUserMsg)) {
           return { ...t, notebookIds: undefined };
@@ -375,26 +400,24 @@ export default function OzicChat() {
       const fullText = preset.content;
       let currentIndex = isContinuation ? Math.min(partialContent.length, fullText.length) : 0;
 
+      if (presetIntervalRef.current) {
+        clearInterval(presetIntervalRef.current);
+      }
+
       const interval = setInterval(() => {
         currentIndex += 5;
         if (currentIndex >= fullText.length) {
           clearInterval(interval);
-          setTurns((prev) => {
-            const next = [...prev];
-            next[targetModelIndex] = { role: "model", content: fullText };
-            return next;
-          });
+          presetIntervalRef.current = null;
+          updateTurnAt(targetModelIndex, (t) => ({ ...t, role: "model", content: fullText }));
           setIsStreaming(false);
           sessionStorage.setItem(STORAGE_KEY_STREAMING, "false");
         } else {
           const partial = fullText.slice(0, currentIndex);
-          setTurns((prev) => {
-            const next = [...prev];
-            next[targetModelIndex] = { role: "model", content: partial };
-            return next;
-          });
+          updateTurnAt(targetModelIndex, (t) => ({ ...t, role: "model", content: partial }));
         }
       }, 16);
+      presetIntervalRef.current = interval;
       return;
     }
 
@@ -524,32 +547,32 @@ export default function OzicChat() {
       const fullText = preset.content;
       let currentIndex = 0;
 
+      if (presetIntervalRef.current) {
+        clearInterval(presetIntervalRef.current);
+      }
+
       const interval = setInterval(() => {
         currentIndex += 5;
         if (currentIndex >= fullText.length) {
           clearInterval(interval);
-          setTurns((prev) => {
-            const next = [...prev];
-            next[targetModelIndex] = {
-              role: "model",
-              content: fullText,
-            };
-            return next;
-          });
+          presetIntervalRef.current = null;
+          updateTurnAt(targetModelIndex, (t) => ({
+            ...t,
+            role: "model",
+            content: fullText,
+          }));
           setIsStreaming(false);
           sessionStorage.setItem(STORAGE_KEY_STREAMING, "false");
         } else {
           const partial = fullText.slice(0, currentIndex);
-          setTurns((prev) => {
-            const next = [...prev];
-            next[targetModelIndex] = {
-              role: "model",
-              content: partial,
-            };
-            return next;
-          });
+          updateTurnAt(targetModelIndex, (t) => ({
+            ...t,
+            role: "model",
+            content: partial,
+          }));
         }
       }, 16);
+      presetIntervalRef.current = interval;
       return;
     }
 
@@ -803,12 +826,15 @@ export default function OzicChat() {
                       !turn.content ||
                       (isStreaming && isLastModelTurn) ||
                       i === 0 ||
+                      !turns[i - 1] ||
                       turns[i - 1]?.role !== "user"
                     ) {
                       return null;
                     }
 
-                    const userMsg = turns[i - 1].content;
+                    const userMsg = turns[i - 1]?.content || "";
+                    if (!userMsg) return null;
+
                     const isChurchMsg =
                       CHURCH_INFO_CHIPS.includes(userMsg) ||
                       Boolean(PRESET_ANSWERS[userMsg]) ||

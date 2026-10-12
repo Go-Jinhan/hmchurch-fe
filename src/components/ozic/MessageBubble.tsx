@@ -1110,12 +1110,11 @@ export default function MessageBubble({
     );
   }
 
-  // 액션 행(복사/다시 생성)은 여기서 렌더링하지 않는다.
-  // 참고자료 카드까지 포함한 전체 답변의 맨 아래에 와야 하므로 OzicChat이 직접 배치한다.
+  const safeContent = content || "";
   const isDeclined =
-    content.includes("답변을 드릴 수 없습니다") ||
-    content.includes("자료에 해당 내용이 없어") ||
-    content.includes("자료를 찾지 못했습니다");
+    safeContent.includes("답변을 드릴 수 없습니다") ||
+    safeContent.includes("자료에 해당 내용이 없어") ||
+    safeContent.includes("자료를 찾지 못했습니다");
 
   return (
     <div
