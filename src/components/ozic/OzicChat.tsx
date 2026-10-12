@@ -18,6 +18,8 @@ import { PRESET_ANSWERS, CHURCH_INFO_CHIPS, THEOLOGY_CHIPS } from "@/lib/presetA
 import {
   getFallbackNotebookIds,
   isChurchInfoQuestion,
+  isChitchatQuestion,
+  isAboutSelfQuestion,
   isTheologyQuestion,
 } from "@/lib/geminiNotebooksData";
 
@@ -169,11 +171,14 @@ export default function OzicChat() {
     setStickToBottom(true);
   };
 
-  const updateTurnAt = (index: number, updater: (turn: ChatTurn) => ChatTurn) => {
+  const updateTurnAt = (
+    index: number,
+    updater: (turn: ChatTurn, allTurns: ChatTurn[]) => ChatTurn,
+  ) => {
     setTurns((prev) => {
       if (!prev || index < 0 || index >= prev.length || !prev[index]) return prev;
       const next = [...prev];
-      next[index] = updater(next[index]);
+      next[index] = updater(next[index], prev);
       return next;
     });
   };
@@ -285,7 +290,8 @@ export default function OzicChat() {
           onReset: () => resetDelta(targetIndex),
           onNotebook: (ids) => {
             const lastUserMsg = apiMessages[apiMessages.length - 1]?.content ?? "";
-            if (!isTheologyQuestion(lastUserMsg)) return;
+            // 순수 교회 일반 안내(위치/시간표 등)나 순수 인사/자기소개 질문인 경우에만 차단
+            if (isChurchInfoQuestion(lastUserMsg) || isAboutSelfQuestion(lastUserMsg) || isChitchatQuestion(lastUserMsg)) return;
             updateTurnAt(targetIndex, (t) => ({ ...t, notebookIds: ids }));
           },
           onError: (message) => {
@@ -326,15 +332,15 @@ export default function OzicChat() {
       await drainQueuedDeltas();
       // 백엔드 이벤트 지연이나 누락 시 프론트엔드 안전망:
       // 1) 출처 안전망: 후속 질문/심화 요청 등으로 백엔드가 새 출처를 방출하지 않았지만 이전 문맥 지식을 활용한 경우 이전 출처 상속
-      // 2) 노트북 안전망: 질문 주제 기반으로 신학/교리 노트북 보장
+      // 2) 노트북 안전망: 질문 주제 기반 또는 이전 대화 문맥의 신학/교리 노트북 보장
       const lastUserMsg = apiMessages[apiMessages.length - 1]?.content ?? "";
-      updateTurnAt(targetIndex, (t) => {
+      updateTurnAt(targetIndex, (t, currentAllTurns) => {
         if (!t) return t;
         const updatedTurn = { ...t };
 
         if (!updatedTurn.sources || updatedTurn.sources.length === 0) {
           for (let pIdx = targetIndex - 1; pIdx >= 0; pIdx--) {
-            const prevTurn = turns[pIdx];
+            const prevTurn = currentAllTurns[pIdx];
             if (prevTurn && prevTurn.role === "model" && prevTurn.sources && prevTurn.sources.length > 0) {
               updatedTurn.sources = prevTurn.sources;
               break;
@@ -342,14 +348,31 @@ export default function OzicChat() {
           }
         }
 
-        // 인사, 역할/자기소개, 교회 일반 안내 등 신학 지식 질문이 아닌 경우 노트북 버튼 노출 차단
-        if (!isTheologyQuestion(lastUserMsg)) {
+        // 순수 교회 일반 안내, 인사, 역할/자기소개 등 비신학 질문인 경우에만 노트북 차단
+        const isNonTheology =
+          isChurchInfoQuestion(lastUserMsg) ||
+          isAboutSelfQuestion(lastUserMsg) ||
+          isChitchatQuestion(lastUserMsg);
+        if (isNonTheology) {
           return { ...updatedTurn, notebookIds: undefined };
+        }
+
+        // 현재 턴에 노트북 ID가 없으면 직전 모델 턴의 노트북 ID 상속 또는 질문 기반 폴백
+        if (!updatedTurn.notebookIds || updatedTurn.notebookIds.length === 0) {
+          for (let pIdx = targetIndex - 1; pIdx >= 0; pIdx--) {
+            const prevTurn = currentAllTurns[pIdx];
+            if (prevTurn && prevTurn.role === "model" && prevTurn.notebookIds && prevTurn.notebookIds.length > 0) {
+              updatedTurn.notebookIds = prevTurn.notebookIds;
+              break;
+            }
+          }
         }
         if (updatedTurn.notebookIds && updatedTurn.notebookIds.length > 0) return updatedTurn;
         const fallbackIds = getFallbackNotebookIds(lastUserMsg);
-        if (fallbackIds.length === 0) return { ...updatedTurn, notebookIds: undefined };
-        return { ...updatedTurn, notebookIds: fallbackIds };
+        if (fallbackIds.length > 0) {
+          updatedTurn.notebookIds = fallbackIds;
+        }
+        return updatedTurn;
       });
       setIsStreaming(false);
       sessionStorage.setItem(STORAGE_KEY_STREAMING, "false");
@@ -794,6 +817,18 @@ export default function OzicChat() {
                 }
               }
 
+              // 노트북 카드(Gemini Notebook) 역시 이전 모델 턴의 노트북을 상속하여 후속 질문에서도 온전하게 노출
+              let effectiveNotebookIds = turn.notebookIds;
+              if (turn.role === "model" && (!effectiveNotebookIds || effectiveNotebookIds.length === 0)) {
+                for (let prevIdx = i - 1; prevIdx >= 0; prevIdx--) {
+                  const candidate = turns[prevIdx];
+                  if (candidate && candidate.role === "model" && candidate.notebookIds && candidate.notebookIds.length > 0) {
+                    effectiveNotebookIds = candidate.notebookIds;
+                    break;
+                  }
+                }
+              }
+
               const turnBody = (
                 <>
                   <MessageBubble
@@ -801,7 +836,7 @@ export default function OzicChat() {
                     content={turn.content}
                     isStreaming={isStreaming && isLastModelTurn}
                     sources={effectiveSources}
-                    notebookIds={turn.notebookIds}
+                    notebookIds={effectiveNotebookIds}
                     error={turn.error}
                     onEdit={
                       turn.role === "user" && !isStreaming
