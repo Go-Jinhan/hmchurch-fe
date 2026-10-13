@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Mic, SendHorizontal, Square } from "lucide-react";
+import { Mic, Plus, SendHorizontal, Square, X } from "lucide-react";
 import useSpeechRecognition from "@/hooks/useSpeechRecognition";
+import ChatInputMenu from "./ChatInputMenu";
+import { getAgeTier, type AgeTierId } from "@/lib/ozicAgeTiers";
 
 interface ChatInputProps {
   value: string;
@@ -11,6 +13,8 @@ interface ChatInputProps {
   onStop: () => void;
   isStreaming: boolean;
   userHistory?: string[];
+  selectedAge?: AgeTierId;
+  onSelectAge?: (age: AgeTierId) => void;
 }
 
 const MAX_LENGTH = 10000;
@@ -37,6 +41,8 @@ export default function ChatInput({
   onStop,
   isStreaming,
   userHistory = [],
+  selectedAge = "general",
+  onSelectAge,
 }: ChatInputProps) {
   const isCompactViewport = useSyncExternalStore(
     subscribeToCompactViewport,
@@ -45,6 +51,7 @@ export default function ChatInput({
   );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const tempInputRef = useRef<string>("");
 
   const {
@@ -207,13 +214,70 @@ export default function ChatInput({
     }
   };
 
+  const currentTier = getAgeTier(selectedAge);
+
   return (
     <div>
       <div
         data-glass
         onClick={() => textareaRef.current?.focus()}
-        className="flex cursor-pointer items-center gap-1 rounded-2xl border-2 border-brand-gold/40 bg-white/80 p-2 shadow-lg backdrop-blur-md transition-colors focus-within:border-brand-gold dark:border-brand-gold/30 dark:bg-[#3A281C]/90"
+        className="flex cursor-pointer items-center gap-1.5 rounded-2xl border-2 border-brand-gold/40 bg-white/80 p-2 shadow-lg backdrop-blur-md transition-colors focus-within:border-brand-gold dark:border-brand-gold/30 dark:bg-[#3A281C]/90"
       >
+        {/* Gemini 스타일 + / ✕ 버튼 및 메뉴 */}
+        {onSelectAge && (
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsMenuOpen((prev) => !prev);
+              }}
+              disabled={isStreaming}
+              aria-label={isMenuOpen ? "도구 메뉴 닫기" : "도구 및 옵션 열기"}
+              className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl transition-all ${
+                isMenuOpen
+                  ? "bg-brand-gold/20 text-brand-navy rotate-90 dark:bg-brand-gold/30 dark:text-brand-gold-light"
+                  : "text-brand-navy-light/70 hover:bg-black/5 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:bg-white/5 dark:hover:text-brand-beige"
+              }`}
+            >
+              {isMenuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Plus className="h-4 w-4" />
+              )}
+            </button>
+
+            <ChatInputMenu
+              isOpen={isMenuOpen}
+              onClose={() => setIsMenuOpen(false)}
+              selectedAge={selectedAge}
+              onSelectAge={(age) => {
+                onSelectAge(age);
+                setIsMenuOpen(false);
+              }}
+              isCompactViewport={isCompactViewport}
+            />
+          </div>
+        )}
+
+        {/* 선택된 연령대 칩 (일반 모드가 아닐 때 노출) */}
+        {selectedAge !== "general" && onSelectAge && (
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="my-auto flex shrink-0 items-center gap-1 rounded-full border border-brand-gold/50 bg-brand-gold/15 px-2.5 py-1 text-xs font-semibold text-brand-navy select-none dark:border-brand-gold/40 dark:bg-brand-gold/25 dark:text-brand-gold-light animate-in fade-in-0 duration-150"
+          >
+            <span>{currentTier.emoji} {currentTier.badge}</span>
+            <button
+              type="button"
+              onClick={() => onSelectAge("general")}
+              className="ml-0.5 rounded-full p-0.5 hover:bg-black/10 dark:hover:bg-white/20 transition-colors cursor-pointer"
+              aria-label="기본 일반 모드로 변경"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          </div>
+        )}
+
         <textarea
           ref={textareaRef}
           value={value}

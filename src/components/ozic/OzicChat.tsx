@@ -27,6 +27,7 @@ import {
   isAboutSelfQuestion,
   isTheologyQuestion,
 } from "@/lib/geminiNotebooksData";
+import { injectAgePrompt, type AgeTierId } from "@/lib/ozicAgeTiers";
 
 interface ChatTurn {
   role: "user" | "model";
@@ -57,6 +58,7 @@ const STORAGE_KEY_STREAMING = "OZIC_CHAT_IS_STREAMING";
 export default function OzicChat() {
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [input, setInput] = useState("");
+  const [selectedAge, setSelectedAge] = useState<AgeTierId>("general");
   const [isStreaming, setIsStreaming] = useState(false);
   const [stickToBottom, setStickToBottom] = useState(true);
   const [isNoticeOpen, setIsNoticeOpen] = useState(false);
@@ -582,8 +584,9 @@ export default function OzicChat() {
       scrollToBottom();
     });
 
-    // 헬퍼 정적 답변(Preset Answer) 검사 — 존재하는 경우 백엔드 API 호출을 스킵하여 토큰 절약
-    const preset = PRESET_ANSWERS[content];
+    // 헬퍼 정적 답변(Preset Answer) 검사 — 일반 모드(general)일 때만 토큰 절약을 위해 정적 답변을 활용하며,
+    // 특정 연령대 모드가 선택된 경우 해당 눈높이에 맞춘 답변을 생성하도록 모델 스트리밍으로 전달한다.
+    const preset = selectedAge === "general" ? PRESET_ANSWERS[content] : undefined;
     if (preset) {
       setIsStreaming(true);
       sessionStorage.setItem(STORAGE_KEY_STREAMING, "true");
@@ -619,11 +622,12 @@ export default function OzicChat() {
       return;
     }
 
+    const userPrompt = injectAgePrompt(content, selectedAge);
     const apiMessages: OzicMessage[] = [
       ...turns
         .filter((t) => t.content && !t.error)
         .map((t) => ({ role: t.role, content: t.content })),
-      { role: "user" as const, content },
+      { role: "user" as const, content: userPrompt },
     ].slice(-MAX_REQUEST_MESSAGES);
 
     await runStream(apiMessages, targetModelIndex);
@@ -634,11 +638,18 @@ export default function OzicChat() {
     const lastIndex = turns.length - 1;
     if (isStreaming || lastIndex < 0 || turns[lastIndex].role !== "model") return;
 
-    const apiMessages: OzicMessage[] = turns
-      .slice(0, lastIndex)
-      .filter((t) => t.content && !t.error)
-      .map((t) => ({ role: t.role, content: t.content }))
-      .slice(-MAX_REQUEST_MESSAGES);
+    const priorTurns = turns.slice(0, lastIndex);
+    const lastUserTurn = priorTurns[priorTurns.length - 1];
+    if (!lastUserTurn || lastUserTurn.role !== "user") return;
+
+    const userPrompt = injectAgePrompt(lastUserTurn.content, selectedAge);
+    const apiMessages: OzicMessage[] = [
+      ...priorTurns
+        .slice(0, -1)
+        .filter((t) => t.content && !t.error)
+        .map((t) => ({ role: t.role, content: t.content })),
+      { role: "user" as const, content: userPrompt },
+    ].slice(-MAX_REQUEST_MESSAGES);
     if (apiMessages.length === 0) return;
 
     setTurns((prev) => {
@@ -658,11 +669,12 @@ export default function OzicChat() {
     if (isStreaming) return;
 
     const priorTurns = turns.slice(0, index);
+    const userPrompt = injectAgePrompt(newContent, selectedAge);
     const apiMessages: OzicMessage[] = [
       ...priorTurns
         .filter((t) => t.content && !t.error)
         .map((t) => ({ role: t.role, content: t.content })),
-      { role: "user" as const, content: newContent },
+      { role: "user" as const, content: userPrompt },
     ].slice(-MAX_REQUEST_MESSAGES);
 
     const newTurns: ChatTurn[] = [
@@ -998,6 +1010,8 @@ export default function OzicChat() {
             onStop={handleStop}
             isStreaming={isStreaming}
             userHistory={userHistory}
+            selectedAge={selectedAge}
+            onSelectAge={setSelectedAge}
           />
           {/* 입력창 바로 아래 안내 문구 — 질문 이후(!isEmpty)에는 우측 끝에 주의사항 버튼을 함께 노출 */}
           {isEmpty ? (
