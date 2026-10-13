@@ -765,7 +765,7 @@ export default function OzicChat() {
         <div
           className={`mx-auto flex w-full min-w-0 flex-col overflow-x-visible ${
             isEmpty
-              ? "max-w-6xl my-auto shrink-0 sm:translate-y-2 gap-4 py-2 pb-8 sm:gap-6 sm:pb-6"
+              ? "max-w-5xl my-auto shrink-0 gap-4 py-2 pb-8 sm:gap-6 sm:pb-6"
               : "max-w-3xl gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
           }`}
         >
@@ -776,13 +776,13 @@ export default function OzicChat() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
               >
-                <h1 className="text-xl font-black tracking-tight sm:text-2xl md:text-3xl">
+                <h1 className="text-2xl font-black tracking-tight md:text-3xl">
                   <span className="bg-gradient-to-r from-brand-gold via-[#CBA583] to-[#8C603F] bg-clip-text text-transparent dark:from-[#F0D5C1] dark:via-brand-gold dark:to-[#BFA07A]">
                     OZic AI에서 질문해보세요.
                   </span>
                 </h1>
                 {/* 배경 오라 위에 얹히므로 대비를 충분히 확보한다 */}
-                <p className="mt-1 max-w-md text-xs font-medium leading-relaxed text-brand-navy sm:mt-2 sm:text-[15px] dark:text-brand-beige/95">
+                <p className="mt-2 max-w-md text-[13px] font-medium leading-relaxed text-brand-navy sm:mt-2 sm:text-[15px] dark:text-brand-beige/95">
                   신원균 목사님의 유튜브 설교 영상과 네이버 카페 자료를 바탕으로 답변해주는
                   한마음개혁교회 AI 챗봇입니다.
                 </p>
@@ -1026,9 +1026,9 @@ export default function OzicChat() {
 
       {/*
         첫 화면 전용 하단 스페이서. 모바일 및 태블릿은 스페이서를 제거해 입력창이 화면 가장 아래(바닥)로 내려가도록 하고,
-        데스크톱 모드(md 이상)에서 입력창과 주의사항 버튼이 시원하게 위로 올라와 하단 메뉴 전개 공간(250px 이상)을 확보한다.
+        넓은 데스크톱에서만 남는 높이에 비례해 여백을 두며, 질문 영역을 밀어내는 최소 높이는 지정하지 않는다.
       */}
-      {isEmpty && <div className="hidden min-h-0 md:block md:flex-[0.7] md:min-h-[250px]" aria-hidden="true" />}
+      {isEmpty && <div className="hidden min-h-0 xl:block xl:max-h-[120px] xl:flex-[0.25]" aria-hidden="true" />}
 
       <AiNoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
     </motion.div>

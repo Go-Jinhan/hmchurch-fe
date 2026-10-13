@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import {
   INITIAL_THEOLOGY_QUESTIONS,
@@ -8,7 +8,7 @@ import {
 } from "@/data/ozic/theologyQuestions";
 
 const ROTATION_MS = 4500;
-const DESKTOP_QUERY = "(min-width: 1024px)";
+const DESKTOP_QUERY = "(min-width: 1280px)";
 const QUESTION_LABELS = new Map(THEOLOGY_QUESTIONS.map(({ question, label }) => [question as string, label]));
 
 function shuffledQuestions() {
@@ -33,6 +33,51 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
   const [hidden, setHidden] = useState(false);
   const reduceMotion = useReducedMotion();
   const interacting = useRef(false);
+  const cloudRef = useRef<HTMLDivElement>(null);
+  const [positions, setPositions] = useState<Record<string, { left: number; top: number }>>({});
+
+  useLayoutEffect(() => {
+    const cloud = cloudRef.current;
+    if (!cloud) return;
+    const arrange = () => {
+      const available = cloud.clientWidth - 24;
+      const rows: { question: string; width: number }[][] = [[]];
+      let used = 0;
+      for (const question of questions) {
+        const button = [...cloud.querySelectorAll<HTMLButtonElement>("button")]
+          .find((element) => element.title === question);
+        if (!button) continue;
+        const width = button.offsetWidth;
+        if (used && used + 14 + width > available) {
+          rows.push([]);
+          used = 0;
+        }
+        rows[rows.length - 1].push({ question, width });
+        used += (used ? 14 : 0) + width;
+      }
+      const rowStep = rows.length <= 3 ? 50 : 42;
+      const stagger = rows.length <= 3 ? 7 : 3;
+      const top = (cloud.clientHeight - ((rows.length - 1) * rowStep + 30)) / 2;
+      const next: Record<string, { left: number; top: number }> = {};
+      rows.forEach((row, rowIndex) => {
+        const width = row.reduce((sum, item) => sum + item.width, 0) + (row.length - 1) * 14;
+        const slack = (cloud.clientWidth - width) / 2 - 8;
+        const drift = [0.55, -0.7, 0.3, -0.35, 0.65, -0.15][rowIndex % 6];
+        let left = (cloud.clientWidth - width) / 2 + Math.min(40, Math.max(0, slack)) * drift;
+        row.forEach((item, index) => {
+          next[item.question] = { left, top: top + rowIndex * rowStep + ((index + rowIndex) % 3 - 1) * stagger };
+          left += item.width + 14;
+        });
+      });
+      setPositions(next);
+    };
+    arrange();
+    const observer = new ResizeObserver(arrange);
+    observer.observe(cloud);
+    let active = true;
+    void document.fonts.ready.then(() => { if (active) arrange(); });
+    return () => { active = false; observer.disconnect(); };
+  }, [questions]);
 
   useEffect(() => {
     const desktop = window.matchMedia(DESKTOP_QUERY);
@@ -101,7 +146,7 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
   return (
     <section
       aria-label="신앙에 관한 질문"
-      className="w-full max-w-md lg:max-w-6xl"
+      className="w-full max-w-[540px] xl:max-w-[720px]"
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") {
           interacting.current = true;
@@ -124,14 +169,15 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
         }
       }}
     >
-      {/* 모바일은 한 줄짜리 질문을 좌우로 엇갈리고, 데스크톱은 세 열로 확장한다. */}
+      {/* 실제 버튼 너비로 묶고 중심에서 조금씩 어긋나게 배치한다. */}
       <LayoutGroup>
-        <div className="relative grid h-[252px] grid-cols-1 grid-rows-6 items-center gap-y-2 px-2 lg:h-[144px] lg:grid-cols-3 lg:grid-rows-3 lg:gap-x-4">
+        <div ref={cloudRef} className="relative h-[252px] sm:h-[176px] xl:h-[184px]">
           <AnimatePresence mode="popLayout" initial={false}>
-            {questions.map((question, index) => (
+            {questions.map((question) => (
               <motion.button
                 key={question}
                 layout={reduceMotion ? false : "position"}
+                style={positions[question] ?? { left: 0, top: 0, visibility: "hidden" }}
                 type="button"
                 title={question}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 4 }}
@@ -144,7 +190,7 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
                   y: { duration: reduceMotion ? 0 : 0.45 },
                 }}
                 onClick={() => onSelect(question)}
-                className={`block max-w-full cursor-pointer whitespace-nowrap rounded-full border border-brand-gold/35 bg-white/50 px-3 py-1.5 text-[11px] font-medium leading-4 text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-xs dark:bg-[#3A281C]/45 dark:text-brand-grey dark:hover:bg-[#3A281C] ${index % 2 === 0 ? "justify-self-start" : "justify-self-end"} lg:justify-self-center ${index % 3 === 1 ? "lg:mt-2" : ""}`}
+                className="absolute block max-w-full cursor-pointer whitespace-nowrap rounded-full border border-brand-gold/35 bg-white/50 px-3 py-1.5 text-[11px] font-medium leading-4 text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-xs dark:bg-[#3A281C]/45 dark:text-brand-grey dark:hover:bg-[#3A281C]"
               >
                 {QUESTION_LABELS.get(question) ?? question}
               </motion.button>
