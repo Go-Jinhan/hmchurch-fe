@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronRight, UserRound } from "lucide-react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, ChevronRight, UserRound, X } from "lucide-react";
 import { AGE_TIERS, type AgeTierId } from "@/lib/ozicAgeTiers";
 
 interface ChatInputMenuProps {
@@ -24,6 +26,11 @@ export default function ChatInputMenu({
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeSubmenu, setActiveSubmenu] = useState<"age" | null>(null);
   const submenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // 메뉴가 닫힐 때 서브메뉴 상태 초기화
   useEffect(() => {
@@ -32,9 +39,9 @@ export default function ChatInputMenu({
     }
   }, [isOpen]);
 
-  // 바깥 클릭(Click Outside) 및 ESC 키 감지 시 닫기
+  // 바깥 클릭(Click Outside) 및 ESC 키 감지 시 닫기 (데스크톱 전용)
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || isCompactViewport) return;
 
     const handleClickOutside = (e: MouseEvent) => {
       if (
@@ -57,9 +64,9 @@ export default function ChatInputMenu({
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, isCompactViewport, onClose]);
 
-  // 데스크톱 호버 지연 핸들러 (마우스가 서브메뉴로 이동할 때 바로 닫히지 않도록 안전 마진)
+  // 데스크톱 호버 지연 핸들러
   const handleMouseEnterItem = (menu: "age") => {
     if (isCompactViewport) return;
     if (submenuTimeoutRef.current) {
@@ -86,6 +93,98 @@ export default function ChatInputMenu({
 
   if (!isOpen) return null;
 
+  // ==========================================
+  // 1. 모바일 전용: 바텀 시트 (Bottom Sheet) 모달
+  // ==========================================
+  if (isCompactViewport && mounted) {
+    return createPortal(
+      <AnimatePresence>
+        {isOpen && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center select-none">
+            {/* 반투명 어두운 배경 (Backdrop) */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={onClose}
+              className="absolute inset-0 bg-black/60 backdrop-blur-xs"
+            />
+
+            {/* 바텀 시트 패널 */}
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 28, stiffness: 320 }}
+              className="relative z-10 w-full max-w-lg rounded-t-3xl border-t border-brand-gold/40 bg-[#FBF5EB] p-4 pb-8 shadow-2xl dark:border-brand-gold/30 dark:bg-[#2C1D13]"
+            >
+              {/* 상단 드래그 핸들 바 */}
+              <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-brand-navy-light/25 dark:bg-brand-grey/25" />
+
+              {/* 헤더 */}
+              <div className="mb-3 flex items-center justify-between px-2">
+                <div className="flex items-center gap-2">
+                  <UserRound className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
+                  <span className="text-sm font-bold text-brand-navy dark:text-brand-beige">
+                    답변 눈높이 (나이) 선택
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="rounded-full p-1.5 text-brand-navy-light/70 hover:bg-black/5 dark:text-brand-grey/70 dark:hover:bg-white/10 cursor-pointer"
+                  aria-label="닫기"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              {/* 연령대 선택 리스트 */}
+              <div className="space-y-1">
+                {AGE_TIERS.map((tier) => {
+                  const isSelected = selectedAge === tier.id;
+                  return (
+                    <button
+                      key={tier.id}
+                      type="button"
+                      onClick={() => {
+                        onSelectAge(tier.id);
+                        onClose();
+                      }}
+                      className={`flex w-full cursor-pointer items-center justify-between rounded-2xl px-3.5 py-3 text-left transition-colors ${
+                        isSelected
+                          ? "bg-brand-gold/25 font-semibold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light"
+                          : "text-brand-navy hover:bg-black/5 active:bg-black/10 dark:text-brand-beige dark:hover:bg-white/5 dark:active:bg-white/10"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl leading-none">{tier.emoji}</span>
+                        <div className="flex flex-col">
+                          <span className="text-sm font-semibold">{tier.label}</span>
+                          <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
+                            {tier.subLabel}
+                          </span>
+                        </div>
+                      </div>
+                      {isSelected && (
+                        <Check className="h-5 w-5 shrink-0 text-brand-burgundy dark:text-brand-gold-light" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>,
+      document.body
+    );
+  }
+
+  // ==========================================
+  // 2. 데스크톱: 정갈한 우측 서브메뉴 드롭다운
+  // ==========================================
   const positionClass =
     direction === "down"
       ? "top-full left-0 mt-2.5"
@@ -96,16 +195,12 @@ export default function ChatInputMenu({
       ref={containerRef}
       className={`absolute ${positionClass} z-50 select-none animate-in fade-in-0 zoom-in-95 duration-150`}
     >
-      {/* 1차 주 메뉴 (relative 기준점: 서브메뉴가 열려도 위치가 고정됨) */}
+      {/* 1차 주 메뉴 (relative 기준점) */}
       <div className="relative w-48 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl dark:border-brand-gold/25 dark:bg-[#2C1D13]/95">
         {/* 나이 선택 메뉴 항목 */}
         <div
           onMouseEnter={() => handleMouseEnterItem("age")}
           onMouseLeave={handleMouseLeaveItem}
-          onClick={() => {
-            // 모바일/터치에서는 클릭 시 토글
-            setActiveSubmenu((prev) => (prev === "age" ? null : "age"));
-          }}
           className={`group flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
             activeSubmenu === "age"
               ? "bg-brand-gold/15 text-brand-navy font-semibold dark:bg-brand-gold/25 dark:text-brand-beige"
@@ -123,45 +218,8 @@ export default function ChatInputMenu({
           />
         </div>
 
-        {/* 모바일 화면에서 아코디언 형태로 바로 아래 펼쳐지는 서브메뉴 */}
-        {isCompactViewport && activeSubmenu === "age" && (
-          <div className="mt-1 border-t border-brand-gold/20 pt-1 space-y-0.5">
-            {AGE_TIERS.map((tier) => {
-              const isSelected = selectedAge === tier.id;
-              return (
-                <button
-                  key={tier.id}
-                  type="button"
-                  onClick={() => {
-                    onSelectAge(tier.id);
-                    onClose();
-                  }}
-                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
-                    isSelected
-                      ? "bg-brand-gold/20 font-semibold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light"
-                      : "text-brand-navy hover:bg-black/5 dark:text-brand-beige dark:hover:bg-white/5"
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm">{tier.emoji}</span>
-                    <div className="flex flex-col">
-                      <span>{tier.label}</span>
-                      <span className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/60">
-                        {tier.subLabel}
-                      </span>
-                    </div>
-                  </div>
-                  {isSelected && (
-                    <Check className="h-3.5 w-3.5 text-brand-burgundy dark:text-brand-gold-light" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* 데스크톱 우측 플로팅 2차 서브메뉴: 1차 메뉴에 대해 absolute 포지셔닝하여 1차 메뉴 위치 고정 */}
-        {!isCompactViewport && activeSubmenu === "age" && (
+        {/* 데스크톱 우측 플로팅 2차 서브메뉴: 1차 메뉴에 대해 absolute 포지셔닝 */}
+        {activeSubmenu === "age" && (
           <div
             onMouseEnter={handleSubmenuMouseEnter}
             onMouseLeave={handleMouseLeaveItem}
