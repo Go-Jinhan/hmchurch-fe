@@ -1012,6 +1012,7 @@ export default function OzicChat() {
             userHistory={userHistory}
             selectedAge={selectedAge}
             onSelectAge={setSelectedAge}
+            menuDirection={isEmpty ? "down" : "up"}
           />
           {/* 입력창 바로 아래 안내 문구 — 질문 이후(!isEmpty)에는 우측 끝에 주의사항 버튼을 함께 노출 */}
           {isEmpty ? (

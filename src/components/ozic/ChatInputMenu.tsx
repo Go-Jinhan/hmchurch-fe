@@ -10,6 +10,7 @@ interface ChatInputMenuProps {
   selectedAge: AgeTierId;
   onSelectAge: (ageId: AgeTierId) => void;
   isCompactViewport: boolean;
+  direction?: "down" | "up";
 }
 
 export default function ChatInputMenu({
@@ -18,6 +19,7 @@ export default function ChatInputMenu({
   selectedAge,
   onSelectAge,
   isCompactViewport,
+  direction = "down",
 }: ChatInputMenuProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeSubmenu, setActiveSubmenu] = useState<"age" | null>(null);
@@ -84,18 +86,19 @@ export default function ChatInputMenu({
 
   if (!isOpen) return null;
 
+  const positionClass =
+    direction === "down"
+      ? "top-full left-0 mt-2.5"
+      : "bottom-full left-0 mb-2.5";
+
   return (
     <div
       ref={containerRef}
-      className="absolute bottom-full left-0 mb-3 z-50 select-none animate-in fade-in-0 zoom-in-95 duration-150"
+      className={`absolute ${positionClass} z-50 select-none animate-in fade-in-0 zoom-in-95 duration-150`}
     >
       <div className="relative flex items-start gap-1.5">
         {/* 1차 주 메뉴 */}
-        <div className="w-56 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl dark:border-brand-gold/25 dark:bg-[#2C1D13]/95">
-          <div className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider text-brand-navy-light/60 dark:text-brand-grey/50">
-            도구 및 옵션
-          </div>
-
+        <div className="w-48 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl dark:border-brand-gold/25 dark:bg-[#2C1D13]/95">
           {/* 나이 선택 메뉴 항목 */}
           <div
             onMouseEnter={() => handleMouseEnterItem("age")}
@@ -112,7 +115,7 @@ export default function ChatInputMenu({
           >
             <div className="flex items-center gap-2.5">
               <UserRound className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
-              <span>답변 대상 (나이)</span>
+              <span>나이</span>
             </div>
             <ChevronRight
               className={`h-4 w-4 transition-transform text-brand-navy-light/50 dark:text-brand-grey/50 ${
@@ -157,8 +160,6 @@ export default function ChatInputMenu({
               })}
             </div>
           )}
-
-          {/* 추후 추가될 다른 기능들을 위한 확장 안내 (주석 또는 서브 가이드) */}
         </div>
 
         {/* 데스크톱 우측 플로팅 2차 서브메뉴 */}
@@ -166,11 +167,8 @@ export default function ChatInputMenu({
           <div
             onMouseEnter={handleSubmenuMouseEnter}
             onMouseLeave={handleMouseLeaveItem}
-            className="w-64 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/25 dark:bg-[#2C1D13]/95"
+            className="w-60 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/25 dark:bg-[#2C1D13]/95"
           >
-            <div className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider text-brand-navy-light/60 dark:text-brand-grey/50">
-              눈높이 난이도 선택
-            </div>
             <div className="space-y-0.5">
               {AGE_TIERS.map((tier) => {
                 const isSelected = selectedAge === tier.id;

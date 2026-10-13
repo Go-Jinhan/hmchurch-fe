@@ -15,6 +15,7 @@ interface ChatInputProps {
   userHistory?: string[];
   selectedAge?: AgeTierId;
   onSelectAge?: (age: AgeTierId) => void;
+  menuDirection?: "down" | "up";
 }
 
 const MAX_LENGTH = 10000;
@@ -43,6 +44,7 @@ export default function ChatInput({
   userHistory = [],
   selectedAge = "general",
   onSelectAge,
+  menuDirection = "down",
 }: ChatInputProps) {
   const isCompactViewport = useSyncExternalStore(
     subscribeToCompactViewport,
@@ -234,16 +236,16 @@ export default function ChatInput({
               }}
               disabled={isStreaming}
               aria-label={isMenuOpen ? "도구 메뉴 닫기" : "도구 및 옵션 열기"}
-              className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl transition-all ${
+              className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl transition-all ${
                 isMenuOpen
-                  ? "bg-brand-gold/20 text-brand-navy rotate-90 dark:bg-brand-gold/30 dark:text-brand-gold-light"
-                  : "text-brand-navy-light/70 hover:bg-black/5 hover:text-brand-navy dark:text-brand-grey/70 dark:hover:bg-white/5 dark:hover:text-brand-beige"
+                  ? "bg-brand-gold/30 text-brand-navy rotate-90 dark:bg-white/20 dark:text-white"
+                  : "text-brand-navy hover:bg-black/8 dark:text-white dark:hover:bg-white/15"
               }`}
             >
               {isMenuOpen ? (
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" strokeWidth={2.2} />
               ) : (
-                <Plus className="h-4 w-4" />
+                <Plus className="h-5 w-5" strokeWidth={2.2} />
               )}
             </button>
 
@@ -256,6 +258,7 @@ export default function ChatInput({
                 setIsMenuOpen(false);
               }}
               isCompactViewport={isCompactViewport}
+              direction={menuDirection}
             />
           </div>
         )}
