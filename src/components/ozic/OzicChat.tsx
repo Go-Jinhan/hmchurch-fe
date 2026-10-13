@@ -793,7 +793,7 @@ export default function OzicChat() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-                className="mt-5 flex w-full flex-col items-center gap-6 sm:mt-7 sm:gap-10 md:mt-8"
+                className="mt-4 flex w-full flex-col items-center gap-4 sm:mt-6 sm:gap-6 md:mt-6"
               >
                 {/* 상단: 교회 안내 질문 그룹 */}
                 <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-col sm:items-center sm:gap-2">
@@ -1002,11 +1002,11 @@ export default function OzicChat() {
         >
           {/* 첫 화면에서는 입력창 바로 위에 크고 눈에 띄는 주의사항 버튼을 노출 */}
           {isEmpty && (
-            <div className="mb-4 sm:mb-5 flex justify-center">
+            <div className="mb-2 sm:mb-2.5 flex justify-center">
               <button
                 type="button"
                 onClick={() => setIsNoticeOpen(true)}
-                className="ozic-notice-glow relative z-10 cursor-pointer rounded-lg border-2 border-brand-burgundy bg-white/90 px-5 py-2.5 text-sm font-extrabold text-brand-burgundy transition-transform hover:scale-105 dark:bg-[#3A281C]/90 dark:text-brand-burgundy-light"
+                className="ozic-notice-glow relative z-10 cursor-pointer rounded-lg border-2 border-brand-burgundy bg-white/90 px-5 py-2 text-sm font-extrabold text-brand-burgundy transition-transform hover:scale-105 dark:bg-[#3A281C]/90 dark:text-brand-burgundy-light"
               >
                 ⚠️ AI 사용 시 주의사항
               </button>
@@ -1054,9 +1054,9 @@ export default function OzicChat() {
 
       {/*
         첫 화면 전용 하단 스페이서. 모바일 및 태블릿은 스페이서를 제거해 입력창이 화면 가장 아래(바닥)로 내려가도록 하고,
-        데스크톱 모드(md 이상)에서만 입력창 위치가 은은하게 떠오르도록 스페이서를 적용한다.
+        데스크톱 모드(md 이상)에서 입력창과 주의사항 버튼이 시원하게 위로 올라와 하단 메뉴 전개 공간(250px 이상)을 확보한다.
       */}
-      {isEmpty && <div className="hidden min-h-0 md:block md:flex-[0.2]" aria-hidden="true" />}
+      {isEmpty && <div className="hidden min-h-0 md:block md:flex-[0.7] md:min-h-[250px]" aria-hidden="true" />}
 
       <AiNoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
     </motion.div>

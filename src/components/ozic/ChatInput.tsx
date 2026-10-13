@@ -54,7 +54,26 @@ export default function ChatInput({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showMobileLabel, setShowMobileLabel] = useState(false);
+  const mobileLabelTimerRef = useRef<NodeJS.Timeout | null>(null);
   const tempInputRef = useRef<string>("");
+
+  // 모바일에서 연령대가 선택되었을 때, 텍스트 라벨을 2초간 보여준 뒤 아이콘+X만 남기도록 자동 축소
+  useEffect(() => {
+    if (selectedAge && selectedAge !== "general") {
+      setShowMobileLabel(true);
+      if (mobileLabelTimerRef.current) clearTimeout(mobileLabelTimerRef.current);
+      mobileLabelTimerRef.current = setTimeout(() => {
+        setShowMobileLabel(false);
+      }, 2000);
+    } else {
+      setShowMobileLabel(false);
+      if (mobileLabelTimerRef.current) clearTimeout(mobileLabelTimerRef.current);
+    }
+    return () => {
+      if (mobileLabelTimerRef.current) clearTimeout(mobileLabelTimerRef.current);
+    };
+  }, [selectedAge]);
 
   const {
     isSupported: isMicSupported,
@@ -263,22 +282,27 @@ export default function ChatInput({
           </div>
         )}
 
-        {/* 선택된 연령대 칩 (일반 모드가 아닐 때 노출) */}
+        {/* 선택된 연령대 칩: 버튼 자체 클릭 시에도 일반 모드로 해제 */}
         {selectedAge !== "general" && onSelectAge && (
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="my-auto flex shrink-0 items-center gap-1 rounded-full border border-brand-gold/50 bg-brand-gold/15 px-2.5 py-1 text-xs font-semibold text-brand-navy select-none dark:border-brand-gold/40 dark:bg-brand-gold/25 dark:text-brand-gold-light animate-in fade-in-0 duration-150"
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectAge("general");
+            }}
+            title="클릭 시 기본 모드로 변경"
+            aria-label="연령대 모드 해제 (기본 모드로 변경)"
+            className="my-auto flex shrink-0 items-center gap-1 rounded-full border border-brand-gold/50 bg-brand-gold/15 px-2.5 py-1 text-xs font-semibold text-brand-navy select-none transition-all hover:bg-brand-gold/25 active:scale-95 dark:border-brand-gold/40 dark:bg-brand-gold/25 dark:text-brand-gold-light animate-in fade-in-0 duration-150 cursor-pointer"
           >
-            <span>{currentTier.emoji} {currentTier.badge}</span>
-            <button
-              type="button"
-              onClick={() => onSelectAge("general")}
-              className="ml-0.5 rounded-full p-0.5 hover:bg-black/10 dark:hover:bg-white/20 transition-colors cursor-pointer"
-              aria-label="기본 일반 모드로 변경"
-            >
-              <X className="h-3 w-3" />
-            </button>
-          </div>
+            <span>{currentTier.emoji}</span>
+            {/* 데스크톱은 항상 라벨 표시, 모바일은 처음에만 2초간 표시된 후 축소되어 공간 절약 */}
+            {(!isCompactViewport || showMobileLabel) && (
+              <span className="truncate max-w-[120px] transition-all duration-300">
+                {currentTier.badge}
+              </span>
+            )}
+            <X className="h-3 w-3 shrink-0 opacity-70 hover:opacity-100" />
+          </button>
         )}
 
         <textarea
