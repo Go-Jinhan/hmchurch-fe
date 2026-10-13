@@ -322,10 +322,10 @@ export default function ChatInput({
             isListening
               ? "듣고 있습니다. 말씀해 주세요..."
               : isCompactViewport
-                ? "궁금한 점을 질문해 보세요\n(개인정보 입력 주의)"
-                : "성경, 교리, 신학 관련 질문들을 해보세요 (개인정보 입력 주의)"
+                ? "궁금한 점을 질문해 보세요\n(개인정보 입력 주의)."
+                : "성경, 교리, 신학 관련 질문들을 해보세요 (개인정보 입력 주의)."
           }
-          className="max-h-40 min-h-[38px] md:min-h-0 flex-1 cursor-text resize-none bg-transparent px-2 py-1 text-base leading-normal text-brand-navy outline-none placeholder:whitespace-pre-line placeholder:break-keep placeholder:text-[11px] placeholder:leading-tight placeholder:text-brand-navy-light/45 md:text-sm md:py-2 md:placeholder:text-sm md:placeholder:leading-normal dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto overflow-hidden"
+          className="max-h-40 min-h-[42px] md:min-h-0 flex-1 cursor-text resize-none bg-transparent px-2 py-1 text-base leading-normal text-brand-navy outline-none placeholder:whitespace-pre-line placeholder:break-keep placeholder:text-[12px] placeholder:leading-[1.45] placeholder:text-brand-navy-light/45 md:text-sm md:py-2 md:placeholder:text-sm md:placeholder:leading-normal dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto overflow-hidden"
         />
         {/* 미지원 브라우저(사파리 등)에서는 버튼 자체를 숨긴다 */}
         {isMicSupported && (
