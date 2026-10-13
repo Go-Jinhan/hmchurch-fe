@@ -309,7 +309,7 @@ export default function ChatInput({
           </button>
         )}
 
-        {/* 연령대 선택 여부에 따라 모바일 placeholder 줄바꿈 및 글자 크기 분기 */}
+        {/* 모바일에서는 괄호 전체가 두 줄로 정렬되며, 나이 선택 여부에 맞춰 폰트 크기 최적화 */}
         <textarea
           ref={textareaRef}
           value={value}
@@ -323,14 +323,16 @@ export default function ChatInput({
             isListening
               ? "듣고 있습니다. 말씀해 주세요..."
               : isCompactViewport
-                ? selectedAge !== "general"
-                  ? "궁금한 점을 질문해 보세요\n(개인정보 입력 주의)."
-                  : "궁금한 점을 질문해 보세요 (개인정보 입력 주의)."
+                ? "궁금한 점을 질문해 보세요\n(개인정보 입력 주의)."
                 : "성경, 교리, 신학 관련 질문들을 해보세요 (개인정보 입력 주의)."
           }
           className={`max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 text-base leading-normal text-brand-navy outline-none placeholder:text-brand-navy-light/45 md:text-sm md:py-2 md:placeholder:text-sm md:placeholder:leading-normal dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto overflow-hidden ${
-            isCompactViewport && selectedAge !== "general" && !isListening
-              ? "min-h-[42px] py-1 placeholder:whitespace-pre-line placeholder:break-keep placeholder:text-[12px] placeholder:leading-[1.45]"
+            isCompactViewport && !isListening
+              ? `min-h-[42px] py-1 placeholder:whitespace-pre-line placeholder:break-keep placeholder:leading-[1.45] ${
+                  selectedAge !== "general"
+                    ? "placeholder:text-[11.5px]"
+                    : "placeholder:text-[13px]"
+                }`
               : "min-h-0 py-1.5 placeholder:truncate placeholder:text-sm placeholder:leading-normal"
           }`}
         />
