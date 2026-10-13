@@ -55,18 +55,10 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
     await advance();
     assert.deepEqual(await read(), current, '키보드로 선택한 동안 정지');
     await chips.first().evaluate((button) => button.blur());
-    await page.getByRole('button', { name: '질문 자동 전환 멈추기' }).click();
-    await page.mouse.move(0, 0);
-    await page.evaluate(() => document.activeElement.blur());
     await advance();
-    assert.deepEqual(await read(), current, '명시적 일시정지 유지');
-    await page.getByRole('button', { name: '질문 자동 전환 재개' }).click();
-    await page.mouse.move(0, 0);
-    await page.evaluate(() => document.activeElement.blur());
-    await advance();
-    assert.notDeepEqual(await read(), current, '자동 전환 재개');
-
-    await page.getByRole('button', { name: '질문 자동 전환 멈추기' }).click();
+    assert.notDeepEqual(await read(), current, '질문 선택을 벗어나면 자동 전환 재개');
+    assert.equal(await region.getByRole('button').count(), 6, '별도 전환 제어 버튼 없음');
+    await chips.first().focus();
     for (const width of [320, 379, 430, 768, 1024]) {
       await page.setViewportSize({ width, height: 832 });
       await page.waitForTimeout(700);
@@ -77,6 +69,13 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
           bounds.right <= innerWidth && bounds.top >= area.top - 1 && bounds.bottom <= area.bottom + 1;
       }));
       assert.ok(fits, `${width}px에서 질문 영역 넘침 없음`);
+      const pairs = await region.locator('div.relative').evaluateAll((rows) => rows.map((row) => {
+        const buttons = [...row.querySelectorAll('button')];
+        return buttons.length === 2 && buttons[0].getBoundingClientRect().right <= buttons[1].getBoundingClientRect().left + 1;
+      }));
+      assert.equal(pairs.length, 3);
+      assert.ok(pairs.every(Boolean), `${width}px에서 긴 질문도 두 개씩 세 줄 유지`);
+
       const title = await page.locator('h1').boundingBox();
       assert.ok(title.y >= (width >= 768 ? 96 : 80), '제목이 헤더에 가려지지 않음');
       if (width < 640) {
