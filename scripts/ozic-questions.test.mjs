@@ -78,16 +78,11 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
 
       const title = await page.locator('h1').boundingBox();
       assert.ok(title.y >= (width >= 768 ? 96 : 80), '제목이 헤더에 가려지지 않음');
-      if (width < 640) {
-        const church = page.getByRole('button', { name: '📍 위치 및 주차 안내', exact: true });
-        const positions = await church.evaluate((button) => [...button.parentElement.parentElement.querySelectorAll('button')].map((b) => {
-          const r = b.getBoundingClientRect(); return { x: r.x, y: r.y };
-        }));
-        for (let i = 0; i < 6; i += 2) {
-          assert.equal(positions[i].y, positions[i + 1].y);
-          assert.ok(positions[i].x < positions[i + 1].x);
-        }
-      }
+      assert.equal(
+        await page.getByRole('button', { name: /위치 및 주차 안내|주일 및 평일 예배시간|신원균 목사님 소개|교회 및 교단 소개|공식 온라인 채널 안내|연락처 및 상담/ }).count(),
+        0,
+        '첫 화면에 일반 질문을 표시하지 않음',
+      );
     }
 
     let submitted;
