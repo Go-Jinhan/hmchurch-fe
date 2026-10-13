@@ -292,15 +292,19 @@ export default function ChatInput({
             }}
             title="클릭 시 기본 모드로 변경"
             aria-label="연령대 모드 해제 (기본 모드로 변경)"
-            className="my-auto flex shrink-0 items-center gap-1 rounded-full border border-brand-gold/50 bg-brand-gold/15 px-2.5 py-1 text-xs font-semibold text-brand-navy select-none transition-all hover:bg-brand-gold/25 active:scale-95 dark:border-brand-gold/40 dark:bg-brand-gold/25 dark:text-brand-gold-light animate-in fade-in-0 duration-150 cursor-pointer"
+            className="my-auto flex shrink-0 items-center gap-1 rounded-full border border-brand-gold/50 bg-brand-gold/15 px-2.5 py-1 text-xs font-semibold text-brand-navy select-none transition-all duration-300 ease-in-out hover:bg-brand-gold/25 active:scale-95 dark:border-brand-gold/40 dark:bg-brand-gold/25 dark:text-brand-gold-light cursor-pointer overflow-hidden"
           >
-            <span>{currentTier.emoji}</span>
-            {/* 데스크톱은 항상 라벨 표시, 모바일은 처음에만 2초간 표시된 후 축소되어 공간 절약 */}
-            {(!isCompactViewport || showMobileLabel) && (
-              <span className="truncate max-w-[120px] transition-all duration-300">
-                {currentTier.badge}
-              </span>
-            )}
+            <span className="shrink-0">{currentTier.emoji}</span>
+            {/* 데스크톱은 항상 라벨 표시, 모바일은 2초 뒤 부드럽게 0으로 수축 */}
+            <span
+              className={`overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out ${
+                !isCompactViewport || showMobileLabel
+                  ? "max-w-[120px] opacity-100"
+                  : "max-w-0 opacity-0 -mr-1"
+              }`}
+            >
+              {currentTier.badge}
+            </span>
             <X className="h-3 w-3 shrink-0 opacity-70 hover:opacity-100" />
           </button>
         )}
@@ -318,10 +322,10 @@ export default function ChatInput({
             isListening
               ? "듣고 있습니다. 말씀해 주세요..."
               : isCompactViewport
-                ? "궁금한 점을 질문해 보세요 (개인정보 입력 주의)"
+                ? "궁금한 점을 질문해 보세요\n(개인정보 입력 주의)"
                 : "성경, 교리, 신학 관련 질문들을 해보세요 (개인정보 입력 주의)"
           }
-          className="max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 py-2 text-base leading-normal text-brand-navy outline-none placeholder:truncate placeholder:text-xs placeholder:leading-normal placeholder:text-brand-navy-light/40 md:text-sm md:placeholder:text-sm dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto overflow-hidden"
+          className="max-h-40 min-h-[38px] md:min-h-0 flex-1 cursor-text resize-none bg-transparent px-2 py-1 text-base leading-normal text-brand-navy outline-none placeholder:whitespace-pre-line placeholder:break-keep placeholder:text-[11px] placeholder:leading-tight placeholder:text-brand-navy-light/45 md:text-sm md:py-2 md:placeholder:text-sm md:placeholder:leading-normal dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto overflow-hidden"
         />
         {/* 미지원 브라우저(사파리 등)에서는 버튼 자체를 숨긴다 */}
         {isMicSupported && (
