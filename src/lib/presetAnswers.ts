@@ -1,10 +1,12 @@
+import { THEOLOGY_QUESTIONS } from "@/data/ozic/theologyQuestions";
+
 export interface PresetAnswer {
   question: string;
   content: string;
 }
 
 /**
- * 메인 웰컴 화면에 렌더링될 헬퍼 질문 칩 버튼들 목록 (6개 / 6개 완벽 대칭)
+ * 메인 웰컴 화면에 고정 표시할 교회 안내 질문 6개
  */
 export const CHURCH_INFO_CHIPS = [
   "📍 위치 및 주차 안내",
@@ -15,14 +17,7 @@ export const CHURCH_INFO_CHIPS = [
   "📞 연락처 및 상담",
 ];
 
-export const THEOLOGY_CHIPS = [
-  "이신칭의란 무엇인가요?",
-  "웨스트민스터 신앙고백서란?",
-  "7대 교리는 무엇인가요?",
-  "성찬의 의미는 무엇인가요?",
-  "십계명의 의미는 무엇인가요?",
-  "장로교 개혁주의 신학이란?",
-];
+export const THEOLOGY_CHIPS = THEOLOGY_QUESTIONS.map(({ question }) => question);
 
 export const SUGGESTED_HELPER_CHIPS = [
   ...CHURCH_INFO_CHIPS,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, RotateCcw } from "lucide-react";
 import {
   streamOzicChat,
@@ -18,8 +18,9 @@ import MessageBubble, {
 import SourceCards from "./SourceCards";
 import ChatInput from "./ChatInput";
 import AiNoticeModal from "./AiNoticeModal";
+import TheologyQuestions from "./TheologyQuestions";
 
-import { PRESET_ANSWERS, CHURCH_INFO_CHIPS, THEOLOGY_CHIPS } from "@/lib/presetAnswers";
+import { PRESET_ANSWERS, CHURCH_INFO_CHIPS } from "@/lib/presetAnswers";
 import {
   getFallbackNotebookIds,
   isChurchInfoQuestion,
@@ -63,6 +64,8 @@ export default function OzicChat() {
   const [stickToBottom, setStickToBottom] = useState(true);
   const [isNoticeOpen, setIsNoticeOpen] = useState(false);
   const [isRestored, setIsRestored] = useState(false);
+  /** 첫 질문 답변 완료 1분 뒤 하단 'AI 사용 시 주의사항' 버튼 자동 숨김 상태 */
+  const [showBottomNotice, setShowBottomNotice] = useState(true);
   /** 첫 대화 전 — 웰컴 화면과 입력창을 화면 중앙에 배치한다 */
   const isEmpty = turns.length === 0;
 
@@ -76,6 +79,8 @@ export default function OzicChat() {
   const deltaTargetRef = useRef<number | null>(null);
   const pendingDeltaDrainRef = useRef<(() => void) | null>(null);
   const presetIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const bottomNoticeTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const hasStartedNoticeTimerRef = useRef(false);
 
   // 첫 질문을 보낼 때 중앙의 입력창이 하단으로 즉시 점프하지 않도록,
   // 브라우저 Web Animations API로 현재 위치에서 새 위치까지 직접 이동시킨다.
@@ -109,8 +114,8 @@ export default function OzicChat() {
     const el = scrollRef.current;
     if (!el || !stickToBottom) return;
 
-    // 사용자가 하단 부근에 있을 때만 새 답변 텍스트 수신 시 바닥 고정 유지
-    el.scrollTop = el.scrollHeight - el.clientHeight;
+    // 첫 화면은 제목부터 보여주고, 대화 중에는 하단 부근에서만 바닥 고정을 유지한다.
+    el.scrollTop = turns.length === 0 ? 0 : el.scrollHeight - el.clientHeight;
   }, [turns, stickToBottom]);
 
   const handleNewChat = () => {
@@ -123,6 +128,13 @@ export default function OzicChat() {
       clearInterval(presetIntervalRef.current);
       presetIntervalRef.current = null;
     }
+
+    if (bottomNoticeTimerRef.current) {
+      clearTimeout(bottomNoticeTimerRef.current);
+      bottomNoticeTimerRef.current = null;
+    }
+    hasStartedNoticeTimerRef.current = false;
+    setShowBottomNotice(true);
 
     pendingDeltaRef.current = "";
     deltaTargetRef.current = null;
@@ -146,6 +158,28 @@ export default function OzicChat() {
     sessionStorage.removeItem(STORAGE_KEY_STREAMING);
   };
 
+  // 첫 질문에 대한 모델 답변이 완료되면 1분(60초) 뒤 하단 'AI 사용 시 주의사항' 버튼을 숨긴다 (랜딩 페이지 제외)
+  useEffect(() => {
+    if (isEmpty) {
+      if (bottomNoticeTimerRef.current) {
+        clearTimeout(bottomNoticeTimerRef.current);
+        bottomNoticeTimerRef.current = null;
+      }
+      hasStartedNoticeTimerRef.current = false;
+      setShowBottomNotice(true);
+      return;
+    }
+
+    const hasModelAnswer = turns.some((t) => t.role === "model" && Boolean(t.content));
+    if (hasModelAnswer && !isStreaming && !hasStartedNoticeTimerRef.current) {
+      hasStartedNoticeTimerRef.current = true;
+      bottomNoticeTimerRef.current = setTimeout(() => {
+        setShowBottomNotice(false);
+        bottomNoticeTimerRef.current = null;
+      }, 60000); // 1분
+    }
+  }, [isEmpty, turns, isStreaming]);
+
   // 외부(GNB 헤더 등)에서 트리거하는 새 대화 이벤트 수신
   useEffect(() => {
     const handleGlobalNewChat = () => handleNewChat();
@@ -155,11 +189,12 @@ export default function OzicChat() {
     };
   }, []);
 
-  // 페이지 이탈 시 진행 중인 스트림 정리
+  // 페이지 이탈 시 진행 중인 스트림 및 타이머 정리
   useEffect(
     () => () => {
       abortRef.current?.abort();
       if (deltaFrameRef.current !== null) cancelAnimationFrame(deltaFrameRef.current);
+      if (bottomNoticeTimerRef.current) clearTimeout(bottomNoticeTimerRef.current);
     },
     [],
   );
@@ -724,13 +759,13 @@ export default function OzicChat() {
         ref={scrollRef}
         onScroll={handleScroll}
         className={`relative z-10 min-w-0 flex-1 overscroll-x-none touch-pan-y px-3 md:px-6 ${
-          isEmpty ? "flex flex-col justify-center overflow-y-auto overflow-x-hidden" : "overflow-x-visible overflow-y-auto"
+          isEmpty ? "flex flex-col overflow-y-auto overflow-x-hidden" : "overflow-x-visible overflow-y-auto"
         }`}
       >
         <div
           className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-visible ${
             isEmpty
-              ? "my-auto translate-y-1 sm:translate-y-2 gap-4 py-2 pb-4 sm:gap-6 sm:pb-6"
+              ? "my-auto shrink-0 sm:translate-y-2 gap-4 py-2 pb-8 sm:gap-6 sm:pb-6"
               : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
           }`}
         >
@@ -758,7 +793,7 @@ export default function OzicChat() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-                className="mt-5 flex w-full flex-col items-center gap-3 sm:mt-7 sm:w-auto sm:gap-6 md:mt-8"
+                className="mt-5 flex w-full flex-col items-center gap-9 sm:mt-7 sm:gap-10 md:mt-8"
               >
                 {/* 상단: 교회 안내 질문 그룹 */}
                 <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-col sm:items-center sm:gap-2">
@@ -788,33 +823,7 @@ export default function OzicChat() {
                   </div>
                 </div>
 
-                {/* 하단: 신학 및 교리 질문 그룹 */}
-                <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-col sm:items-center sm:gap-2">
-                  <div className="contents sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
-                    {THEOLOGY_CHIPS.slice(0, 3).map((question) => (
-                      <button
-                        key={question}
-                        type="button"
-                        onClick={() => handleSend(question)}
-                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 min-w-0 px-2 py-1 text-[11px] font-semibold leading-4 sm:px-3.5 sm:py-1.5 sm:text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
-                      >
-                        {question}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="contents sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
-                    {THEOLOGY_CHIPS.slice(3, 6).map((question) => (
-                      <button
-                        key={question}
-                        type="button"
-                        onClick={() => handleSend(question)}
-                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 min-w-0 px-2 py-1 text-[11px] font-semibold leading-4 sm:px-3.5 sm:py-1.5 sm:text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
-                      >
-                        {question}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <TheologyQuestions onSelect={handleSend} />
               </motion.div>
             </div>
           ) : (
@@ -955,7 +964,7 @@ export default function OzicChat() {
                 <div
                   key={i}
                   className={`group/msg flex flex-col gap-2.5 ${
-                    turn.role === "model" ? "w-full min-w-0 max-w-[92%] items-start" : "min-w-0"
+                    turn.role === "model" ? "w-full min-w-0 max-w-full items-start" : "min-w-0"
                   }`}
                 >
                   {turnBody}
@@ -1014,23 +1023,30 @@ export default function OzicChat() {
             onSelectAge={setSelectedAge}
             menuDirection={isEmpty ? "down" : "up"}
           />
-          {/* 입력창 바로 아래 안내 문구 — 질문 이후(!isEmpty)에는 우측 끝에 주의사항 버튼을 함께 노출 */}
+          {/* 입력창 바로 아래 안내 문구 — 질문 이후(!isEmpty)에는 우측 하단(안내 문구 옆)에 주의사항 버튼을 함께 노출 (답변 후 1분 뒤 자동 소멸) */}
           {isEmpty ? (
             <p className="mt-2 text-center text-[11px] text-brand-navy-light/75 dark:text-brand-grey/70">
               OZic AI는 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
             </p>
           ) : (
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-3 text-[11px]">
-              <p className="text-brand-navy-light/50 dark:text-brand-grey/50">
+            <div className="mt-2 flex items-end justify-between gap-2.5 px-2 text-[11px] sm:px-3">
+              <p className="min-w-0 flex-1 break-keep text-[11px] leading-snug text-brand-navy-light/50 dark:text-brand-grey/50">
                 OZic AI는 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
               </p>
-              <button
-                type="button"
-                onClick={() => setIsNoticeOpen(true)}
-                className="shrink-0 cursor-pointer rounded-md border border-brand-burgundy/50 bg-white/70 px-2.5 py-1 font-bold text-brand-burgundy transition-colors hover:border-brand-burgundy hover:bg-white dark:bg-[#3A281C]/70 dark:text-brand-burgundy-light dark:hover:bg-[#3A281C]"
-              >
-                ⚠️ AI 사용 시 주의사항
-              </button>
+              <AnimatePresence>
+                {showBottomNotice && (
+                  <motion.button
+                    key="bottom-ai-notice-btn"
+                    initial={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.25 } }}
+                    type="button"
+                    onClick={() => setIsNoticeOpen(true)}
+                    className="shrink-0 cursor-pointer rounded-md border border-brand-burgundy/50 bg-white/70 px-2 py-1 text-[10.5px] font-bold text-brand-burgundy transition-colors hover:border-brand-burgundy hover:bg-white dark:bg-[#3A281C]/70 dark:text-brand-burgundy-light dark:hover:bg-[#3A281C] sm:px-2.5 sm:text-[11px]"
+                  >
+                    ⚠️ AI 사용 시 주의사항
+                  </motion.button>
+                )}
+              </AnimatePresence>
             </div>
           )}
         </motion.div>
@@ -1040,7 +1056,7 @@ export default function OzicChat() {
         첫 화면 전용 하단 스페이서. 모바일 및 태블릿은 스페이서를 제거해 입력창이 화면 가장 아래(바닥)로 내려가도록 하고,
         데스크톱 모드(md 이상)에서만 입력창 위치가 은은하게 떠오르도록 스페이서를 적용한다.
       */}
-      {isEmpty && <div className="hidden min-h-0 md:block md:flex-[0.55]" aria-hidden="true" />}
+      {isEmpty && <div className="hidden min-h-0 md:block md:flex-[0.2]" aria-hidden="true" />}
 
       <AiNoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
     </motion.div>
