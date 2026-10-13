@@ -763,10 +763,10 @@ export default function OzicChat() {
         }`}
       >
         <div
-          className={`mx-auto flex w-full min-w-0 max-w-3xl flex-col overflow-x-visible ${
+          className={`mx-auto flex w-full min-w-0 flex-col overflow-x-visible ${
             isEmpty
-              ? "my-auto shrink-0 sm:translate-y-2 gap-4 py-2 pb-8 sm:gap-6 sm:pb-6"
-              : "gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
+              ? "max-w-6xl my-auto shrink-0 sm:translate-y-2 gap-4 py-2 pb-8 sm:gap-6 sm:pb-6"
+              : "max-w-3xl gap-3 pb-4 pt-3 md:gap-4 md:pb-6 md:pt-4"
           }`}
         >
           {isEmpty ? (
