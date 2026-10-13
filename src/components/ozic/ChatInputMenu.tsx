@@ -96,78 +96,78 @@ export default function ChatInputMenu({
       ref={containerRef}
       className={`absolute ${positionClass} z-50 select-none animate-in fade-in-0 zoom-in-95 duration-150`}
     >
-      <div className="relative flex items-start gap-1.5">
-        {/* 1차 주 메뉴 */}
-        <div className="w-48 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl dark:border-brand-gold/25 dark:bg-[#2C1D13]/95">
-          {/* 나이 선택 메뉴 항목 */}
-          <div
-            onMouseEnter={() => handleMouseEnterItem("age")}
-            onMouseLeave={handleMouseLeaveItem}
-            onClick={() => {
-              // 모바일/터치에서는 클릭 시 토글
-              setActiveSubmenu((prev) => (prev === "age" ? null : "age"));
-            }}
-            className={`group flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
-              activeSubmenu === "age"
-                ? "bg-brand-gold/15 text-brand-navy font-semibold dark:bg-brand-gold/25 dark:text-brand-beige"
-                : "text-brand-navy hover:bg-black/5 dark:text-brand-beige dark:hover:bg-white/5"
-            }`}
-          >
-            <div className="flex items-center gap-2.5">
-              <UserRound className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
-              <span>나이</span>
-            </div>
-            <ChevronRight
-              className={`h-4 w-4 transition-transform text-brand-navy-light/50 dark:text-brand-grey/50 ${
-                activeSubmenu === "age" ? "translate-x-0.5 text-brand-gold" : ""
-              }`}
-            />
+      {/* 1차 주 메뉴 (relative 기준점: 서브메뉴가 열려도 위치가 고정됨) */}
+      <div className="relative w-48 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl dark:border-brand-gold/25 dark:bg-[#2C1D13]/95">
+        {/* 나이 선택 메뉴 항목 */}
+        <div
+          onMouseEnter={() => handleMouseEnterItem("age")}
+          onMouseLeave={handleMouseLeaveItem}
+          onClick={() => {
+            // 모바일/터치에서는 클릭 시 토글
+            setActiveSubmenu((prev) => (prev === "age" ? null : "age"));
+          }}
+          className={`group flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
+            activeSubmenu === "age"
+              ? "bg-brand-gold/15 text-brand-navy font-semibold dark:bg-brand-gold/25 dark:text-brand-beige"
+              : "text-brand-navy hover:bg-black/5 dark:text-brand-beige dark:hover:bg-white/5"
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            <UserRound className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
+            <span>나이</span>
           </div>
-
-          {/* 모바일 화면에서 아코디언 형태로 바로 아래 펼쳐지는 서브메뉴 */}
-          {isCompactViewport && activeSubmenu === "age" && (
-            <div className="mt-1 border-t border-brand-gold/20 pt-1 space-y-0.5">
-              {AGE_TIERS.map((tier) => {
-                const isSelected = selectedAge === tier.id;
-                return (
-                  <button
-                    key={tier.id}
-                    type="button"
-                    onClick={() => {
-                      onSelectAge(tier.id);
-                      onClose();
-                    }}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
-                      isSelected
-                        ? "bg-brand-gold/20 font-semibold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light"
-                        : "text-brand-navy hover:bg-black/5 dark:text-brand-beige dark:hover:bg-white/5"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm">{tier.emoji}</span>
-                      <div className="flex flex-col">
-                        <span>{tier.label}</span>
-                        <span className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/60">
-                          {tier.subLabel}
-                        </span>
-                      </div>
-                    </div>
-                    {isSelected && (
-                      <Check className="h-3.5 w-3.5 text-brand-burgundy dark:text-brand-gold-light" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <ChevronRight
+            className={`h-4 w-4 transition-transform text-brand-navy-light/50 dark:text-brand-grey/50 ${
+              activeSubmenu === "age" ? "translate-x-0.5 text-brand-gold" : ""
+            }`}
+          />
         </div>
 
-        {/* 데스크톱 우측 플로팅 2차 서브메뉴 */}
+        {/* 모바일 화면에서 아코디언 형태로 바로 아래 펼쳐지는 서브메뉴 */}
+        {isCompactViewport && activeSubmenu === "age" && (
+          <div className="mt-1 border-t border-brand-gold/20 pt-1 space-y-0.5">
+            {AGE_TIERS.map((tier) => {
+              const isSelected = selectedAge === tier.id;
+              return (
+                <button
+                  key={tier.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectAge(tier.id);
+                    onClose();
+                  }}
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
+                    isSelected
+                      ? "bg-brand-gold/20 font-semibold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light"
+                      : "text-brand-navy hover:bg-black/5 dark:text-brand-beige dark:hover:bg-white/5"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm">{tier.emoji}</span>
+                    <div className="flex flex-col">
+                      <span>{tier.label}</span>
+                      <span className="text-[10px] text-brand-navy-light/60 dark:text-brand-grey/60">
+                        {tier.subLabel}
+                      </span>
+                    </div>
+                  </div>
+                  {isSelected && (
+                    <Check className="h-3.5 w-3.5 text-brand-burgundy dark:text-brand-gold-light" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* 데스크톱 우측 플로팅 2차 서브메뉴: 1차 메뉴에 대해 absolute 포지셔닝하여 1차 메뉴 위치 고정 */}
         {!isCompactViewport && activeSubmenu === "age" && (
           <div
             onMouseEnter={handleSubmenuMouseEnter}
             onMouseLeave={handleMouseLeaveItem}
-            className="w-60 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/25 dark:bg-[#2C1D13]/95"
+            className={`absolute left-full ml-1.5 w-60 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/25 dark:bg-[#2C1D13]/95 ${
+              direction === "up" ? "bottom-0" : "top-0"
+            }`}
           >
             <div className="space-y-0.5">
               {AGE_TIERS.map((tier) => {
