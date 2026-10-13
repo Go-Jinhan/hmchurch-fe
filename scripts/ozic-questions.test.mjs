@@ -14,7 +14,7 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
     // 브라우저의 실제 애니메이션 시간은 유지하고, 질문 교체 간격만 단축한다.
     await page.addInitScript(() => {
       const interval = window.setInterval.bind(window);
-      window.setInterval = (callback, delay, ...args) => interval(callback, delay === 8000 ? 1200 : delay, ...args);
+      window.setInterval = (callback, delay, ...args) => interval(callback, delay === 4500 ? 1200 : delay, ...args);
     });
     await page.goto(`${baseUrl}/ozic`);
     const region = page.getByRole('region', { name: '신앙에 관한 질문' });
@@ -59,7 +59,7 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
     assert.notDeepEqual(await read(), current, '질문 선택을 벗어나면 자동 전환 재개');
     assert.equal(await region.getByRole('button').count(), 6, '별도 전환 제어 버튼 없음');
     await chips.first().focus();
-    for (const width of [320, 379, 430, 768, 1024]) {
+    for (const width of [320, 379, 430, 768, 1024, 1440, 379]) {
       await page.setViewportSize({ width, height: 832 });
       await page.waitForTimeout(700);
       const fits = await chips.evaluateAll((buttons) => buttons.every((button) => {
@@ -69,12 +69,22 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
           bounds.right <= innerWidth && bounds.top >= area.top - 1 && bounds.bottom <= area.bottom + 1;
       }));
       assert.ok(fits, `${width}px에서 질문 영역 넘침 없음`);
-      const pairs = await region.locator('div.relative').evaluateAll((rows) => rows.map((row) => {
-        const buttons = [...row.querySelectorAll('button')];
-        return buttons.length === 2 && buttons[0].getBoundingClientRect().right <= buttons[1].getBoundingClientRect().left + 1;
+      const expectedCount = width >= 1024 ? 9 : 6;
+      assert.equal(await chips.count(), expectedCount, `${width}px 질문 개수`);
+      const bounds = await chips.evaluateAll((buttons) => buttons.map((button) => {
+        const r = button.getBoundingClientRect();
+        return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, height: r.height };
       }));
-      assert.equal(pairs.length, 3);
-      assert.ok(pairs.every(Boolean), `${width}px에서 긴 질문도 두 개씩 세 줄 유지`);
+      assert.ok(bounds.every((r) => r.height <= 31), '질문은 모두 한 줄 높이 유지');
+      for (let i = 0; i < bounds.length; i++) {
+        for (let j = i + 1; j < bounds.length; j++) {
+          const a = bounds[i], b = bounds[j];
+          assert.ok(a.right <= b.x + 1 || b.right <= a.x + 1 || a.bottom <= b.y + 1 || b.bottom <= a.y + 1, '질문끼리 겹치지 않음');
+        }
+      }
+      if (width >= 1024) {
+        assert.ok(Math.max(...bounds.map((r) => r.bottom)) - Math.min(...bounds.map((r) => r.y)) <= 144, '데스크톱 높이 유지');
+      }
 
       const title = await page.locator('h1').boundingBox();
       assert.ok(title.y >= (width >= 768 ? 96 : 80), '제목이 헤더에 가려지지 않음');
@@ -100,7 +110,7 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
     const reduced = await browser.newPage({ reducedMotion: 'reduce' });
     await reduced.addInitScript(() => {
       const interval = window.setInterval.bind(window);
-      window.setInterval = (callback, delay, ...args) => interval(callback, delay === 8000 ? 1200 : delay, ...args);
+      window.setInterval = (callback, delay, ...args) => interval(callback, delay === 4500 ? 1200 : delay, ...args);
     });
     await reduced.goto(`${baseUrl}/ozic`);
     const reducedChips = reduced.locator('section[aria-label="신앙에 관한 질문"] button[title]');
