@@ -793,7 +793,7 @@ export default function OzicChat() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-                className="mt-5 flex w-full flex-col items-center gap-9 sm:mt-7 sm:gap-10 md:mt-8"
+                className="mt-5 flex w-full flex-col items-center gap-6 sm:mt-7 sm:gap-10 md:mt-8"
               >
                 {/* 상단: 교회 안내 질문 그룹 */}
                 <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-col sm:items-center sm:gap-2">

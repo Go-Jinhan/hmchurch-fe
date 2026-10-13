@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import {
   INITIAL_THEOLOGY_QUESTIONS,
   THEOLOGY_QUESTIONS,
@@ -22,7 +21,6 @@ function shuffledQuestions() {
 
 export default function TheologyQuestions({ onSelect }: { onSelect: (question: string) => void }) {
   const [questions, setQuestions] = useState<string[]>(INITIAL_THEOLOGY_QUESTIONS);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -48,7 +46,7 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
   }, []);
 
   useEffect(() => {
-    if (paused || hovered || focused || hidden || reduceMotion) return;
+    if (hovered || focused || hidden || reduceMotion) return;
 
     const timer = window.setInterval(() => {
       if (interacting.current || document.hidden) return;
@@ -64,7 +62,7 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
     }, ROTATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [paused, hovered, focused, hidden, reduceMotion, questions]);
+  }, [hovered, focused, hidden, reduceMotion, questions]);
 
   return (
     <section
@@ -92,45 +90,41 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
         }
       }}
     >
-      {/* 질문 길이가 바뀌어도 제목과 입력창이 움직이지 않도록 높이를 확보한다. */}
-      <div className="flex h-[252px] flex-wrap content-center items-center justify-center gap-x-2 gap-y-2 px-1 sm:h-[160px]">
-        {questions.map((question, index) => (
-          <motion.div
-            key={index}
-            layout={reduceMotion ? false : "position"}
-            transition={{ duration: 0.45, ease: "easeInOut" }}
-            className={`max-w-full ${index % 3 === 1 ? "mt-2" : index % 3 === 2 ? "mb-1" : ""}`}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.button
-                key={question}
-                type="button"
-                title={question}
-                initial={reduceMotion ? false : { opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
-                transition={{ duration: 0.35 }}
-                onClick={() => onSelect(question)}
-                className="block max-w-full cursor-pointer rounded-full border border-brand-gold/35 bg-white/50 px-3 py-1.5 text-[11px] font-medium leading-4 text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-xs dark:bg-[#3A281C]/45 dark:text-brand-grey dark:hover:bg-[#3A281C]"
-              >
-                {QUESTION_LABELS.get(question) ?? question}
-              </motion.button>
-            </AnimatePresence>
-          </motion.div>
-        ))}
-      </div>
-      {!reduceMotion && (
-        <button
-          type="button"
-          aria-label={paused ? "질문 자동 전환 재개" : "질문 자동 전환 멈추기"}
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-          className="mx-auto mt-1 flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-[10px] text-brand-navy-light/70 hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-brand-gold dark:text-brand-grey/75 dark:hover:text-brand-grey"
-        >
-          {paused ? <Play size={10} aria-hidden="true" /> : <Pause size={10} aria-hidden="true" />}
-          {paused ? "자동 전환 멈춤" : "질문 둘러보기"}
-        </button>
-      )}
+      {/* 두 질문씩 세 줄을 유지하되, 문장 길이에 따라 폭과 중심이 자연스럽게 달라진다. */}
+      <LayoutGroup>
+        <div className="flex h-[180px] flex-col justify-center px-1 sm:h-[144px]">
+          {[0, 2, 4].map((start) => (
+            <div
+              key={start}
+              className="relative flex h-1/3 items-center justify-center gap-2"
+            >
+              <AnimatePresence mode="popLayout" initial={false}>
+                {questions.slice(start, start + 2).map((question, index) => (
+                  <motion.button
+                    key={question}
+                    layout={reduceMotion ? false : "position"}
+                    type="button"
+                    title={question}
+                    initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96 }}
+                    transition={{
+                      layout: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+                      opacity: { duration: reduceMotion ? 0 : 0.3 },
+                      scale: { duration: reduceMotion ? 0 : 0.45 },
+                      y: { duration: reduceMotion ? 0 : 0.45 },
+                    }}
+                    onClick={() => onSelect(question)}
+                    className={`block min-w-0 max-w-[calc(50%-4px)] shrink-0 cursor-pointer text-balance break-keep rounded-full border border-brand-gold/35 bg-white/50 px-3 py-1.5 text-[11px] font-medium leading-4 text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-xs dark:bg-[#3A281C]/45 dark:text-brand-grey dark:hover:bg-[#3A281C] ${index === (start / 2) % 2 ? "mt-2" : "mb-1"}`}
+                  >
+                    {QUESTION_LABELS.get(question) ?? question}
+                  </motion.button>
+                ))}
+              </AnimatePresence>
+            </div>
+          ))}
+        </div>
+      </LayoutGroup>
     </section>
   );
 }
