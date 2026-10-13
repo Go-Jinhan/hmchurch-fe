@@ -4,374 +4,342 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
   allDoctrinesList,
-  westminsterShorterCatechism,
-  heidelbergCatechism,
   westminsterConfession,
+  belgicConfession,
+  dortCanons,
+  secondHelveticConfession,
+  westminsterShorterCatechism,
+  westminsterLargerCatechism,
+  heidelbergCatechism,
+  genevaCatechism,
+  apostlesCreed,
+  niceneCreed,
+  chalcedonianCreed,
+  athanasianCreed,
 } from '@/data/doctrines';
-import PageHeader from '@/components/common/PageHeader';
-import AncientBookHub from '@/components/doctrines/AncientBookHub';
-import { Search, BookOpen, Scroll, CheckCircle2, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { Search, ArrowRight } from 'lucide-react';
 
 export default function DoctrinesHubPage() {
   const [searchQuery, setSearchQuery] = useState('');
 
-  // 검색 결과 집계
+  // 12대 표준문서 전체 본문 검색
   const searchResults = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     if (!query) return null;
 
-    // 신앙고백서 검색
-    const confessionMatches = westminsterConfession.chapters.flatMap((chap) =>
-      chap.articles
-        .filter((art) => art.content.toLowerCase().includes(query))
-        .map((art) => ({
-          title: `제 ${chap.chapterNumber}장 ${chap.chapterTitle.split(':')[1]?.trim() || ''} · ${art.articleNumber}항`,
-          question: `제 ${chap.chapterNumber}장 ${art.articleNumber}항`,
-          answer: art.content,
-          source: '웨스트민스터 신앙고백서',
-          url: `/doctrines/confessions/westminster-confession#chapter-${chap.chapterNumber}`,
-        }))
-    );
+    const results: Array<{
+      source: string;
+      title: string;
+      content: string;
+      url: string;
+    }> = [];
 
-    // 소요리문답 검색
-    const shorterMatches = westminsterShorterCatechism.groups.flatMap((g) =>
-      g.items
-        .filter(
-          (item) =>
+    // 1. 신앙고백서 검색 (웨스트민스터, 벨직, 도르트, 제2스위스)
+    const confessions = [
+      { doc: westminsterConfession, name: '웨스트민스터 신앙고백서', path: 'westminster-confession' },
+      { doc: belgicConfession, name: '벨직 신앙고백서', path: 'belgic' },
+      { doc: dortCanons, name: '도르트 신조', path: 'dort' },
+      { doc: secondHelveticConfession, name: '제2 스위스 신앙고백서', path: 'second-helvetic' },
+    ];
+
+    confessions.forEach(({ doc, name, path }) => {
+      doc.chapters.forEach((chap) => {
+        chap.articles.forEach((art) => {
+          if (
+            art.content.toLowerCase().includes(query) ||
+            chap.chapterTitle.toLowerCase().includes(query) ||
+            (art.articleTitle && art.articleTitle.toLowerCase().includes(query))
+          ) {
+            results.push({
+              source: name,
+              title: `${chap.chapterTitle} · ${art.articleNumber}항`,
+              content: art.content,
+              url: `/doctrines/confessions/${path}#chapter-${chap.chapterNumber}`,
+            });
+          }
+        });
+      });
+    });
+
+    // 2. 교리문답 검색 (소요리, 대요리, 하이델베르크, 제네바)
+    const catechisms = [
+      { doc: westminsterShorterCatechism, name: '웨스트민스터 소요리문답', path: 'westminster-shorter' },
+      { doc: westminsterLargerCatechism, name: '웨스트민스터 대요리문답', path: 'westminster-larger' },
+      { doc: heidelbergCatechism, name: '하이델베르크 요리문답', path: 'heidelberg' },
+      { doc: genevaCatechism, name: '제네바 요리문답', path: 'geneva' },
+    ];
+
+    catechisms.forEach(({ doc, name, path }) => {
+      doc.groups.forEach((group) => {
+        group.items.forEach((item) => {
+          if (
             item.question.toLowerCase().includes(query) ||
             item.answer.toLowerCase().includes(query) ||
             item.number.toString() === query.replace(/[^0-9]/g, '')
-        )
-        .map((item) => ({
-          title: `제 ${item.number}문`,
-          question: item.question,
-          answer: item.answer,
-          source: '웨스트민스터 소요리문답',
-          url: `/doctrines/catechisms/westminster-shorter#item-${item.number}`,
-        }))
-    );
+          ) {
+            results.push({
+              source: name,
+              title: `제 ${item.number}문: ${item.question}`,
+              content: item.answer,
+              url: `/doctrines/catechisms/${path}#item-${item.number}`,
+            });
+          }
+        });
+      });
+    });
 
-    // 하이델베르크 검색
-    const heidelbergMatches = heidelbergCatechism.groups.flatMap((g) =>
-      g.items
-        .filter(
-          (item) =>
-            item.question.toLowerCase().includes(query) ||
-            item.answer.toLowerCase().includes(query) ||
-            item.number.toString() === query.replace(/[^0-9]/g, '')
-        )
-        .map((item) => ({
-          title: `제 ${item.number}문`,
-          question: item.question,
-          answer: item.answer,
-          source: '하이델베르크 요리문답',
-          url: `/doctrines/catechisms/heidelberg#item-${item.number}`,
-        }))
-    );
+    // 3. 고대 신경 검색 (사도신경, 니케아, 칼케돈, 아타나시우스)
+    const creeds = [
+      { doc: apostlesCreed, name: '사도신경', path: 'apostles' },
+      { doc: niceneCreed, name: '니케아 신경', path: 'nicene' },
+      { doc: chalcedonianCreed, name: '칼케돈 신경', path: 'chalcedon' },
+      { doc: athanasianCreed, name: '아타나시우스 신경', path: 'athanasian' },
+    ];
 
-    return [...confessionMatches, ...shorterMatches, ...heidelbergMatches];
+    creeds.forEach(({ doc, name, path }) => {
+      if (doc.content.toLowerCase().includes(query) || doc.title.toLowerCase().includes(query)) {
+        results.push({
+          source: name,
+          title: doc.title,
+          content: doc.content,
+          url: `/doctrines/creeds/${path}`,
+        });
+      }
+    });
+
+    return results;
   }, [searchQuery]);
 
-  const confessions = allDoctrinesList.filter((d) => d.category === 'confession');
-  const catechisms = allDoctrinesList.filter((d) => d.category === 'catechism');
-  const creeds = allDoctrinesList.filter((d) => d.category === 'creed');
+  const creedsList = allDoctrinesList.filter((d) => d.category === 'creed');
+  const confessionsList = allDoctrinesList.filter((d) => d.category === 'confession');
+  const catechismsList = allDoctrinesList.filter((d) => d.category === 'catechism');
 
   return (
-    <div className="w-full min-h-screen bg-brand-beige dark:bg-[#2A1B12] pt-28 pb-32">
-      {/* 1. Header Banner (교회 시그니처 PageHeader) */}
-      <PageHeader
-        label="DOCTRINE STUDY"
-        title="체계적인 교리 학습과 묵상"
-        subtitle="성경의 진리를 가장 명쾌하고 순전하게 요약한 개혁주의 표준문서들을 배우고 암송합니다."
-      />
+    <div className="w-full min-h-screen bg-gray-50 text-gray-900 pt-28 pb-32">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        
+        {/* 상단 기본 텍스트 헤더 */}
+        <header className="border-b border-gray-200 pb-8 pt-4">
+          <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+            Reformed Standards Archive
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">
+            개혁주의 표준문서 자료실
+          </h1>
+          <p className="text-base text-gray-600 mt-3 leading-relaxed max-w-3xl">
+            고대 4대 보편 신경, 개혁주의 4대 신앙고백서, 개혁주의 4대 교리문답서 등 총 12종의 표준문서 전체 본문과 정보를 열람하고 검색할 수 있는 텍스트 아카이브입니다.
+          </p>
 
-      {/* 2. 인터랙티브 펼쳐진 고서 도서관 허브 (The Grand Open Book) */}
-      <section className="pt-10 md:pt-14">
-        <AncientBookHub />
-      </section>
+          {/* 간략 요약 통계 */}
+          <div className="flex flex-wrap gap-6 mt-6 pt-6 border-t border-gray-100 text-sm text-gray-600">
+            <div>
+              <span className="font-semibold text-gray-900">고대 보편 신경:</span> 4편 (사도, 니케아, 칼케돈, 아타나시우스)
+            </div>
+            <div>
+              <span className="font-semibold text-gray-900">개혁주의 신앙고백서:</span> 4편 (웨스트민스터, 벨직, 도르트, 제2스위스)
+            </div>
+            <div>
+              <span className="font-semibold text-gray-900">개혁주의 교리문답:</span> 4편 (소요리, 대요리, 하이델베르크, 제네바)
+            </div>
+          </div>
+        </header>
 
-      {/* 3. 통합 검색 바 */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
-        <div
-          data-glass
-          className="p-4 sm:p-5 rounded-2xl md:rounded-3xl bg-white/80 dark:bg-[#3F2C20]/80 border border-brand-gold/30 shadow-md"
-        >
+        {/* 통합 검색창 */}
+        <section className="my-8">
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-gold" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="궁금한 교리 키워드(예: 칭의, 성경, 작정, 성례) 또는 문항 번호(예: 1문, 3장) 검색..."
-              className="w-full pl-12 pr-12 py-3.5 text-sm sm:text-base rounded-xl sm:rounded-2xl bg-brand-beige/40 dark:bg-[#302016]/60 text-brand-navy dark:text-brand-beige placeholder:text-brand-navy-light/50 dark:placeholder:text-brand-grey/50 border border-brand-gold/25 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/30 transition shadow-inner"
+              placeholder="전체 12종 문서에서 키워드(예: 칭의, 성령, 작정, 성례, 안식일) 또는 번호(예: 1문, 3장) 검색..."
+              className="w-full pl-12 pr-12 py-3.5 text-base bg-white border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-gray-900"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-gold hover:opacity-80"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500 hover:text-gray-900"
               >
                 지우기
               </button>
             )}
           </div>
-        </div>
-      </section>
-
-      {/* 3. 검색 모드일 때: 통합 검색 결과 노출 */}
-      {searchQuery && searchResults && (
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
-          <div className="flex items-center justify-between mb-8 pb-3 border-b border-brand-gold/25">
-            <h2 className="text-xl sm:text-2xl font-bold text-brand-navy dark:text-brand-beige">
-              "{searchQuery}" 검색 결과 ({searchResults.length}건)
-            </h2>
-            <button
-              onClick={() => setSearchQuery('')}
-              className="text-xs font-bold text-brand-gold hover:underline"
-            >
-              전체 목록으로 돌아가기
-            </button>
-          </div>
-
-          {searchResults.length === 0 ? (
-            <div
-              data-glass
-              className="text-center py-20 bg-white/80 dark:bg-[#3F2C20]/80 rounded-3xl border border-brand-gold/30"
-            >
-              <p className="text-brand-gold font-bold text-lg mb-2">일치하는 조항 및 문답이 없습니다.</p>
-              <p className="text-sm text-brand-navy-light dark:text-brand-grey">
-                다른 단어로 검색해 보시거나 문항/장 번호를 입력해 보세요.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-5">
-              {searchResults.slice(0, 30).map((res, idx) => (
-                <Link
-                  key={idx}
-                  href={res.url}
-                  data-glass
-                  className="p-6 rounded-2xl md:rounded-3xl bg-white/85 dark:bg-[#3F2C20]/85 border border-brand-gold/30 hover:border-brand-gold hover:shadow-lg transition-all group block"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-brand-gold/15 text-brand-gold-dark dark:text-brand-gold border border-brand-gold/30">
-                      {res.source} · {res.title}
-                    </span>
-                    <span className="text-xs font-semibold text-brand-gold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                      해당 조항 바로가기 <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-lg text-brand-navy dark:text-brand-beige mb-2 group-hover:text-brand-gold transition-colors">
-                    {res.question}
-                  </h3>
-                  <p className="text-sm text-brand-navy-light dark:text-brand-grey line-clamp-2 leading-relaxed">
-                    {res.answer}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          )}
         </section>
-      )}
 
-      {/* 4. 기본 둘러보기 모드 (3대 체계 분류) */}
-      {!searchQuery && (
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 md:pt-24 space-y-20 md:space-y-28">
-          {/* 4.1 신앙고백서 (Confessions) */}
-          <div className="space-y-8">
-            <div className="border-b border-brand-gold/25 pb-4">
-              <span className="text-brand-gold text-xs font-bold tracking-widest uppercase">
-                REFORMED CONFESSIONS
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy dark:text-brand-beige mt-1 flex items-center gap-2.5">
-                <ShieldCheck className="w-7 h-7 text-brand-gold" />
-                <span>개혁주의 신앙고백서 (Confessions)</span>
+        {/* 검색 결과 모드 */}
+        {searchQuery && searchResults && (
+          <section className="my-8">
+            <div className="flex items-center justify-between pb-3 border-b border-gray-200 mb-6">
+              <h2 className="text-xl font-bold text-gray-900">
+                "{searchQuery}" 검색 결과 ({searchResults.length}건)
               </h2>
-              <p className="text-sm text-brand-navy-light dark:text-brand-grey mt-2">
-                성경 66권 전체 교리를 장(Chapter)과 조항(Article)으로 논리 정연하게 서술한 교회의 신앙 헌법입니다.
-              </p>
+              <button
+                onClick={() => setSearchQuery('')}
+                className="text-sm font-semibold text-gray-600 hover:underline"
+              >
+                전체 목록으로
+              </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {confessions.map((conf) => (
-                <Link
-                  key={conf.slug}
-                  href={`/doctrines/confessions/${conf.slug}`}
-                  data-glass
-                  className="flex flex-col justify-between p-8 rounded-3xl bg-white/85 dark:bg-[#3F2C20]/85 border border-brand-gold/30 hover:border-brand-gold hover:shadow-xl transition-all group md:col-span-2"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-brand-gold/15 text-brand-gold-dark dark:text-brand-gold border border-brand-gold/30">
-                        {conf.year}
+            {searchResults.length === 0 ? (
+              <div className="py-16 text-center bg-white border border-gray-200 rounded-lg">
+                <p className="text-gray-500">일치하는 본문이나 문항이 없습니다.</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {searchResults.slice(0, 40).map((res, idx) => (
+                  <Link
+                    key={idx}
+                    href={res.url}
+                    className="block p-5 bg-white border border-gray-200 rounded-lg hover:border-gray-400 hover:shadow-sm transition"
+                  >
+                    <div className="flex items-center justify-between text-xs text-gray-500 mb-1.5">
+                      <span className="font-semibold text-gray-700 bg-gray-100 px-2 py-0.5 rounded">
+                        {res.source}
                       </span>
-                      <span className="text-xs font-bold text-brand-gold">
-                        33장 전체 본문 · 성경 증명 구절 수록
+                      <span className="flex items-center gap-1 text-gray-900 font-medium">
+                        본문 확인 <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
-
-                    <div>
-                      <h3 className="text-2xl font-bold text-brand-navy dark:text-brand-beige group-hover:text-brand-gold transition-colors">
-                        {conf.title}
-                      </h3>
-                      {conf.englishTitle && (
-                        <p className="text-xs font-semibold text-brand-gold/80 mt-1">
-                          {conf.englishTitle}
-                        </p>
-                      )}
-                    </div>
-
-                    <p className="text-sm text-brand-navy-light dark:text-brand-grey leading-relaxed max-w-3xl">
-                      {conf.shortDescription}
+                    <h3 className="text-base font-bold text-gray-900 mb-1">{res.title}</h3>
+                    <p className="text-sm text-gray-600 line-clamp-2 leading-relaxed">
+                      {res.content}
                     </p>
-                  </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
-                  <div className="mt-8 pt-5 border-t border-brand-gold/20 flex items-center justify-between text-xs font-bold text-brand-gold group-hover:translate-x-0.5 transition-all">
-                    <span>좌측 목차 사이드바 & 33장 전체 열람하기</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
+        {/* 기본 전체 문서 텍스트 목록 (3대 체계) */}
+        {!searchQuery && (
+          <div className="space-y-14 my-10">
+            
+            {/* 1. 고대 4대 보편 신경 */}
+            <section>
+              <div className="border-b-2 border-gray-900 pb-2 mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 flex items-center justify-between">
+                  <span>1. 고대 4대 보편 신경 (Ecumenical Creeds)</span>
+                  <span className="text-sm font-normal text-gray-500">4편 수록</span>
+                </h2>
+                <p className="text-sm text-gray-600 mt-1">
+                  초대교회 공의회에서 삼위일체론과 기독론의 정통 신앙을 수호하기 위해 고백된 보편 신경입니다.
+                </p>
+              </div>
 
-          {/* 4.2 교리문답 (Catechisms) */}
-          <div className="space-y-8">
-            <div className="border-b border-brand-gold/25 pb-4">
-              <span className="text-brand-gold text-xs font-bold tracking-widest uppercase">
-                REFORMED CATECHISMS
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy dark:text-brand-beige mt-1 flex items-center gap-2.5">
-                <BookOpen className="w-7 h-7 text-brand-gold" />
-                <span>개혁주의 교리문답 (Catechisms)</span>
-              </h2>
-              <p className="text-sm text-brand-navy-light dark:text-brand-grey mt-2">
-                문답(Q&A)을 통해 기독교 핵심 진리를 체계적으로 가르치는 표준 교육 문서입니다.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {catechisms.map((cat) => (
-                <Link
-                  key={cat.slug}
-                  href={`/doctrines/catechisms/${cat.slug}`}
-                  data-glass
-                  className="flex flex-col justify-between p-8 rounded-3xl bg-white/85 dark:bg-[#3F2C20]/85 border border-brand-gold/30 hover:border-brand-gold hover:shadow-xl transition-all group"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-brand-gold/15 text-brand-gold-dark dark:text-brand-gold border border-brand-gold/30">
-                        {cat.year}
-                      </span>
-                      <span className="text-xs font-bold text-brand-gold">
-                        {cat.slug === 'westminster-shorter' ? '107문 전체 수록' : '52주일 129문 전체'}
-                      </span>
-                    </div>
-
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {creedsList.map((doc) => (
+                  <Link
+                    key={doc.slug}
+                    href={`/doctrines/creeds/${doc.slug}`}
+                    className="p-5 bg-white border border-gray-200 rounded-lg hover:border-gray-400 hover:shadow-sm transition flex flex-col justify-between"
+                  >
                     <div>
-                      <h3 className="text-2xl font-bold text-brand-navy dark:text-brand-beige group-hover:text-brand-gold transition-colors">
-                        {cat.title}
-                      </h3>
-                      {cat.englishTitle && (
-                        <p className="text-xs font-semibold text-brand-gold/80 mt-1">
-                          {cat.englishTitle}
-                        </p>
-                      )}
+                      <div className="flex items-center justify-between text-xs text-gray-500 mb-2">
+                        <span className="font-mono bg-gray-100 px-2 py-0.5 rounded text-gray-700 font-medium">
+                          {doc.year}
+                        </span>
+                        <span className="text-gray-400">{doc.englishTitle}</span>
+                      </div>
+                      <h3 className="text-lg font-bold text-gray-900 mb-2">{doc.title}</h3>
+                      <p className="text-sm text-gray-600 line-clamp-3 leading-relaxed">
+                        {doc.shortDescription}
+                      </p>
                     </div>
-
-                    <p className="text-sm text-brand-navy-light dark:text-brand-grey leading-relaxed">
-                      {cat.shortDescription}
-                    </p>
-                  </div>
-
-                  <div className="mt-8 pt-5 border-t border-brand-gold/20 flex items-center justify-between text-xs font-bold text-brand-gold group-hover:translate-x-0.5 transition-all">
-                    <span>학습 모드 / 암송 모드 열람하기</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* 4.3 고대 보편 신경 (Creeds) */}
-          <div className="space-y-8">
-            <div className="border-b border-brand-gold/25 pb-4">
-              <span className="text-brand-gold text-xs font-bold tracking-widest uppercase">
-                ECUMENICAL CREEDS
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy dark:text-brand-beige mt-1 flex items-center gap-2.5">
-                <Scroll className="w-7 h-7 text-brand-gold" />
-                <span>고대 보편 신경 (Creeds)</span>
-              </h2>
-              <p className="text-sm text-brand-navy-light dark:text-brand-grey mt-2">
-                사도들의 신앙과 삼위일체·기독론의 정통 진리를 수호하기 위해 확립된 교회의 기초 신조입니다.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {creeds.map((creed) => (
-                <Link
-                  key={creed.slug}
-                  href={`/doctrines/creeds/${creed.slug}`}
-                  data-glass
-                  className="flex flex-col justify-between p-8 rounded-3xl bg-white/85 dark:bg-[#3F2C20]/85 border border-brand-gold/30 hover:border-brand-gold hover:shadow-xl transition-all group"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-brand-gold/15 text-brand-gold-dark dark:text-brand-gold border border-brand-gold/30">
-                        {creed.year}
-                      </span>
-                      <span className="text-xs font-bold text-brand-gold">
-                        라틴어 / 영문 대조
-                      </span>
+                    <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-sm font-semibold text-gray-900">
+                      <span>전문 텍스트 열람</span>
+                      <ArrowRight className="w-4 h-4" />
                     </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
 
+            {/* 2. 개혁주의 4대 신앙고백서 */}
+            <section>
+              <div className="border-b-2 border-gray-900 pb-2 mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 flex items-center justify-between">
+                  <span>2. 개혁주의 신앙고백서 (Reformed Confessions)</span>
+                  <span className="text-sm font-normal text-gray-500">4편 수록</span>
+                </h2>
+                <p className="text-sm text-gray-600 mt-1">
+                  종교개혁의 성경적 교리를 장과 조항으로 서술한 역사적 표준 신앙고백서입니다.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {confessionsList.map((doc) => (
+                  <Link
+                    key={doc.slug}
+                    href={`/doctrines/confessions/${doc.slug}`}
+                    className="p-5 bg-white border border-gray-200 rounded-lg hover:border-gray-400 hover:shadow-sm transition flex flex-col justify-between"
+                  >
                     <div>
-                      <h3 className="text-2xl font-bold text-brand-navy dark:text-brand-beige group-hover:text-brand-gold transition-colors">
-                        {creed.title}
-                      </h3>
-                      {creed.englishTitle && (
-                        <p className="text-xs font-semibold text-brand-gold/80 mt-1">
-                          {creed.englishTitle}
-                        </p>
-                      )}
+                      <div className="flex items-center justify-between text-xs text-gray-500 mb-2">
+                        <span className="font-mono bg-gray-100 px-2 py-0.5 rounded text-gray-700 font-medium">
+                          {doc.year}
+                        </span>
+                        <span className="text-gray-400">{doc.englishTitle}</span>
+                      </div>
+                      <h3 className="text-lg font-bold text-gray-900 mb-2">{doc.title}</h3>
+                      <p className="text-sm text-gray-600 line-clamp-3 leading-relaxed">
+                        {doc.shortDescription}
+                      </p>
                     </div>
+                    <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-sm font-semibold text-gray-900">
+                      <span>조항별 본문 열람</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
 
-                    <p className="text-sm text-brand-navy-light dark:text-brand-grey leading-relaxed">
-                      {creed.shortDescription}
-                    </p>
-                  </div>
+            {/* 3. 개혁주의 4대 교리문답서 */}
+            <section>
+              <div className="border-b-2 border-gray-900 pb-2 mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 flex items-center justify-between">
+                  <span>3. 개혁주의 교리문답서 (Reformed Catechisms)</span>
+                  <span className="text-sm font-normal text-gray-500">4편 수록</span>
+                </h2>
+                <p className="text-sm text-gray-600 mt-1">
+                  문답(질문과 답변) 형식으로 성경 전체의 진리를 배우고 가르치도록 구성된 표준 교육서입니다.
+                </p>
+              </div>
 
-                  <div className="mt-8 pt-5 border-t border-brand-gold/20 flex items-center justify-between text-xs font-bold text-brand-gold group-hover:translate-x-0.5 transition-all">
-                    <span>클린 리딩 뷰 열람하기</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </Link>
-              ))}
-            </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {catechismsList.map((doc) => (
+                  <Link
+                    key={doc.slug}
+                    href={`/doctrines/catechisms/${doc.slug}`}
+                    className="p-5 bg-white border border-gray-200 rounded-lg hover:border-gray-400 hover:shadow-sm transition flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-gray-500 mb-2">
+                        <span className="font-mono bg-gray-100 px-2 py-0.5 rounded text-gray-700 font-medium">
+                          {doc.year}
+                        </span>
+                        <span className="text-gray-400">{doc.englishTitle}</span>
+                      </div>
+                      <h3 className="text-lg font-bold text-gray-900 mb-2">{doc.title}</h3>
+                      <p className="text-sm text-gray-600 line-clamp-3 leading-relaxed">
+                        {doc.shortDescription}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-sm font-semibold text-gray-900">
+                      <span>문답 전체 열람</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
           </div>
+        )}
 
-          {/* 4.4 교리 학습 팁 & 목사님 강해 안내 배너 */}
-          <div
-            data-glass
-            className="p-8 sm:p-10 rounded-3xl bg-white/80 dark:bg-[#3F2C20]/80 border border-brand-gold/35 shadow-md space-y-4"
-          >
-            <h3 className="text-lg sm:text-xl font-bold text-brand-navy dark:text-brand-beige flex items-center gap-2.5">
-              <CheckCircle2 className="w-6 h-6 text-brand-gold" />
-              <span>교리 학습 팁 & 신원균 목사님 강해 연계 안내</span>
-            </h3>
-            <p className="text-sm text-brand-navy-light dark:text-brand-grey leading-relaxed">
-              신앙고백서와 교리문답 각 조항/문답 우측 상단의 <strong>[목사님 강해]</strong> 버튼을 클릭하시면 신원균 목사님께서 연재하신 해당 장/문항의 심층 강해 설교를 즉시 확인하실 수 있습니다. 또한 상단 툴바의 <strong>[답변 가리기 (암송)]</strong> 스위치를 켜면 질문만 보고 정답을 가린 채 스스로 암송해 보는 플래시카드 학습이 가능합니다.
-            </p>
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-gold/15 text-brand-gold-dark dark:text-brand-gold border border-brand-gold/30">
-                ⏳ 벨직 신앙고백서(37조) & 도르트 신조(5대 교리) 순차 탑재 예정
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-gold/15 text-brand-gold-dark dark:text-brand-gold border border-brand-gold/30">
-                ⏳ 웨스트민스터 대요리문답(196문) & 제네바 교리문답(373문) 추가 예정
-              </span>
-            </div>
-          </div>
-        </section>
-      )}
+      </div>
     </div>
   );
 }
