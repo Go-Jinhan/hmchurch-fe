@@ -246,7 +246,7 @@ export default function ChatInput({
       >
         {/* Gemini 스타일 + / ✕ 버튼 및 메뉴 */}
         {onSelectAge && (
-          <div className="relative shrink-0">
+          <div className="relative z-30 shrink-0">
             <button
               type="button"
               onClick={(e) => {

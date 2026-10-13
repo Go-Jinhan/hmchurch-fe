@@ -950,7 +950,7 @@ export default function OzicChat() {
       {/* 입력 영역 — DOM 위치는 고정하고, 첫 화면에서만 아래 스페이서로 중앙까지 밀어 올린다 */}
       <div
         ref={inputAreaRef}
-        className="relative z-10 shrink-0 px-4 pb-4 will-change-transform md:px-6 md:pb-6"
+        className="relative z-20 shrink-0 px-4 pb-4 will-change-transform md:px-6 md:pb-6"
       >
         {/*
           맨 아래로 이동 버튼 — 입력창 바로 위에 띄운다.
@@ -961,7 +961,7 @@ export default function OzicChat() {
             type="button"
             onClick={scrollToBottom}
             aria-label="맨 아래로 이동"
-            className="absolute -top-14 left-1/2 z-20 -translate-x-1/2 cursor-pointer rounded-full border border-brand-gold/40 bg-[#FBF5EB] p-2 text-brand-navy-light shadow-lg transition-transform hover:scale-105 dark:bg-[#4A3524] dark:text-brand-grey"
+            className="absolute -top-14 left-1/2 z-10 -translate-x-1/2 cursor-pointer rounded-full border border-brand-gold/40 bg-[#FBF5EB] p-2 text-brand-navy-light shadow-lg transition-transform hover:scale-105 dark:bg-[#4A3524] dark:text-brand-grey"
           >
             <ArrowDown className="h-4 w-4" />
           </button>
@@ -970,7 +970,7 @@ export default function OzicChat() {
           initial={isEmpty ? { opacity: 0, y: 14 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
-          className="mx-auto max-w-3xl"
+          className="relative z-20 mx-auto max-w-3xl"
         >
           {/* 첫 화면에서는 입력창 바로 위에 크고 눈에 띄는 주의사항 버튼을 노출 */}
           {isEmpty && (

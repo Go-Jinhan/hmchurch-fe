@@ -223,7 +223,7 @@ export default function ChatInputMenu({
           <div
             onMouseEnter={handleSubmenuMouseEnter}
             onMouseLeave={handleMouseLeaveItem}
-            className={`absolute left-full ml-1.5 w-60 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/25 dark:bg-[#2C1D13]/95 ${
+            className={`absolute left-full ml-1.5 w-60 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/25 dark:bg-[#2C1D13]/95 z-50 ${
               direction === "up" ? "bottom-0" : "top-0"
             }`}
           >
