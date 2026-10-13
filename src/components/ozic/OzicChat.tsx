@@ -741,34 +741,34 @@ export default function OzicChat() {
                 </p>
               </motion.div>
 
-              {/* 헬퍼 버튼 무리 — 교회 안내 질문과 신학/교리 질문을 위/아래 두 섹터로 분리하고 각 3개+3개 완벽 대칭 렌더링 */}
+              {/* 헬퍼 버튼 무리 — 모바일은 두 열, 넓은 화면은 기존 세 개씩 정렬 */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-                className="mt-5 sm:mt-7 md:mt-8 flex flex-col items-center gap-4 sm:gap-6"
+                className="mt-5 flex w-full flex-col items-center gap-3 sm:mt-7 sm:w-auto sm:gap-6 md:mt-8"
               >
-                {/* 상단: 교회 안내 질문 그룹 (3개 + 3개 대칭) */}
-                <div className="flex flex-col items-center gap-1.5 sm:gap-2">
-                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                {/* 상단: 교회 안내 질문 그룹 */}
+                <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-col sm:items-center sm:gap-2">
+                  <div className="contents sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
                     {CHURCH_INFO_CHIPS.slice(0, 3).map((question) => (
                       <button
                         key={question}
                         type="button"
                         onClick={() => handleSend(question)}
-                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 min-w-0 px-2 py-1 text-[11px] font-semibold leading-4 sm:px-3.5 sm:py-1.5 sm:text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
                       >
                         {question}
                       </button>
                     ))}
                   </div>
-                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                  <div className="contents sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
                     {CHURCH_INFO_CHIPS.slice(3, 6).map((question) => (
                       <button
                         key={question}
                         type="button"
                         onClick={() => handleSend(question)}
-                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 min-w-0 px-2 py-1 text-[11px] font-semibold leading-4 sm:px-3.5 sm:py-1.5 sm:text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
                       >
                         {question}
                       </button>
@@ -776,27 +776,27 @@ export default function OzicChat() {
                   </div>
                 </div>
 
-                {/* 하단: 신학 및 교리 질문 그룹 (3개 + 3개 대칭) */}
-                <div className="flex flex-col items-center gap-1.5 sm:gap-2">
-                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                {/* 하단: 신학 및 교리 질문 그룹 */}
+                <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-col sm:items-center sm:gap-2">
+                  <div className="contents sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
                     {THEOLOGY_CHIPS.slice(0, 3).map((question) => (
                       <button
                         key={question}
                         type="button"
                         onClick={() => handleSend(question)}
-                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 min-w-0 px-2 py-1 text-[11px] font-semibold leading-4 sm:px-3.5 sm:py-1.5 sm:text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
                       >
                         {question}
                       </button>
                     ))}
                   </div>
-                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                  <div className="contents sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
                     {THEOLOGY_CHIPS.slice(3, 6).map((question) => (
                       <button
                         key={question}
                         type="button"
                         onClick={() => handleSend(question)}
-                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
+                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 min-w-0 px-2 py-1 text-[11px] font-semibold leading-4 sm:px-3.5 sm:py-1.5 sm:text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
                       >
                         {question}
                       </button>
