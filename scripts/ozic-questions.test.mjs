@@ -59,8 +59,8 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
     assert.notDeepEqual(await read(), current, '질문 선택을 벗어나면 자동 전환 재개');
     assert.equal(await region.getByRole('button').count(), 6, '별도 전환 제어 버튼 없음');
     await chips.first().focus();
-    for (const width of [320, 379, 430, 768, 1024, 1440, 379]) {
-      await page.setViewportSize({ width, height: 832 });
+    for (const [width, height] of [[320, 700], [379, 832], [430, 932], [768, 600], [900, 640], [1024, 768], [1280, 720], [1440, 900], [379, 832]]) {
+      await page.setViewportSize({ width, height });
       await page.waitForTimeout(700);
       const fits = await chips.evaluateAll((buttons) => buttons.every((button) => {
         const bounds = button.getBoundingClientRect();
@@ -69,7 +69,18 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
           bounds.right <= innerWidth && bounds.top >= area.top - 1 && bounds.bottom <= area.bottom + 1;
       }));
       assert.ok(fits, `${width}px에서 질문 영역 넘침 없음`);
-      const expectedCount = width >= 1024 ? 9 : 6;
+      const unclipped = await chips.evaluateAll((buttons) => buttons.every((button) => {
+        const bounds = button.getBoundingClientRect();
+        for (let parent = button.parentElement; parent; parent = parent.parentElement) {
+          if (/auto|hidden|scroll|clip/.test(getComputedStyle(parent).overflowY)) {
+            const clip = parent.getBoundingClientRect();
+            if (bounds.top < clip.top - 1 || bounds.bottom > clip.bottom + 1) return false;
+          }
+        }
+        return true;
+      }));
+      assert.ok(unclipped, `${width}×${height}에서 질문이 상위 영역에 잘리지 않음`);
+      const expectedCount = width >= 1280 ? 9 : 6;
       assert.equal(await chips.count(), expectedCount, `${width}px 질문 개수`);
       const bounds = await chips.evaluateAll((buttons) => buttons.map((button) => {
         const r = button.getBoundingClientRect();
@@ -82,8 +93,8 @@ test('신학 질문: 반응형 배치, 중복 없는 전환, 일시정지, 전�
           assert.ok(a.right <= b.x + 1 || b.right <= a.x + 1 || a.bottom <= b.y + 1 || b.bottom <= a.y + 1, '질문끼리 겹치지 않음');
         }
       }
-      if (width >= 1024) {
-        assert.ok(Math.max(...bounds.map((r) => r.bottom)) - Math.min(...bounds.map((r) => r.y)) <= 144, '데스크톱 높이 유지');
+      if (width >= 1280) {
+        assert.ok(Math.max(...bounds.map((r) => r.bottom)) - Math.min(...bounds.map((r) => r.y)) <= 184, '데스크톱 높이 유지');
       }
 
       const title = await page.locator('h1').boundingBox();
