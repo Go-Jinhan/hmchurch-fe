@@ -788,41 +788,13 @@ export default function OzicChat() {
                 </p>
               </motion.div>
 
-              {/* 헬퍼 버튼 무리 — 모바일은 두 열, 넓은 화면은 기존 세 개씩 정렬 */}
+              {/* 첫 화면에서는 신학 질문만 추천한다 */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-                className="mt-4 flex w-full flex-col items-center gap-4 sm:mt-6 sm:gap-6 md:mt-6"
+                className="mt-6 flex w-full flex-col items-center sm:mt-8"
               >
-                {/* 상단: 교회 안내 질문 그룹 */}
-                <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-col sm:items-center sm:gap-2">
-                  <div className="contents sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
-                    {CHURCH_INFO_CHIPS.slice(0, 3).map((question) => (
-                      <button
-                        key={question}
-                        type="button"
-                        onClick={() => handleSend(question)}
-                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 min-w-0 px-2 py-1 text-[11px] font-semibold leading-4 sm:px-3.5 sm:py-1.5 sm:text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
-                      >
-                        {question}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="contents sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
-                    {CHURCH_INFO_CHIPS.slice(3, 6).map((question) => (
-                      <button
-                        key={question}
-                        type="button"
-                        onClick={() => handleSend(question)}
-                        className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 min-w-0 px-2 py-1 text-[11px] font-semibold leading-4 sm:px-3.5 sm:py-1.5 sm:text-xs text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
-                      >
-                        {question}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
                 <TheologyQuestions onSelect={handleSend} />
               </motion.div>
             </div>
