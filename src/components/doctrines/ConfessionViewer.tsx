@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ConfessionDocument } from '@/data/doctrines/types';
 import DoctrineToolbar, { FontSizeLevel } from './DoctrineToolbar';
 import PageHeader from '@/components/common/PageHeader';
-import { ChevronRight, ArrowLeft, BookOpen, ExternalLink, Copy, Check, ChevronDown, ChevronUp, Sparkles, List } from 'lucide-react';
+import { ChevronRight, ArrowLeft, BookOpen, Copy, Check, ChevronDown, ChevronUp, List } from 'lucide-react';
 import ProofTextBadge from './ProofTextBadge';
 import RichDoctrineContent from './RichDoctrineContent';
 
@@ -222,38 +222,20 @@ export default function ConfessionViewer({ document }: ConfessionViewerProps) {
               </div>
             ) : (
               filteredChapters.map((chap) => {
-                const searchTitle = document.title.replace(/^(개혁주의\s*|표준\s*)/, '');
-                const cafeSearchKeyword = encodeURIComponent(`${searchTitle} ${chap.chapterNumber}장`);
-                const cafeLectureUrl = `https://m.cafe.naver.com/ca-fe/web/cafes/20136214/search?q=${cafeSearchKeyword}`;
-
                 return (
                   <section
                     key={chap.chapterNumber}
                     id={`chapter-${chap.chapterNumber}`}
                     className="scroll-mt-36 space-y-6"
                   >
-                    {/* 챕터 타이틀 & 목사님 강해 링크 */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-brand-gold/30">
-                      <div>
-                        <span className="text-xs font-bold text-brand-gold uppercase tracking-wider">
-                          Chapter {chap.chapterNumber}
-                        </span>
-                        <h2 className="text-xl sm:text-2xl font-bold text-brand-navy dark:text-brand-beige mt-0.5">
-                          {chap.chapterTitle}
-                        </h2>
-                      </div>
-
-                      <a
-                        href={cafeLectureUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-brand-navy-light hover:bg-brand-gold dark:bg-brand-gold dark:text-brand-navy dark:hover:bg-brand-gold-dark dark:hover:text-white transition shadow-xs self-start sm:self-auto"
-                        title="신원균 목사님의 해당 장 상세 강해 설교 보기"
-                      >
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>제 {chap.chapterNumber}장 목사님 강해</span>
-                        <ExternalLink className="w-3 h-3 opacity-80" />
-                      </a>
+                    {/* 챕터 타이틀 */}
+                    <div className="pb-3 border-b-2 border-brand-gold/30">
+                      <span className="text-xs font-bold text-brand-gold uppercase tracking-wider">
+                        Chapter {chap.chapterNumber}
+                      </span>
+                      <h2 className="text-xl sm:text-2xl font-bold text-brand-navy dark:text-brand-beige mt-0.5">
+                        {chap.chapterTitle}
+                      </h2>
                     </div>
 
                     {/* 조항(Article) 목록 */}

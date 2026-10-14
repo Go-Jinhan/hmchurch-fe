@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { CatechismItem } from '@/data/doctrines/types';
 import { FontSizeLevel } from './DoctrineToolbar';
-import { Copy, Check, ExternalLink, ChevronDown, ChevronUp, Sparkles, BookOpen } from 'lucide-react';
+import { Copy, Check, ChevronDown, ChevronUp, BookOpen } from 'lucide-react';
 import ProofTextBadge from './ProofTextBadge';
 import RichDoctrineContent from './RichDoctrineContent';
 
@@ -64,12 +64,6 @@ export default function CatechismItemCard({
     }
   };
 
-  const cleanTitle = catechismTitle.replace(/^(개혁주의\s*|웨스트민스터\s*)/, '');
-  const cafeSearchKeyword = encodeURIComponent(`${cleanTitle} ${item.number}문`);
-  const cafeLectureUrl =
-    item.pastorLectureUrl ||
-    `https://m.cafe.naver.com/ca-fe/web/cafes/20136214/search?q=${cafeSearchKeyword}`;
-
   return (
     <div
       id={`item-${item.number}`}
@@ -83,29 +77,24 @@ export default function CatechismItemCard({
             제 {item.number}문
           </span>
 
-          <div className="flex items-center gap-2">
-            {/* 복사 버튼 */}
-            <button
-              onClick={handleCopy}
-              className="p-1.5 text-brand-navy-light/60 hover:text-brand-navy dark:text-brand-grey/60 dark:hover:text-white rounded-lg hover:bg-brand-gold/15 transition"
-              title="문답 내용 복사"
-            >
-              {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-            </button>
-
-            {/* 신원균 목사님 카페 강해 바로가기 */}
-            <a
-              href={cafeLectureUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-brand-navy-light hover:bg-brand-gold dark:bg-brand-gold dark:text-brand-navy dark:hover:bg-brand-gold-dark dark:hover:text-white transition shadow-xs"
-              title="네이버 카페에서 신원균 목사님 강해 해설 보기"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>목사님 강해</span>
-              <ExternalLink className="w-3 h-3 opacity-80" />
-            </a>
-          </div>
+          {/* 복사 버튼 */}
+          <button
+            onClick={handleCopy}
+            className="p-1.5 text-brand-navy-light/60 hover:text-brand-navy dark:text-brand-grey/60 dark:hover:text-white rounded-lg hover:bg-brand-gold/15 transition flex items-center gap-1.5 text-xs font-medium"
+            title="문답 내용 복사"
+          >
+            {copied ? (
+              <>
+                <Check className="w-4 h-4 text-emerald-600" />
+                <span className="text-emerald-600 font-semibold">복사됨</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-4 h-4" />
+                <span className="hidden sm:inline">복사</span>
+              </>
+            )}
+          </button>
         </div>
 
         {/* 질문 텍스트 */}
