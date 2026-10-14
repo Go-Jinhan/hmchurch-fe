@@ -3,28 +3,40 @@ import { apostlesCreed } from './creeds/apostles';
 import { niceneCreed } from './creeds/nicene';
 import { athanasianCreed } from './creeds/athanasian';
 import { chalcedonianCreed } from './creeds/chalcedon';
+
+import { korean12Articles } from './confessions/korean-12';
+import { westminsterConfession } from './confessions/westminster-confession';
+import { scotsConfession } from './confessions/scots';
+import { frenchConfession } from './confessions/french';
+import { belgicConfession } from './confessions/belgic';
+import { dortCanons } from './confessions/dort';
+import { secondHelveticConfession } from './confessions/second-helvetic';
+import { swissConsensusFormula } from './confessions/swiss-consensus';
+
 import { westminsterShorterCatechism } from './catechisms/westminster-shorter';
 import { westminsterLargerCatechism } from './catechisms/westminster-larger';
 import { heidelbergCatechism } from './catechisms/heidelberg';
 import { genevaCatechism } from './catechisms/geneva';
-import { westminsterConfession } from './confessions/westminster-confession';
-import { belgicConfession } from './confessions/belgic';
-import { dortCanons } from './confessions/dort';
-import { secondHelveticConfession } from './confessions/second-helvetic';
 
 export * from './types';
 export { apostlesCreed } from './creeds/apostles';
 export { niceneCreed } from './creeds/nicene';
 export { athanasianCreed } from './creeds/athanasian';
 export { chalcedonianCreed } from './creeds/chalcedon';
+
+export { korean12Articles } from './confessions/korean-12';
+export { westminsterConfession } from './confessions/westminster-confession';
+export { scotsConfession } from './confessions/scots';
+export { frenchConfession } from './confessions/french';
+export { belgicConfession } from './confessions/belgic';
+export { dortCanons } from './confessions/dort';
+export { secondHelveticConfession } from './confessions/second-helvetic';
+export { swissConsensusFormula } from './confessions/swiss-consensus';
+
 export { westminsterShorterCatechism } from './catechisms/westminster-shorter';
 export { westminsterLargerCatechism } from './catechisms/westminster-larger';
 export { heidelbergCatechism } from './catechisms/heidelberg';
 export { genevaCatechism } from './catechisms/geneva';
-export { westminsterConfession } from './confessions/westminster-confession';
-export { belgicConfession } from './confessions/belgic';
-export { dortCanons } from './confessions/dort';
-export { secondHelveticConfession } from './confessions/second-helvetic';
 
 // 전체 교리 메타데이터 목록 (메인 허브용)
 export const allDoctrinesList: BaseDoctrineMeta[] = [
@@ -72,6 +84,16 @@ export const allDoctrinesList: BaseDoctrineMeta[] = [
 
   // 2. 개혁주의 신앙고백서 (Confessions)
   {
+    slug: korean12Articles.slug,
+    title: korean12Articles.title,
+    englishTitle: korean12Articles.englishTitle,
+    category: 'confession',
+    year: korean12Articles.year,
+    shortDescription: korean12Articles.shortDescription,
+    historicalContext: korean12Articles.historicalContext,
+    themeColor: 'blue',
+  },
+  {
     slug: westminsterConfession.slug,
     title: westminsterConfession.title,
     englishTitle: westminsterConfession.englishTitle,
@@ -80,6 +102,26 @@ export const allDoctrinesList: BaseDoctrineMeta[] = [
     shortDescription: westminsterConfession.shortDescription,
     historicalContext: westminsterConfession.historicalContext,
     themeColor: 'burgundy',
+  },
+  {
+    slug: scotsConfession.slug,
+    title: scotsConfession.title,
+    englishTitle: scotsConfession.englishTitle,
+    category: 'confession',
+    year: scotsConfession.year,
+    shortDescription: scotsConfession.shortDescription,
+    historicalContext: scotsConfession.historicalContext,
+    themeColor: 'indigo',
+  },
+  {
+    slug: frenchConfession.slug,
+    title: frenchConfession.title,
+    englishTitle: frenchConfession.englishTitle,
+    category: 'confession',
+    year: frenchConfession.year,
+    shortDescription: frenchConfession.shortDescription,
+    historicalContext: frenchConfession.historicalContext,
+    themeColor: 'emerald',
   },
   {
     slug: belgicConfession.slug,
@@ -110,6 +152,16 @@ export const allDoctrinesList: BaseDoctrineMeta[] = [
     shortDescription: secondHelveticConfession.shortDescription,
     historicalContext: secondHelveticConfession.historicalContext,
     themeColor: 'cyan',
+  },
+  {
+    slug: swissConsensusFormula.slug,
+    title: swissConsensusFormula.title,
+    englishTitle: swissConsensusFormula.englishTitle,
+    category: 'confession',
+    year: swissConsensusFormula.year,
+    shortDescription: swissConsensusFormula.shortDescription,
+    historicalContext: swissConsensusFormula.historicalContext,
+    themeColor: 'purple',
   },
 
   // 3. 개혁주의 교리문답서 (Catechisms)
@@ -156,10 +208,14 @@ export const allDoctrinesList: BaseDoctrineMeta[] = [
 ];
 
 export const confessionsMap: Record<string, ConfessionDocument> = {
+  'korean-12': korean12Articles,
   'westminster-confession': westminsterConfession,
+  scots: scotsConfession,
+  french: frenchConfession,
   belgic: belgicConfession,
   dort: dortCanons,
   'second-helvetic': secondHelveticConfession,
+  'swiss-consensus': swissConsensusFormula,
 };
 
 export const catechismsMap: Record<string, CatechismDocument> = {
