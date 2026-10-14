@@ -36,7 +36,7 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
 
     setLoading(true);
     try {
-      const res = await fetch(`/api/bible?q=${encodeURIComponent(verse)}`);
+      const res = await fetch(`/api/bible?q=${encodeURIComponent(verse)}&v=2`);
       if (res.ok) {
         const json = await res.json();
         if (json.result) {
