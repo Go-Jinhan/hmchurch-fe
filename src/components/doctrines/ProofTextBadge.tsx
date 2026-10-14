@@ -68,10 +68,10 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
 
   const handleMouseLeave = () => {
     clearCloseTimer();
-    // 1초 뒤에 닫히도록 딜레이 적용
+    // 마우스가 배지와 팝오버 사이를 이동할 때 끊기지 않도록 150ms 미세 전환 버퍼 적용 (1초 지연 제거)
     closeTimeoutRef.current = setTimeout(() => {
       setIsOpen(false);
-    }, 1000);
+    }, 150);
   };
 
   const handleClick = (e: React.MouseEvent) => {
@@ -119,12 +119,14 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
   };
 
   return (
-    <span className="relative inline-block my-0.5">
+    <span
+      className="relative inline-block my-0.5"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
       <button
         ref={badgeRef}
         type="button"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
         onClick={handleClick}
         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-beige/60 dark:bg-[#302016]/80 text-brand-navy dark:text-brand-grey border border-brand-gold/30 hover:border-brand-gold hover:bg-brand-gold/15 transition-all select-none cursor-pointer ${className}`}
         title={`${verse} (호버 시 개역한글 본문 확인)`}
@@ -141,8 +143,8 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
           onMouseLeave={handleMouseLeave}
           className={`absolute z-50 w-72 sm:w-88 p-4 bg-[#2A1D15] dark:bg-[#1F150F] text-brand-grey rounded-2xl shadow-2xl border border-brand-gold/40 text-left text-xs pointer-events-auto transition-all duration-150 animate-in fade-in-0 zoom-in-95 ${
             popoverPlacement === 'top'
-              ? 'bottom-full left-1/2 -translate-x-1/2 mb-2.5'
-              : 'top-full left-1/2 -translate-x-1/2 mt-2.5'
+              ? 'bottom-full left-1/2 -translate-x-1/2 mb-2.5 before:absolute before:inset-x-0 before:top-full before:h-3.5 before:content-[\'\']'
+              : 'top-full left-1/2 -translate-x-1/2 mt-2.5 after:absolute after:inset-x-0 after:bottom-full after:h-3.5 after:content-[\'\']'
           }`}
         >
           {/* 말풍선 꼬리표 화살표 */}
