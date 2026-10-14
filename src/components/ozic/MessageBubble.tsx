@@ -632,7 +632,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     blocks.push(
       <blockquote
         key={key}
-        className="my-3.5 sm:my-4 rounded-r-xl rounded-l-sm border-l-4 border-brand-gold bg-gradient-to-r from-brand-gold/15 via-brand-gold/[0.04] to-transparent py-2.5 pl-4 pr-3 text-brand-navy-light/95 dark:text-brand-grey/95 italic shadow-xs"
+        className="my-3.5 sm:my-4 rounded-r-xl rounded-l-sm border-l-4 border-brand-gold bg-gradient-to-r from-brand-gold/15 via-brand-gold/[0.04] to-transparent py-2.5 pl-4 pr-3 text-brand-navy dark:text-brand-beige shadow-xs"
       >
         {quoteBuffer.map((line, i) => (
           <p key={i} className="my-1 first:mt-0 last:mb-0 leading-relaxed font-medium">
