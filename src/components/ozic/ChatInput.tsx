@@ -52,6 +52,7 @@ export default function ChatInput({
     getServerViewportSnapshot,
   );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showMobileLabel, setShowMobileLabel] = useState(false);
@@ -248,6 +249,7 @@ export default function ChatInput({
         {onSelectAge && (
           <div className="relative z-30 shrink-0">
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -271,6 +273,7 @@ export default function ChatInput({
             <ChatInputMenu
               isOpen={isMenuOpen}
               onClose={() => setIsMenuOpen(false)}
+              triggerRef={menuButtonRef}
               selectedAge={selectedAge}
               onSelectAge={(age) => {
                 onSelectAge(age);

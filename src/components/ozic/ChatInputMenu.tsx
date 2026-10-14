@@ -13,6 +13,7 @@ interface ChatInputMenuProps {
   onSelectAge: (ageId: AgeTierId) => void;
   isCompactViewport: boolean;
   direction?: "down" | "up";
+  triggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
 export default function ChatInputMenu({
@@ -22,6 +23,7 @@ export default function ChatInputMenu({
   onSelectAge,
   isCompactViewport,
   direction = "down",
+  triggerRef,
 }: ChatInputMenuProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeSubmenu, setActiveSubmenu] = useState<"age" | null>(null);
@@ -44,9 +46,14 @@ export default function ChatInputMenu({
     if (!isOpen || isCompactViewport) return;
 
     const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      // 토글 버튼(trigger) 클릭인 경우 버튼의 onClick이 토글을 처리하므로 click-outside 대상에서 제외
+      if (triggerRef?.current && triggerRef.current.contains(target)) {
+        return;
+      }
       if (
         containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
+        !containerRef.current.contains(target)
       ) {
         onClose();
       }
