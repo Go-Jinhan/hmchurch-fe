@@ -1025,10 +1025,16 @@ export default function OzicChat() {
       </div>
 
       {/*
-        첫 화면 전용 하단 스페이서. 모바일 및 태블릿은 스페이서를 제거해 입력창이 화면 가장 아래(바닥)로 내려가도록 하고,
-        넓은 데스크톱에서만 남는 높이에 비례해 여백을 두며, 질문 영역을 밀어내는 최소 높이는 지정하지 않는다.
+        첫 화면 전용 하단 스페이서.
+        데스크톱/태블릿(md 이상)에서 입력창을 위로 올려 나이 선택 드롭다운(세부 항목 전체 ~262px)이
+        화면 하단에 잘리지 않고 온전히 다 보이도록 고정 높이(250px) 공간을 확보한다.
       */}
-      {isEmpty && <div className="hidden min-h-0 xl:block xl:max-h-[120px] xl:flex-[0.25]" aria-hidden="true" />}
+      {isEmpty && (
+        <div
+          className="hidden min-h-0 md:block md:h-[250px] md:shrink-0"
+          aria-hidden="true"
+        />
+      )}
 
       <AiNoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
     </motion.div>
