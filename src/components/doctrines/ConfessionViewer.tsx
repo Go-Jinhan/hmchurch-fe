@@ -224,7 +224,7 @@ export default function ConfessionViewer({ document }: ConfessionViewerProps) {
               filteredChapters.map((chap) => {
                 const searchTitle = document.title.replace(/^(개혁주의\s*|표준\s*)/, '');
                 const cafeSearchKeyword = encodeURIComponent(`${searchTitle} ${chap.chapterNumber}장`);
-                const cafeLectureUrl = `https://cafe.naver.com/ca-fe/cafes/20136214/search?q=${cafeSearchKeyword}`;
+                const cafeLectureUrl = `https://m.cafe.naver.com/ca-fe/web/cafes/20136214/search?q=${cafeSearchKeyword}`;
 
                 return (
                   <section

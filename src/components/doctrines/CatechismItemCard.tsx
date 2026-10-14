@@ -68,7 +68,7 @@ export default function CatechismItemCard({
   const cafeSearchKeyword = encodeURIComponent(`${cleanTitle} ${item.number}문`);
   const cafeLectureUrl =
     item.pastorLectureUrl ||
-    `https://cafe.naver.com/ca-fe/cafes/20136214/search?q=${cafeSearchKeyword}`;
+    `https://m.cafe.naver.com/ca-fe/web/cafes/20136214/search?q=${cafeSearchKeyword}`;
 
   return (
     <div
