@@ -795,7 +795,7 @@ export default function OzicChat() {
                 transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
                 className="mt-6 flex w-full flex-col items-center sm:mt-8"
               >
-                <TheologyQuestions onSelect={handleSend} />
+                <TheologyQuestions onSelect={handleSend} ageTier={selectedAge} />
               </motion.div>
             </div>
           ) : (

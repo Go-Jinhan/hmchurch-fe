@@ -3,16 +3,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import {
+  ALL_QUESTION_LABELS,
   INITIAL_THEOLOGY_QUESTIONS,
-  THEOLOGY_QUESTIONS,
+  getQuestionsByAgeTier,
 } from "@/data/ozic/theologyQuestions";
+import type { AgeTierId } from "@/lib/ozicAgeTiers";
 
 const ROTATION_MS = 4500;
 const DESKTOP_QUERY = "(min-width: 1280px)";
-const QUESTION_LABELS = new Map(THEOLOGY_QUESTIONS.map(({ question, label }) => [question as string, label]));
 
-function shuffledQuestions() {
-  const questions = THEOLOGY_QUESTIONS.map(({ question }) => question);
+function shuffledQuestions(tier?: AgeTierId) {
+  const pool = getQuestionsByAgeTier(tier);
+  const questions = pool.map(({ question }) => question);
   for (let i = questions.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [questions[i], questions[j]] = [questions[j], questions[i]];
@@ -20,11 +22,22 @@ function shuffledQuestions() {
   return questions;
 }
 
-export default function TheologyQuestions({ onSelect }: { onSelect: (question: string) => void }) {
+interface TheologyQuestionsProps {
+  onSelect: (question: string) => void;
+  ageTier?: AgeTierId;
+}
+
+export default function TheologyQuestions({ onSelect, ageTier = "general" }: TheologyQuestionsProps) {
   const [selection, setSelection] = useState({
     questions: INITIAL_THEOLOGY_QUESTIONS as string[],
-    deck: THEOLOGY_QUESTIONS.map(({ question }) => question as string)
-      .filter((question) => !INITIAL_THEOLOGY_QUESTIONS.includes(question as typeof INITIAL_THEOLOGY_QUESTIONS[number])),
+    deck: getQuestionsByAgeTier("general")
+      .map(({ question }) => question as string)
+      .filter(
+        (question) =>
+          !INITIAL_THEOLOGY_QUESTIONS.includes(
+            question as (typeof INITIAL_THEOLOGY_QUESTIONS)[number]
+          )
+      ),
     slot: 0,
   });
   const { questions } = selection;
@@ -35,6 +48,7 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
   const interacting = useRef(false);
   const cloudRef = useRef<HTMLDivElement>(null);
   const [positions, setPositions] = useState<Record<string, { left: number; top: number }>>({});
+  const isFirstMount = useRef(true);
 
   useLayoutEffect(() => {
     const cloud = cloudRef.current;
@@ -79,16 +93,30 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
     return () => { active = false; observer.disconnect(); };
   }, [questions]);
 
+  // ageTier 변경 또는 마운트 시 질문 덱 재설정
   useEffect(() => {
     const desktop = window.matchMedia(DESKTOP_QUERY);
-    // 서버와 hydration은 6개로 시작하고 화면 너비에 맞춰 한 번 섞는다.
-    const timer = window.setTimeout(() => {
-      const deck = shuffledQuestions();
-      const count = desktop.matches ? 9 : 6;
-      if (!interacting.current) {
-        setSelection({ questions: deck.slice(0, count), deck: deck.slice(count), slot: 0 });
-      }
-    }, 0);
+    const count = desktop.matches ? 9 : 6;
+    const deck = shuffledQuestions(ageTier);
+
+    // 첫 마운트일 때는 hydration mismatch 방지를 위해 비동기 타이머로 섞고,
+    // 이후 ageTier가 변경되었을 때는 즉시 새 연령대의 질문들로 반영한다.
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      const timer = window.setTimeout(() => {
+        if (!interacting.current) {
+          setSelection({ questions: deck.slice(0, count), deck: deck.slice(count), slot: 0 });
+        }
+      }, 0);
+      return () => window.clearTimeout(timer);
+    } else {
+      setSelection({ questions: deck.slice(0, count), deck: deck.slice(count), slot: 0 });
+    }
+  }, [ageTier]);
+
+  // 뷰포트 크기 변경 및 탭 가시성 전환 대응
+  useEffect(() => {
+    const desktop = window.matchMedia(DESKTOP_QUERY);
     const onViewportChange = () => {
       const count = desktop.matches ? 9 : 6;
       setSelection((current) => {
@@ -100,7 +128,8 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
             slot: current.slot % count,
           };
         }
-        const candidates = [...new Set([...current.deck, ...THEOLOGY_QUESTIONS.map(({ question }) => question)])]
+        const fullPool = getQuestionsByAgeTier(ageTier).map(({ question }) => question);
+        const candidates = [...new Set([...current.deck, ...fullPool])]
           .filter((question) => !current.questions.includes(question));
         const needed = count - current.questions.length;
         return {
@@ -115,18 +144,18 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
     document.addEventListener("visibilitychange", onVisibilityChange);
     onVisibilityChange();
     return () => {
-      window.clearTimeout(timer);
       desktop.removeEventListener("change", onViewportChange);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, []);
+  }, [ageTier]);
 
+  // 4.5초 주기 질문 회전
   useEffect(() => {
     if (hovered || focused || hidden || reduceMotion) return;
 
     const timer = window.setInterval(() => {
       if (interacting.current || document.hidden) return;
-      const fallback = shuffledQuestions();
+      const fallback = shuffledQuestions(ageTier);
       setSelection((current) => {
         const candidates = (current.deck.length ? current.deck : fallback)
           .filter((question) => !current.questions.includes(question));
@@ -141,7 +170,7 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
     }, ROTATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [hovered, focused, hidden, reduceMotion, questions]);
+  }, [hovered, focused, hidden, reduceMotion, questions, ageTier]);
 
   return (
     <section
@@ -192,7 +221,7 @@ export default function TheologyQuestions({ onSelect }: { onSelect: (question: s
                 onClick={() => onSelect(question)}
                 className="absolute block max-w-full cursor-pointer whitespace-nowrap rounded-full border border-brand-gold/35 bg-white/50 px-3 py-1.5 text-[11px] font-medium leading-4 text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-xs dark:bg-[#3A281C]/45 dark:text-brand-grey dark:hover:bg-[#3A281C]"
               >
-                {QUESTION_LABELS.get(question) ?? question}
+                {ALL_QUESTION_LABELS.get(question) ?? question}
               </motion.button>
             ))}
           </AnimatePresence>

@@ -1,3 +1,5 @@
+import type { AgeTierId } from "@/lib/ozicAgeTiers";
+
 /**
  * 검토 기준: 교회 DB의 신앙고백서 강해·조직신학 자료와 웨스트민스터 표준문서.
  * 전사문을 그대로 인용하지 않고, 표준문서의 교리적 구별을 살려 작성한 질문이다.
@@ -5,18 +7,15 @@
  * 각 질문의 reference는 편집 검토용이며 답변이나 인용문을 뜻하지 않는다.
  *
  * 표준문서 대조: https://www.opc.org/wcf.html / lc.html / sc.html
- *
- * DB에서 확인한 주요 자료 (documents.id):
- * 75ef49c5-e87a-4c15-babd-e18afeceeced — 칭의 2항: 수단인 믿음
- * 375d3174-cef0-4f06-9a95-2e703a85fa29 — 칭의와 성화의 차이점
- * 8f44a2bf-e022-4d12-8d38-875a8d0004e5 — 성경적 삼위일체
- * 3e5cd66c-69a0-40e2-aeae-0f3cd34a0aa1 — 능동적, 수동적 순종
- * 087a93e9-c8e9-4875-a8dd-4d6133cdcfc5 — 성도의 견인
- * 0a9634a4-180b-4d45-8328-01b17c2b2289 — 개혁주의 예배원리
- * eaee882a-9754-4263-b389-2ce8e4785116 — 개혁교회의 표지
- * 48aaffd9-f2ef-488c-8c14-78cd3b7d00de — 성례와 은혜의 방편
- * e2b9a911-4640-4c4a-b418-9b94384acb10 — 신조의 종말론
  */
+
+export interface TheologyQuestionItem {
+  question: string;
+  label: string;
+  reference?: string;
+  topic?: string;
+}
+
 export const THEOLOGY_QUESTION_GROUPS = [
   {
     topic: "성경과 하나님",
@@ -97,7 +96,7 @@ export const THEOLOGY_QUESTION_GROUPS = [
   },
 ] as const;
 
-export const THEOLOGY_QUESTIONS = THEOLOGY_QUESTION_GROUPS.flatMap((group) =>
+export const THEOLOGY_QUESTIONS: TheologyQuestionItem[] = THEOLOGY_QUESTION_GROUPS.flatMap((group) =>
   group.questions.map(([question, reference, label]) => ({
     question,
     label,
@@ -105,6 +104,118 @@ export const THEOLOGY_QUESTIONS = THEOLOGY_QUESTION_GROUPS.flatMap((group) =>
     topic: group.topic,
   })),
 );
+
+/**
+ * 🐣 유아 · 어린이 (미취학 4~7세) 눈높이 신학 질문 목록
+ */
+export const TODDLER_THEOLOGY_QUESTIONS: TheologyQuestionItem[] = [
+  { question: "하나님은 세상을 왜 만드셨나요?", label: "하나님은 세상을 왜 만드셨나요?" },
+  { question: "예수님은 왜 우리를 위해 이 땅에 오셨나요?", label: "예수님은 왜 오셨나요?" },
+  { question: "기도는 어떻게 하는 건가요?", label: "기도는 어떻게 하나요?" },
+  { question: "천국은 어떤 곳인가요?", label: "천국은 어떤 곳인가요?" },
+  { question: "하나님은 나를 얼마나 사랑하시나요?", label: "하나님은 날 얼마나 사랑하세요?" },
+  { question: "성경책은 어떤 이야기인가요?", label: "성경책은 어떤 책인가요?" },
+  { question: "예수님은 지금 어디에 계시나요?", label: "예수님은 지금 어디 계세요?" },
+  { question: "하나님은 왜 사람의 눈에 안 보이나요?", label: "하나님은 왜 눈에 안 보여요?" },
+  { question: "우리는 하나님께 왜 감사해야 하나요?", label: "왜 감사해야 하나요?" },
+  { question: "예배시간에는 왜 조용히 집중해야 하나요?", label: "예배시간엔 왜 집중하나요?" },
+  { question: "하나님은 정말 내 모든 기도를 다 들으시나요?", label: "하나님이 내 기도를 들으시나요?" },
+  { question: "찬양은 왜 기쁘고 신나게 부르는 건가요?", label: "찬양은 왜 기쁘게 부르나요?" },
+  { question: "친구를 왜 미워하지 않고 사랑해야 하나요?", label: "왜 친구를 사랑해야 하나요?" },
+  { question: "천사들은 하늘나라에서 무슨 일을 하나요?", label: "천사는 무슨 일을 하나요?" },
+];
+
+/**
+ * 🐥 초등학교 저학년 (1~3학년, 8~10세) 눈높이 신학 질문 목록
+ */
+export const ELEMENTARY_LOW_THEOLOGY_QUESTIONS: TheologyQuestionItem[] = [
+  { question: "교회에는 주일마다 왜 꼭 가야 하나요?", label: "교회는 왜 매주 가야 하나요?" },
+  { question: "거짓말하는 것은 왜 하나님 앞에서 나쁜 죄인가요?", label: "거짓말은 왜 나쁜 죄인가요?" },
+  { question: "착한 일을 많이 하면 천국에 갈 수 있나요?", label: "착한 일 많이 하면 천국 가나요?" },
+  { question: "하나님은 왜 사람의 눈에 보이지 않으실까요?", label: "하나님은 왜 눈에 안 보이나요?" },
+  { question: "십계명은 하나님이 왜 우리에게 주셨나요?", label: "십계명은 왜 주셨나요?" },
+  { question: "성령님은 우리 마음속에서 무슨 일을 하시나요?", label: "성령님은 무슨 일을 하시나요?" },
+  { question: "예수님이 십자가에서 돌아가신 진짜 이유는 무엇인가요?", label: "예수님은 왜 십자가를 지셨나요?" },
+  { question: "성경에 나오는 놀라운 기적들은 진짜로 일어난 일인가요?", label: "성경의 기적은 진짜인가요?" },
+  { question: "친구를 용서하기 힘들 때는 어떻게 해야 하나요?", label: "친구를 용서하기 힘들 땐?" },
+  { question: "주기도문은 어떤 뜻을 담아 기도하는 건가요?", label: "주기도문의 뜻은 무엇인가요?" },
+  { question: "하나님은 왜 에덴동산에 선악과를 만드셨나요?", label: "선악과는 왜 만드셨나요?" },
+  { question: "노아의 방주와 온 세상의 홍수는 왜 일어났나요?", label: "노아의 홍수는 왜 일어났나요?" },
+  { question: "주일날은 왜 거룩하게 구별해서 예배해야 하나요?", label: "주일은 어떻게 지켜야 하나요?" },
+  { question: "세례는 왜 받는 것이고 어떤 의미가 있나요?", label: "세례는 왜 받나요?" },
+];
+
+/**
+ * 🎒 초등학교 고학년 (4~6학년, 11~13세) 눈높이 신학 질문 목록
+ */
+export const ELEMENTARY_HIGH_THEOLOGY_QUESTIONS: TheologyQuestionItem[] = [
+  { question: "왜 착한 행실이 아니라 오직 믿음으로만 구원받나요?", label: "왜 오직 믿음으로 구원받나요?" },
+  { question: "예수님이 참 하나님이시면서 참 사람이셔야 했던 이유는 무엇인가요?", label: "왜 참 하나님이자 참 사람인가요?" },
+  { question: "아담이 지은 죄(원죄)가 왜 오늘 우리에게도 전해지나요?", label: "아담의 원죄는 왜 우리 죄인가요?" },
+  { question: "성경은 하나님 말씀인데 왜 사람이 기록했나요?", label: "성경은 왜 사람이 썼나요?" },
+  { question: "하나님이 미리 구원할 자를 정하셨다면(예정) 우리의 기도는 왜 필요한가요?", label: "예정과 기도의 필요성은?" },
+  { question: "세례와 성찬식은 왜 예수님이 직접 명령하신 중요한 은혜인가요?", label: "세례와 성찬은 왜 중요한가요?" },
+  { question: "한 하나님 안에 성부, 성자, 성령 세 위격이 계시다는 삼위일체는 무슨 뜻인가요?", label: "삼위일체는 무슨 뜻인가요?" },
+  { question: "구원받은 성도는 이미 용서받았는데 왜 날마다 죄를 회개해야 하나요?", label: "구원받고도 왜 회개하나요?" },
+  { question: "예수님의 부활은 역사적으로 정말 실제로 일어난 사건인가요?", label: "예수님의 부활은 역사적 사실인가요?" },
+  { question: "하나님이 세상을 다스리시는데 왜 세상에 악과 고통이 존재하나요?", label: "왜 세상에 악과 고통이 있나요?" },
+  { question: "십계명은 오늘날 신약 시대의 그리스도인에게도 지켜야 할 법인가요?", label: "십계명은 지금도 유효한가요?" },
+  { question: "사도신경은 왜 매 주일 예배 때마다 다 함께 고백하나요?", label: "사도신경은 왜 고백하나요?" },
+  { question: "성경 66권은 어떻게 하나님의 참된 말씀(정경)으로 결정되었나요?", label: "성경 66권은 어떻게 정해졌나요?" },
+  { question: "학교생활과 친구 관계 속에서 그리스도인다운 구별된 삶이란 무엇인가요?", label: "학교에서 그리스도인의 자세는?" },
+];
+
+/**
+ * 🏫 중 · 고등학생 (14~19세 청소년) 눈높이 신학 질문 목록
+ */
+export const MIDDLE_THEOLOGY_QUESTIONS: TheologyQuestionItem[] = [
+  { question: "현대 과학(진화론 등)과 성경의 창조 신앙은 어떻게 조화될 수 있나요?", label: "과학과 성경의 창조는?" },
+  { question: "선하시고 전능하신 하나님이 계신데 왜 세상에 고통과 악이 존재하나요?", label: "고통과 악의 문제는?" },
+  { question: "개혁주의 장로교 신앙과 다른 교파(감리교, 알미니안주의 등)의 핵심 차이는 무엇인가요?", label: "개혁주의와 타 교파의 차이는?" },
+  { question: "세속적인 대중문화와 상대주의 속에서 청소년은 어떻게 기독교 가치관을 지키나요?", label: "세속 문화와 기독교 세계관은?" },
+  { question: "칭의(의롭다 하심)와 성화(거룩해짐)의 구별과 상관관계는 무엇인가요?", label: "칭의와 성화의 차이는?" },
+  { question: "하나님의 절대 주권적 작정과 인간의 자유의지는 어떻게 이해해야 하나요?", label: "하나님 주권과 자유의지는?" },
+  { question: "그리스도인의 참된 자유와 성경이 말하는 양심의 자유란 무엇인가요?", label: "그리스도인의 참된 자유란?" },
+  { question: "구약의 의식법·시민법과 신약 성도에게 여전히 유효한 도덕법의 차이는 무엇인가요?", label: "구약 율법과 도덕법의 관계는?" },
+  { question: "성도의 견인 교리는 영적 방종이나 도덕적 나태를 낳지 않나요?", label: "성도의 견인과 방종의 문제는?" },
+  { question: "성경무오설은 현대 역사비평학의 도전에 대해 어떻게 변증되나요?", label: "성경무오설과 현대적 도전은?" },
+  { question: "학업과 입시, 진로에 대한 불안 속에서 하나님의 뜻을 어떻게 분별하나요?", label: "진로와 하나님의 뜻 분별은?" },
+  { question: "교회의 권징과 치리는 사랑의 원리와 어떻게 일치하나요?", label: "교회의 치리와 사랑의 조화는?" },
+  { question: "그리스도의 능동적 순종과 수동적 순종은 왜 우리 구원에 둘 다 필수적인가요?", label: "능동적 순종과 수동적 순종이란?" },
+  { question: "그리스도의 재림을 기다리는 신자의 올바른 종말론적 삶의 자세는 무엇인가요?", label: "재림을 기다리는 삶의 태도는?" },
+];
+
+/**
+ * 연령대별 질문 풀 맵
+ */
+export const AGE_THEOLOGY_QUESTIONS: Record<AgeTierId, TheologyQuestionItem[]> = {
+  general: THEOLOGY_QUESTIONS,
+  toddler: TODDLER_THEOLOGY_QUESTIONS,
+  elementary_low: ELEMENTARY_LOW_THEOLOGY_QUESTIONS,
+  elementary_high: ELEMENTARY_HIGH_THEOLOGY_QUESTIONS,
+  middle: MIDDLE_THEOLOGY_QUESTIONS,
+};
+
+/**
+ * 연령대에 따른 질문 목록 조회
+ */
+export function getQuestionsByAgeTier(ageTier?: AgeTierId): TheologyQuestionItem[] {
+  if (!ageTier || !AGE_THEOLOGY_QUESTIONS[ageTier]) {
+    return THEOLOGY_QUESTIONS;
+  }
+  return AGE_THEOLOGY_QUESTIONS[ageTier];
+}
+
+/**
+ * 모든 연령별 질문의 question -> label 맵
+ */
+export const ALL_QUESTION_LABELS = new Map<string, string>([
+  ...THEOLOGY_QUESTIONS.map(({ question, label }) => [question, label] as const),
+  ...TODDLER_THEOLOGY_QUESTIONS.map(({ question, label }) => [question, label] as const),
+  ...ELEMENTARY_LOW_THEOLOGY_QUESTIONS.map(({ question, label }) => [question, label] as const),
+  ...ELEMENTARY_HIGH_THEOLOGY_QUESTIONS.map(({ question, label }) => [question, label] as const),
+  ...MIDDLE_THEOLOGY_QUESTIONS.map(({ question, label }) => [question, label] as const),
+]);
 
 // 서버와 첫 클라이언트 렌더에서는 같은 질문을 사용해 hydration을 일치시킨다.
 export const INITIAL_THEOLOGY_QUESTIONS = [18, 0, 12, 6, 30, 36].map(
