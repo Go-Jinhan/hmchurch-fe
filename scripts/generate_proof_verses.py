@@ -156,7 +156,7 @@ def parse_single_verse(raw_verse: str, bible_data: list, current_book_hint: str 
     if len(matched) == 1:
         combined = matched[0]['text'].strip()
     else:
-        combined = " ".join([f"[{v['verse']}] {v['text'].strip()}" for v in matched])
+        combined = "\n".join([f"{v['verse']}. {v['text'].strip()}" for v in matched])
 
     if verse_str:
         formatted = f"{meta['kor']} {chap_num}장 {verse_str}절"
@@ -195,7 +195,7 @@ def parse_and_lookup_verse(raw_verse: str, bible_data: list, current_book_hint: 
                         sub_results.append(sub_res)
                 if sub_results:
                     combined_refs = ", ".join([sr["formattedReference"] for sr in sub_results])
-                    combined_texts = " // ".join([f"({sr['formattedReference']}) {sr['combinedText']}" for sr in sub_results])
+                    combined_texts = "\n\n".join([f"[{sr['formattedReference']}]\n{sr['combinedText']}" for sr in sub_results])
                     return {
                         "formattedReference": combined_refs,
                         "combinedText": combined_texts

@@ -237,8 +237,8 @@ export function lookupBibleVerse(rawVerse: string): BibleVerseResult | null {
   if (matchedVerses.length === 0) return null;
 
   const combinedText = matchedVerses
-    .map((v: any) => (matchedVerses.length > 1 ? `[${v.verseNumber}] ${v.text}` : v.text))
-    .join(' ');
+    .map((v: any) => (matchedVerses.length > 1 ? `${v.verseNumber}. ${v.text}` : v.text))
+    .join('\n');
 
   return {
     bookNameKorean: bookMeta.korean,
