@@ -6,6 +6,7 @@ import { CreedDocument } from '@/data/doctrines/types';
 import DoctrineToolbar, { FontSizeLevel } from './DoctrineToolbar';
 import PageHeader from '@/components/common/PageHeader';
 import { Copy, Check, ArrowLeft, ChevronRight, History, BookOpen } from 'lucide-react';
+import RichDoctrineContent from './RichDoctrineContent';
 
 interface CreedViewerProps {
   document: CreedDocument;
@@ -143,7 +144,7 @@ export default function CreedViewer({ document }: CreedViewerProps) {
         >
           {activeTab === 'korean' && (
             <div className={`whitespace-pre-line text-brand-navy dark:text-brand-beige font-serif tracking-normal ${textSizeMap[fontSize]}`}>
-              {document.content}
+              <RichDoctrineContent content={document.content} />
             </div>
           )}
 

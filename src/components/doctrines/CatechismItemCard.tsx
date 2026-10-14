@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { CatechismItem } from '@/data/doctrines/types';
 import { FontSizeLevel } from './DoctrineToolbar';
 import { Copy, Check, ExternalLink, ChevronDown, ChevronUp, Sparkles, BookOpen } from 'lucide-react';
+import ProofTextBadge from './ProofTextBadge';
+import RichDoctrineContent from './RichDoctrineContent';
 
 interface CatechismItemCardProps {
   item: CatechismItem;
@@ -130,11 +132,11 @@ export default function CatechismItemCard({
         ) : (
           // 답변 표시 상태
           <div className="space-y-4">
-            <div className={`text-brand-navy-light dark:text-brand-grey font-medium ${answerSizeMap[fontSize]}`}>
+            <div className={`text-brand-navy-light dark:text-brand-grey font-medium leading-relaxed ${answerSizeMap[fontSize]}`}>
               <span className="font-bold text-brand-gold-dark dark:text-brand-gold mr-2.5">
                 답.
               </span>
-              {item.answer}
+              <RichDoctrineContent content={item.answer} />
             </div>
 
             {/* 암송 모드 켜져있을 때 다시 가리기 버튼 */}
@@ -164,12 +166,7 @@ export default function CatechismItemCard({
             {showProofs && (
               <div className="mt-3 flex flex-wrap gap-2 animate-in fade-in duration-200">
                 {item.proofTexts.map((proof, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-beige/60 dark:bg-[#302016]/80 text-brand-navy dark:text-brand-grey border border-brand-gold/25"
-                  >
-                    📖 {proof.verse}
-                  </span>
+                  <ProofTextBadge key={idx} verse={proof.verse} />
                 ))}
               </div>
             )}

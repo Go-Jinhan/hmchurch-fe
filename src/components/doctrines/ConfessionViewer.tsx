@@ -6,6 +6,8 @@ import { ConfessionDocument } from '@/data/doctrines/types';
 import DoctrineToolbar, { FontSizeLevel } from './DoctrineToolbar';
 import PageHeader from '@/components/common/PageHeader';
 import { ChevronRight, ArrowLeft, BookOpen, ExternalLink, Copy, Check, ChevronDown, ChevronUp, Sparkles, List } from 'lucide-react';
+import ProofTextBadge from './ProofTextBadge';
+import RichDoctrineContent from './RichDoctrineContent';
 
 interface ConfessionViewerProps {
   document: ConfessionDocument;
@@ -285,9 +287,9 @@ export default function ConfessionViewer({ document }: ConfessionViewerProps) {
                             </div>
 
                             {/* 조항 본문 서술 */}
-                            <p className={`text-brand-navy-light dark:text-brand-grey font-medium ${articleTextSizeMap[fontSize]}`}>
-                              {art.content}
-                            </p>
+                            <div className={`text-brand-navy-light dark:text-brand-grey font-medium leading-relaxed ${articleTextSizeMap[fontSize]}`}>
+                              <RichDoctrineContent content={art.content} />
+                            </div>
 
                             {/* 성경 증명 구절 */}
                             {art.proofTexts && art.proofTexts.length > 0 && (
@@ -308,12 +310,7 @@ export default function ConfessionViewer({ document }: ConfessionViewerProps) {
                                 {isProofOpen && (
                                   <div className="mt-2.5 flex flex-wrap gap-2 animate-in fade-in duration-200">
                                     {art.proofTexts.map((proof, idx) => (
-                                      <span
-                                        key={idx}
-                                        className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-beige/60 dark:bg-[#302016]/80 text-brand-navy dark:text-brand-grey border border-brand-gold/25"
-                                      >
-                                        📖 {proof.verse}
-                                      </span>
+                                      <ProofTextBadge key={idx} verse={proof.verse} />
                                     ))}
                                   </div>
                                 )}
