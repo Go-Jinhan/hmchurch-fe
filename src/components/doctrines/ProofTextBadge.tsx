@@ -19,6 +19,14 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
   const [popoverPlacement, setPopoverPlacement] = useState<'top' | 'bottom'>('top');
   const badgeRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+  };
 
   const fetchVerse = async () => {
     if (verseCache.has(verse)) {
@@ -40,7 +48,6 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
           setVerseData(data);
         }
       } else {
-        // 구절을 못 찾았을 경우 기본 텍스트
         setVerseData({
           formattedReference: verse,
           combinedText: '성경 본문 구절을 불러올 수 없습니다.',
@@ -54,17 +61,23 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
   };
 
   const handleMouseEnter = () => {
+    clearCloseTimer();
     setIsOpen(true);
     fetchVerse();
   };
 
   const handleMouseLeave = () => {
-    setIsOpen(false);
+    clearCloseTimer();
+    // 1초 뒤에 닫히도록 딜레이 적용
+    closeTimeoutRef.current = setTimeout(() => {
+      setIsOpen(false);
+    }, 1000);
   };
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    clearCloseTimer();
     if (!isOpen) {
       setIsOpen(true);
       fetchVerse();
@@ -72,6 +85,13 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
       setIsOpen(false);
     }
   };
+
+  // 언마운트 시 타이머 정리
+  useEffect(() => {
+    return () => {
+      clearCloseTimer();
+    };
+  }, []);
 
   // 팝오버가 화면 상단을 벗어날 경우 아래쪽에 띄우도록 위치 계산
   useEffect(() => {
@@ -106,10 +126,10 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onClick={handleClick}
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-medium border transition-colors cursor-pointer select-none bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 hover:border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800/60 dark:hover:bg-blue-900/50 ${className}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-beige/60 dark:bg-[#302016]/80 text-brand-navy dark:text-brand-grey border border-brand-gold/30 hover:border-brand-gold hover:bg-brand-gold/15 transition-all select-none cursor-pointer ${className}`}
         title={`${verse} (호버 시 개역한글 본문 확인)`}
       >
-        <BookOpen className="w-3 h-3 shrink-0 opacity-70" />
+        <BookOpen className="w-3.5 h-3.5 text-brand-gold shrink-0 opacity-80" />
         <span>{verse}</span>
       </button>
 
@@ -117,17 +137,17 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
       {isOpen && (
         <div
           ref={popoverRef}
-          onMouseEnter={() => setIsOpen(true)}
-          onMouseLeave={() => setIsOpen(false)}
-          className={`absolute z-50 w-72 sm:w-84 p-3.5 bg-gray-900 text-gray-100 rounded-xl shadow-xl border border-gray-700 text-left text-xs pointer-events-auto transition-all duration-150 animate-in fade-in-0 zoom-in-95 ${
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          className={`absolute z-50 w-72 sm:w-88 p-4 bg-[#2A1D15] dark:bg-[#1F150F] text-brand-grey rounded-2xl shadow-2xl border border-brand-gold/40 text-left text-xs pointer-events-auto transition-all duration-150 animate-in fade-in-0 zoom-in-95 ${
             popoverPlacement === 'top'
-              ? 'bottom-full left-1/2 -translate-x-1/2 mb-2'
-              : 'top-full left-1/2 -translate-x-1/2 mt-2'
+              ? 'bottom-full left-1/2 -translate-x-1/2 mb-2.5'
+              : 'top-full left-1/2 -translate-x-1/2 mt-2.5'
           }`}
         >
           {/* 말풍선 꼬리표 화살표 */}
           <div
-            className={`absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-gray-900 border-gray-700 rotate-45 ${
+            className={`absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#2A1D15] dark:bg-[#1F150F] border-brand-gold/40 rotate-45 ${
               popoverPlacement === 'top'
                 ? '-bottom-1.5 border-r border-b'
                 : '-top-1.5 border-l border-t'
@@ -135,31 +155,41 @@ export default function ProofTextBadge({ verse, className = '' }: ProofTextBadge
           />
 
           {loading && !verseData ? (
-            <div className="flex items-center justify-center py-4 text-gray-400 gap-2">
-              <Loader2 className="w-4 h-4 animate-spin text-blue-400" />
+            <div className="flex items-center justify-center py-4 text-brand-grey/80 gap-2">
+              <Loader2 className="w-4 h-4 animate-spin text-brand-gold" />
               <span>성경 말씀 로딩 중...</span>
             </div>
           ) : (
-            <div className="space-y-2">
-              <div className="flex items-center justify-between pb-1.5 border-b border-gray-800">
-                <div className="flex items-center gap-1.5 font-bold text-blue-300 text-xs">
-                  <BookOpen className="w-3.5 h-3.5" />
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between pb-2 border-b border-brand-gold/20">
+                <div className="flex items-center gap-1.5 font-bold text-brand-gold text-xs sm:text-sm">
+                  <BookOpen className="w-3.5 h-3.5 text-brand-gold" />
                   <span>{verseData?.formattedReference || verse}</span>
-                  <span className="text-[10px] px-1 py-0.2 rounded bg-blue-900/60 text-blue-200 border border-blue-700/50">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-gold/15 text-brand-gold border border-brand-gold/30 font-semibold">
                     개역한글
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="p-1 rounded hover:bg-gray-800 text-gray-400 hover:text-gray-200 transition"
+                  className="p-1 rounded-lg hover:bg-brand-gold/20 text-brand-grey/80 hover:text-white transition flex items-center gap-1 text-[11px]"
                   title="구절 복사"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-emerald-400 font-semibold">복사됨</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>복사</span>
+                    </>
+                  )}
                 </button>
               </div>
 
-              <p className="text-gray-200 text-xs sm:text-[13px] leading-relaxed font-serif whitespace-pre-wrap max-h-56 overflow-y-auto pr-1">
+              <p className="text-brand-beige/95 dark:text-brand-grey text-xs sm:text-[13px] leading-relaxed font-serif whitespace-pre-wrap max-h-56 overflow-y-auto pr-1">
                 {verseData?.combinedText || verse}
               </p>
             </div>

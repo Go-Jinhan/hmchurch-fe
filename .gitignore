@@ -32,4 +32,5 @@ next-env.d.ts
 # Temporary test/screenshot files
 screenshot-temp.js
 /test-results/
+scripts/raw_bible/
 

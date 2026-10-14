@@ -64,10 +64,11 @@ export default function CatechismItemCard({
     }
   };
 
-  const cafeSearchKeyword = encodeURIComponent(`${catechismTitle.replace('웨스트민스터 ', '')} ${item.number}문`);
+  const cleanTitle = catechismTitle.replace(/^(개혁주의\s*|웨스트민스터\s*)/, '');
+  const cafeSearchKeyword = encodeURIComponent(`${cleanTitle} ${item.number}문`);
   const cafeLectureUrl =
     item.pastorLectureUrl ||
-    `https://cafe.naver.com/ArticleSearchList.nhn?search.clubid=20815469&search.searchdate=all&search.query=${cafeSearchKeyword}`;
+    `https://cafe.naver.com/ca-fe/cafes/20136214/search?q=${cafeSearchKeyword}`;
 
   return (
     <div

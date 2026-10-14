@@ -103,42 +103,77 @@ for (const b of BOOKS) {
 }
 
 // 메모리 캐시 (JSON 전체는 최초 1회만 로드)
-let cachedBibleData: Array<{
-  book: string;
-  chapters: Array<{
-    chapter: number;
-    verses: Array<{
-      verse: number;
-      text: string;
-    }>;
-  }>;
-}> | null = null;
+let cachedProofVerses: Record<string, { formattedReference: string; combinedText: string }> | null = null;
+let cachedBibleData: any = null;
+
+function loadProofVerses(): Record<string, { formattedReference: string; combinedText: string }> {
+  if (cachedProofVerses) return cachedProofVerses;
+  try {
+    const jsonPath = path.join(process.cwd(), 'src/data/bible/doctrine_proof_verses.json');
+    if (fs.existsSync(jsonPath)) {
+      const raw = fs.readFileSync(jsonPath, 'utf-8');
+      cachedProofVerses = JSON.parse(raw);
+      return cachedProofVerses!;
+    }
+  } catch (err) {
+    console.error('Failed to load doctrine_proof_verses.json', err);
+  }
+  return {};
+}
 
 function loadBibleData() {
   if (cachedBibleData) return cachedBibleData;
 
   const jsonPath = path.join(process.cwd(), 'src/data/bible/bible_1961_krv.json');
   if (!fs.existsSync(jsonPath)) {
-    throw new Error(`Bible JSON file not found at: ${jsonPath}`);
+    return null;
   }
 
   const raw = fs.readFileSync(jsonPath, 'utf-8');
   cachedBibleData = JSON.parse(raw);
-  return cachedBibleData!;
+  return cachedBibleData;
 }
 
 /**
- * 성경 구절 문자열(예: "롬 11:36", "시 73:25-28", "창 1:26, 27", "창 3장")을 파싱하여
+ * 성경 구절 문자열(예: "롬 11:36", "시 73:25-28", "창 1:26, 27", "창 3장")을 조회하여
  * 개역한글 성경 본문 텍스트를 반환합니다.
+ * 1차로 경량화된 교리 증명 구절 사전(278KB)에서 O(1)로 즉시 조회합니다.
  */
 export function lookupBibleVerse(rawVerse: string): BibleVerseResult | null {
   if (!rawVerse) return null;
   const trimmed = rawVerse.trim();
 
-  // 1. 책 이름 / 장 / 절 분리 정규식
-  // 예: "롬 11:36", "고전 10:31", "살전 5:23", "시 73:25-28", "창 3장", "요 1"
+  // 1. 사전 추출된 교리 증명 구절 맵에서 초고속 O(1) 조회
+  const proofMap = loadProofVerses();
+  if (proofMap[trimmed]) {
+    const entry = proofMap[trimmed];
+    return {
+      bookNameKorean: entry.formattedReference.split(' ')[0] || '',
+      bookNameEnglish: '',
+      chapter: 0,
+      verses: [],
+      formattedReference: entry.formattedReference,
+      combinedText: entry.combinedText,
+    };
+  }
+
+  // 2. 키 정규화(공백 1개로 통일) 후 재시도
+  const normalizedKey = trimmed.replace(/\s+/g, ' ');
+  if (proofMap[normalizedKey]) {
+    const entry = proofMap[normalizedKey];
+    return {
+      bookNameKorean: entry.formattedReference.split(' ')[0] || '',
+      bookNameEnglish: '',
+      chapter: 0,
+      verses: [],
+      formattedReference: entry.formattedReference,
+      combinedText: entry.combinedText,
+    };
+  }
+
+  // 3. Fallback: 맵에 없는 경우 원본 성경 데이터가 존재하면 파싱하여 조회
   const match = trimmed.match(
-    /^([가-힣0-9a-zA-Z\s]+?)\s*(\d+)(?:\s*장)?(?:\s*[:,\s]\s*([\d\s,\-]+)(?:절)?)?$/
+    /^([가-힣0-9a-zA-Z\s]+?)\s*(\d+)(?:\s*(?:장|편))?(?:\s*[:,\s]\s*([\d\s,\-]+)(?:절)?)?$/
   );
 
   if (!match) return null;
@@ -151,12 +186,14 @@ export function lookupBibleVerse(rawVerse: string): BibleVerseResult | null {
   if (!bookMeta) return null;
 
   const bibleData = loadBibleData();
+  if (!bibleData) return null;
+
   const bookEntry = bibleData.find(
-    (b) => b.book.toLowerCase() === bookMeta.english.toLowerCase()
+    (b: any) => b.book.toLowerCase() === bookMeta.english.toLowerCase()
   );
   if (!bookEntry) return null;
 
-  const chapterEntry = bookEntry.chapters.find((c) => c.chapter === chapterNum);
+  const chapterEntry = bookEntry.chapters.find((c: any) => c.chapter === chapterNum);
   if (!chapterEntry) return null;
 
   // 2. 원하는 절 목록 추출
@@ -190,9 +227,9 @@ export function lookupBibleVerse(rawVerse: string): BibleVerseResult | null {
     }
   }
 
-  const matchedVerses = chapterEntry.verses
-    .filter((v) => targetVerses.includes(v.verse))
-    .map((v) => ({
+  const matchedVerses = (chapterEntry.verses as any[])
+    .filter((v: any) => targetVerses.includes(v.verse))
+    .map((v: any) => ({
       verseNumber: v.verse,
       text: v.text.trim(),
     }));
@@ -200,7 +237,7 @@ export function lookupBibleVerse(rawVerse: string): BibleVerseResult | null {
   if (matchedVerses.length === 0) return null;
 
   const combinedText = matchedVerses
-    .map((v) => (matchedVerses.length > 1 ? `[${v.verseNumber}] ${v.text}` : v.text))
+    .map((v: any) => (matchedVerses.length > 1 ? `[${v.verseNumber}] ${v.text}` : v.text))
     .join(' ');
 
   return {
