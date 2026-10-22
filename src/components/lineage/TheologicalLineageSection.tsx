@@ -278,7 +278,7 @@ export default function TheologicalLineageSection() {
       {/* 신학자 상세 프로필 모달 */}
       <AnimatePresence>
         {selectedPersonIndex !== null && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10 pointer-events-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-10 pointer-events-auto touch-none">
             {/* 백드롭 오버레이 (클릭 시 닫힘) */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -295,7 +295,7 @@ export default function TheologicalLineageSection() {
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.4 }}
               data-glass="modal"
-              className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-white/45 ring-1 ring-inset ring-white/25 bg-white/90 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl dark:border-white/12 dark:bg-[#4A3527]/90 dark:ring-white/8 dark:shadow-black/60 flex flex-col max-h-[90vh] pointer-events-auto"
+              className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-white/45 ring-1 ring-inset ring-white/25 bg-white/90 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl dark:border-white/12 dark:bg-[#4A3527]/90 dark:ring-white/8 dark:shadow-black/60 flex flex-col max-h-[85vh] sm:max-h-[90vh] max-h-[85dvh] pointer-events-auto touch-auto"
             >
               {/* 모달 우측 상단 액션 버튼 */}
               <div className="absolute right-4 top-4 z-20 flex gap-2">
@@ -314,16 +314,16 @@ export default function TheologicalLineageSection() {
               {(() => {
                 const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
                 return (
-                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto flex-1 min-h-0 custom-scrollbar overscroll-contain pb-6 md:pb-0">
+                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto flex-1 min-h-0 custom-scrollbar overscroll-contain touch-pan-y -webkit-overflow-scrolling-touch pb-8 md:pb-0">
                     {/* 이미지 영역 */}
-                    <div className="relative h-96 sm:h-[480px] md:h-auto min-h-[350px] md:min-h-[350px] overflow-hidden bg-[#1F1712] shrink-0">
+                    <div className="relative h-64 sm:h-80 md:h-auto min-h-[220px] md:min-h-[350px] overflow-hidden bg-[#1F1712] shrink-0 pointer-events-none">
                       {person.portrait && (
                         <Image
                           src={person.portrait}
                           alt={`${person.name} 초상`}
                           fill
                           sizes="(max-width: 768px) 100vw, 320px"
-                          className="object-cover object-top"
+                          className="object-cover object-top pointer-events-none"
                         />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent md:from-black/30" />
