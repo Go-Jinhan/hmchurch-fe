@@ -218,7 +218,7 @@ export default function TheologyQuestions({ onSelect, ageTier = "general" }: The
                   scale: { duration: reduceMotion ? 0 : 0.45 },
                   y: { duration: reduceMotion ? 0 : 0.45 },
                 }}
-                onClick={() => onSelect(question)}
+                onClick={() => onSelect(ALL_QUESTION_LABELS.get(question) ?? question)}
                 className="absolute block max-w-full cursor-pointer whitespace-nowrap rounded-full border border-brand-gold/35 bg-white/50 px-3 py-1.5 text-[11px] font-medium leading-4 text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-xs dark:bg-[#3A281C]/45 dark:text-brand-grey dark:hover:bg-[#3A281C]"
               >
                 {ALL_QUESTION_LABELS.get(question) ?? question}
