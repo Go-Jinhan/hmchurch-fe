@@ -100,15 +100,36 @@ export default function TheologicalLineageSection() {
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
 
+  // 모바일/크롬/사파리 스크롤 체이닝 및 바디 락 완벽 제어
   useEffect(() => {
     if (selectedPersonIndex !== null) {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const originalPosition = document.body.style.position;
+      const originalTop = document.body.style.top;
+      const originalWidth = document.body.style.width;
+      const originalOverflow = document.body.style.overflow;
+
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = "100%";
       document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+
+      // iOS 사파리 0px 바운스 락 방지: 미세하게 1px 오프셋을 두어 제스처 연결 보장
+      const timer = setTimeout(() => {
+        if (modalScrollRef.current && modalScrollRef.current.scrollTop === 0) {
+          modalScrollRef.current.scrollTop = 1;
+        }
+      }, 50);
+
+      return () => {
+        clearTimeout(timer);
+        document.body.style.position = originalPosition;
+        document.body.style.top = originalTop;
+        document.body.style.width = originalWidth;
+        document.body.style.overflow = originalOverflow;
+        window.scrollTo(0, scrollY);
+      };
     }
-    return () => {
-      document.body.style.overflow = "";
-    };
   }, [selectedPersonIndex]);
 
   const isDesktop = windowWidth >= 1250;
@@ -314,7 +335,10 @@ export default function TheologicalLineageSection() {
               {(() => {
                 const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
                 return (
-                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto flex-1 min-h-0 custom-scrollbar overscroll-contain pb-6 md:pb-0">
+                  <div
+                    ref={modalScrollRef}
+                    className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto flex-1 min-h-0 custom-scrollbar overscroll-contain touch-pan-y pb-6 md:pb-0"
+                  >
                     {/* 이미지 영역 */}
                     <div className="relative h-96 sm:h-[480px] md:h-auto min-h-[350px] md:min-h-[350px] overflow-hidden bg-[#1F1712] shrink-0">
                       {person.portrait && (
