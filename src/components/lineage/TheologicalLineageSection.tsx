@@ -314,7 +314,7 @@ export default function TheologicalLineageSection() {
               {(() => {
                 const person = THEOLOGICAL_LINEAGE[selectedPersonIndex];
                 return (
-                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto max-h-[90vh] custom-scrollbar">
+                  <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto flex-1 min-h-0 custom-scrollbar overscroll-contain pb-6 md:pb-0">
                     {/* 이미지 영역 */}
                     <div className="relative h-96 sm:h-[480px] md:h-auto min-h-[350px] md:min-h-[350px] overflow-hidden bg-[#1F1712] shrink-0">
                       {person.portrait && (
