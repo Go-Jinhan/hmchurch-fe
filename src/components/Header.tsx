@@ -710,7 +710,7 @@ export default function Header() {
                     className="relative isolate overflow-hidden inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] py-2 px-3 text-xs font-semibold text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
                     aria-label="버그 제보"
                   >
-                    <Bug className="h-4 w-4 text-brand-navy-light/70 dark:text-brand-grey/70 transition-colors group-hover:text-brand-gold" />
+                    <Bug className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                     <span>버그 제보</span>
                   </button>
 
