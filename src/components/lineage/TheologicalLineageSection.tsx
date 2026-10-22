@@ -29,6 +29,7 @@ export default function TheologicalLineageSection() {
 
   const [viewMode, setViewMode] = useState<"timeline" | "gallery">("timeline");
   const galleryCaptureRef = useRef<HTMLDivElement>(null);
+  const modalScrollRef = useRef<HTMLDivElement>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [selectedPersonIndex, setSelectedPersonIndex] = useState<number | null>(null);
   const [copiedProfile, setCopiedProfile] = useState<boolean>(false);
