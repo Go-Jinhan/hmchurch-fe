@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronUp, Moon, RotateCcw, SunMedium } from "lucide-react";
+import { ChevronDown, ChevronUp, Moon, RotateCcw, SunMedium, Bug } from "lucide-react";
+import BugReportModal from "@/components/common/BugReportModal";
 import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
@@ -67,6 +68,7 @@ export default function Header() {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [showNewChatTooltip, setShowNewChatTooltip] = useState(false);
   const [isTooltipHovered, setIsTooltipHovered] = useState(false);
+  const [isBugModalOpen, setIsBugModalOpen] = useState(false);
 
   const copyAddress = async () => {
     if (navigator.clipboard) {
@@ -698,21 +700,26 @@ export default function Header() {
                   </div>
                 </div>
 
-                {/* 화이트/다크모드 버튼 (가장 아래 쪽에 위치) */}
-                <div className="flex items-center justify-between pt-2 border-t border-brand-gold/15 dark:border-brand-gold/10">
-                  <span className="text-xs font-semibold text-brand-navy-light/70 dark:text-brand-grey/70">
-                    화면 모드
-                  </span>
-                  {/*
-                    isolate: ::before 광택이 배경 위에 깔리도록 스태킹 컨텍스트 생성
-                    overflow-hidden: 광택이 pill 곡률 밖으로 삐져나오지 않게 클리핑
-                    메뉴 패널이 이미 backdrop-blur-2xl 이라 중첩 backdrop-filter 는 제거했다
-                  */}
+                {/* 버그 제보 & 테마 전환 버튼 */}
+                <div className="flex items-center justify-between gap-3 pt-3 border-t border-brand-gold/15 dark:border-brand-gold/10">
+                  {/* 버그 제보 버튼 */}
+                  <button
+                    type="button"
+                    onClick={() => setIsBugModalOpen(true)}
+                    data-glass
+                    className="relative isolate overflow-hidden inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-brand-gold/35 bg-white/50 dark:border-white/12 dark:bg-white/[0.06] py-2 px-3 text-xs font-semibold text-brand-navy-light transition-all duration-300 hover:border-brand-gold hover:text-brand-gold dark:text-brand-grey"
+                    aria-label="버그 제보"
+                  >
+                    <Bug className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                    <span>버그 제보</span>
+                  </button>
+
+                  {/* 테마 전환 버튼 */}
                   <button
                     type="button"
                     onClick={toggleTheme}
                     data-glass
-                    className="relative isolate overflow-hidden inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] px-4 py-2 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
+                    className="relative isolate overflow-hidden inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-full border border-white/50 dark:border-white/12 bg-gradient-to-br from-white/70 via-white/35 to-white/15 dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] ring-1 ring-inset ring-brand-gold/35 dark:ring-white/8 shadow-[0_2px_8px_rgba(88,63,47,0.12)] py-2 px-3 text-brand-navy transition-all duration-300 hover:border-brand-gold/50 dark:text-brand-grey"
                     aria-label="테마 전환"
                     aria-pressed={mounted && theme === "dark"}
                   >
@@ -736,6 +743,7 @@ export default function Header() {
           </>
         )}
       </AnimatePresence>
+      <BugReportModal isOpen={isBugModalOpen} onClose={() => setIsBugModalOpen(false)} />
     </>
   );
 }
