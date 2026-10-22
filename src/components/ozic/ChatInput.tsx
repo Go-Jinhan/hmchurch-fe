@@ -184,6 +184,10 @@ export default function ChatInput({
     cancelMic();
     setHistoryIndex(-1);
     tempInputRef.current = "";
+    // 모바일/컴팩트 뷰포트에서 전송 시 가상 키보드를 내려 답변이 바로 보이도록 포커스 해제
+    if (isCompactViewport) {
+      textareaRef.current?.blur();
+    }
     onSend();
   };
 
