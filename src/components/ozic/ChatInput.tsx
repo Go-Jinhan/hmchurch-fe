@@ -184,9 +184,13 @@ export default function ChatInput({
     cancelMic();
     setHistoryIndex(-1);
     tempInputRef.current = "";
-    // 모바일/컴팩트 뷰포트에서 전송 시 가상 키보드를 내려 답변이 바로 보이도록 포커스 해제
-    if (isCompactViewport) {
-      textareaRef.current?.blur();
+    // 모바일 가상 키보드 닫기 (blur 및 document.activeElement 강제 해제)
+    const textarea = textareaRef.current;
+    if (textarea) {
+      textarea.blur();
+    }
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
     }
     onSend();
   };
@@ -363,7 +367,10 @@ export default function ChatInput({
         {isStreaming ? (
           <button
             type="button"
-            onClick={onStop}
+            onClick={(e) => {
+              e.stopPropagation();
+              onStop();
+            }}
             aria-label="답변 생성 중단"
             className="shrink-0 cursor-pointer rounded-xl bg-brand-burgundy p-2.5 text-white shadow-md transition-transform hover:scale-105 dark:bg-brand-burgundy-light"
           >
@@ -372,7 +379,10 @@ export default function ChatInput({
         ) : (
           <button
             type="button"
-            onClick={handleSend}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleSend();
+            }}
             disabled={!value.trim()}
             aria-label="질문 전송"
             className="shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark p-2.5 text-white shadow-md transition-all hover:scale-105 disabled:bg-none disabled:bg-black/10 disabled:text-black/30 disabled:shadow-none disabled:opacity-100 disabled:hover:scale-100 dark:text-[#2C1D13] dark:disabled:bg-white/10 dark:disabled:text-white/40 dark:disabled:border dark:disabled:border-white/15"
