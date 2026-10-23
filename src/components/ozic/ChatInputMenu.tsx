@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronRight, UserRound, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Image as ImageIcon, UserRound, X } from "lucide-react";
 import { AGE_TIERS, type AgeTierId } from "@/lib/ozicAgeTiers";
 
 interface ChatInputMenuProps {
@@ -11,6 +11,7 @@ interface ChatInputMenuProps {
   onClose: () => void;
   selectedAge: AgeTierId;
   onSelectAge: (ageId: AgeTierId) => void;
+  onAttachImage?: () => void;
   isCompactViewport: boolean;
   direction?: "down" | "up";
   triggerRef?: React.RefObject<HTMLButtonElement | null>;
@@ -21,11 +22,15 @@ export default function ChatInputMenu({
   onClose,
   selectedAge,
   onSelectAge,
+  onAttachImage,
   isCompactViewport,
   direction = "down",
   triggerRef,
 }: ChatInputMenuProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  // 모바일: 1단계는 메인(사진 첨부 / 답변 눈높이 설정), 'age' 선택 시 연령대 상세 선택으로 전환
+  const [mobileView, setMobileView] = useState<"main" | "age">("main");
+  // 데스크톱: 호버/클릭 서브메뉴
   const [activeSubmenu, setActiveSubmenu] = useState<"age" | null>(null);
   const submenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -38,6 +43,7 @@ export default function ChatInputMenu({
   useEffect(() => {
     if (!isOpen) {
       setActiveSubmenu(null);
+      setMobileView("main");
     }
   }, [isOpen]);
 
@@ -47,7 +53,6 @@ export default function ChatInputMenu({
 
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
-      // 토글 버튼(trigger) 클릭인 경우 버튼의 onClick이 토글을 처리하므로 click-outside 대상에서 제외
       if (triggerRef?.current && triggerRef.current.contains(target)) {
         return;
       }
@@ -101,7 +106,7 @@ export default function ChatInputMenu({
   if (!isOpen) return null;
 
   // ==========================================
-  // 1. 모바일 전용: 바텀 시트 (Bottom Sheet) 모달
+  // 1. 모바일 전용: 바텀 시트 (2단계 계층형)
   // ==========================================
   if (isCompactViewport && mounted) {
     return createPortal(
@@ -129,58 +134,128 @@ export default function ChatInputMenu({
               {/* 상단 드래그 핸들 바 */}
               <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-brand-navy-light/25 dark:bg-brand-grey/25" />
 
-              {/* 헤더 */}
-              <div className="mb-3 flex items-center justify-between px-2">
-                <div className="flex items-center gap-2">
-                  <UserRound className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
-                  <span className="text-sm font-bold text-brand-navy dark:text-brand-beige">
-                    답변 눈높이 (나이) 선택
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="rounded-full p-1.5 text-brand-navy-light/70 hover:bg-black/5 dark:text-brand-grey/70 dark:hover:bg-white/10 cursor-pointer"
-                  aria-label="닫기"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              {/* 연령대 선택 리스트 */}
-              <div className="space-y-1">
-                {AGE_TIERS.map((tier) => {
-                  const isSelected = selectedAge === tier.id;
-                  return (
+              {/* 1단계: 메인 메뉴 (사진 첨부 / 답변 눈높이 설정) */}
+              {mobileView === "main" ? (
+                <div>
+                  <div className="mb-3 flex items-center justify-between px-2">
+                    <span className="text-sm font-bold text-brand-navy dark:text-brand-beige">
+                      메뉴 선택
+                    </span>
                     <button
-                      key={tier.id}
+                      type="button"
+                      onClick={onClose}
+                      className="rounded-full p-1.5 text-brand-navy-light/70 hover:bg-black/5 dark:text-brand-grey/70 dark:hover:bg-white/10 cursor-pointer"
+                      aria-label="닫기"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {/* 사진 첨부 버튼 */}
+                    <button
                       type="button"
                       onClick={() => {
-                        onSelectAge(tier.id);
                         onClose();
+                        onAttachImage?.();
                       }}
-                      className={`flex w-full cursor-pointer items-center justify-between rounded-2xl px-3.5 py-3 text-left transition-colors ${
-                        isSelected
-                          ? "bg-brand-gold/25 font-semibold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light"
-                          : "text-brand-navy hover:bg-black/5 active:bg-black/10 dark:text-brand-beige dark:hover:bg-white/5 dark:active:bg-white/10"
-                      }`}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3.5 text-left transition-colors text-brand-navy hover:bg-black/5 active:bg-black/10 dark:text-brand-beige dark:hover:bg-white/5 dark:active:bg-white/10"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="text-2xl leading-none">{tier.emoji}</span>
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold/20 text-brand-gold dark:bg-brand-gold/25 dark:text-brand-gold-light">
+                          <ImageIcon className="h-5 w-5" />
+                        </div>
                         <div className="flex flex-col">
-                          <span className="text-sm font-semibold">{tier.label}</span>
+                          <span className="text-sm font-bold">사진 첨부</span>
                           <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
-                            {tier.subLabel}
+                            기기에서 이미지 선택 (글자 인식 및 질문 연계)
                           </span>
                         </div>
                       </div>
-                      {isSelected && (
-                        <Check className="h-5 w-5 shrink-0 text-brand-burgundy dark:text-brand-gold-light" />
-                      )}
+                      <ChevronRight className="h-5 w-5 text-brand-navy-light/40 dark:text-brand-grey/40" />
                     </button>
-                  );
-                })}
-              </div>
+
+                    {/* 답변 눈높이 설정 버튼 */}
+                    <button
+                      type="button"
+                      onClick={() => setMobileView("age")}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3.5 text-left transition-colors text-brand-navy hover:bg-black/5 active:bg-black/10 dark:text-brand-beige dark:hover:bg-white/5 dark:active:bg-white/10"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold/20 text-brand-gold dark:bg-brand-gold/25 dark:text-brand-gold-light">
+                          <UserRound className="h-5 w-5" />
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-sm font-bold">답변 눈높이 설정</span>
+                          <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
+                            현재: {AGE_TIERS.find((t) => t.id === selectedAge)?.label ?? "일반"}
+                          </span>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-5 w-5 text-brand-navy-light/40 dark:text-brand-grey/40" />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                /* 2단계: 답변 눈높이 세부 선택 */
+                <div>
+                  <div className="mb-3 flex items-center justify-between px-2">
+                    <button
+                      type="button"
+                      onClick={() => setMobileView("main")}
+                      className="flex items-center gap-1.5 text-xs font-semibold text-brand-gold hover:underline cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                      <span>이전으로</span>
+                    </button>
+                    <span className="text-sm font-bold text-brand-navy dark:text-brand-beige">
+                      답변 눈높이 선택
+                    </span>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="rounded-full p-1.5 text-brand-navy-light/70 hover:bg-black/5 dark:text-brand-grey/70 dark:hover:bg-white/10 cursor-pointer"
+                      aria-label="닫기"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
+
+                  <div className="space-y-1">
+                    {AGE_TIERS.map((tier) => {
+                      const isSelected = selectedAge === tier.id;
+                      return (
+                        <button
+                          key={tier.id}
+                          type="button"
+                          onClick={() => {
+                            onSelectAge(tier.id);
+                            onClose();
+                          }}
+                          className={`flex w-full cursor-pointer items-center justify-between rounded-2xl px-3.5 py-3 text-left transition-colors ${
+                            isSelected
+                              ? "bg-brand-gold/25 font-semibold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light"
+                              : "text-brand-navy hover:bg-black/5 active:bg-black/10 dark:text-brand-beige dark:hover:bg-white/5 dark:active:bg-white/10"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className="text-2xl leading-none">{tier.emoji}</span>
+                            <div className="flex flex-col">
+                              <span className="text-sm font-semibold">{tier.label}</span>
+                              <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
+                                {tier.subLabel}
+                              </span>
+                            </div>
+                          </div>
+                          {isSelected && (
+                            <Check className="h-5 w-5 shrink-0 text-brand-burgundy dark:text-brand-gold-light" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </motion.div>
           </div>
         )}
@@ -203,11 +278,27 @@ export default function ChatInputMenu({
       className={`absolute ${positionClass} z-50 select-none animate-in fade-in-0 zoom-in-95 duration-150`}
     >
       {/* 1차 주 메뉴 (relative 기준점) */}
-      <div className="relative w-48 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl dark:border-brand-gold/25 dark:bg-[#2C1D13]/95">
-        {/* 나이 선택 메뉴 항목 */}
+      <div className="relative w-52 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl dark:border-brand-gold/25 dark:bg-[#2C1D13]/95">
+        {/* 1) 사진 첨부 메뉴 */}
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onAttachImage?.();
+          }}
+          className="group flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium text-brand-navy hover:bg-black/5 dark:text-brand-beige dark:hover:bg-white/5 transition-colors"
+        >
+          <div className="flex items-center gap-2.5">
+            <ImageIcon className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
+            <span>사진 첨부</span>
+          </div>
+        </button>
+
+        {/* 2) 답변 눈높이 설정 메뉴 (호버/클릭 시 우측 서브메뉴 오픈) */}
         <div
           onMouseEnter={() => handleMouseEnterItem("age")}
           onMouseLeave={handleMouseLeaveItem}
+          onClick={() => setActiveSubmenu(activeSubmenu === "age" ? null : "age")}
           className={`group flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
             activeSubmenu === "age"
               ? "bg-brand-gold/15 text-brand-navy font-semibold dark:bg-brand-gold/25 dark:text-brand-beige"
@@ -216,7 +307,7 @@ export default function ChatInputMenu({
         >
           <div className="flex items-center gap-2.5">
             <UserRound className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
-            <span>나이</span>
+            <span>답변 눈높이 설정</span>
           </div>
           <ChevronRight
             className={`h-4 w-4 transition-transform text-brand-navy-light/50 dark:text-brand-grey/50 ${
@@ -225,7 +316,7 @@ export default function ChatInputMenu({
           />
         </div>
 
-        {/* 데스크톱 우측 플로팅 2차 서브메뉴: 1차 메뉴에 대해 absolute 포지셔닝 */}
+        {/* 데스크톱 우측 플로팅 2차 서브메뉴 */}
         {activeSubmenu === "age" && (
           <div
             onMouseEnter={handleSubmenuMouseEnter}

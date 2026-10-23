@@ -6,6 +6,7 @@ import { ArrowDown, RotateCcw } from "lucide-react";
 import {
   streamOzicChat,
   getOzicChatStatus,
+  type OzicAttachedImage,
   type OzicMessage,
   type OzicSource,
   resetSessionId,
@@ -34,6 +35,7 @@ import { injectAgePrompt, type AgeTierId } from "@/lib/ozicAgeTiers";
 interface ChatTurn {
   role: "user" | "model";
   content: string;
+  image?: OzicAttachedImage;
   sources?: OzicSource[];
   notebookIds?: string[];
   error?: string;
@@ -655,9 +657,9 @@ export default function OzicChat() {
     }
   }, [turns, isRestored]);
 
-  const handleSend = async (question?: string) => {
+  const handleSend = async (question?: string, attachedImg?: OzicAttachedImage | null) => {
     const content = (question ?? input).trim();
-    if (!content || isStreaming) return;
+    if ((!content && !attachedImg) || isStreaming) return;
 
     if (isEmpty) {
       welcomeInputTopRef.current = inputAreaRef.current?.getBoundingClientRect().top ?? null;
@@ -668,7 +670,7 @@ export default function OzicChat() {
     setInput("");
     setTurns((prev) => [
       ...prev,
-      { role: "user", content },
+      { role: "user", content, image: attachedImg ?? undefined },
       { role: "model", content: "" },
     ]);
 
@@ -678,9 +680,8 @@ export default function OzicChat() {
       scrollToBottom();
     });
 
-    // 헬퍼 정적 답변(Preset Answer) 검사 — 일반 모드(general)일 때만 토큰 절약을 위해 정적 답변을 활용하며,
-    // 특정 연령대 모드가 선택된 경우 해당 눈높이에 맞춘 답변을 생성하도록 모델 스트리밍으로 전달한다.
-    const preset = selectedAge === "general" ? PRESET_ANSWERS[content] : undefined;
+    // 헬퍼 정적 답변(Preset Answer) 검사 — 일반 모드(general)이고 첨부 이미지가 없을 때만 토큰 절약을 위해 정적 답변을 활용
+    const preset = (selectedAge === "general" && !attachedImg) ? PRESET_ANSWERS[content] : undefined;
     if (preset) {
       setIsStreaming(true);
       sessionStorage.setItem(STORAGE_KEY_STREAMING, "true");
@@ -716,12 +717,16 @@ export default function OzicChat() {
       return;
     }
 
-    const userPrompt = injectAgePrompt(content, selectedAge);
+    const userPrompt = content ? injectAgePrompt(content, selectedAge) : (attachedImg ? "이 사진 속 내용을 분석하고 설명해 주세요." : "");
     const apiMessages: OzicMessage[] = [
       ...turns
-        .filter((t) => t.content && !t.error)
-        .map((t) => ({ role: t.role, content: t.content })),
-      { role: "user" as const, content: userPrompt },
+        .filter((t) => (t.content || t.image) && !t.error)
+        .map((t) => ({
+          role: t.role,
+          content: t.content || "",
+          image: t.image,
+        })),
+      { role: "user" as const, content: userPrompt, image: attachedImg ?? undefined },
     ].slice(-MAX_REQUEST_MESSAGES);
 
     await runStream(apiMessages, targetModelIndex);
@@ -1046,7 +1051,7 @@ export default function OzicChat() {
           <ChatInput
             value={input}
             onChange={setInput}
-            onSend={() => handleSend()}
+            onSend={(attachedImg) => handleSend(undefined, attachedImg)}
             onStop={handleStop}
             isStreaming={isStreaming}
             userHistory={userHistory}

@@ -1,15 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Mic, Plus, SendHorizontal, Square, X } from "lucide-react";
+import { Image as ImageIcon, Mic, Plus, SendHorizontal, Square, X } from "lucide-react";
 import useSpeechRecognition from "@/hooks/useSpeechRecognition";
 import ChatInputMenu from "./ChatInputMenu";
 import { getAgeTier, type AgeTierId } from "@/lib/ozicAgeTiers";
+import type { OzicAttachedImage } from "@/lib/ozicApi";
 
 interface ChatInputProps {
   value: string;
   onChange: (value: string) => void;
-  onSend: () => void;
+  onSend: (image?: OzicAttachedImage | null) => void;
   onStop: () => void;
   isStreaming: boolean;
   userHistory?: string[];
@@ -52,12 +53,14 @@ export default function ChatInput({
     getServerViewportSnapshot,
   );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showMobileLabel, setShowMobileLabel] = useState(false);
   const mobileLabelTimerRef = useRef<NodeJS.Timeout | null>(null);
   const tempInputRef = useRef<string>("");
+  const [attachedImage, setAttachedImage] = useState<OzicAttachedImage | null>(null);
 
   // 모바일에서 연령대가 선택되었을 때, 텍스트 라벨을 2초간 보여준 뒤 아이콘+X만 남기도록 자동 축소
   useEffect(() => {
@@ -94,10 +97,8 @@ export default function ChatInput({
   // 입력창에 포커스가 없을 때 사용자가 타이핑을 시작하면 자동으로 포커스 이동
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      // 이미 입력창에 포커스가 있으면 브라우저 기본 타이핑 동작 수행
       if (document.activeElement === textareaRef.current) return;
 
-      // 다른 편집 가능한 요소(input, select, 다른 textarea 등)에 포커스가 있으면 방해하지 않음
       const active = document.activeElement as HTMLElement | null;
       if (
         active &&
@@ -109,13 +110,9 @@ export default function ChatInput({
         return;
       }
 
-      // 모달/다이얼로그가 열려 있으면 포커스를 가로채지 않음
       if (document.querySelector('[role="dialog"]')) return;
-
-      // 브라우저/OS 시스템 단축키(Ctrl, Cmd, Alt 조합)는 무시 (단, Shift는 문자 입력에 쓰이므로 허용)
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-      // 기능 키, 내비게이션 키, 스크롤 키 등은 타이핑이 아니므로 무시
       if (
         e.key === "Escape" ||
         e.key === "Tab" ||
@@ -136,10 +133,8 @@ export default function ChatInput({
         return;
       }
 
-      // 스페이스바는 빈 화면에서 페이지 스크롤 동작을 유지하도록 단독 입력 제외
       if (e.key === " " || e.code === "Space") return;
 
-      // 유효한 타이핑 문자인지 확인 (일반 문자 또는 한글 IME 키코드)
       const isPrintableChar = e.key.length === 1;
       const isImeKey =
         e.key === "Process" ||
@@ -169,22 +164,86 @@ export default function ChatInput({
     el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
   }, []);
 
-  // 음성 입력이나 전송 후 초기화처럼 값이 밖에서 바뀌는 경우까지 높이를 맞춘다
   useEffect(() => {
     adjustHeight();
   }, [value, adjustHeight]);
 
-  // 추천 질문 클릭 등 이 컴포넌트를 거치지 않는 전송에 대비한 안전장치
   useEffect(() => {
     if (isStreaming) cancelMic();
   }, [isStreaming, cancelMic]);
 
+  // 클라이언트 이미지 리사이즈/압축 (최대 폭/높이 1600px, JPEG 압축으로 전송 부하 최소화)
+  const processFileToImage = useCallback((file: File) => {
+    if (!file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1600;
+        let width = img.width;
+        let height = img.height;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, width, height);
+        const mimeType = "image/jpeg";
+        const dataUrl = canvas.toDataURL(mimeType, 0.82);
+        const base64Data = dataUrl.split(",")[1];
+        setAttachedImage({
+          data: base64Data,
+          mimeType,
+          previewUrl: dataUrl,
+        });
+      };
+      if (typeof e.target?.result === "string") {
+        img.src = e.target.result;
+      }
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  // 클립보드 붙여넣기(Paste) 핸들러 (이미지 복사본 붙여넣기 지원)
+  const handlePaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (item.type.indexOf("image") !== -1) {
+        const file = item.getAsFile();
+        if (file) {
+          e.preventDefault();
+          processFileToImage(file);
+          break;
+        }
+      }
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      processFileToImage(file);
+    }
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   const handleSend = () => {
-    // 전송 직후 도착하는 인식 결과가 비워진 입력창을 되살리지 않도록 먼저 끊는다
     cancelMic();
     setHistoryIndex(-1);
     tempInputRef.current = "";
-    // 모바일 가상 키보드 닫기 (blur 및 document.activeElement 강제 해제)
     const textarea = textareaRef.current;
     if (textarea) {
       textarea.blur();
@@ -192,20 +251,20 @@ export default function ChatInput({
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-    onSend();
+    const imgToSend = attachedImage;
+    setAttachedImage(null);
+    onSend(imgToSend);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    // 한글 IME 조합 중 Enter는 무시 (조합 확정 이벤트와 중복 전송 방지)
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
-      if (!isStreaming && value.trim()) handleSend();
+      if (!isStreaming && (value.trim() || attachedImage)) handleSend();
       return;
     }
 
     if (!userHistory || userHistory.length === 0) return;
 
-    // ArrowUp: 커서가 맨 앞/첫 줄/빈 입력일 때 이전 질문 히스토리 불러오기
     if (e.key === "ArrowUp") {
       const el = textareaRef.current;
       if (!el) return;
@@ -223,7 +282,6 @@ export default function ChatInput({
       }
     }
 
-    // ArrowDown: 다음 히스토리 또는 작성 중이던 입력값으로 복귀
     if (e.key === "ArrowDown" && historyIndex !== -1) {
       const el = textareaRef.current;
       if (!el) return;
@@ -245,9 +303,50 @@ export default function ChatInput({
   };
 
   const currentTier = getAgeTier(selectedAge);
+  const canSend = Boolean(value.trim() || attachedImage);
 
   return (
     <div>
+      {/* 숨김 파일 업로드 input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleFileChange}
+      />
+
+      {/* 첨부된 사진 미리보기 썸네일 바 */}
+      {attachedImage && (
+        <div className="mb-2 flex items-center gap-2 px-1 select-none animate-in fade-in-0 duration-200">
+          <div className="relative group overflow-hidden rounded-xl border border-brand-gold/40 bg-black/5 dark:bg-white/5 p-1 flex items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={attachedImage.previewUrl || `data:${attachedImage.mimeType};base64,${attachedImage.data}`}
+              alt="첨부된 사진"
+              className="h-14 w-14 rounded-lg object-cover border border-black/10 dark:border-white/10"
+            />
+            <div className="flex flex-col pr-2 text-xs">
+              <span className="font-semibold text-brand-navy dark:text-brand-beige flex items-center gap-1">
+                <ImageIcon className="h-3.5 w-3.5 text-brand-gold" />
+                사진 첨부됨
+              </span>
+              <span className="text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60">
+                텍스트 질문과 함께 전송됩니다
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAttachedImage(null)}
+              className="absolute top-1 right-1 rounded-full bg-black/60 p-1 text-white hover:bg-black/80 transition-colors cursor-pointer"
+              aria-label="첨부 사진 삭제"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          </div>
+        </div>
+      )}
+
       <div
         data-glass
         onClick={() => textareaRef.current?.focus()}
@@ -287,6 +386,9 @@ export default function ChatInput({
                 onSelectAge(age);
                 setIsMenuOpen(false);
               }}
+              onAttachImage={() => {
+                fileInputRef.current?.click();
+              }}
               isCompactViewport={isCompactViewport}
               direction={menuDirection}
             />
@@ -306,7 +408,6 @@ export default function ChatInput({
             className="my-auto flex shrink-0 items-center gap-1 rounded-full border border-brand-gold/50 bg-brand-gold/15 px-2.5 py-1 text-xs font-semibold text-brand-navy select-none transition-all duration-300 ease-in-out hover:bg-brand-gold/25 active:scale-95 dark:border-brand-gold/40 dark:bg-brand-gold/25 dark:text-brand-gold-light cursor-pointer overflow-hidden"
           >
             <span className="shrink-0">{currentTier.emoji}</span>
-            {/* 데스크톱은 항상 라벨 표시, 모바일은 2초 뒤 부드럽게 0으로 수축 */}
             <span
               className={`overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out ${
                 !isCompactViewport || showMobileLabel
@@ -320,7 +421,7 @@ export default function ChatInput({
           </button>
         )}
 
-        {/* 모바일에서는 괄호 전체가 두 줄로 정렬되며, 나이 선택 여부에 맞춰 폰트 크기 최적화 */}
+        {/* 텍스트 입력창 (붙여넣기 시 이미지 감지 지원) */}
         <textarea
           ref={textareaRef}
           value={value}
@@ -329,13 +430,18 @@ export default function ChatInput({
             adjustHeight();
           }}
           onKeyDown={handleKeyDown}
+          onPaste={handlePaste}
           rows={1}
           placeholder={
             isListening
               ? "듣고 있습니다. 말씀해 주세요..."
               : isCompactViewport
-                ? "궁금한 점을 질문해 보세요\n(개인정보 입력 주의)."
-                : "성경, 교리, 신학 관련 질문들을 해보세요 (개인정보 입력 주의)."
+                ? attachedImage
+                  ? "사진과 함께 질문할 내용을 입력하세요..."
+                  : "궁금한 점을 질문해 보세요\n(개인정보 입력 주의)."
+                : attachedImage
+                  ? "사진에 대해 궁금한 점이나 질문을 입력해 보세요."
+                  : "성경, 교리, 신학 관련 질문들을 해보세요 (개인정보 입력 주의)."
           }
           className={`max-h-40 flex-1 cursor-text resize-none bg-transparent px-2 text-base leading-normal text-brand-navy outline-none placeholder:text-brand-navy-light/45 md:text-sm md:py-2 md:placeholder:text-sm md:placeholder:leading-normal dark:text-brand-beige dark:placeholder:text-brand-grey/40 my-auto overflow-hidden ${
             isCompactViewport && !isListening
@@ -347,7 +453,8 @@ export default function ChatInput({
               : "min-h-0 py-1.5 placeholder:truncate placeholder:text-sm placeholder:leading-normal"
           }`}
         />
-        {/* 미지원 브라우저(사파리 등)에서는 버튼 자체를 숨긴다 */}
+
+        {/* 음성 입력 버튼 */}
         {isMicSupported && (
           <button
             type="button"
@@ -364,6 +471,8 @@ export default function ChatInput({
             <Mic className="h-4 w-4" />
           </button>
         )}
+
+        {/* 전송 또는 중단 버튼 */}
         {isStreaming ? (
           <button
             type="button"
@@ -383,7 +492,7 @@ export default function ChatInput({
               e.stopPropagation();
               handleSend();
             }}
-            disabled={!value.trim()}
+            disabled={!canSend}
             aria-label="질문 전송"
             className="shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark p-2.5 text-white shadow-md transition-all hover:scale-105 disabled:bg-none disabled:bg-black/10 disabled:text-black/30 disabled:shadow-none disabled:opacity-100 disabled:hover:scale-100 dark:text-[#2C1D13] dark:disabled:bg-white/10 dark:disabled:text-white/40 dark:disabled:border dark:disabled:border-white/15"
           >

@@ -10,7 +10,7 @@ import ErrorFallback from "./ErrorFallback";
 import OnlineChannelCards, { SingleChannelCard } from "./OnlineChannelCards";
 import PastorProfileDetail from "./PastorProfileDetail";
 import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
-import type { OzicSource } from "@/lib/ozicApi";
+import type { OzicAttachedImage, OzicSource } from "@/lib/ozicApi";
 
 const emptySubscribe = () => () => {};
 function useIsClient() {
@@ -1017,6 +1017,7 @@ function EditForm({
 interface MessageBubbleProps {
   role: "user" | "model";
   content: string;
+  image?: OzicAttachedImage;
   isStreaming?: boolean;
   sources?: OzicSource[];
   /** 추천 Gemini Notebook (관련도 순, 최대 2개) */
@@ -1073,6 +1074,7 @@ function LoadingStateMessage() {
 export default function MessageBubble({
   role,
   content,
+  image,
   isStreaming,
   sources,
   notebookIds,
@@ -1098,12 +1100,24 @@ export default function MessageBubble({
     }
 
     return (
-      <div className="group/msg flex min-w-0 flex-col items-end">
-        <div className="ozic-fade-in max-w-[88%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-3 py-1.5 text-[13px] leading-relaxed text-white shadow-md sm:px-3.5 sm:py-2 sm:text-[14px] md:px-4 md:py-2.5 md:text-[15px] dark:bg-brand-gold dark:text-[#2C1D13]">
-          <p className="whitespace-pre-wrap break-words">{content}</p>
-        </div>
+      <div className="group/msg flex min-w-0 flex-col items-end gap-1.5">
+        {image && (
+          <div className="overflow-hidden rounded-2xl border border-brand-gold/40 shadow-md max-w-[88%] sm:max-w-xs">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={image.previewUrl || `data:${image.mimeType};base64,${image.data}`}
+              alt="질문 첨부 사진"
+              className="h-auto max-h-60 w-full object-contain bg-black/10 dark:bg-white/5"
+            />
+          </div>
+        )}
+        {content && (
+          <div className="ozic-fade-in max-w-[88%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-3 py-1.5 text-[13px] leading-relaxed text-white shadow-md sm:px-3.5 sm:py-2 sm:text-[14px] md:px-4 md:py-2.5 md:text-[15px] dark:bg-brand-gold dark:text-[#2C1D13]">
+            <p className="whitespace-pre-wrap break-words">{content}</p>
+          </div>
+        )}
         <div className={ACTION_ROW_CLASS}>
-          <CopyButton text={content} />
+          {content && <CopyButton text={content} />}
           {onEdit && <EditButton onClick={() => setIsEditing(true)} />}
         </div>
       </div>
