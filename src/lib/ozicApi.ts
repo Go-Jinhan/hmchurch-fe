@@ -18,12 +18,6 @@ export interface OzicMessage {
   image?: OzicAttachedImage;
 }
 
-export interface OzicAttachedImage {
-  data: string; // base64 encoded string
-  mimeType: string;
-  previewUrl?: string;
-}
-
 export interface OzicSource {
   id: string;
   title: string;
