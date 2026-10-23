@@ -119,6 +119,7 @@ export async function streamOzicChat(
   messages: OzicMessage[],
   handlers: OzicStreamHandlers,
   signal: AbortSignal,
+  requestId?: string,
   sessionId?: string,
 ): Promise<void> {
   const preparedMessages = prepareOzicMessages(messages);
@@ -132,6 +133,7 @@ export async function streamOzicChat(
     body: JSON.stringify({
       messages: preparedMessages,
       sessionId: activeSessionId,
+      requestId,
     }),
     signal,
   });
@@ -201,4 +203,25 @@ export async function streamOzicChat(
     }
   }
   dispatch(buffer);
+}
+
+export interface OzicChatStatusResponse {
+  found: boolean;
+  status?: 'generating' | 'done' | 'error';
+  fullAnswer?: string;
+  sources?: OzicSource[];
+  notebookIds?: string[];
+  error?: string;
+}
+
+export async function getOzicChatStatus(
+  requestId: string,
+): Promise<OzicChatStatusResponse> {
+  try {
+    const res = await fetch(getApiUrl(`/ozic/status/${encodeURIComponent(requestId)}`));
+    if (!res.ok) return { found: false };
+    return res.json();
+  } catch {
+    return { found: false };
+  }
 }

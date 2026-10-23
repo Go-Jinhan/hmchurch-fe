@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, RotateCcw } from "lucide-react";
 import {
   streamOzicChat,
+  getOzicChatStatus,
   type OzicMessage,
   type OzicSource,
   resetSessionId,
@@ -72,6 +73,8 @@ export default function OzicChat() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputAreaRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const activeRequestIdRef = useRef<string | null>(null);
+  const activeTargetIndexRef = useRef<number | null>(null);
   const welcomeInputTopRef = useRef<number | null>(null);
   const welcomeInputAnimationRef = useRef<Animation | null>(null);
   const pendingDeltaRef = useRef("");
@@ -323,6 +326,9 @@ export default function OzicChat() {
     setStickToBottom(true);
     const controller = new AbortController();
     abortRef.current = controller;
+    const requestId = `req_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+    activeRequestIdRef.current = requestId;
+    activeTargetIndexRef.current = targetIndex;
 
     try {
       await streamOzicChat(
@@ -350,6 +356,7 @@ export default function OzicChat() {
           },
         },
         controller.signal,
+        requestId,
       );
     } catch (error) {
       if ((error as Error).name !== "AbortError") {
@@ -571,7 +578,7 @@ export default function OzicChat() {
 
   // 사용자가 다른 탭이나 다른 프로그램으로 전환하거나 다시 돌아올 때 처리
   useEffect(() => {
-    const handleVisibilityChange = () => {
+    const handleVisibilityChange = async () => {
       if (document.hidden) {
         // 다른 탭으로 이동 시: requestAnimationFrame 정지에 대비해 대기 큐를 즉시 본문에 플러시
         flushQueuedDeltas();
@@ -579,6 +586,32 @@ export default function OzicChat() {
         // 다시 탭으로 복귀 시: 혹시 남아있는 큐를 비우고 스크롤을 최하단으로 정돈
         flushQueuedDeltas();
         scrollToBottom();
+
+        // 모바일/백그라운드 복귀 시: 서버에서 백그라운드로 완주된 답변 복원
+        const reqId = activeRequestIdRef.current;
+        const targetIdx = activeTargetIndexRef.current;
+        if (reqId && targetIdx !== null) {
+          try {
+            const status = await getOzicChatStatus(reqId);
+            if (status.found && (status.status === 'done' || status.fullAnswer)) {
+              updateTurnAt(targetIdx, (t) => ({
+                ...t,
+                content: status.fullAnswer || t.content,
+                sources: status.sources && status.sources.length > 0 ? status.sources : t.sources,
+                notebookIds: status.notebookIds || t.notebookIds,
+                status: 'done',
+              }));
+              if (status.status === 'done') {
+                setIsStreaming(false);
+                sessionStorage.removeItem(STORAGE_KEY_STREAMING);
+                activeRequestIdRef.current = null;
+                activeTargetIndexRef.current = null;
+              }
+            }
+          } catch {
+            // ignore
+          }
+        }
       }
     };
 
