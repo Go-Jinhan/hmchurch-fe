@@ -6,9 +6,16 @@ export const OZIC_REQUEST_TOO_LARGE_MESSAGE =
 const MAX_REQUEST_BYTES = 3 * 1024 * 1024;
 const MAX_CONTENT_LENGTH = 20000;
 
+export interface OzicAttachedImage {
+  data: string; // base64 encoded string
+  mimeType: string;
+  previewUrl?: string;
+}
+
 export interface OzicMessage {
   role: "user" | "model";
   content: string;
+  image?: OzicAttachedImage;
 }
 
 export interface OzicAttachedImage {
