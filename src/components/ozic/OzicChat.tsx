@@ -365,18 +365,44 @@ export default function OzicChat() {
           rawMessage && !rawMessage.includes("Failed to fetch")
             ? rawMessage
             : "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
-        // 본문이 이미 30자 이상 출력되었거나 대기 큐에 남아 있는 경우,
-        // 스트림 끝부분의 사소한 네트워크/버퍼 예외로 인해 전체 답변을 에러 화면으로 날리지 않고 정상 보존한다
-        updateTurnAt(targetIndex, (t) => {
-          if (t.content.trim().length >= 30 || pendingDeltaRef.current.length >= 30) {
-            console.warn("[OZic] Stream catch ignored as partial content exists:", error);
-            return t;
+
+        // 모바일/백그라운드 전환 등으로 인해 소켓이 끊긴 경우:
+        // 백엔드에서 백그라운드로 답변이 완성되었거나 생성 중일 수 있으므로,
+        // 캐시 확인 전 즉시 에러로 화면을 덮어쓰지 않고 status 조회를 시도한다.
+        const reqId = activeRequestIdRef.current;
+        let recovered = false;
+        if (reqId) {
+          try {
+            const status = await getOzicChatStatus(reqId);
+            if (status.found && (status.status === 'done' || status.fullAnswer)) {
+              updateTurnAt(targetIndex, (t) => ({
+                ...t,
+                content: status.fullAnswer || t.content,
+                sources: status.sources && status.sources.length > 0 ? status.sources : t.sources,
+                notebookIds: status.notebookIds || t.notebookIds,
+                error: undefined,
+              }));
+              recovered = true;
+            }
+          } catch {
+            // ignore
           }
-          return {
-            ...t,
-            error: errorMsg,
-          };
-        });
+        }
+
+        if (!recovered) {
+          // 본문이 이미 30자 이상 출력되었거나 대기 큐에 남아 있는 경우,
+          // 스트림 끝부분의 사소한 네트워크/버퍼 예외로 인해 전체 답변을 에러 화면으로 날리지 않고 정상 보존한다
+          updateTurnAt(targetIndex, (t) => {
+            if (t.content.trim().length >= 30 || pendingDeltaRef.current.length >= 30) {
+              console.warn("[OZic] Stream catch ignored as partial content exists:", error);
+              return t;
+            }
+            return {
+              ...t,
+              error: errorMsg,
+            };
+          });
+        }
       }
     } finally {
       await drainQueuedDeltas();
