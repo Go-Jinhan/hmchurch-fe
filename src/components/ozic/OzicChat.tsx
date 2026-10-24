@@ -723,8 +723,7 @@ export default function OzicChat() {
         .filter((t) => (t.content || t.image) && !t.error)
         .map((t) => ({
           role: t.role,
-          content: t.content || "",
-          image: t.image,
+          content: t.content || (t.image ? "[사진 첨부 질문]" : ""),
         })),
       { role: "user" as const, content: userPrompt, image: attachedImg ?? undefined },
     ].slice(-MAX_REQUEST_MESSAGES);
@@ -741,13 +740,20 @@ export default function OzicChat() {
     const lastUserTurn = priorTurns[priorTurns.length - 1];
     if (!lastUserTurn || lastUserTurn.role !== "user") return;
 
-    const userPrompt = injectAgePrompt(lastUserTurn.content, selectedAge);
+    const userPrompt = lastUserTurn.content
+      ? injectAgePrompt(lastUserTurn.content, selectedAge)
+      : lastUserTurn.image
+        ? "이 사진 속 내용을 분석하고 설명해 주세요."
+        : "";
     const apiMessages: OzicMessage[] = [
       ...priorTurns
         .slice(0, -1)
-        .filter((t) => t.content && !t.error)
-        .map((t) => ({ role: t.role, content: t.content })),
-      { role: "user" as const, content: userPrompt },
+        .filter((t) => (t.content || t.image) && !t.error)
+        .map((t) => ({
+          role: t.role,
+          content: t.content || (t.image ? "[사진 첨부 질문]" : ""),
+        })),
+      { role: "user" as const, content: userPrompt, image: lastUserTurn.image },
     ].slice(-MAX_REQUEST_MESSAGES);
     if (apiMessages.length === 0) return;
 

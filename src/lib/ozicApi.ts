@@ -10,16 +10,22 @@ const OMITTED_HISTORY_PREFIX = "[이전 답변 앞부분 생략]\n";
 
 /** 요청 본문의 실제 UTF-8 크기를 기준으로 오래된 대화부터 제외한다. */
 export function prepareOzicMessages(messages: OzicMessage[]): OzicMessage[] {
-  const prepared = messages.map((message) =>
-    message.role === "model" && message.content.length > MAX_MESSAGE_LENGTH
+  const lastIndex = messages.length - 1;
+  const prepared = messages.map((message, idx) => {
+    // 이전 턴의 대용량 base64 이미지는 요청 크기 폭발을 막기 위해 히스토리 전송에서 제외한다 (마지막 현재 질문의 이미지만 유지)
+    const stripped: OzicMessage =
+      idx < lastIndex && message.image
+        ? { role: message.role, content: message.content || "[사진 첨부 질문]" }
+        : message;
+    return stripped.role === "model" && stripped.content.length > MAX_MESSAGE_LENGTH
       ? {
-          ...message,
+          ...stripped,
           content:
             OMITTED_HISTORY_PREFIX +
-            message.content.slice(-(MAX_MESSAGE_LENGTH - OMITTED_HISTORY_PREFIX.length)),
+            stripped.content.slice(-(MAX_MESSAGE_LENGTH - OMITTED_HISTORY_PREFIX.length)),
         }
-      : message,
-  );
+      : stripped;
+  });
   const requestBytes = () =>
     new TextEncoder().encode(JSON.stringify({ messages: prepared })).byteLength;
 
