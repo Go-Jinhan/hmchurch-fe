@@ -897,6 +897,7 @@ export default function OzicChat() {
                   <MessageBubble
                     role={turn.role}
                     content={turn.content}
+                    image={turn.image}
                     isStreaming={isStreaming && isLastModelTurn}
                     sources={effectiveSources}
                     notebookIds={effectiveNotebookIds}
