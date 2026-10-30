@@ -951,55 +951,7 @@ export default function OzicChat() {
                         <RegenerateButton onClick={handleRegenerate} />
                       </div>
                     )}
-                  {/* 일반 헬퍼 질문 답변 하단에 나머지 다른 일반 헬퍼 질문 버튼들 배치 (답변 박스 외곽선에 더욱 바짝 밀착) */}
-                  {(() => {
-                    if (
-                      turn.role !== "model" ||
-                      !turn.content ||
-                      (isStreaming && isLastModelTurn) ||
-                      i === 0 ||
-                      !turns[i - 1] ||
-                      turns[i - 1]?.role !== "user"
-                    ) {
-                      return null;
-                    }
-
-                    const userMsg = turns[i - 1]?.content || "";
-                    if (!userMsg) return null;
-
-                    const isChurchMsg =
-                      CHURCH_INFO_CHIPS.includes(userMsg) ||
-                      Boolean(PRESET_ANSWERS[userMsg]) ||
-                      isChurchInfoQuestion(userMsg);
-
-                    if (!isChurchMsg) return null;
-
-                    const activeChip = CHURCH_INFO_CHIPS.find(
-                      (chip) =>
-                        chip === userMsg ||
-                        chip.replace(/^[^\s]+\s+/, "") === userMsg ||
-                        userMsg.includes(chip.replace(/^[^\s]+\s+/, "")),
-                    );
-
-                    const otherChips = CHURCH_INFO_CHIPS.filter(
-                      (chip) => chip !== userMsg && chip !== activeChip,
-                    );
-
-                    return (
-                      <div className="mt-1 flex flex-wrap gap-1.5 sm:gap-2">
-                        {otherChips.map((otherChip) => (
-                          <button
-                            key={otherChip}
-                            type="button"
-                            onClick={() => handleSend(otherChip)}
-                            className="relative z-10 cursor-pointer rounded-full border border-brand-gold/40 bg-white/60 px-3 py-1.5 text-xs font-semibold text-brand-navy-light transition-colors hover:border-brand-gold hover:bg-white dark:bg-[#3A281C]/60 dark:text-brand-grey dark:hover:bg-[#3A281C]"
-                          >
-                            {otherChip}
-                          </button>
-                        ))}
-                      </div>
-                    );
-                  })()}
+                  {/* 일반 헬퍼 질문 답변 하단에 나머지 다른 일반 헬퍼 질문 버튼들 배치 (숨김 처리) */}
                 </>
               );
 
