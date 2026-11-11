@@ -379,19 +379,19 @@ function renderInline(
     } else if (/^==[^=]+==$/.test(part)) {
       nodes.push(
         <mark key={`${keyPrefix}-${i}`} className="bg-brand-gold/25 text-brand-navy-dark dark:bg-brand-gold/30 dark:text-amber-200 px-1 py-0.5 rounded font-semibold">
-          {part.slice(2, -2)}
+          {renderInline(part.slice(2, -2), `${keyPrefix}-${i}-m`, sources, animateTokens)}
         </mark>,
       );
     } else if (/^\*\*[^*]+\*\*$/.test(part)) {
       nodes.push(
         <strong key={`${keyPrefix}-${i}`} className="font-bold">
-          {part.slice(2, -2)}
+          {renderInline(part.slice(2, -2), `${keyPrefix}-${i}-s`, sources, animateTokens)}
         </strong>,
       );
     } else if (/^\*(?!\*)[^*]+(?!\*)\*$/.test(part)) {
       nodes.push(
         <em key={`${keyPrefix}-${i}`} className="italic font-medium text-brand-navy dark:text-zinc-300">
-          {part.slice(1, -1)}
+          {renderInline(part.slice(1, -1), `${keyPrefix}-${i}-e`, sources, animateTokens)}
         </em>,
       );
     } else if (part === "OZic") {
