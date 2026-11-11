@@ -357,7 +357,7 @@ function renderInline(
 ): ReactNode[] {
   const nodes: ReactNode[] = [];
   // `백틱코드`, **굵게**, OZic 이름, ![alt](src) 이미지, [1, 2] 인용 배지, [버튼 텍스트](url) 링크 박스, 또는 <br/> 줄바꿈 태그 분리
-  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\)|<\/?(?:br|BR)\s*\/?>)/g;
+  const pattern = /(`[^`]+`|==[^=]+==|\*\*[^*]+\*\*|\*(?!\*)[^*]+(?!\*)\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\)|<\/?(?:br|BR)\s*\/?>)/g;
   const parts = text.split(pattern);
 
   let lastWasBr = false;
@@ -376,11 +376,23 @@ function renderInline(
     } else if (/^`[^`]+`$/.test(part)) {
       const codeText = part.slice(1, -1);
       nodes.push(<CopyableCode key={`${keyPrefix}-${i}`} codeText={codeText} />);
+    } else if (/^==[^=]+==$/.test(part)) {
+      nodes.push(
+        <mark key={`${keyPrefix}-${i}`} className="bg-brand-gold/25 text-brand-navy-dark dark:bg-brand-gold/30 dark:text-amber-200 px-1 py-0.5 rounded font-semibold">
+          {part.slice(2, -2)}
+        </mark>,
+      );
     } else if (/^\*\*[^*]+\*\*$/.test(part)) {
       nodes.push(
         <strong key={`${keyPrefix}-${i}`} className="font-bold">
           {part.slice(2, -2)}
         </strong>,
+      );
+    } else if (/^\*(?!\*)[^*]+(?!\*)\*$/.test(part)) {
+      nodes.push(
+        <em key={`${keyPrefix}-${i}`} className="italic font-medium text-brand-navy dark:text-zinc-300">
+          {part.slice(1, -1)}
+        </em>,
       );
     } else if (part === "OZic") {
       nodes.push(
