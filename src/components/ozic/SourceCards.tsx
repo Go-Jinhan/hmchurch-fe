@@ -257,12 +257,12 @@ export default function SourceCards({
           type="button"
           onClick={toggleExpanded}
           aria-expanded={isExpanded}
-          className="flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-1 py-0.5 text-[11px] font-bold tracking-wider text-brand-navy-light/60 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
+          className="flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-1 py-0.5 text-[11px] sm:text-xs md:text-[13.5px] font-bold tracking-wider text-brand-navy-light/60 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/60 dark:hover:bg-white/5 dark:hover:text-brand-grey"
         >
           참고 자료 {sources.length}개
           {isExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
         </button>
-        <span className="order-last flex basis-full items-start gap-1 text-left text-[11px] font-medium leading-relaxed text-brand-navy-light/55 sm:order-none sm:min-w-0 sm:flex-1 sm:basis-auto sm:items-center dark:text-brand-grey/55">
+        <span className="order-last flex basis-full items-start gap-1 text-left text-[11px] sm:text-xs md:text-[13px] lg:text-[13.5px] font-medium leading-relaxed text-brand-navy-light/55 sm:order-none sm:min-w-0 sm:flex-1 sm:basis-auto sm:items-center dark:text-brand-grey/55">
           <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-gold-dark sm:mt-0 dark:text-brand-gold" />
           OZic AI의 답변은 참고용입니다. 첨부된 참고 자료를 주의 깊게 확인하시기 바랍니다.
         </span>

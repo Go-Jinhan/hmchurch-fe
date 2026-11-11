@@ -1028,20 +1028,7 @@ export default function OzicChat() {
               <p className="min-w-0 flex-1 break-keep text-[11px] leading-snug text-brand-navy-light/50 dark:text-brand-grey/50">
                 OZic AI는 교회 자료를 근거로 답변하지만 실수할 수 있습니다. 중요한 내용은 신원균 목사님과 상담해 주시기 바랍니다.
               </p>
-              <AnimatePresence>
-                {showBottomNotice && (
-                  <motion.button
-                    key="bottom-ai-notice-btn"
-                    initial={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.25 } }}
-                    type="button"
-                    onClick={() => setIsNoticeOpen(true)}
-                    className="shrink-0 cursor-pointer rounded-md border border-brand-burgundy/50 bg-white/70 px-2 py-1 text-[10.5px] font-bold text-brand-burgundy transition-colors hover:border-brand-burgundy hover:bg-white dark:bg-[#3A281C]/70 dark:text-brand-burgundy-light dark:hover:bg-[#3A281C] sm:px-2.5 sm:text-[11px]"
-                  >
-                    ⚠️ AI 사용 시 주의사항
-                  </motion.button>
-                )}
-              </AnimatePresence>
+{/* 첫 답변 이후에는 주의사항 버튼 숨김 */}
             </div>
           )}
         </motion.div>

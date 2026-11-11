@@ -907,7 +907,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
 }
 
 const ACTION_BUTTON_CLASS =
-  "flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-brand-navy-light/55 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/55 dark:hover:bg-white/5 dark:hover:text-brand-grey";
+  "flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs md:text-[13.5px] text-brand-navy-light/55 transition-colors hover:bg-black/5 hover:text-brand-navy-light dark:text-brand-grey/55 dark:hover:bg-white/5 dark:hover:text-brand-grey";
 
 const CITATION_PREVIEW_COUNT = 2;
 
@@ -1201,7 +1201,7 @@ export default function MessageBubble({
         sources &&
         sources.length > 0 && (
           <div
-            className={`flex items-start gap-1.5 pt-3 text-[11px] font-semibold leading-relaxed text-brand-gold-dark dark:text-brand-gold ${
+            className={`flex items-start gap-1.5 pt-3 text-[11px] sm:text-xs md:text-[13.5px] lg:text-[14px] font-semibold leading-relaxed text-brand-gold-dark dark:text-brand-gold ${
               notebookIds && notebookIds.length > 0
                 ? ""
                 : "mt-3.5 border-t border-brand-gold/15 dark:border-brand-gold/10"

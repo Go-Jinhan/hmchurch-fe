@@ -31,22 +31,22 @@ export default function NotebookCard({
         <Cpu className="h-5 w-5 text-blue-600 dark:text-blue-300" />
       </div>
       <div className="min-w-0 flex-1">
-        <span className="mb-1 inline-flex items-center gap-1 text-[10px] font-black tracking-wider text-blue-600 dark:text-blue-300">
+        <span className="mb-1 inline-flex items-center gap-1 text-[10px] md:text-[11.5px] font-black tracking-wider text-blue-600 dark:text-blue-300">
           Gemini Notebook
         </span>
         {compact ? (
-          <p className="text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
+          <p className="text-xs md:text-[14px] leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
             <strong className="text-brand-navy dark:text-brand-beige">{notebook.title}</strong>
             {" — "}
             {notebook.desc}
           </p>
         ) : (
-          <p className="text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
+          <p className="text-xs md:text-[14px] leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
             이 주제는 <strong className="text-brand-navy dark:text-brand-beige">{notebook.title}</strong>{" "}
             노트북이 더 깊이 다루고 있습니다. 이어지는 심화 질문은 Gemini Notebook에서 계속해 보세요.
           </p>
         )}
-        <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-brand-gold-dark dark:text-brand-gold">
+        <span className="mt-1 inline-flex items-center gap-1 text-xs md:text-[14px] font-bold text-brand-gold-dark dark:text-brand-gold">
           {notebook.title} 노트북에서 이어서 질문하기
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
