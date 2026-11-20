@@ -20,8 +20,8 @@ export const GEMINI_NOTEBOOKS_DATA: GeminiNotebookItem[] = [
     desc: "신원균 목사님의 구약 성경 강해 자막 및 카페 정리 자료 기반 학습 데이터",
     url: "https://notebooklm.google.com/notebook/53db2bb1-7bf7-4c9c-b17b-9c14f95f5f05",
     badge: "구약 전편 학습",
-    lastUpdated: "2026.10.12",
-    docCount: 43,
+    lastUpdated: "2026.11.20",
+    docCount: 44,
   },
   {
     id: "new-testament",
@@ -60,8 +60,8 @@ export const GEMINI_NOTEBOOKS_DATA: GeminiNotebookItem[] = [
     desc: "초대·중세 교회사, 청교도 신앙 역사, 시편 찬송 및 목회 상담 자료",
     url: "https://notebooklm.google.com/notebook/6f585385-87d9-4112-a74b-46f85d33dc16",
     badge: "개혁 신학 자료",
-    lastUpdated: "2026.10.12",
-    docCount: 24,
+    lastUpdated: "2026.11.20",
+    docCount: 25,
   },
   {
     id: "systematic-theology",
@@ -70,8 +70,8 @@ export const GEMINI_NOTEBOOKS_DATA: GeminiNotebookItem[] = [
     desc: "성경론, 신론, 인간론, 기독론, 구원론, 교회론, 종말론 핵심 강의 및 칼럼",
     url: "https://notebooklm.google.com/notebook/ebf5a88f-fba5-4482-816b-a0ff56c9282d",
     badge: "조직신학 교리",
-    lastUpdated: "2026.10.12",
-    docCount: 39,
+    lastUpdated: "2026.11.20",
+    docCount: 40,
   },
 ];
 
@@ -82,7 +82,7 @@ export function isChurchInfoQuestion(question: string): boolean {
   const q = (question || "").replace(/\s+/g, "").toLowerCase();
   if (!q) return false;
 
-  return /(위치|주차|오시는길|찾아오는|약도|지하철|버스|주소|교통|예배시간|시간표|주일예배|수요예배|오전예배|오후예배|신원균|목사님이력|목사님소개|목사님경력|목사님학력|교회소개|교단소개|어떤교회|온라인채널|유튜브|유투브|네이버카페|밴드|페이스북|인스타|연락처|상담|전화번호|핸드폰|이메일)/.test(
+  return /(위치|주차|오시는길|찾아오는|약도|지하철|버스|주소|교통|예배시간|시간표|주일예배|수요예배|오전예배|오후예배|신원균|목사님이력|목사님소개|목사님경력|목사님학력|교회소개|교단소개|어떤교회|온라인채널|유튜브|유투브|네이버카페|밴드|페이스북|인스타|연락처|상담|전화번호|핸드폰|이메일|헌금|계좌|계좌번호|후원금|입금|송금)/.test(
     q,
   );
 }
