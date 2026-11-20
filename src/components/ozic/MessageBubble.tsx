@@ -461,8 +461,8 @@ function renderInline(
             <a
               key={`${keyPrefix}-${i}`}
               href={href}
-              target={isExternal ? "_blank" : "_self"}
-              rel={isExternal ? "noopener noreferrer" : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
               className="my-1.5 inline-flex items-center gap-1.5 rounded-xl border border-brand-gold/45 bg-gradient-to-r from-brand-gold/15 to-brand-gold/30 px-3.5 py-2 text-xs sm:text-sm font-bold text-brand-gold-dark shadow-sm transition-all hover:scale-[1.01] hover:border-brand-gold hover:bg-brand-gold/35 dark:border-brand-gold/30 dark:from-brand-gold/20 dark:to-brand-gold/30 dark:text-brand-gold dark:hover:bg-brand-gold/40 no-underline"
             >
               <span>{linkText}</span>
