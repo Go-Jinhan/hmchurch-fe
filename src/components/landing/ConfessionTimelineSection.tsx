@@ -183,17 +183,15 @@ const TRACK_BOTTOM_PAD_PX = 40;
 const cardVariants = {
   inactive: {
     opacity: 0.55,
-    y: 16,
-    scale: 0.94,
-    filter: "blur(1px)",
+    y: 12,
+    filter: "blur(0.5px)",
     transition: { duration: 0.4, ease: [0.25, 1, 0.5, 1] as const },
   },
   active: {
     opacity: 1,
     y: 0,
-    scale: 1,
     filter: "blur(0px)",
-    transition: { duration: 0.5, ease: [0.25, 1, 0.5, 1] as const },
+    transition: { duration: 0.4, ease: [0.25, 1, 0.5, 1] as const },
   },
 };
 
@@ -555,36 +553,31 @@ export default function ConfessionTimelineSection() {
                   />
                 </motion.div>
 
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: isActive ? 1 : 0.4 }}
-                    transition={{ duration: 0.5 }}
-                    className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-extrabold tracking-wide transition-colors duration-500 ${
+                  <div
+                    className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-extrabold tracking-wide transition-all duration-300 ${
                       isLeft
                         ? "left-7 text-left"
                         : "right-7 text-right"
                     } ${
-                      isActive
-                        ? "text-brand-gold text-base md:text-lg drop-shadow-[0_0_12px_rgba(212,175,55,0.4)]"
-                        : "text-brand-navy-light/40 dark:text-brand-grey/40 text-sm"
+                      isHot
+                        ? "opacity-100 text-brand-gold text-base md:text-lg drop-shadow-[0_0_12px_rgba(212,175,55,0.7)]"
+                        : "opacity-40 text-brand-navy-light/40 dark:text-brand-grey/40 text-sm"
                     }`}
                   >
                     {doc.yearLabel}
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* [데스크탑 전용] 중앙 라인에서 카드로 이어지는 직선 커넥터 */}
-                <motion.div
-                  animate={isHot ? { scaleX: 1, opacity: 1 } : { scaleX: 0.4, opacity: 0.3 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className={`absolute top-[40px] z-10 hidden h-[2px] w-10 -translate-y-1/2 rounded-full lg:block ${
+                <div
+                  className={`absolute top-[40px] z-10 hidden h-[2px] w-12 -translate-y-1/2 rounded-full transition-all duration-300 lg:block ${
                     isLeft
                       ? "right-1/2 origin-right"
                       : "left-1/2 origin-left"
                   } ${
                     isHot
-                      ? "bg-brand-gold shadow-[0_0_12px_rgba(212,175,55,0.9),0_0_20px_rgba(255,255,255,0.5)]"
-                      : "bg-brand-gold/30 shadow-none"
+                      ? "scale-x-100 opacity-100 bg-brand-gold shadow-[0_0_12px_rgba(212,175,55,0.9),0_0_20px_rgba(255,255,255,0.6)]"
+                      : "scale-x-50 opacity-25 bg-brand-gold/30 shadow-none"
                   }`}
                 />
 
@@ -592,18 +585,16 @@ export default function ConfessionTimelineSection() {
                 <div
                   onMouseEnter={() => setHoveredIndex(i)}
                   onMouseLeave={() => setHoveredIndex((cur) => (cur === i ? null : cur))}
-                  className={`group/card relative w-full pl-[calc(var(--mobile-rail)+var(--mobile-gap))] lg:w-[calc(50%-40px)] lg:pl-0 ${
-                    isLeft ? "lg:mr-[40px] lg:origin-right" : "lg:ml-[40px] lg:origin-left"
+                  className={`relative w-full pl-[calc(var(--mobile-rail)+var(--mobile-gap))] lg:w-[calc(48%-48px)] lg:pl-0 ${
+                    isLeft ? "lg:mr-[48px]" : "lg:ml-[48px]"
                   }`}
                 >
-                  {/* 비활성화 시에도 호버 시 또는 활성화 시 카드 뒷배경 앰비언트 골드 후광 */}
+                  {/* 카드 뒷배경 앰비언트 골드 후광 (호버 시 또는 활성화 시 부드럽게 점등) */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -inset-2 -z-10 rounded-[28px] transition-all duration-500 ${
-                      isActive
-                        ? "bg-brand-gold/25 blur-2xl opacity-100"
-                        : isHovered
-                        ? "bg-brand-gold/35 blur-2xl opacity-100 scale-105"
+                    className={`pointer-events-none absolute -inset-3 -z-10 rounded-[32px] transition-all duration-300 ease-out ${
+                      isHot
+                        ? "bg-brand-gold/30 blur-2xl opacity-100 scale-100"
                         : "bg-transparent blur-xl opacity-0 scale-95"
                     }`}
                   />
@@ -612,7 +603,6 @@ export default function ConfessionTimelineSection() {
                     variants={cardVariants}
                     initial="inactive"
                     animate={isActive ? "active" : "inactive"}
-                    whileHover={!isActive ? { scale: 0.97, opacity: 0.9, transition: { duration: 0.25 } } : { scale: 1.02, transition: { duration: 0.25 } }}
                     role="button"
                     tabIndex={0}
                     onClick={() => setSelected({ doc, imageLeft: isLeft })}
@@ -622,31 +612,29 @@ export default function ConfessionTimelineSection() {
                         setSelected({ doc, imageLeft: isLeft });
                       }
                     }}
-                    className={`cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 dark:bg-[#2C1D13] ${
+                    className={`cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 ease-out hover:scale-[1.025] hover:-translate-y-1 dark:bg-[#2C1D13] ${
                       isActive
-                        ? "border-brand-gold/55 shadow-[0_0_35px_rgba(184,144,60,0.18)] hover:shadow-md"
+                        ? "border-brand-gold/60 shadow-[0_0_35px_rgba(184,144,60,0.22)]"
                         : isHovered
-                        ? "border-brand-gold/70 shadow-[0_0_25px_rgba(212,175,55,0.3)] dark:border-brand-gold/60"
-                        : "border-brand-navy-light/8 dark:border-brand-grey/8"
+                        ? "border-brand-gold shadow-[0_0_25px_rgba(212,175,55,0.35)] dark:border-brand-gold/80"
+                        : "border-brand-navy-light/10 dark:border-brand-grey/10"
                     }`}
                   >
                     {/* [1. 카드 상단] 선명한 역사 에셋 이미지 (오버레이 없이 순수 이미지 전면 노출) */}
                     {doc.image && (
-                      <div className="relative h-56 w-full overflow-hidden bg-[#1A120B] sm:h-64 md:h-72 border-b border-brand-gold/20">
+                      <div className="relative h-44 w-full overflow-hidden bg-[#1A120B] sm:h-52 md:h-56 border-b border-brand-gold/20">
                         <Image
                           src={doc.image}
                           alt={doc.name}
                           fill
-                          sizes="(max-width: 1024px) 100vw, 550px"
-                          className={`object-cover object-top transition-all duration-700 ${
-                            isActive
-                              ? "contrast-105 scale-100 group-hover:scale-105"
-                              : "contrast-95 grayscale-[0.2] scale-100"
+                          sizes="(max-width: 1024px) 100vw, 480px"
+                          className={`object-cover object-top transition-transform duration-500 ease-out ${
+                            isHot ? "contrast-105 scale-105" : "contrast-95 grayscale-[0.15] scale-100"
                           }`}
                         />
                         {/* 이미지 우측 상단 깔끔한 연도 태그 하나만 작게 유지 */}
-                        <div className="absolute top-3 right-3 z-10">
-                          <span className="rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-bold text-brand-gold backdrop-blur-md border border-brand-gold/30 shadow-sm">
+                        <div className="absolute top-2.5 right-2.5 z-10">
+                          <span className="rounded-full bg-black/75 px-2.5 py-0.5 text-[10px] font-bold text-brand-gold backdrop-blur-md border border-brand-gold/30 shadow-sm">
                             {doc.yearLabel}
                           </span>
                         </div>
@@ -654,32 +642,32 @@ export default function ConfessionTimelineSection() {
                     )}
 
                     {/* [2. 카드 본문 상단] 문서 이름 및 영문명 박스 */}
-                    <div className="p-5 md:p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="inline-block rounded-full bg-brand-gold/15 px-3 py-1 text-[10px] font-bold tracking-widest uppercase text-brand-gold border border-brand-gold/30">
+                    <div className="p-4 md:p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <span className="inline-block rounded-full bg-brand-gold/15 px-2.5 py-0.5 text-[9px] font-bold tracking-widest uppercase text-brand-gold border border-brand-gold/30">
                           {doc.category}
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-extrabold text-brand-navy dark:text-brand-grey sm:text-2xl tracking-tight leading-snug">
+                      <h3 className="text-lg font-extrabold text-brand-navy dark:text-brand-grey sm:text-xl tracking-tight leading-snug">
                         {doc.name}
                       </h3>
-                      <p className="text-xs font-semibold text-brand-gold/90 mt-0.5 tracking-wide uppercase">
+                      <p className="text-[11px] font-semibold text-brand-gold/90 mt-0.5 tracking-wide uppercase">
                         {doc.nameEng}
                       </p>
 
-                      {/* [3. 한 줄 설명 - 말줄임표 없이 전체 텍스트 온전히 노출] */}
+                      {/* [3. 한 줄 설명] */}
                       <p
-                        className={`mt-4 text-sm leading-relaxed transition-colors duration-300 break-keep ${
-                          isActive
+                        className={`mt-3 text-xs md:text-sm leading-relaxed transition-colors duration-300 break-keep ${
+                          isHot
                             ? "text-brand-navy-light dark:text-brand-grey/90"
-                            : "text-brand-navy-light/40 dark:text-brand-grey/40"
+                            : "text-brand-navy-light/50 dark:text-brand-grey/50"
                         }`}
                       >
                         {doc.summary}
                       </p>
 
-                      <div className="mt-5 flex items-center justify-between border-t border-brand-gold/15 pt-3.5 text-xs">
+                      <div className="mt-4 flex items-center justify-between border-t border-brand-gold/15 pt-3 text-xs">
                         <span className="font-bold text-brand-gold">자세히 보기 →</span>
                       </div>
                     </div>
