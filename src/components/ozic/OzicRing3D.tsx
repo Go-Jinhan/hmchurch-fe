@@ -72,21 +72,21 @@ function createBrushedTitaniumTexture(): THREE.CanvasTexture {
     ctx.fillRect(0, 0, 512, 512);
     // 가로(둘레 방향) 가는 줄무늬: 행마다 밝기가 다른 헤어라인
     for (let y = 0; y < 512; y++) {
-      const v = 90 + Math.random() * 110;
-      ctx.fillStyle = `rgba(${v}, ${v}, ${v}, ${0.35 + Math.random() * 0.4})`;
+      const v = 30 + Math.random() * 200;
+      ctx.fillStyle = `rgba(${v}, ${v}, ${v}, ${0.6 + Math.random() * 0.4})`;
       ctx.fillRect(0, y, 512, 1);
     }
     // 길이가 짧은 스크래치로 결의 불규칙성 추가
     for (let i = 0; i < 1400; i++) {
-      const v = 70 + Math.random() * 150;
-      ctx.fillStyle = `rgba(${v}, ${v}, ${v}, 0.25)`;
+      const v = 30 + Math.random() * 200;
+      ctx.fillStyle = `rgba(${v}, ${v}, ${v}, 0.4)`;
       ctx.fillRect(Math.random() * 512, Math.random() * 512, 40 + Math.random() * 160, 1);
     }
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(8, 2);
+  texture.repeat.set(12, 4);
   texture.anisotropy = 8;
   return texture;
 }
@@ -171,12 +171,12 @@ export default function OzicRing3D({
     // 4. Material: 다크 브러쉬드 티타늄 (헤어라인 이방성 반사 + 웜 브론즈 하이라이트)
     const brushedTexture = createBrushedTitaniumTexture();
     const material = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x34383f),
+      color: new THREE.Color(0x5a6068),
       metalness: 0.98,
       roughness: 0.32,
       roughnessMap: brushedTexture,
       bumpMap: brushedTexture,
-      bumpScale: 0.004,
+      bumpScale: 0.014,
       clearcoat: 0.3,
       clearcoatRoughness: 0.2,
       envMap: envMap,
@@ -230,7 +230,7 @@ export default function OzicRing3D({
     );
 
     // 5. Lights (웜 브론즈 조명, 딥 티타늄 암부)
-    const ambientLight = new THREE.AmbientLight(0x2a2c30, 1.0);
+    const ambientLight = new THREE.AmbientLight(0x4a4e55, 1.6);
     scene.add(ambientLight);
 
     const keyLight = new THREE.DirectionalLight(0xffbe85, 4.5);
@@ -291,15 +291,22 @@ export default function OzicRing3D({
     // 호버 시 Y축으로 부드럽게 가속 회전, 해제 시 가장 가까운 180° 배수(정면)로 감속하며 정렬
     let currentRot = 0;
     let rotationVelocity = 0;
-    const targetFastVelocity = 0.16;
+    const targetFastVelocity = 0.34;
+    // 호버 지속 프레임 수: 시동 걸리듯 ease-in으로 서서히 가속
+    let hoverFrames = 0;
+    const rampFrames = 70;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
       if (isHoveredRef.current) {
-        rotationVelocity += (targetFastVelocity - rotationVelocity) * 0.18;
+        hoverFrames = Math.min(rampFrames, hoverFrames + 1);
+        const t = hoverFrames / rampFrames;
+        const target = targetFastVelocity * t * t * t;
+        rotationVelocity += (target - rotationVelocity) * 0.12;
         currentRot += rotationVelocity;
       } else {
+        hoverFrames = 0;
         rotationVelocity *= 0.85;
         currentRot += rotationVelocity;
         const rest = Math.round(currentRot / Math.PI) * Math.PI;
