@@ -5,6 +5,7 @@
 // 각 신조에 대한 상세 메타데이터(시기, 배경, 작성자, 의의)를 풍성하게 담고 있습니다.
 
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // ─── 데이터 구조 정의 ──────────────────────────────────────────────────────
@@ -15,6 +16,7 @@ type ConfessionDoc = {
   nameEng: string;
   category: string;
   desc: string;
+  image?: string;
   // 상세 메타데이터
   period: string;       // 작성 시기/기간
   author: string;       // 작성 주체 (주도 인물/회의)
@@ -27,6 +29,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 0,
     yearLabel: "초대교회",
+    image: "/images/confessions/bible.jpg",
     name: "성경",
     nameEng: "Holy Scripture",
     category: "최고 표준",
@@ -40,6 +43,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 100,
     yearLabel: "A.D. 2세기",
+    image: "/images/confessions/apostles.jpg",
     name: "사도신경",
     nameEng: "Apostles' Creed",
     category: "초대교회 신조",
@@ -53,6 +57,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 325,
     yearLabel: "A.D. 325",
+    image: "/images/confessions/nicaea.jpg",
     name: "니케아 신경",
     nameEng: "Nicene Creed",
     category: "공의회 신조",
@@ -66,6 +71,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 381,
     yearLabel: "A.D. 381",
+    image: "/images/confessions/constantinople.jpg",
     name: "니케아-콘스탄티노플 신경",
     nameEng: "Niceno-Constantinopolitan Creed",
     category: "공의회 신조",
@@ -92,6 +98,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 1563,
     yearLabel: "A.D. 1563",
+    image: "/images/confessions/heidelberg.jpg",
     name: "하이델베르크 요리문답",
     nameEng: "Heidelberg Catechism",
     category: "개혁주의 교리문답",
@@ -105,6 +112,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 1619,
     yearLabel: "A.D. 1619",
+    image: "/images/confessions/dort.jpg",
     name: "도르트 신조",
     nameEng: "Canons of Dort",
     category: "개혁주의 신조",
