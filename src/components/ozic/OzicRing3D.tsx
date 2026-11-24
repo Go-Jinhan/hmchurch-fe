@@ -291,7 +291,7 @@ export default function OzicRing3D({
     // 호버 시 Y축으로 부드럽게 가속 회전, 해제 시 가장 가까운 180° 배수(정면)로 감속하며 정렬
     let currentRot = 0;
     let rotationVelocity = 0;
-    const targetFastVelocity = 0.36;
+    const targetFastVelocity = 0.48;
     const startVelocity = 0.13;
     // 호버 지속 프레임 수: 시동 걸리듯 ease-in으로 서서히 가속
     let hoverFrames = 0;
@@ -319,8 +319,8 @@ export default function OzicRing3D({
       // 마우스 틸트 (이징)
       // 기본 배치: 반대 사선(오른쪽) 각도
       const baseRotX = 0.15;
-      const baseRotY = 0.05;
-      const baseRotZ = -0.03;
+      const baseRotY = -0.02;
+      const baseRotZ = 0.01;
       const targetX = baseRotX + pointer.y * 0.25;
       const targetY = baseRotY + pointer.x * 0.3;
       const targetZ = baseRotZ - pointer.x * 0.12;
