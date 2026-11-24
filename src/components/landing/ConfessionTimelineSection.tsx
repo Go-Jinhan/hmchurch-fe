@@ -254,16 +254,18 @@ export default function ConfessionTimelineSection() {
             } as React.CSSProperties
           }
         >
-          {/* 배경 트랙 (회색 선) */}
+          {/* 배경 트랙 (믿음의 선조들과 100% 동일한 고급 발광 레일) */}
           <div
-            className="absolute left-[calc(var(--rail)-1px)] top-[calc(1.5rem+18px)] w-0.5 bg-brand-navy-light/10 dark:bg-brand-grey/10"
+            aria-hidden="true"
+            className="absolute left-[var(--rail)] top-[calc(1.5rem+18px)] w-2 -translate-x-1/2 rounded-full bg-brand-gold/15 backdrop-blur-sm border border-white/20 shadow-[0_0_15px_rgba(212,175,55,0.15)]"
             style={{
               height: `calc(100% - ${TRACK_TOP_PX + TRACK_BOTTOM_PAD_PX}px)`,
             }}
           />
-          {/* 게이지 채움선 (gold) */}
-          <div
-            className="absolute left-[calc(var(--rail)-1px)] top-[calc(1.5rem+18px)] w-0.5 bg-brand-gold/70 origin-top transition-none"
+          {/* 게이지 채움선 (빛나는 골드 라인 & 아우라 글로우 - 믿음의 선조들 원본 동일) */}
+          <motion.div
+            aria-hidden="true"
+            className="absolute left-[var(--rail)] top-[calc(1.5rem+18px)] w-2.5 origin-top -translate-x-1/2 rounded-full backdrop-blur-md border border-white/70 dark:border-white/30 transition-[background-color,box-shadow] duration-500 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)]"
             style={{ height: `${fillHeight}px` }}
           />
 
@@ -279,11 +281,11 @@ export default function ConfessionTimelineSection() {
                 className="relative pb-10 pl-[calc(var(--rail)+var(--gap))]"
               >
                 {/* 좌측 거터: 연도 */}
-                <div className="absolute left-0 top-[var(--node-top)] flex w-[calc(var(--rail)-24px)] -translate-y-1/2 flex-col items-end pr-1 text-right leading-none">
+                <div className="absolute left-0 top-[var(--node-top)] flex w-[calc(var(--rail)-22px)] -translate-y-1/2 flex-col items-end pr-1 text-right leading-none">
                   <span
                     className={`text-[10px] font-bold tracking-wider transition-colors duration-500 md:text-xs ${
                       isActive
-                        ? "text-brand-gold/90"
+                        ? "text-brand-gold"
                         : "text-brand-navy-light/40 dark:text-brand-grey/40"
                     }`}
                   >
@@ -295,7 +297,7 @@ export default function ConfessionTimelineSection() {
                     <span
                       className={`mt-0.5 text-[9px] font-bold tracking-widest transition-colors duration-500 ${
                         isActive
-                          ? "text-brand-gold/60"
+                          ? "text-brand-gold/80"
                           : "text-brand-navy-light/30 dark:text-brand-grey/30"
                       }`}
                     >
@@ -304,44 +306,57 @@ export default function ConfessionTimelineSection() {
                   )}
                 </div>
 
-                {/* 커넥터 선 (노드 → 카드) */}
-                <div
-                  className={`absolute top-[var(--node-top)] h-px w-[calc(var(--gap)+4px)] -translate-y-1/2 transition-colors duration-500 ${
+                {/* 직선 가로 커넥터 (믿음의 선조들과 100% 동일) */}
+                <motion.div
+                  animate={isActive ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.45, opacity: 0.3 }}
+                  transition={{ duration: 0.45, ease: "easeOut" }}
+                  className={`absolute left-[var(--rail)] top-[var(--node-top)] z-10 h-[2px] w-[var(--gap)] origin-left -translate-y-1/2 rounded-full ${
                     isActive
-                      ? "bg-brand-gold/60"
-                      : "bg-brand-navy-light/15 dark:bg-brand-grey/15"
+                      ? "bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
+                      : "bg-brand-gold/30"
                   }`}
-                  style={{ left: "calc(var(--rail) - 2px)" }}
                 />
 
-                {/* 노드 원 */}
-                <div
-                  className={`absolute top-[var(--node-top)] -translate-y-1/2 transition-all duration-500 ${
-                    isActive ? "scale-110" : "scale-90"
+                {/* 라인 위의 노드 (믿음의 선조들: 골드-앰버 그라데이션 + 화이트 코어 + 아우라 조명) */}
+                <motion.div
+                  className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full pointer-events-auto cursor-pointer transition-all duration-300 ${
+                    isActive
+                      ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_16px_5px_rgba(158,111,72,0.8),0_0_25px_rgba(212,175,55,0.65),0_0_35px_rgba(255,255,255,0.4)] opacity-100 scale-100"
+                      : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-35 scale-90"
                   }`}
-                  style={{ left: "calc(var(--rail) - 7px)" }}
                 >
                   <div
-                    className={`h-3.5 w-3.5 rounded-full border-2 transition-colors duration-500 ${
+                    className={`rounded-full transition-all duration-300 ${
                       isActive
-                        ? "border-brand-gold bg-brand-gold shadow-[0_0_8px_rgba(184,144,60,0.5)]"
-                        : "border-brand-navy-light/25 bg-brand-beige dark:border-brand-grey/25 dark:bg-[#38261B]"
+                        ? "w-2 h-2 bg-white shadow-[0_0_8px_rgba(255,255,255,1)]"
+                        : "w-1.5 h-1.5 bg-brand-gold/50"
                     }`}
                   />
-                </div>
+                </motion.div>
 
                 {/* 카드 */}
-                <motion.div
-                  variants={cardVariants}
-                  animate={isActive ? "active" : "inactive"}
-                  className={`rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 dark:bg-[#2C1D13] md:p-6 ${
-                    isActive
-                      ? "border-brand-gold/55 hover:border-brand-gold/40 hover:shadow-md cursor-pointer"
-                      : "border-brand-navy-light/8 dark:border-brand-grey/8"
-                  }`}
-                  onClick={() =>
-                    isActive && setExpandedIndex(isExpanded ? null : i)
-                  }
+                <div className="relative">
+                  {/* 카드 뒤 글로우 (믿음의 선조들 원본 동일) */}
+                  <motion.div
+                    aria-hidden="true"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: isActive ? 1 : 0 }}
+                    transition={{ duration: 0.6 }}
+                    className="pointer-events-none absolute -inset-1 -z-10 rounded-[24px] bg-brand-gold/15 blur-xl"
+                  />
+
+                  <motion.div
+                    variants={cardVariants}
+                    initial="inactive"
+                    animate={isActive ? "active" : "inactive"}
+                    className={`rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 dark:bg-[#2C1D13] md:p-6 ${
+                      isActive
+                        ? "border-brand-gold/55 shadow-[0_0_35px_rgba(184,144,60,0.18)] hover:shadow-md cursor-pointer"
+                        : "border-brand-navy-light/8 dark:border-brand-grey/8"
+                    }`}
+                    onClick={() =>
+                      isActive && setExpandedIndex(isExpanded ? null : i)
+                    }
                 >
                   {/* 카드 상단: 카테고리 뱃지 + 이름 */}
                   <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -459,7 +474,8 @@ export default function ConfessionTimelineSection() {
                   )}
                 </motion.div>
               </div>
-            );
+            </div>
+          );
           })}
         </div>
       </div>
