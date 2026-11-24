@@ -42,16 +42,22 @@ export default function OzicRing3D({
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.set(0, 0, 3.2);
 
-    // 2. Renderer
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(size, size);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    // 2. Renderer (WebGL 지원 여부 안전 처리)
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(size, size);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+    } catch (err) {
+      console.warn("WebGL initialization failed for OzicRing3D:", err);
+      return;
+    }
 
     // 캔버스 추가
     container.appendChild(renderer.domElement);
@@ -85,10 +91,14 @@ export default function OzicRing3D({
     rimLight.position.set(0, 2.5, -2.5);
     scene.add(rimLight);
 
-    // 5. 호버 인터랙션 이벤트 바인딩
+    // 5. 호버 인터랙션 이벤트 바인딩 (안전한 부모 요소 탐색)
     let cleanupListeners: (() => void) | undefined;
     if (interactive) {
-      const parentButton = container.closest(".group\/ozic-btn") || container;
+      const parentButton =
+        (container.closest("a, button, [role='button']") as HTMLElement | null) ||
+        container.parentElement ||
+        container;
+
       const onMouseEnter = () => {
         if (typeof hovered !== "boolean") {
           isHoveredRef.current = true;

@@ -620,8 +620,8 @@ export default function Header() {
                     );
                   })}
 
-                  {/* OZic AI 바로가기 (landing 전용 임시 노출) */}
-                  {pathname === "/landing" && (
+                  {/* OZic AI 바로가기 */}
+                  {!pathname?.startsWith("/ozic") && (
                     <Link
                       href="/ozic"
                       onClick={() => setIsMobileMenuOpen(false)}
