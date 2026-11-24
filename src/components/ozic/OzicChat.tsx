@@ -1058,12 +1058,12 @@ export default function OzicChat() {
 
       {/*
         첫 화면 전용 하단 스페이서.
-        데스크톱/태블릿(md 이상)에서 입력창을 위로 올려 나이 선택 드롭다운(세부 항목 전체 ~262px)이
-        화면 하단에 잘리지 않고 온전히 다 보이도록 고정 높이(250px) 공간을 확보한다.
+        3D 로고가 추가된 만큼 입력창이 적절히 하단으로 내려가도록 높이를 100px로 완화하여,
+        화면 중앙 밸런스를 잡고 나이 선택 드롭다운도 안전하게 열리도록 한다.
       */}
       {isEmpty && (
         <div
-          className="hidden min-h-0 md:block md:h-[250px] md:shrink-0"
+          className="hidden min-h-0 md:block md:h-[100px] md:shrink-0"
           aria-hidden="true"
         />
       )}
