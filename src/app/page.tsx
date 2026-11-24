@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import VisionSection from "@/components/home/VisionSection";
 import TheologicalLineageSection from "@/components/lineage/TheologicalLineageSection";
-import ConfessionSection from "@/components/about/ConfessionSection";
+import ConfessionTimelineSection from "@/components/landing/ConfessionTimelineSection";
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
 
       {/* 3. Confession Documents Section (교회가 사용하는 신앙고백 문서) */}
       <div id="confession" className="scroll-mt-28">
-        <ConfessionSection />
+        <ConfessionTimelineSection />
       </div>
 
       {/* 4. Theological Lineage (믿음의 선조들) */}
