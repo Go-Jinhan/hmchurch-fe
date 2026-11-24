@@ -140,7 +140,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 1648,
     yearLabel: "A.D. 1648",
-    image: "/images/confessions/westminster-catechism.jpg",
+    image: "/images/confessions/westminster-catechism-v2.jpg",
     name: "대요리문답 · 소요리문답",
     nameEng: "Larger & Shorter Catechisms",
     category: "장로교 표준 문서",
