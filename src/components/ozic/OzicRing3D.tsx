@@ -259,8 +259,9 @@ export default function OzicRing3D({
 
     let cleanupListeners: (() => void) | undefined;
     if (interactive) {
-      const parentButton =
-        (container.closest("a, button, [role='button']") as HTMLElement | null) ||
+      // 호버 대상: 지정된 부모 인터랙티브 요소(a, button, [data-interactive], .group) 또는 직계 부모 또는 container 자체
+      const interactiveTarget =
+        (container.closest("a, button, [role='button'], .group\/ozic-btn, .group") as HTMLElement | null) ||
         container.parentElement ||
         container;
 
@@ -277,21 +278,28 @@ export default function OzicRing3D({
         pointer.y = 0;
       };
       const onMouseMove = (e: MouseEvent) => {
-        const rect = container.getBoundingClientRect();
+        const rect = interactiveTarget.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
         const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
         pointer.x = Math.max(-1, Math.min(1, nx));
         pointer.y = Math.max(-1, Math.min(1, ny));
       };
 
-      parentButton.addEventListener("mouseenter", onMouseEnter);
-      parentButton.addEventListener("mouseleave", onMouseLeave);
-      parentButton.addEventListener("mousemove", onMouseMove);
+      // target 요소 및 container 자체 둘 다에 리스너 등록하여 호버 누락 완전 방지
+      interactiveTarget.addEventListener("mouseenter", onMouseEnter);
+      interactiveTarget.addEventListener("mouseleave", onMouseLeave);
+      interactiveTarget.addEventListener("mousemove", onMouseMove);
+
+      interactiveTarget.addEventListener("touchstart", onMouseEnter, { passive: true });
+      interactiveTarget.addEventListener("touchend", onMouseLeave, { passive: true });
 
       cleanupListeners = () => {
-        parentButton.removeEventListener("mousemove", onMouseMove);
-        parentButton.removeEventListener("mouseenter", onMouseEnter);
-        parentButton.removeEventListener("mouseleave", onMouseLeave);
+        interactiveTarget.removeEventListener("mouseenter", onMouseEnter);
+        interactiveTarget.removeEventListener("mouseleave", onMouseLeave);
+        interactiveTarget.removeEventListener("mousemove", onMouseMove);
+        interactiveTarget.removeEventListener("touchstart", onMouseEnter);
+        interactiveTarget.removeEventListener("touchend", onMouseLeave);
       };
     }
 

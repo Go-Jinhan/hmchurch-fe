@@ -67,6 +67,8 @@ const NAV_ITEMS = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [headerRingHovered, setHeaderRingHovered] = useState(false);
+  const [mobileRingHovered, setMobileRingHovered] = useState(false);
   const [activeDesktopNavHref, setActiveDesktopNavHref] = useState<string | null>(null);
   const [expandedMobileNavHref, setExpandedMobileNavHref] = useState<string | null>(null);
   const pathname = usePathname();
@@ -424,9 +426,11 @@ export default function Header() {
 
               <Link
                 href="/ozic"
+                onMouseEnter={() => setHeaderRingHovered(true)}
+                onMouseLeave={() => setHeaderRingHovered(false)}
                 className={`group/ozic-btn inline-flex items-center gap-2 py-1.5 px-2 text-xs font-bold tracking-wide text-brand-navy transition-colors duration-300 hover:text-brand-gold dark:text-brand-grey dark:hover:text-brand-gold`}
               >
-                <OzicRing3D size={24} />
+                <OzicRing3D size={24} hovered={headerRingHovered} />
                 <span className="whitespace-nowrap">OZic AI</span>
               </Link>
             </div>
@@ -626,11 +630,13 @@ export default function Header() {
                     <Link
                       href="/ozic"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      data-glass
+                      onMouseEnter={() => setMobileRingHovered(true)}
+                      onMouseLeave={() => setMobileRingHovered(false)}
+                      data-glass="button"
                       className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <OzicRing3D size={20} />
+                        <OzicRing3D size={20} hovered={mobileRingHovered} />
                         <span>OZic AI</span>
                       </span>
                     </Link>
