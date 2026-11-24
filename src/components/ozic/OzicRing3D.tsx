@@ -33,21 +33,21 @@ function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
 
   // 2. 상단 소프트박스 (웜 앰버 반사 조명)
   const softbox = ctx.createRadialGradient(256, 40, 5, 256, 40, 130);
-  softbox.addColorStop(0, "rgba(255, 232, 205, 1.0)");
-  softbox.addColorStop(0.5, "rgba(235, 180, 130, 0.7)");
+  softbox.addColorStop(0, "rgba(255, 215, 175, 1.0)");
+  softbox.addColorStop(0.5, "rgba(230, 150, 80, 0.95)");
   softbox.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = softbox;
   ctx.fillRect(0, 0, 512, 160);
 
   // 3. 측면 엣지 림 라이트 (코퍼/앰버 반사 하이라이트)
   const rimLeft = ctx.createRadialGradient(70, 128, 5, 70, 128, 100);
-  rimLeft.addColorStop(0, "rgba(240, 190, 140, 0.95)");
+  rimLeft.addColorStop(0, "rgba(255, 215, 175, 1.0)");
   rimLeft.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = rimLeft;
   ctx.fillRect(0, 0, 200, 256);
 
   const rimRight = ctx.createRadialGradient(440, 128, 5, 440, 128, 100);
-  rimRight.addColorStop(0, "rgba(217, 142, 85, 0.85)");
+  rimRight.addColorStop(0, "rgba(230, 150, 80, 0.95)");
   rimRight.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = rimRight;
   ctx.fillRect(312, 0, 200, 256);
@@ -59,6 +59,36 @@ function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   texture.dispose();
 
   return envMap;
+}
+
+// 둘레 방향(U축)으로 흐르는 프로시저럴 브러쉬드 티타늄 헤어라인 텍스처
+function createBrushedTitaniumTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "#808080";
+    ctx.fillRect(0, 0, 512, 512);
+    // 가로(둘레 방향) 가는 줄무늬: 행마다 밝기가 다른 헤어라인
+    for (let y = 0; y < 512; y++) {
+      const v = 90 + Math.random() * 110;
+      ctx.fillStyle = `rgba(${v}, ${v}, ${v}, ${0.35 + Math.random() * 0.4})`;
+      ctx.fillRect(0, y, 512, 1);
+    }
+    // 길이가 짧은 스크래치로 결의 불규칙성 추가
+    for (let i = 0; i < 1400; i++) {
+      const v = 70 + Math.random() * 150;
+      ctx.fillStyle = `rgba(${v}, ${v}, ${v}, 0.25)`;
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 40 + Math.random() * 160, 1);
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(8, 2);
+  texture.anisotropy = 8;
+  return texture;
 }
 
 export default function OzicRing3D({
@@ -138,15 +168,19 @@ export default function OzicRing3D({
     const envMap = createStudioEnvMap(renderer);
     scene.environment = envMap;
 
-    // 4. Material: 웜 샴페인 메탈릭 (갈색 조명을 머금는 새틴 메탈)
+    // 4. Material: 다크 브러쉬드 티타늄 (헤어라인 이방성 반사 + 웜 브론즈 하이라이트)
+    const brushedTexture = createBrushedTitaniumTexture();
     const material = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0xc5c9ce), // 중립 무광 그레이
-      metalness: 0.6, // 세미매트 메탈
-      roughness: 0.42, // 무광 서페이스
-      clearcoat: 0.15, // 은은한 코팅감
-      clearcoatRoughness: 0.35,
+      color: new THREE.Color(0x34383f),
+      metalness: 0.98,
+      roughness: 0.32,
+      roughnessMap: brushedTexture,
+      bumpMap: brushedTexture,
+      bumpScale: 0.004,
+      clearcoat: 0.3,
+      clearcoatRoughness: 0.2,
       envMap: envMap,
-      envMapIntensity: 1.4,
+      envMapIntensity: 2.2,
       side: THREE.DoubleSide,
     });
 
@@ -195,19 +229,19 @@ export default function OzicRing3D({
       }
     );
 
-    // 5. Lights (웜 브라운/앰버 조명)
-    const ambientLight = new THREE.AmbientLight(0x999999, 1.2);
+    // 5. Lights (웜 브론즈 조명, 딥 티타늄 암부)
+    const ambientLight = new THREE.AmbientLight(0x2a2c30, 1.0);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xd49b6a, 3.5);
+    const keyLight = new THREE.DirectionalLight(0xffbe85, 4.5);
     keyLight.position.set(2.5, 3.5, 3.0);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x9a6538, 1.8);
+    const fillLight = new THREE.DirectionalLight(0x8c6b4f, 2.0);
     fillLight.position.set(-2.5, -1.0, 2.0);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xd97706, 2.5, 8);
+    const rimLight = new THREE.PointLight(0xffaa5e, 3.5, 8);
     rimLight.position.set(0, 2.5, -2.5);
     scene.add(rimLight);
 
@@ -292,6 +326,7 @@ export default function OzicRing3D({
       disposed = true;
       ownedGeometries.forEach((g) => g.dispose());
       material.dispose();
+      brushedTexture.dispose();
       envMap.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
