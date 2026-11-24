@@ -10,6 +10,10 @@ interface OzicRing3DProps {
   hovered?: boolean;
   /** true면 부모 크기에 꽉 차게 렌더링 (대형 쇼케이스용) */
   fill?: boolean;
+  /** 기본 상시 자동 회전 속도 (0이면 정지, 0.4~0.8이면 천천히 회전) */
+  autoRotateSpeed?: number;
+  /** 호버 시 회전 속도 (기본 4.5) */
+  fastRotateSpeed?: number;
 }
 
 // 캔버스 기반 360도 스튜디오 환경맵 (웜 브라운/앰버 조명 반사 최적화)
@@ -92,10 +96,12 @@ function createBrushedTitaniumTexture(): THREE.CanvasTexture {
 }
 
 export default function OzicRing3D({
-  size = 24,
+  size = 40,
   interactive = true,
-  hovered,
+  hovered = false,
   fill = false,
+  autoRotateSpeed = 0,
+  fastRotateSpeed = 4.5,
 }: OzicRing3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);

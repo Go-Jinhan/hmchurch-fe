@@ -2,8 +2,14 @@
 
 import { useRef, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import dynamic from "next/dynamic";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import HeroCursorGlow from "@/components/hero/HeroCursorGlow";
+
+const OzicRing3D = dynamic(() => import("@/components/ozic/OzicRing3D"), {
+  ssr: false,
+});
 
 const DOOR_ANIM_KEY = "hmchurch_door_anim_state";
 const MAX_SEEN_COUNT = 2; // 최대 2회까지 노출
