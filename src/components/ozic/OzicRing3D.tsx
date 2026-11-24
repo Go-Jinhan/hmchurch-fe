@@ -368,7 +368,7 @@ export default function OzicRing3D({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [mounted, size, interactive, fill]);
+  }, [mounted, size, interactive, fill, autoRotateSpeed, fastRotateSpeed]);
 
   return (
     <div
