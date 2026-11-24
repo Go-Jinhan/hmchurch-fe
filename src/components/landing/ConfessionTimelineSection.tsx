@@ -511,7 +511,7 @@ export default function ConfessionTimelineSection() {
                 <motion.div
                   animate={isHot ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.45, opacity: 0.3 }}
                   transition={{ duration: 0.45, ease: "easeOut" }}
-                  className={`absolute left-[var(--mobile-rail)] top-[40px] z-10 h-[2px] w-[var(--mobile-gap)] origin-left -translate-y-1/2 rounded-full lg:hidden ${
+                  className={`absolute left-[var(--mobile-rail)] top-[40px] z-0 h-[2px] w-[calc(var(--mobile-gap)+8px)] origin-left -translate-y-1/2 rounded-full lg:hidden ${
                     isHot
                       ? "bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
                       : "bg-brand-gold/30"
@@ -570,7 +570,7 @@ export default function ConfessionTimelineSection() {
 
                 {/* [데스크탑 전용] 중앙 라인에서 카드로 이어지는 직선 커넥터 */}
                 <div
-                  className={`absolute top-[40px] z-10 hidden h-[2px] w-12 -translate-y-1/2 rounded-full transition-all duration-300 lg:block ${
+                  className={`absolute top-[40px] z-0 hidden h-[2px] w-[calc(2%+72px)] -translate-y-1/2 rounded-full transition-all duration-300 lg:block ${
                     isLeft
                       ? "right-1/2 origin-right"
                       : "left-1/2 origin-left"
@@ -585,7 +585,7 @@ export default function ConfessionTimelineSection() {
                 <div
                   onMouseEnter={() => setHoveredIndex(i)}
                   onMouseLeave={() => setHoveredIndex((cur) => (cur === i ? null : cur))}
-                  className={`relative w-full pl-[calc(var(--mobile-rail)+var(--mobile-gap))] lg:w-[calc(48%-48px)] lg:pl-0 ${
+                  className={`relative z-10 w-full pl-[calc(var(--mobile-rail)+var(--mobile-gap))] lg:w-[calc(48%-48px)] lg:pl-0 ${
                     isLeft ? "lg:mr-[48px]" : "lg:ml-[48px]"
                   }`}
                 >
