@@ -10,7 +10,7 @@ interface OzicRing3DProps {
   hovered?: boolean;
 }
 
-// 캔버스 기반 360도 스튜디오 환경맵 (은색 무광/새틴 메탈릭 반사 최적화)
+// 캔버스 기반 360도 스튜디오 환경맵 (웜 브라운/앰버 조명 반사 최적화)
 function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   pmremGenerator.compileEquirectangularShader();
@@ -21,31 +21,31 @@ function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   const ctx = canvas.getContext("2d");
   if (!ctx) return new THREE.Texture();
 
-  // 1. 뉴트럴 쿨 그레이/다크 앰비언트 그라데이션 (노란기 배제)
+  // 1. 딥 브라운 앰비언트 그라데이션
   const bg = ctx.createLinearGradient(0, 0, 0, 256);
-  bg.addColorStop(0, "#1a1d24");
-  bg.addColorStop(0.5, "#0d0e12");
-  bg.addColorStop(1, "#050608");
+  bg.addColorStop(0, "#2a1a10");
+  bg.addColorStop(0.5, "#140b06");
+  bg.addColorStop(1, "#080403");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 256);
 
-  // 2. 상단 소프트박스 (쿨 화이트/실버 반사 조명)
+  // 2. 상단 소프트박스 (웜 앰버 반사 조명)
   const softbox = ctx.createRadialGradient(256, 40, 5, 256, 40, 130);
-  softbox.addColorStop(0, "rgba(255, 255, 255, 1.0)");
-  softbox.addColorStop(0.5, "rgba(210, 220, 235, 0.7)");
+  softbox.addColorStop(0, "rgba(255, 232, 205, 1.0)");
+  softbox.addColorStop(0.5, "rgba(235, 180, 130, 0.7)");
   softbox.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = softbox;
   ctx.fillRect(0, 0, 512, 160);
 
-  // 3. 측면 엣지 림 라이트 (실버 반사 하이라이트)
+  // 3. 측면 엣지 림 라이트 (코퍼/앰버 반사 하이라이트)
   const rimLeft = ctx.createRadialGradient(70, 128, 5, 70, 128, 100);
-  rimLeft.addColorStop(0, "rgba(240, 245, 255, 0.95)");
+  rimLeft.addColorStop(0, "rgba(240, 190, 140, 0.95)");
   rimLeft.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = rimLeft;
   ctx.fillRect(0, 0, 200, 256);
 
   const rimRight = ctx.createRadialGradient(440, 128, 5, 440, 128, 100);
-  rimRight.addColorStop(0, "rgba(220, 230, 245, 0.85)");
+  rimRight.addColorStop(0, "rgba(217, 142, 85, 0.85)");
   rimRight.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = rimRight;
   ctx.fillRect(312, 0, 200, 256);
@@ -113,9 +113,9 @@ export default function OzicRing3D({
     const envMap = createStudioEnvMap(renderer);
     scene.environment = envMap;
 
-    // 4. Material: 고급 새틴 무광 실버 / 매트 메탈릭
+    // 4. Material: 웜 샴페인 메탈릭 (갈색 조명을 머금는 새틴 메탈)
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xdae2ec, // 세련되고 밝은 쿨 실버
+      color: 0xecd8c6, // 갈색 조명을 머금는 웜 샴페인 실버
       metalness: 0.95, // 금속 질감 유지
       roughness: 0.28, // 부드럽고 묵직한 무광 새틴 반사
       clearcoat: 0.15, // 은은한 코팅감
@@ -170,19 +170,19 @@ export default function OzicRing3D({
       }
     );
 
-    // 5. Lights (쿨 화이트/실버 하이라이트 및 부드러운 음영)
-    const ambientLight = new THREE.AmbientLight(0xf0f4f8, 1.2);
+    // 5. Lights (웜 브라운/앰버 조명)
+    const ambientLight = new THREE.AmbientLight(0xecd9c6, 1.2);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    const keyLight = new THREE.DirectionalLight(0xf4b282, 3.5);
     keyLight.position.set(2.5, 3.5, 3.0);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xcfd8e3, 1.6);
+    const fillLight = new THREE.DirectionalLight(0xa07855, 1.8);
     fillLight.position.set(-2.5, -1.0, 2.0);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xffffff, 2.2, 8);
+    const rimLight = new THREE.PointLight(0xd98e55, 2.5, 8);
     rimLight.position.set(0, 2.5, -2.5);
     scene.add(rimLight);
 
