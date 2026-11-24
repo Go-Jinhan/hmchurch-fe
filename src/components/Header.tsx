@@ -412,7 +412,8 @@ export default function Header() {
             })}
           </nav>
 
-          {pathname === "/landing" && (
+          {/* OZic AI 바로가기 */}
+          {!pathname?.startsWith("/ozic") && (
             <div className="relative group/ozic-tooltip">
               {/* 툴팁 뱃지 — 헤더가 화면 최상단에 고정돼 있어 버튼 아래쪽으로 노출 */}
               <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 text-[11px] font-semibold text-white dark:text-[#2A1B12] bg-[#583F2F] dark:bg-brand-gold rounded-md opacity-0 -translate-y-1 group-hover/ozic-tooltip:opacity-100 group-hover/ozic-tooltip:translate-y-0 transition-all duration-300 pointer-events-none whitespace-nowrap z-30 shadow-md">
