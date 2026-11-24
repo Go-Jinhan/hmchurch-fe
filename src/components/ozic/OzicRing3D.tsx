@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 interface OzicRing3DProps {
   size?: number;
@@ -63,6 +64,9 @@ export default function OzicRing3D({
   const [mounted, setMounted] = useState(false);
   const isHoveredRef = useRef(false);
 
+  const controlledRef = useRef(false);
+  controlledRef.current = typeof hovered === "boolean";
+
   useEffect(() => {
     if (typeof hovered === "boolean") {
       isHoveredRef.current = hovered;
@@ -107,25 +111,51 @@ export default function OzicRing3D({
     const envMap = createStudioEnvMap(renderer);
     scene.environment = envMap;
 
-    // 4. Geometry & Material (원작의 매끄럽고 묵직한 솔리드 골드 메탈 링)
-    // radius: 0.82, tube: 0.22, radialSegments: 36, tubularSegments: 120
-    const geometry = new THREE.TorusGeometry(0.82, 0.22, 36, 120);
+    // 4. Material (리퀴드 골드 크롬) + GLB 트위스트 링 (실패 시 토러스 fallback)
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xf6c874, // 따뜻한 리퀴드 샴페인 골드
-      metalness: 0.98, // 완전 금속 질감
-      roughness: 0.08, // 극도로 매끄러운 고광택 크롬 반사
+      color: 0xf6c874,
+      metalness: 1.0,
+      roughness: 0.08,
       clearcoat: 0.4,
       clearcoatRoughness: 0.05,
-      reflectivity: 1.0,
       envMap: envMap,
-      envMapIntensity: 1.5,
+      envMapIntensity: 1.6,
+      side: THREE.DoubleSide,
     });
 
-    const mesh = new THREE.Mesh(geometry, material);
-    // 사선으로 자연스럽게 기울여 입체감과 깊이감 표현
-    mesh.rotation.x = 0.42;
-    mesh.rotation.z = -0.15;
-    scene.add(mesh);
+    // 링 축(Z)이 카메라를 향하고, 수평(Y축) 회전만 수행
+    const spinGroup = new THREE.Group();
+    spinGroup.rotation.y = 0.55;
+    scene.add(spinGroup);
+
+    let disposed = false;
+    const ownedGeometries: THREE.BufferGeometry[] = [];
+
+    const addMesh = (geometry: THREE.BufferGeometry) => {
+      ownedGeometries.push(geometry);
+      spinGroup.add(new THREE.Mesh(geometry, material));
+    };
+
+    new GLTFLoader().load(
+      "/models/ozic-ring.glb",
+      (gltf) => {
+        if (disposed) {
+          gltf.scene.traverse((o) => {
+            if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose();
+          });
+          return;
+        }
+        gltf.scene.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (m.isMesh) addMesh(m.geometry);
+        });
+      },
+      undefined,
+      (err) => {
+        console.warn("OzicRing3D GLB load failed, using fallback:", err);
+        if (!disposed) addMesh(new THREE.TorusGeometry(0.82, 0.22, 36, 120));
+      }
+    );
 
     // 5. Lights (하이라이트 및 금속 음영 강조)
     const ambientLight = new THREE.AmbientLight(0xfff7ed, 1.0);
@@ -152,12 +182,12 @@ export default function OzicRing3D({
         container;
 
       const onMouseEnter = () => {
-        if (typeof hovered !== "boolean") {
+        if (!controlledRef.current) {
           isHoveredRef.current = true;
         }
       };
       const onMouseLeave = () => {
-        if (typeof hovered !== "boolean") {
+        if (!controlledRef.current) {
           isHoveredRef.current = false;
         }
       };
@@ -186,7 +216,7 @@ export default function OzicRing3D({
       }
 
       currentRotY += rotationVelocity;
-      mesh.rotation.y = currentRotY;
+      spinGroup.rotation.y = 0.55 + currentRotY;
 
       renderer.render(scene, camera);
     };
@@ -197,7 +227,8 @@ export default function OzicRing3D({
     return () => {
       cancelAnimationFrame(animationFrameId);
       if (cleanupListeners) cleanupListeners();
-      geometry.dispose();
+      disposed = true;
+      ownedGeometries.forEach((g) => g.dispose());
       material.dispose();
       envMap.dispose();
       renderer.dispose();
@@ -205,7 +236,7 @@ export default function OzicRing3D({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [mounted, size, interactive, hovered]);
+  }, [mounted, size, interactive]);
 
   return (
     <div
