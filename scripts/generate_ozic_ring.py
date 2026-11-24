@@ -6,10 +6,10 @@ scene = bpy.context.scene
 
 STEPS = 240
 CS_STEPS = 48  # 짝수여야 이음매 오프셋(CS_STEPS//2)이 정수
-RX = 1.0
-RY = 1.0
-WIDTH = 0.48
-THICKNESS = 0.095
+RX = 1.14
+RY = 0.92
+WIDTH = 0.45
+THICKNESS = 0.070
 
 mesh = bpy.data.meshes.new("OzicRingMesh")
 obj = bpy.data.objects.new("OzicRing", mesh)
