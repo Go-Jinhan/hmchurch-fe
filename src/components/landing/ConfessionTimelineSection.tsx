@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 
@@ -193,8 +193,22 @@ export default function ConfessionTimelineSection() {
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeSet, setActiveSet] = useState<Set<number>>(new Set([0]));
   const [fillHeight, setFillHeight] = useState(0);
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-  const [bibleExpanded, setBibleExpanded] = useState<boolean>(false);
+  const [selected, setSelected] = useState<{ doc: ConfessionDoc; imageLeft: boolean } | null>(null);
+
+  // 모달 열림 시 ESC 닫기 + 배경 스크롤 잠금
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selected]);
 
   // 스크롤 연동 게이지
   const { scrollYProgress } = useScroll({
@@ -275,7 +289,16 @@ export default function ConfessionTimelineSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-brand-gold/60 bg-gradient-to-br from-[#2A1D13] via-[#38261B] to-[#1F140C] text-white shadow-[0_0_35px_rgba(212,175,55,0.25)] ring-1 ring-brand-gold/40"
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelected({ doc: BIBLE_DOC, imageLeft: true })}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setSelected({ doc: BIBLE_DOC, imageLeft: true });
+              }
+            }}
+            className="relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-2xl border border-brand-gold/60 transition-transform duration-300 hover:scale-[1.01] hover:border-brand-gold bg-gradient-to-br from-[#2A1D13] via-[#38261B] to-[#1F140C] text-white shadow-[0_0_35px_rgba(212,175,55,0.25)] ring-1 ring-brand-gold/40"
           >
             <div className="absolute -right-12 -bottom-12 h-44 w-44 rounded-full bg-brand-gold/15 blur-3xl pointer-events-none" />
             <div className="absolute -left-12 -top-12 h-44 w-44 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
@@ -309,54 +332,9 @@ export default function ConfessionTimelineSection() {
                 {BIBLE_DOC.desc}
               </p>
 
-              {/* 자세히보기 / 닫기 버튼 */}
-              <button
-                type="button"
-                onClick={() => setBibleExpanded(!bibleExpanded)}
-                className="mt-5 flex items-center gap-2 text-xs font-bold text-brand-gold hover:text-amber-300 transition-colors"
-              >
-                <span>{bibleExpanded ? "상세 닫기" : "자세히 보기 (구조 및 성경관)"}</span>
-                <svg
-                  className={`h-4 w-4 transition-transform duration-300 ${bibleExpanded ? "rotate-180" : ""}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-
-              {bibleExpanded && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="mt-5 space-y-3.5 border-t border-brand-gold/25 pt-5 text-xs sm:text-sm leading-relaxed"
-                >
-                  <div className="rounded-xl bg-black/40 p-4 border border-brand-gold/20">
-                    <span className="block mb-1 text-[11px] font-black uppercase tracking-wider text-brand-gold">
-                      정경 구조 및 체계
-                    </span>
-                    <p className="text-brand-grey/95 break-keep">{BIBLE_DOC.structure}</p>
-                  </div>
-                  <div className="rounded-xl bg-black/40 p-4 border border-brand-gold/20">
-                    <span className="block mb-1 text-[11px] font-black uppercase tracking-wider text-brand-gold">
-                      신앙의 유일한 최고 규범 (Norma Normans)
-                    </span>
-                    <p className="text-brand-grey/95 break-keep">{BIBLE_DOC.significance}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {BIBLE_DOC.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-brand-gold/40 bg-brand-gold/15 px-3 py-1 text-xs font-semibold text-brand-gold"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
+              <div className="mt-5 flex items-center gap-2 text-xs font-bold text-brand-gold">
+                <span>자세히 보기 →</span>
+              </div>
             </div>
           </motion.div>
 
@@ -411,7 +389,6 @@ export default function ConfessionTimelineSection() {
           {/* 역사적 문서 카드 목록 */}
           {HISTORICAL_CONFESSIONS.map((doc, i) => {
             const isActive = activeSet.has(i);
-            const isExpanded = expandedIndex === i;
             const isLeft = i % 2 === 0;
 
             return (
@@ -547,7 +524,16 @@ export default function ConfessionTimelineSection() {
                     variants={cardVariants}
                     initial="inactive"
                     animate={isActive ? "active" : "inactive"}
-                    className={`group overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 dark:bg-[#2C1D13] ${
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelected({ doc, imageLeft: isLeft })}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected({ doc, imageLeft: isLeft });
+                      }
+                    }}
+                    className={`group cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 hover:scale-[1.02] hover:border-brand-gold dark:bg-[#2C1D13] ${
                       isActive
                         ? "border-brand-gold/55 shadow-[0_0_35px_rgba(184,144,60,0.18)] hover:shadow-md"
                         : "border-brand-navy-light/8 dark:border-brand-grey/8"
@@ -599,104 +585,12 @@ export default function ConfessionTimelineSection() {
                             : "text-brand-navy-light/40 dark:text-brand-grey/40"
                         }`}
                       >
-                        {doc.desc}
+                        {doc.summary}
                       </p>
 
-                      {/* [4. 자세히 보기 버튼] 클릭 시 메타데이터 박스 + 상세 내용 함께 확장 */}
-                      <button
-                        type="button"
-                        onClick={() =>
-                          isActive && setExpandedIndex(isExpanded ? null : i)
-                        }
-                        className="mt-5 flex w-full items-center justify-between border-t border-brand-gold/15 pt-3.5 text-xs cursor-pointer hover:opacity-85 transition-opacity"
-                      >
-                        <span className="font-bold text-brand-gold">
-                          {isExpanded ? "상세 닫기" : "자세히 보기 (공의회, 의의 및 구조)"}
-                        </span>
-                        <span
-                          className="text-brand-gold transition-transform duration-300"
-                          style={{
-                            transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)",
-                          }}
-                        >
-                          <svg
-                            className="h-4 w-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2.5"
-                              d="M19 9l-7 7-7-7"
-                            />
-                          </svg>
-                        </span>
-                      </button>
-
-                      {/* [5. 펼쳐지는 상세 영역] 메타데이터 박스(위아래 2열) + 구조/의의 + 태그 */}
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.35, ease: "easeOut" }}
-                          className="mt-4 space-y-3.5 border-t border-brand-gold/15 pt-4 text-xs leading-relaxed"
-                        >
-                          {/* 메타데이터 박스: 위아래 구조로 줄바꿈 및 전체 텍스트 온전히 노출 (line-clamp 없음) */}
-                          <div className="space-y-2.5 rounded-xl bg-brand-navy-light/5 p-4 text-xs dark:bg-white/5 border border-brand-gold/20">
-                            <div className="border-b border-brand-gold/15 pb-2.5">
-                              <span className="block text-[10px] font-black uppercase tracking-wider text-brand-gold mb-1">
-                                채택 공의회 / 총회
-                              </span>
-                              <p className="font-semibold text-brand-navy dark:text-brand-grey leading-relaxed break-keep">
-                                {doc.council}
-                              </p>
-                            </div>
-                            <div>
-                              <span className="block text-[10px] font-black uppercase tracking-wider text-brand-gold mb-1">
-                                문서의 성격과 의의
-                              </span>
-                              <p className="font-semibold text-brand-navy dark:text-brand-grey leading-relaxed break-keep">
-                                {doc.nature}
-                              </p>
-                            </div>
-                          </div>
-
-                          {doc.structure && (
-                            <div className="rounded-lg bg-brand-navy-light/5 p-3.5 dark:bg-white/5">
-                              <span className="block mb-1 font-bold text-brand-gold text-[11px]">
-                                문서 구조 및 체계
-                              </span>
-                              <p className="text-brand-navy-light dark:text-brand-grey/90 leading-relaxed break-keep">
-                                {doc.structure}
-                              </p>
-                            </div>
-                          )}
-                          {doc.significance && (
-                            <div className="rounded-lg bg-brand-navy-light/5 p-3.5 dark:bg-white/5">
-                              <span className="block mb-1 font-bold text-brand-gold text-[11px]">
-                                신학적 핵심 의의
-                              </span>
-                              <p className="text-brand-navy-light dark:text-brand-grey/90 leading-relaxed break-keep">
-                                {doc.significance}
-                              </p>
-                            </div>
-                          )}
-                          {/* 태그 */}
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {doc.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="rounded-full border border-brand-gold/30 bg-brand-gold/10 px-2 py-0.5 text-[10px] text-brand-gold font-medium"
-                              >
-                                #{tag}
-                              </span>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
+                      <div className="mt-5 flex items-center justify-between border-t border-brand-gold/15 pt-3.5 text-xs">
+                        <span className="font-bold text-brand-gold">자세히 보기 →</span>
+                      </div>
                     </div>
                   </motion.div>
                 </div>
@@ -705,6 +599,127 @@ export default function ConfessionTimelineSection() {
           })}
         </div>
       </div>
+      {/* 상세 모달: 카드가 있던 쪽에 이미지, 반대편에 상세 정보 */}
+      <AnimatePresence>
+        {selected && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelected(null)}
+              className="absolute inset-0 cursor-pointer bg-black/75 backdrop-blur-md"
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.doc.name}
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: "spring", duration: 0.4 }}
+              className={`relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-[#2C1D13] ${
+                selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="닫기"
+                className="absolute right-4 top-4 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/40 text-white backdrop-blur-md transition-colors hover:bg-brand-gold/85"
+              >
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              {/* 이미지 영역 (전체가 보이도록 contain) */}
+              <div className="relative h-72 shrink-0 overflow-hidden bg-[#1A120B] md:h-auto md:min-h-[480px] md:w-[42%]">
+                {selected.doc.image ? (
+                  <Image
+                    src={selected.doc.image}
+                    alt={selected.doc.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 380px"
+                    className="object-contain"
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#2A1D13] via-[#38261B] to-[#1F140C]">
+                    <div className="absolute left-1/2 top-1/3 h-40 w-40 -translate-x-1/2 rounded-full bg-brand-gold/20 blur-3xl" />
+                  </div>
+                )}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-5 pt-16 text-white">
+                  <p className="text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
+                  <h3 className="mt-1 text-xl font-extrabold leading-snug">{selected.doc.name}</h3>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-gold/90">
+                    {selected.doc.nameEng}
+                  </p>
+                  <p className="mt-2 text-[10px] font-bold tracking-widest text-white/70">{selected.doc.category}</p>
+                </div>
+              </div>
+
+              {/* 상세 정보 영역 */}
+              <div className="flex-1 overflow-y-auto overscroll-contain p-6 text-brand-navy dark:text-brand-grey md:p-8">
+                <blockquote className="border-l-4 border-brand-gold bg-brand-gold/10 px-4 py-3 text-sm font-bold leading-relaxed break-keep">
+                  “{selected.doc.summary}”
+                </blockquote>
+
+                <p className="mt-5 text-sm leading-relaxed break-keep text-brand-navy-light dark:text-brand-grey/90">
+                  {selected.doc.desc}
+                </p>
+
+                <div className="mt-5 space-y-3 rounded-xl border border-brand-gold/20 bg-brand-navy-light/5 p-4 dark:bg-white/5">
+                  <div className="border-b border-brand-gold/15 pb-3">
+                    <span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-brand-gold">
+                      채택 공의회 / 총회
+                    </span>
+                    <p className="text-sm font-semibold leading-relaxed break-keep">{selected.doc.council}</p>
+                  </div>
+                  <div>
+                    <span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-brand-gold">
+                      문서의 성격과 의의
+                    </span>
+                    <p className="text-sm font-semibold leading-relaxed break-keep">{selected.doc.nature}</p>
+                  </div>
+                </div>
+
+                {selected.doc.structure && (
+                  <div className="mt-4">
+                    <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-brand-gold">
+                      문서 구조 및 체계
+                    </span>
+                    <p className="text-sm leading-relaxed break-keep text-brand-navy-light dark:text-brand-grey/90">
+                      {selected.doc.structure}
+                    </p>
+                  </div>
+                )}
+                {selected.doc.significance && (
+                  <div className="mt-4">
+                    <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-brand-gold">
+                      신학적 핵심 의의
+                    </span>
+                    <p className="text-sm leading-relaxed break-keep text-brand-navy-light dark:text-brand-grey/90">
+                      {selected.doc.significance}
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {selected.doc.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-brand-gold/30 bg-brand-gold/10 px-2.5 py-0.5 text-[11px] font-medium text-brand-gold"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
+
   );
 }
