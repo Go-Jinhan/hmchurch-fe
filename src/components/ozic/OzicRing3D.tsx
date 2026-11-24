@@ -317,10 +317,10 @@ export default function OzicRing3D({
       spinGroup.rotation.y = currentRot;
 
       // 마우스 틸트 (이징)
-      // 기본 배치: 왼쪽 사선 각도
+      // 기본 배치: 반대 사선(오른쪽) 각도
       const baseRotX = 0.15;
-      const baseRotY = -0.35;
-      const baseRotZ = 0.2;
+      const baseRotY = 0.25;
+      const baseRotZ = -0.15;
       const targetX = baseRotX + pointer.y * 0.25;
       const targetY = baseRotY + pointer.x * 0.3;
       const targetZ = baseRotZ - pointer.x * 0.12;
