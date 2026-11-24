@@ -306,7 +306,7 @@ export default function ConfessionTimelineSection() {
             교회가 사용하는 신앙고백 문서
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-sm">
-            초대교회의 신조부터 종교개혁 시대의 고백서까지,{" "}
+            초대교회의 사도신경부터 종교개혁 시대의 고백서까지,{" "}
             <br className="hidden md:inline" />
             믿음의 선조들이 피로써 지키고 전승해 온 신앙의 유산입니다.
           </p>
