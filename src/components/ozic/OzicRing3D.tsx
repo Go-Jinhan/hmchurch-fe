@@ -6,14 +6,11 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 interface OzicRing3DProps {
   size?: number;
-  className?: string;
-  hovered?: boolean;
   interactive?: boolean;
+  hovered?: boolean;
 }
 
-/**
- * 고광택 메탈릭 골드 반사를 위한 스튜디오 환경맵(HDRI 유사) 캔버스 텍스처 생성
- */
+// 캔버스 기반 360도 스튜디오 환경맵 (은색 무광/새틴 메탈릭 반사 최적화)
 function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   pmremGenerator.compileEquirectangularShader();
@@ -22,48 +19,56 @@ function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   canvas.width = 512;
   canvas.height = 256;
   const ctx = canvas.getContext("2d");
+  if (!ctx) return new THREE.Texture();
 
-  if (ctx) {
-    // 1. 베이스 앰비언트 그라데이션 (스튜디오 룸 리플렉션)
-    const grad = ctx.createLinearGradient(0, 0, 0, 256);
-    grad.addColorStop(0, "#ffffff");
-    grad.addColorStop(0.15, "#fff5e0");
-    grad.addColorStop(0.4, "#d49c42");
-    grad.addColorStop(0.65, "#543610");
-    grad.addColorStop(1, "#0d0803");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 512, 256);
+  // 1. 뉴트럴 쿨 그레이/다크 앰비언트 그라데이션 (노란기 배제)
+  const bg = ctx.createLinearGradient(0, 0, 0, 256);
+  bg.addColorStop(0, "#1a1d24");
+  bg.addColorStop(0.5, "#0d0e12");
+  bg.addColorStop(1, "#050608");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 512, 256);
 
-    // 2. 강렬한 메탈 스펙큘러 하이라이트 소프트박스 조명
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(80, 20, 110, 150);
-    ctx.fillRect(320, 30, 90, 130);
+  // 2. 상단 소프트박스 (쿨 화이트/실버 반사 조명)
+  const softbox = ctx.createRadialGradient(256, 40, 5, 256, 40, 130);
+  softbox.addColorStop(0, "rgba(255, 255, 255, 1.0)");
+  softbox.addColorStop(0.5, "rgba(210, 220, 235, 0.7)");
+  softbox.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = softbox;
+  ctx.fillRect(0, 0, 512, 160);
 
-    // 3. 골드 보조 반사광
-    ctx.fillStyle = "#ffe8bf";
-    ctx.fillRect(210, 10, 70, 160);
-  }
+  // 3. 측면 엣지 림 라이트 (실버 반사 하이라이트)
+  const rimLeft = ctx.createRadialGradient(70, 128, 5, 70, 128, 100);
+  rimLeft.addColorStop(0, "rgba(240, 245, 255, 0.95)");
+  rimLeft.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = rimLeft;
+  ctx.fillRect(0, 0, 200, 256);
 
-  const canvasTexture = new THREE.CanvasTexture(canvas);
-  canvasTexture.mapping = THREE.EquirectangularReflectionMapping;
-  const renderTarget = pmremGenerator.fromEquirectangular(canvasTexture);
+  const rimRight = ctx.createRadialGradient(440, 128, 5, 440, 128, 100);
+  rimRight.addColorStop(0, "rgba(220, 230, 245, 0.85)");
+  rimRight.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = rimRight;
+  ctx.fillRect(312, 0, 200, 256);
 
-  canvasTexture.dispose();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.mapping = THREE.EquirectangularReflectionMapping;
+  const envMap = pmremGenerator.fromEquirectangular(texture).texture;
   pmremGenerator.dispose();
+  texture.dispose();
 
-  return renderTarget.texture;
+  return envMap;
 }
 
 export default function OzicRing3D({
   size = 24,
-  className = "",
-  hovered,
   interactive = true,
+  hovered,
 }: OzicRing3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const isHoveredRef = useRef(false);
 
+  // 외부 제어 hovered prop 지옐
   const controlledRef = useRef(false);
   controlledRef.current = typeof hovered === "boolean";
 
@@ -83,50 +88,52 @@ export default function OzicRing3D({
     const container = containerRef.current;
     let animationFrameId: number;
 
-    // 1. Scene & Camera
+    // 1. Scene
     const scene = new THREE.Scene();
+
+    // 2. Camera: Z축 정면, 정밀 원형 링 투시
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
     camera.position.set(0, 0, 3.4);
+    camera.lookAt(0, 0, 0);
 
-    // 2. Renderer
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-        powerPreference: "high-performance",
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(size, size);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.35;
-    } catch (err) {
-      console.warn("WebGL initialization failed for OzicRing3D:", err);
-      return;
-    }
-
+    // 3. Renderer
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setSize(size, size);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
-    // 3. 스튜디오 환경맵 (진짜 거울 같은 메탈릭 반사 생성)
+    // Studio Environment Map
     const envMap = createStudioEnvMap(renderer);
     scene.environment = envMap;
 
-    // 4. Material (리퀴드 골드 크롬) + GLB 트위스트 링 (실패 시 토러스 fallback)
+    // 4. Material: 고급 새틴 무광 실버 / 매트 메탈릭
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xf6c874,
-      metalness: 1.0,
-      roughness: 0.08,
-      clearcoat: 0.4,
-      clearcoatRoughness: 0.05,
+      color: 0xdae2ec, // 세련되고 밝은 쿨 실버
+      metalness: 0.95, // 금속 질감 유지
+      roughness: 0.28, // 부드럽고 묵직한 무광 새틴 반사
+      clearcoat: 0.15, // 은은한 코팅감
+      clearcoatRoughness: 0.35,
       envMap: envMap,
-      envMapIntensity: 1.6,
+      envMapIntensity: 1.4,
       side: THREE.DoubleSide,
     });
 
-    // 링 축(Z)이 카메라를 향하고, 수평(Y축) 회전만 수행
+    // 링을 레퍼런스 시점처럼 입체감 있게 살짝 기울인 그룹
+    const tiltGroup = new THREE.Group();
+    tiltGroup.rotation.x = 0.38; // 살짝 위에서 내려다보는 입체 투시각
+    tiltGroup.rotation.z = -0.12;
+    scene.add(tiltGroup);
+
+    // 수평 회전 축 (Z축 중심 회전)
     const spinGroup = new THREE.Group();
-    spinGroup.rotation.y = 0.55;
-    scene.add(spinGroup);
+    tiltGroup.add(spinGroup);
 
     let disposed = false;
     const ownedGeometries: THREE.BufferGeometry[] = [];
@@ -136,40 +143,48 @@ export default function OzicRing3D({
       spinGroup.add(new THREE.Mesh(geometry, material));
     };
 
-    new GLTFLoader().load(
+    // Blender GLB 모델 로드
+    const loader = new GLTFLoader();
+    loader.load(
       "/models/ozic-ring.glb",
       (gltf) => {
         if (disposed) {
           gltf.scene.traverse((o) => {
-            if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose();
+            if ((o as THREE.Mesh).isMesh) {
+              (o as THREE.Mesh).geometry.dispose();
+            }
           });
           return;
         }
         gltf.scene.traverse((o) => {
           const m = o as THREE.Mesh;
-          if (m.isMesh) addMesh(m.geometry);
+          if (m.isMesh && m.geometry) {
+            addMesh(m.geometry);
+          }
         });
       },
       undefined,
       (err) => {
         console.warn("OzicRing3D GLB load failed, using fallback:", err);
-        if (!disposed) addMesh(new THREE.TorusGeometry(0.82, 0.22, 36, 120));
+        if (!disposed) {
+          addMesh(new THREE.TorusGeometry(0.85, 0.2, 36, 120));
+        }
       }
     );
 
-    // 5. Lights (하이라이트 및 금속 음영 강조)
-    const ambientLight = new THREE.AmbientLight(0xfff7ed, 1.0);
+    // 5. Lights (쿨 화이트/실버 하이라이트 및 부드러운 음영)
+    const ambientLight = new THREE.AmbientLight(0xf0f4f8, 1.2);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
     keyLight.position.set(2.5, 3.5, 3.0);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xffdfa8, 1.8);
+    const fillLight = new THREE.DirectionalLight(0xcfd8e3, 1.6);
     fillLight.position.set(-2.5, -1.0, 2.0);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xffffff, 2.5, 8);
+    const rimLight = new THREE.PointLight(0xffffff, 2.2, 8);
     rimLight.position.set(0, 2.5, -2.5);
     scene.add(rimLight);
 
@@ -201,22 +216,24 @@ export default function OzicRing3D({
       };
     }
 
-    // 7. 애니메이션 루프 (호버 시 부드럽게 연속 회전, 마우스 떼면 서서히 정지)
-    let currentRotY = 0;
+    // 7. 애니메이션 루프 (호버 시 빠른 고속 회전 targetFastVelocity: 0.16, 평상시 부드러운 감속/정지)
+    let currentRot = 0;
     let rotationVelocity = 0;
-    const maxVelocity = 0.05;
+    const targetFastVelocity = 0.16; // 빠르게 회전
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
       if (isHoveredRef.current) {
-        rotationVelocity += (maxVelocity - rotationVelocity) * 0.12;
+        // 빠르게 회전 속도 도달 (가속 반응 빠름)
+        rotationVelocity += (targetFastVelocity - rotationVelocity) * 0.18;
       } else {
-        rotationVelocity += (0 - rotationVelocity) * 0.08;
+        // 서서히 감속하여 정지
+        rotationVelocity += (0 - rotationVelocity) * 0.1;
       }
 
-      currentRotY += rotationVelocity;
-      spinGroup.rotation.y = 0.55 + currentRotY;
+      currentRot += rotationVelocity;
+      spinGroup.rotation.z = currentRot;
 
       renderer.render(scene, camera);
     };
@@ -241,8 +258,11 @@ export default function OzicRing3D({
   return (
     <div
       ref={containerRef}
-      className={`relative inline-flex items-center justify-center shrink-0 pointer-events-none ${className}`}
-      style={{ width: size, height: size }}
+      className="relative flex items-center justify-center shrink-0 select-none overflow-visible pointer-events-auto"
+      style={{
+        width: size,
+        height: size,
+      }}
       aria-hidden="true"
     />
   );
