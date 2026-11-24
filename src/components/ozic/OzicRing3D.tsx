@@ -91,9 +91,9 @@ export default function OzicRing3D({
     // 1. Scene
     const scene = new THREE.Scene();
 
-    // 2. Camera: Z축 정면, 정밀 원형 링 투시
+    // 2. Camera: 정면, 링 전체가 여유 있게 들어오는 거리
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0, 3.4);
+    camera.position.set(0, 0, 3.8);
     camera.lookAt(0, 0, 0);
 
     // 3. Renderer
@@ -125,13 +125,11 @@ export default function OzicRing3D({
       side: THREE.DoubleSide,
     });
 
-    // 링 기본 그룹: 레퍼런스 정면 타원 뫼비우스 시점 그대로 유지
+    // 마우스 틸트 그룹: 정면 기준 미세하게 기울어지는 인터랙션
     const tiltGroup = new THREE.Group();
-    tiltGroup.rotation.x = 0.08; // 미세한 상단 입체감만 유지
-    tiltGroup.rotation.z = 0.0;
     scene.add(tiltGroup);
 
-    // 수평 회전 축 (Z축 중심 회전)
+    // 수직(Y)축 기준 수평 회전 그룹 (정면에서 보면 좌우로 도는 턴테이블 회전)
     const spinGroup = new THREE.Group();
     tiltGroup.add(spinGroup);
 
@@ -189,6 +187,9 @@ export default function OzicRing3D({
     scene.add(rimLight);
 
     // 6. 호버 인터랙션 이벤트 바인딩
+    // 마우스 위치 기반 틸트 목표값 (-1 ~ 1)
+    const pointer = { x: 0, y: 0 };
+
     let cleanupListeners: (() => void) | undefined;
     if (interactive) {
       const parentButton =
@@ -205,35 +206,53 @@ export default function OzicRing3D({
         if (!controlledRef.current) {
           isHoveredRef.current = false;
         }
+        pointer.x = 0;
+        pointer.y = 0;
+      };
+      const onMouseMove = (e: MouseEvent) => {
+        const rect = container.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        pointer.x = Math.max(-1, Math.min(1, nx));
+        pointer.y = Math.max(-1, Math.min(1, ny));
       };
 
       parentButton.addEventListener("mouseenter", onMouseEnter);
       parentButton.addEventListener("mouseleave", onMouseLeave);
+      parentButton.addEventListener("mousemove", onMouseMove);
 
       cleanupListeners = () => {
+        parentButton.removeEventListener("mousemove", onMouseMove);
         parentButton.removeEventListener("mouseenter", onMouseEnter);
         parentButton.removeEventListener("mouseleave", onMouseLeave);
       };
     }
 
-    // 7. 애니메이션 루프 (호버 시 빠른 고속 회전 targetFastVelocity: 0.16, 평상시 부드러운 감속/정지)
+    // 7. 애니메이션 루프
+    // 호버 시 Y축으로 부드럽게 가속 회전, 해제 시 가장 가까운 180° 배수(정면)로 감속하며 정렬
     let currentRot = 0;
     let rotationVelocity = 0;
-    const targetFastVelocity = 0.16; // 빠르게 회전
+    const targetFastVelocity = 0.16;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
       if (isHoveredRef.current) {
-        // 빠르게 회전 속도 도달 (가속 반응 빠름)
         rotationVelocity += (targetFastVelocity - rotationVelocity) * 0.18;
+        currentRot += rotationVelocity;
       } else {
-        // 서서히 감속하여 정지
-        rotationVelocity += (0 - rotationVelocity) * 0.1;
+        rotationVelocity *= 0.85;
+        currentRot += rotationVelocity;
+        const rest = Math.round(currentRot / Math.PI) * Math.PI;
+        currentRot += (rest - currentRot) * 0.12;
       }
+      spinGroup.rotation.y = currentRot;
 
-      currentRot += rotationVelocity;
-      spinGroup.rotation.z = currentRot;
+      // 마우스 틸트 (이징)
+      const targetX = 0.12 + pointer.y * 0.25;
+      tiltGroup.rotation.x += (targetX - tiltGroup.rotation.x) * 0.1;
+      tiltGroup.rotation.y += (pointer.x * 0.3 - tiltGroup.rotation.y) * 0.1;
+      tiltGroup.rotation.z += (-pointer.x * 0.12 - tiltGroup.rotation.z) * 0.1;
 
       renderer.render(scene, camera);
     };

@@ -4,12 +4,12 @@ import bpy, bmesh, math, os
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 
-STEPS = 160
-CS_STEPS = 36
+STEPS = 240
+CS_STEPS = 48  # 짝수여야 이음매 오프셋(CS_STEPS//2)이 정수
 RX = 0.95
 RY = 1.05
-WIDTH = 0.36
-THICKNESS = 0.09
+WIDTH = 0.40
+THICKNESS = 0.10
 
 mesh = bpy.data.meshes.new("OzicRingMesh")
 obj = bpy.data.objects.new("OzicRing", mesh)
@@ -56,16 +56,19 @@ for i in range(STEPS):
 for i in range(STEPS):
     r1 = rings[i]
     r2 = rings[(i + 1) % STEPS]
+    # 반 바퀴 비틀림이므로 마지막 링은 첫 링과 단면이 180° 어긋나 있다 -> 오프셋으로 이음매를 맞춘다
+    off = CS_STEPS // 2 if i == STEPS - 1 else 0
     for j in range(CS_STEPS):
         v1 = r1[j]
         v2 = r1[(j + 1) % CS_STEPS]
-        v3 = r2[(j + 1) % CS_STEPS]
-        v4 = r2[j]
+        v3 = r2[(j + 1 + off) % CS_STEPS]
+        v4 = r2[(j + off) % CS_STEPS]
         bm.faces.new((v1, v2, v3, v4))
 
 for f in bm.faces:
     f.smooth = True
 
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 bm.to_mesh(mesh)
 bm.free()
 mesh.update()
