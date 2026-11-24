@@ -259,6 +259,10 @@ export default function ConfessionTimelineSection() {
     };
   }, [updateGauge]);
 
+  const isApostles = selected
+    ? selected.doc.name.includes("사도신경") || selected.doc.nameEng.toLowerCase().includes("apostles")
+    : false;
+
   return (
     <section className="overflow-hidden bg-brand-beige px-4 pt-24 pb-40 dark:bg-[#38261B] sm:px-6 md:px-12">
       <div className="mx-auto max-w-6xl">
@@ -646,8 +650,10 @@ export default function ConfessionTimelineSection() {
               role="dialog"
               aria-modal="true"
               aria-label={selected.doc.name}
-              className={`relative z-10 flex max-h-[90vh] w-full max-w-5xl flex-col gap-4 md:max-h-[85vh] md:items-stretch md:gap-8 ${
-                selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"
+              className={`relative z-10 flex max-h-[90vh] w-full flex-col gap-6 md:max-h-[85vh] ${
+                isApostles
+                  ? "max-w-4xl md:gap-8"
+                  : `max-w-5xl md:items-stretch md:gap-10 ${selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"}`
               }`}
             >
               <button
@@ -667,7 +673,7 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? 30 : -30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className="relative h-64 shrink-0 md:h-auto md:min-h-[480px] md:w-[42%]"
+                className={`relative shrink-0 ${isApostles ? "h-48 w-full md:h-80" : "h-64 md:h-auto md:min-h-[480px] md:w-[42%]"}`}
               >
                 {/* 이미지 뒤에 고정된 후광 */}
                 <div
@@ -675,13 +681,17 @@ export default function ConfessionTimelineSection() {
                   className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/20 via-amber-200/25 to-brand-gold/20 blur-2xl"
                 />
                 {selected.doc.image ? (
-                  <Image
-                    src={selected.doc.image}
-                    alt={selected.doc.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 380px"
-                    className="object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] drop-shadow-[0_0_25px_rgba(212,175,55,0.35)]"
-                  />
+                  <div className="relative h-full w-full overflow-hidden rounded-2xl border border-brand-gold/30 bg-black/30 p-2 shadow-2xl ring-1 ring-brand-gold/40 md:rounded-3xl md:p-3">
+                    <div className="relative h-full w-full overflow-hidden rounded-xl md:rounded-2xl">
+                      <Image
+                        src={selected.doc.image}
+                        alt={selected.doc.name}
+                        fill
+                        sizes={isApostles ? "(max-width: 896px) 100vw, 896px" : "(max-width: 768px) 100vw, 420px"}
+                        className="rounded-xl object-contain md:rounded-2xl"
+                      />
+                    </div>
+                  </div>
                 ) : (
                   <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/30 blur-3xl" />
                 )}
@@ -693,7 +703,7 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? -30 : 30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300, delay: 0.05 }}
-                className="relative min-h-0 flex-1"
+                className={`relative min-h-0 ${isApostles ? "w-full overflow-hidden" : "flex-1"}`}
               >
                 {/* 설명 카드 뒤에 고정된 후광 */}
                 <div
