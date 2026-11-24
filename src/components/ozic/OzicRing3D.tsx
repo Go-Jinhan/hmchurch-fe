@@ -8,6 +8,8 @@ interface OzicRing3DProps {
   size?: number;
   interactive?: boolean;
   hovered?: boolean;
+  /** true면 부모 크기에 꽉 차게 렌더링 (대형 쇼케이스용) */
+  fill?: boolean;
 }
 
 // 캔버스 기반 360도 스튜디오 환경맵 (웜 브라운/앰버 조명 반사 최적화)
@@ -63,6 +65,7 @@ export default function OzicRing3D({
   size = 24,
   interactive = true,
   hovered,
+  fill = false,
 }: OzicRing3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -102,12 +105,34 @@ export default function OzicRing3D({
       alpha: true,
       powerPreference: "high-performance",
     });
-    renderer.setSize(size, size);
+    const measure = () =>
+      fill
+        ? {
+            w: Math.max(1, container.clientWidth),
+            h: Math.max(1, container.clientHeight),
+          }
+        : { w: size, h: size };
+    const initial = measure();
+    camera.aspect = initial.w / initial.h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(initial.w, initial.h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.style.display = "block";
     container.appendChild(renderer.domElement);
+
+    let resizeObserver: ResizeObserver | undefined;
+    if (fill) {
+      resizeObserver = new ResizeObserver(() => {
+        const { w, h } = measure();
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+      resizeObserver.observe(container);
+    }
 
     // Studio Environment Map
     const envMap = createStudioEnvMap(renderer);
@@ -262,6 +287,7 @@ export default function OzicRing3D({
     // 8. Cleanup
     return () => {
       cancelAnimationFrame(animationFrameId);
+      resizeObserver?.disconnect();
       if (cleanupListeners) cleanupListeners();
       disposed = true;
       ownedGeometries.forEach((g) => g.dispose());
@@ -272,15 +298,15 @@ export default function OzicRing3D({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [mounted, size, interactive]);
+  }, [mounted, size, interactive, fill]);
 
   return (
     <div
       ref={containerRef}
       className="relative flex items-center justify-center shrink-0 select-none overflow-visible pointer-events-auto"
       style={{
-        width: size,
-        height: size,
+        width: fill ? "100%" : size,
+        height: fill ? "100%" : size,
       }}
       aria-hidden="true"
     />

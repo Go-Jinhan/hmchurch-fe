@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import LandingHero from "@/components/landing/LandingHero";
 import LightLineageSection from "@/components/landing/LightLineageSection";
 import TheologicalLineageSection from "@/components/lineage/TheologicalLineageSection";
@@ -11,6 +12,9 @@ import DecalogueSection from "@/components/landing/DecalogueSection";
 import PolitySection from "@/components/landing/PolitySection";
 import ChristianConservatismSection from "@/components/landing/ChristianConservatismSection";
 import ChurchMarksSection from "@/components/home/ChurchMarksSection";
+const OzicRing3D = dynamic(() => import("@/components/ozic/OzicRing3D"), {
+  ssr: false,
+});
 import { CAFE_FAQ_ITEMS, CafeFaqItem } from "@/data/cafeFaqItems";
 
 
@@ -106,12 +110,37 @@ function NarrativeBridge({ text, subText }: { text: string; subText?: string }) 
 
 export default function LandingPage() {
   const [selectedFaq, setSelectedFaq] = useState<CafeFaqItem | null>(null);
+  const [ringHovered, setRingHovered] = useState(false);
 
   return (
     <div className="bg-white dark:bg-[#1a1208]">
 
       {/* 1. 히어로 */}
       <LandingHero />
+
+      {/* 1-1. OZic 3D 링 쇼케이스 (섹터 호버 시 회전) */}
+      <section
+        id="ozic-ring-showcase"
+        onMouseEnter={() => setRingHovered(true)}
+        onMouseLeave={() => setRingHovered(false)}
+        className="relative overflow-hidden bg-gradient-to-b from-[#0d0704] via-[#1a1208] to-[#2a1a10] py-20 md:py-28 px-6"
+      >
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(217,142,85,0.22),transparent_60%)]" />
+        <div className="relative z-10 max-w-6xl mx-auto flex flex-col items-center">
+          <span className="text-brand-gold text-xs font-bold tracking-[0.3em] uppercase">
+            OZic AI
+          </span>
+          <h2 className="mt-3 text-3xl md:text-5xl font-bold text-brand-grey text-center">
+            3D Mobius Ring
+          </h2>
+          <div className="mt-10 w-full max-w-[800px] aspect-square max-h-[80vh] rounded-[2.5rem] border border-brand-gold/20 bg-white/[0.03] backdrop-blur-md shadow-[0_0_80px_rgba(217,142,85,0.15)]">
+            <OzicRing3D fill hovered={ringHovered} />
+          </div>
+          <p className="mt-8 text-sm md:text-base text-gray-400 tracking-wide">
+            마우스를 올리면 링이 회전합니다
+          </p>
+        </div>
+      </section>
 
       {/* 1-5. 전환 멘트 → 문제 제기 훅 */}
       <NarrativeBridge
