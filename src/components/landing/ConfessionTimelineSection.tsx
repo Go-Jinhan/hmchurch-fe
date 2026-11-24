@@ -366,18 +366,44 @@ export default function ConfessionTimelineSection() {
                       isActive && setExpandedIndex(isExpanded ? null : i)
                     }
                 >
-                  {/* 카드 상단: 카테고리 뱃지 + 이름 */}
-                  <div className="flex items-start justify-between gap-3 flex-wrap">
+                  {/* 카드 상단: 카테고리 뱃지 + 이름 + 우측 톤앤매너 이미지 */}
+                  <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
-                      <span
-                        className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase mb-2 transition-colors duration-300 ${
-                          isActive
-                            ? "bg-brand-gold/10 border border-brand-gold/55 text-brand-gold dark:bg-[#4A3527] dark:text-[#E5D5C5]"
-                            : "bg-brand-navy-light/5 border border-brand-navy-light/10 text-brand-navy-light/50 dark:text-brand-grey/40"
-                        }`}
-                      >
-                        {doc.category}
-                      </span>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span
+                          className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase transition-colors duration-300 ${
+                            isActive
+                              ? "bg-brand-gold/10 border border-brand-gold/55 text-brand-gold dark:bg-[#4A3527] dark:text-[#E5D5C5]"
+                              : "bg-brand-navy-light/5 border border-brand-navy-light/10 text-brand-navy-light/50 dark:text-brand-grey/40"
+                          }`}
+                        >
+                          {doc.category}
+                        </span>
+                        {isActive && (
+                          <span
+                            className="text-brand-gold/60 transition-transform duration-300 sm:hidden shrink-0"
+                            style={{
+                              transform: isExpanded
+                                ? "rotate(180deg)"
+                                : "rotate(0deg)",
+                            }}
+                          >
+                            <svg
+                              className="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2.5"
+                                d="M19 9l-7 7-7-7"
+                              />
+                            </svg>
+                          </span>
+                        )}
+                      </div>
                       <h3
                         className={`text-lg font-extrabold md:text-xl transition-colors duration-300 ${
                           isActive
@@ -397,30 +423,56 @@ export default function ConfessionTimelineSection() {
                         {doc.nameEng}
                       </p>
                     </div>
-                    {isActive && (
-                      <span
-                        className="text-brand-gold/60 transition-transform duration-300 mt-1 shrink-0"
-                        style={{
-                          transform: isExpanded
-                            ? "rotate(180deg)"
-                            : "rotate(0deg)",
-                        }}
-                      >
-                        <svg
-                          className="w-4 h-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
+
+                    {/* 우측 톤앤매너 이미지 프레임 (믿음의 선조들과 동일한 고풍스러운 양피지/성화 스타일) */}
+                    <div className="flex items-center gap-3 shrink-0">
+                      {doc.image && (
+                        <div
+                          className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-all duration-500 shadow-md ${
+                            isActive
+                              ? "border-brand-gold/60 shadow-[0_0_15px_rgba(184,144,60,0.3)] ring-1 ring-brand-gold/40"
+                              : "border-brand-navy-light/10 dark:border-brand-grey/10 opacity-60"
+                          } bg-[#1A120B]`}
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2.5"
-                            d="M19 9l-7 7-7-7"
+                          <Image
+                            src={doc.image}
+                            alt={doc.name}
+                            fill
+                            sizes="(max-width: 640px) 64px, 80px"
+                            className={`object-cover transition-all duration-700 ${
+                              isActive
+                                ? "sepia-[0.25] contrast-105 scale-100"
+                                : "sepia-[0.5] contrast-90 grayscale-[0.3]"
+                            }`}
                           />
-                        </svg>
-                      </span>
-                    )}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                        </div>
+                      )}
+                      {isActive && (
+                        <span
+                          className="text-brand-gold/60 transition-transform duration-300 hidden sm:inline-block shrink-0"
+                          style={{
+                            transform: isExpanded
+                              ? "rotate(180deg)"
+                              : "rotate(0deg)",
+                          }}
+                        >
+                          <svg
+                            className="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2.5"
+                              d="M19 9l-7 7-7-7"
+                            />
+                          </svg>
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   {/* 한 줄 설명 */}
