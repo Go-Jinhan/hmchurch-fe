@@ -846,21 +846,24 @@ export default function OzicChat() {
         >
           {isEmpty ? (
             <div className="flex flex-col items-center text-center">
-              {/* 최상단 인터랙티브 3D 뫼비우스 대형 링 */}
+              {/* 최상단 인터랙티브 3D 뫼비우스 대형 링 (모바일 95px, 태블릿 120px, 데스크톱 150px 반응형) */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: "easeOut" }}
-                className="relative group mb-3 sm:mb-4 flex items-center justify-center cursor-pointer"
+                className="relative group mb-2 sm:mb-3 md:mb-4 flex items-center justify-center cursor-pointer"
               >
                 <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-gold/25 via-amber-200/15 to-transparent blur-3xl group-hover:scale-125 transition-transform duration-700 pointer-events-none" />
-                <OzicRing3D
-                  size={150}
-                  interactive={true}
-                  autoRotateSpeed={0.4}
-                  fastRotateSpeed={4.5}
-                  className="drop-shadow-[0_12px_30px_rgba(88,63,47,0.2)] dark:drop-shadow-[0_14px_35px_rgba(200,165,90,0.28)] transition-transform duration-300 group-hover:scale-105"
-                />
+                <div className="relative h-[95px] w-[95px] sm:h-[120px] sm:w-[120px] md:h-[150px] md:w-[150px]">
+                  <OzicRing3D
+                    fill
+                    size={150}
+                    interactive={true}
+                    autoRotateSpeed={0.4}
+                    fastRotateSpeed={4.5}
+                    className="h-full w-full drop-shadow-[0_12px_30px_rgba(88,63,47,0.2)] dark:drop-shadow-[0_14px_35px_rgba(200,165,90,0.28)] transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
               </motion.div>
 
               <motion.div
