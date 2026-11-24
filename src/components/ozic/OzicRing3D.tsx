@@ -259,9 +259,9 @@ export default function OzicRing3D({
 
     let cleanupListeners: (() => void) | undefined;
     if (interactive) {
-      // 호버 대상: 지정된 부모 인터랙티브 요소(a, button, [data-interactive], .group) 또는 직계 부모 또는 container 자체
+      // 호버 대상: 지정된 부모 인터랙티브 요소(a, button, [role='button'], .group) 또는 직계 부모 또는 container 자체
       const interactiveTarget =
-        (container.closest("a, button, [role='button'], .group\/ozic-btn, .group") as HTMLElement | null) ||
+        (container.closest("a, button, [role='button'], .group") as HTMLElement | null) ||
         container.parentElement ||
         container;
 
