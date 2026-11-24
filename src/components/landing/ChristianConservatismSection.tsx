@@ -1,6 +1,15 @@
 "use client";
 
-import { Reveal, GradientText, Section, SectionHeader, SpotlightCard } from "./ui";
+import { motion } from "framer-motion";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay, ease: "easeOut" as const },
+  }),
+};
 
 const CONSERVATIVE_REASONS = [
   {
@@ -37,49 +46,79 @@ const CONSERVATIVE_REASONS = [
 
 export default function ChristianConservatismSection() {
   return (
-    <Section tone="alt">
-      <SectionHeader
-        eyebrow="Faith, Nation, and Values"
-        title={
-          <>
-            대한민국 기독교와 <GradientText>보수·우파적 가치 수호</GradientText>
-          </>
-        }
-        desc="한국 교회가 걸어온 역사적 발자취와 성경적 세계관을 통해, 자유민주주의와 기독교 신앙 양심이 어떻게 결속되어 있는지 그 핵심 가치와 성경적 본질을 담담하게 전합니다."
-      />
-
-      <div className="mx-auto max-w-4xl space-y-5">
-        {CONSERVATIVE_REASONS.map((r, i) => (
-          <Reveal key={r.num} delay={0.04 * (i % 2)}>
-            <SpotlightCard className="p-7 md:p-9">
-              <div className="flex flex-col gap-5 md:flex-row md:gap-8">
-                <span className="bg-gradient-to-b from-amber-200 to-amber-600/40 bg-clip-text font-mono text-5xl font-black text-transparent md:text-6xl">
-                  {r.num}
-                </span>
-                <div className="flex-1">
-                  <h3 className="break-keep text-xl font-bold tracking-tight text-white md:text-2xl">{r.title}</h3>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-amber-300/80">
-                    {r.englishTitle}
-                  </p>
-                  <p className="mt-4 break-keep text-sm leading-relaxed text-slate-400 md:text-base">{r.desc}</p>
-                </div>
-              </div>
-            </SpotlightCard>
-          </Reveal>
-        ))}
-      </div>
-
-      <Reveal className="mx-auto mt-16 max-w-3xl">
-        <div className="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-gradient-to-br from-amber-400/10 via-white/[0.03] to-transparent p-8 text-center backdrop-blur md:p-12">
-          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-amber-300">Biblical Citizenship</span>
-          <p className="mt-4 break-keep font-serif text-lg italic leading-relaxed text-white md:text-2xl">
-            “너희는 세상의 소금이니 소금이 만일 그 맛을 잃으면 무엇으로 짜게 하리요... 너희는 세상의 빛이라 산 위에 있는 동네가 숨겨지지 못할 것이요” (마태복음 5:13-14)
-          </p>
-          <p className="mt-5 break-keep text-sm leading-relaxed text-slate-400">
-            성도는 하늘의 시민권을 가짐과 동시에, 지상에 허락하신 조국을 향한 신앙양심의 보수와 공의 실현을 위한 거룩한 책임 의식을 다합니다.
+    <section className="py-24 px-6 bg-brand-grey/15 dark:bg-[#1a1208]/90 border-t border-brand-gold/55 relative">
+      <div className="max-w-4xl mx-auto relative z-10">
+        
+        {/* ─── 섹션 헤더 ────────────────────────────────────────────────── */}
+        <div className="text-center mb-16">
+          <span data-glass className="relative text-brand-gold text-[10px] font-bold tracking-[0.2em] uppercase bg-brand-gold/12 px-4 py-1.5 rounded-full border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
+            Faith, Nation, and Values
+          </span>
+          <h2 className="mt-5 text-2xl md:text-3xl font-black text-brand-navy dark:text-brand-grey leading-tight tracking-tight">
+            대한민국 기독교와 <span className="text-brand-gold">보수·우파적 가치 수호</span>
+          </h2>
+          <div className="w-10 h-0.5 bg-brand-gold/40 mx-auto mt-5 rounded-full" />
+          <p className="mt-5 text-xs md:text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto leading-relaxed font-light">
+            한국 교회가 걸어온 역사적 발자취와 성경적 세계관을 통해, <strong className="font-semibold text-brand-navy dark:text-brand-gold">자유민주주의와 기독교 신앙 양심</strong>이 어떻게 결속되어 있는지 그 핵심 가치와 성경적 본질을 담담하게 전합니다.
           </p>
         </div>
-      </Reveal>
-    </Section>
+
+        {/* ─── 명료한 텍스트 카드 가로 전개 리스트 ───────────────────────────────── */}
+        <div className="space-y-6">
+          {CONSERVATIVE_REASONS.map((reason, i) => (
+            <motion.div
+              key={reason.num}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              custom={i * 0.1}
+              viewport={{ once: true, margin: "-60px" }}
+              data-glass className="relative bg-[#F1E4D3] dark:bg-[#20150d]/70 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 flex flex-col md:flex-row gap-5 items-start"
+            >
+              {/* 왼쪽: 심플 번호 각인 */}
+              <div data-glass className="relative shrink-0 w-10 h-10 rounded-xl bg-brand-gold/12 text-brand-gold flex items-center justify-center font-mono font-black text-xs border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
+                {reason.num}
+              </div>
+
+              {/* 오른쪽: 상세 텍스트 본문 */}
+              <div className="flex-1 text-left">
+                <div className="flex flex-wrap items-baseline gap-2 mb-3">
+                  <h3 className="text-base md:text-lg font-extrabold text-brand-navy dark:text-brand-grey">
+                    {reason.title}
+                  </h3>
+                  <span className="text-[10px] text-brand-gold font-semibold font-mono tracking-wider">
+                    ({reason.englishTitle})
+                  </span>
+                </div>
+                <p className="text-xs md:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-light text-justify">
+                  {reason.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* ─── 하단 성경적 선언문 및 묵상 ─────────────────────────────────── */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          custom={0.5}
+          viewport={{ once: true }}
+          data-glass className="relative mt-12 p-6 bg-brand-navy/88 text-brand-beige border border-white/20 ring-1 ring-inset ring-white/12 backdrop-blur-xl backdrop-saturate-150 rounded-2xl text-center max-w-2xl mx-auto shadow-sm"
+        >
+          <span className="text-[10px] text-brand-gold font-bold tracking-[0.2em] uppercase block mb-1">
+            BIBLICAL CITIZENSHIP
+          </span>
+          <p className="text-xs font-semibold leading-relaxed">
+            “너희는 세상의 소금이니 소금이 만일 그 맛을 잃으면 무엇으로 짜게 하리요... 너희는 세상의 빛이라 산 위에 있는 동네가 숨겨지지 못할 것이요” (마태복음 5:13-14)
+          </p>
+          <p className="text-[10px] text-gray-400 mt-2 font-light">
+            성도는 하늘의 시민권을 가짐과 동시에, 지상에 허락하신 조국을 향한 신앙양심의 보수와 공의 실현을 위한 거룩한 책임 의식을 다합니다.
+          </p>
+        </motion.div>
+
+      </div>
+    </section>
   );
 }

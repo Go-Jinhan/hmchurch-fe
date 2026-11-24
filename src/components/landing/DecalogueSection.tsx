@@ -1,8 +1,7 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { EASE, Reveal, Section, SectionHeader, SpotlightCard } from "./ui";
 
 // ─── 제1~4계명: 하나님을 향한 신앙 윤리 데이터 ───────────────────────────────────────
 const GOD_COMMANDMENTS = [
@@ -112,126 +111,220 @@ const NEIGHBOR_COMMANDMENTS = [
   },
 ];
 
-type Commandment = (typeof GOD_COMMANDMENTS)[number];
-
-const TABLETS = [
-  { id: "god", label: "제1돌판", sub: "하나님을 향한 신앙 윤리 · 제1~4계명", list: GOD_COMMANDMENTS },
-  { id: "neighbor", label: "제2돌판", sub: "이웃을 향한 생활 윤리 · 제5~10계명", list: NEIGHBOR_COMMANDMENTS },
-] as const;
-
-function CommandmentCard({ item, open, onToggle }: { item: Commandment; open: boolean; onToggle: () => void }) {
-  return (
-    <SpotlightCard active={open} className="w-full">
-      <button type="button" onClick={onToggle} className="flex w-full items-start gap-5 p-6 text-left md:p-7">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 font-serif text-base font-bold text-amber-200">
-          {item.num}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="inline-block rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-amber-300">
-            {item.keyword}
-          </span>
-          <span className="mt-2 block break-keep text-base font-bold leading-snug text-white md:text-lg">
-            {item.title}
-          </span>
-          <span className="mt-3 block break-keep text-sm leading-relaxed text-slate-400">{item.desc}</span>
-        </span>
-        <motion.span
-          animate={{ rotate: open ? 45 : 0 }}
-          className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-lg leading-none text-amber-300"
-          aria-hidden
-        >
-          +
-        </motion.span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="overflow-hidden"
-          >
-            <div className="mx-6 mb-6 rounded-2xl border border-amber-400/15 bg-amber-400/[0.04] p-5 md:mx-7 md:mb-7">
-              <p className="mb-3 text-xs font-bold tracking-wide text-amber-300">💡 한마음 개혁주의적 삶의 행동 지침</p>
-              <ul className="space-y-3">
-                {item.practical.map((t) => (
-                  <li key={t} className="flex gap-3 break-keep text-sm leading-relaxed text-slate-300">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </SpotlightCard>
-  );
-}
+const fadeUp = {
+  hidden: { opacity: 0, y: 35 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+  }),
+};
 
 export default function DecalogueSection() {
-  const [tablet, setTablet] = useState<"god" | "neighbor">("god");
-  const [openKey, setOpenKey] = useState<string | null>("I");
-  const current = TABLETS.find((t) => t.id === tablet)!;
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   return (
-    <Section>
-      <SectionHeader
-        eyebrow="The Decalogue"
-        title="십계명 (Moral Law)"
-        desc="구원받은 은혜의 감사함으로 지키는 거룩한 삶의 척도입니다. 하나님을 향한 온전한 신앙과 이웃을 향한 참된 생활 윤리를 두 돌판의 정신으로 확인하십시오."
-      />
-
-      {/* 돌판 전환 세그먼트 */}
-      <Reveal className="mb-10 flex justify-center">
-        <div className="inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1.5 backdrop-blur">
-          {TABLETS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => {
-                setTablet(t.id);
-                setOpenKey(null);
-              }}
-              className={`relative rounded-full px-5 py-2.5 text-sm font-bold transition-colors md:px-8 ${
-                tablet === t.id ? "text-[#0B0F17]" : "text-slate-400 hover:text-white"
-              }`}
-            >
-              {tablet === t.id && (
-                <motion.span
-                  layoutId="tablet-pill"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-gradient-to-b from-amber-200 to-amber-400"
-                />
-              )}
-              <span className="relative">{t.label}</span>
-            </button>
-          ))}
-        </div>
-      </Reveal>
-
-      <AnimatePresence mode="wait">
+    <section className="py-24 px-6 bg-brand-beige dark:bg-[#1a1208] border-t border-brand-gold/15">
+      <div className="max-w-6xl mx-auto">
+        
+        {/* ─── 섹션 헤더 ────────────────────────────────────────────────── */}
         <motion.div
-          key={tablet}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.4, ease: EASE }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          custom={0}
+          viewport={{ once: true, margin: "-80px" }}
+          className="text-center mb-20"
         >
-          <p className="mb-8 text-center text-sm font-semibold tracking-wide text-amber-300/90">{current.sub}</p>
-          <div className="mx-auto grid max-w-4xl gap-4">
-            {current.list.map((c) => (
-              <CommandmentCard
-                key={c.num}
-                item={c}
-                open={openKey === c.num}
-                onToggle={() => setOpenKey(openKey === c.num ? null : c.num)}
-              />
-            ))}
-          </div>
+          <span className="text-brand-gold text-xs font-bold tracking-widest uppercase">
+            The Decalogue
+          </span>
+          <h2 className="mt-3 text-3xl md:text-5xl font-bold text-brand-navy dark:text-brand-grey leading-tight">
+            십계명 (Moral Law)
+          </h2>
+          <p className="mt-5 text-sm md:text-base text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+            구원받은 은혜의 감사함으로 지키는 거룩한 삶의 척도입니다.<br className="hidden md:block" />
+            하나님을 향한 온전한 신앙과 이웃을 향한 참된 생활 윤리를 두 돌판의 정신으로 확인하십시오.
+          </p>
+          <p className="mt-2 text-xs text-brand-gold font-bold tracking-wide animate-pulse">
+            💡 각 계명 카드에 마우스를 올리면 담임 목사님 강해 및 개혁주의 실천 지침이 활성화됩니다.
+          </p>
         </motion.div>
-      </AnimatePresence>
-    </Section>
+
+        {/* ─── 두 돌판 레이아웃 (Two-Tablet Layout) ────────────────────── */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          
+          {/* 🪨 제1돌판: 하나님을 향한 신앙 윤리 */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            custom={0.1}
+            viewport={{ once: true, margin: "-60px" }}
+            data-glass className="bg-[#F1E4D3] dark:bg-[#261a0d]/70 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
+          >
+            {/* 돌판 장식 아치 라인 */}
+            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-gold/10 via-brand-gold/40 to-brand-gold/10" />
+            
+            <div className="flex items-center gap-4 mb-8 pt-2">
+              <div data-glass className="relative w-10 h-10 rounded-xl bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-xl shrink-0">
+                👑
+              </div>
+              <div>
+                <h3 className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
+                  제1 ~ 4계명
+                </h3>
+                <p className="text-[11px] text-brand-gold font-bold tracking-wider uppercase mt-0.5">
+                  하나님을 향한 신앙 윤리
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-5">
+              {GOD_COMMANDMENTS.map((cmd, i) => {
+                const id = `god-${cmd.num}`;
+                const isHovered = hoveredId === id;
+
+                return (
+                  <motion.div
+                    key={cmd.num}
+                    variants={fadeUp}
+                    initial="hidden"
+                    whileInView="visible"
+                    custom={i * 0.08 + 0.15}
+                    viewport={{ once: true, margin: "-40px" }}
+                    onMouseEnter={() => setHoveredId(id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    data-glass className="bg-white/40 dark:bg-[#1a1208]/60 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 rounded-2xl p-5 hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 relative overflow-hidden cursor-pointer"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <span data-glass className="relative w-7 h-7 rounded-full bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center font-mono font-bold text-brand-gold text-xs">
+                          {cmd.num}
+                        </span>
+                        <h4 className="text-sm md:text-base font-extrabold text-brand-navy dark:text-brand-grey leading-snug">
+                          {cmd.title}
+                        </h4>
+                      </div>
+                      <span data-glass className="relative self-start sm:self-auto px-2.5 py-0.5 bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 rounded-full text-[10px] font-bold text-brand-gold tracking-wide">
+                        {cmd.keyword}
+                      </span>
+                    </div>
+                    
+                    <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 leading-relaxed pl-1 sm:pl-9 mb-1">
+                      {cmd.desc}
+                    </p>
+
+                    {/* ✨ 호버 시 자연스럽게 아래로 슬라이딩되어 노출되는 목사님 및 개혁주의 실천지침 영역 */}
+                    <div
+                      className={`transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden pl-1 sm:pl-9 ${
+                        isHovered ? "max-h-[300px] opacity-100 mt-4 pt-4 border-t border-brand-gold/55" : "max-h-0 opacity-0"
+                      }`}
+                    >
+                      <h5 className="text-xs font-bold text-brand-gold flex items-center gap-1.5 mb-2.5">
+                        <span>💡</span> 한마음 개혁주의적 삶의 행동 지침
+                      </h5>
+                      <ul className="space-y-2">
+                        {cmd.practical.map((p, idx) => (
+                          <li key={idx} className="text-[11px] md:text-xs text-brand-navy dark:text-gray-300 leading-relaxed list-disc list-inside">
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* 🪨 제2돌판: 이웃을 향한 생활 윤리 */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            custom={0.2}
+            viewport={{ once: true, margin: "-60px" }}
+            data-glass className="bg-[#F1E4D3] dark:bg-[#261a0d]/70 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 rounded-[2.5rem] p-6 md:p-8 shadow-lg relative overflow-hidden"
+          >
+            {/* 돌판 장식 아치 라인 */}
+            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-gold/10 via-brand-gold/40 to-brand-gold/10" />
+
+            <div className="flex items-center gap-4 mb-8 pt-2">
+              <div data-glass className="relative w-10 h-10 rounded-xl bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center text-xl shrink-0">
+                🤝
+              </div>
+              <div>
+                <h3 className="text-xl md:text-2xl font-bold text-brand-navy dark:text-brand-grey">
+                  제5 ~ 10계명
+                </h3>
+                <p className="text-[11px] text-brand-gold font-bold tracking-wider uppercase mt-0.5">
+                  이웃을 향한 생활 윤리
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-5">
+              {NEIGHBOR_COMMANDMENTS.map((cmd, i) => {
+                const id = `neighbor-${cmd.num}`;
+                const isHovered = hoveredId === id;
+
+                return (
+                  <motion.div
+                    key={cmd.num}
+                    variants={fadeUp}
+                    initial="hidden"
+                    whileInView="visible"
+                    custom={i * 0.08 + 0.25}
+                    viewport={{ once: true, margin: "-40px" }}
+                    onMouseEnter={() => setHoveredId(id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    data-glass className="bg-white/40 dark:bg-[#1a1208]/60 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 rounded-2xl p-5 hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 relative overflow-hidden cursor-pointer"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <span data-glass className="relative w-7 h-7 rounded-full bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 flex items-center justify-center font-mono font-bold text-brand-gold text-xs">
+                          {cmd.num}
+                        </span>
+                        <h4 className="text-sm md:text-base font-extrabold text-brand-navy dark:text-brand-grey leading-snug">
+                          {cmd.title}
+                        </h4>
+                      </div>
+                      <span data-glass className="relative self-start sm:self-auto px-2.5 py-0.5 bg-brand-gold/12 border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 rounded-full text-[10px] font-bold text-brand-gold tracking-wide">
+                        {cmd.keyword}
+                      </span>
+                    </div>
+                    
+                    <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 leading-relaxed pl-1 sm:pl-9 mb-1">
+                      {cmd.desc}
+                    </p>
+
+                    {/* ✨ 호버 시 자연스럽게 아래로 슬라이딩되어 노출되는 목사님 및 개혁주의 실천지침 영역 */}
+                    <div
+                      className={`transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden pl-1 sm:pl-9 ${
+                        isHovered ? "max-h-[300px] opacity-100 mt-4 pt-4 border-t border-brand-gold/55" : "max-h-0 opacity-0"
+                      }`}
+                    >
+                      <h5 className="text-xs font-bold text-brand-gold flex items-center gap-1.5 mb-2.5">
+                        <span>💡</span> 한마음 개혁주의적 삶의 행동 지침
+                      </h5>
+                      <ul className="space-y-2">
+                        {cmd.practical.map((p, idx) => (
+                          <li key={idx} className="text-[11px] md:text-xs text-brand-navy dark:text-gray-300 leading-relaxed list-disc list-inside">
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+        </div>
+
+      </div>
+    </section>
   );
 }

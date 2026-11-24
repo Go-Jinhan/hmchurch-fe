@@ -85,7 +85,7 @@ function LineageStep({
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           style={{ rotateX: springTiltX, rotateY: springTiltY, transformStyle: "preserve-3d" }}
-          className="w-full rounded-3xl px-8 py-7 text-center border border-amber-400/20 bg-white/[0.04] backdrop-blur-md shadow-[0_0_50px_-14px_rgba(251,191,36,0.35)] transition-shadow duration-300 hover:shadow-[0_0_70px_-10px_rgba(251,191,36,0.55)] hover:border-amber-400/40"
+          className="w-full rounded-3xl px-8 py-7 text-center border border-brand-gold/55 bg-white/[0.04] backdrop-blur-sm shadow-[0_0_40px_-12px_rgba(234,208,185,0.35)] transition-shadow duration-300 hover:shadow-[0_0_60px_-10px_rgba(234,208,185,0.55)] hover:border-brand-gold/50"
         >
           <span className="text-2xl md:text-4xl block mb-3" style={{ transform: "translateZ(30px)" }}>
             {step.icon}
@@ -97,7 +97,7 @@ function LineageStep({
             {step.label}
           </h3>
           <p
-            className="mt-3 text-sm md:text-base text-slate-300 leading-relaxed"
+            className="mt-3 text-sm md:text-base text-brand-grey/80 leading-relaxed"
             style={{ transform: "translateZ(10px)" }}
           >
             {step.sub}
@@ -110,9 +110,9 @@ function LineageStep({
           style={{ opacity }}
           className="flex flex-col items-center gap-1 py-4"
         >
-          <div className="w-px h-8 bg-gradient-to-b from-amber-400/70 to-amber-400/10" />
+          <div className="w-px h-8 bg-brand-gold/40" />
           <svg
-            className="w-4 h-4 text-amber-400/70"
+            className="w-4 h-4 text-brand-gold/70"
             fill="currentColor"
             viewBox="0 0 16 16"
           >
@@ -160,14 +160,14 @@ export default function LightLineageSection() {
     <div
       ref={containerRef}
       id="lineage-section"
-      className="relative h-[300vh] bg-[#0B0F17]"
+      className="relative h-[300vh] bg-brand-navy"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center px-6">
         {/* 위에서 쏟아지는 움직이는 빛줄기 */}
         <motion.div style={{ opacity: raysOpacity }} className="absolute inset-0 z-[1]">
           <LightRays
             count={7}
-            color="rgba(251,191,36,0.45)"
+            color="rgba(245,225,200,0.65)"
             blur={22}
             speed={9}
             length="90vh"
@@ -181,7 +181,7 @@ export default function LightLineageSection() {
           staticity={40}
           ease={35}
           size={0.6}
-          color="#FCD34D"
+          color="#EAD0B9"
         />
 
         {/* 중앙에서 번지는 빛 */}
@@ -195,7 +195,7 @@ export default function LightLineageSection() {
             className="h-full w-full rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(252,211,77,0.55) 0%, rgba(251,191,36,0.2) 32%, rgba(180,120,30,0.08) 55%, rgba(11,15,23,0) 72%)",
+                "radial-gradient(circle, rgba(234,208,185,0.9) 0%, rgba(214,175,138,0.35) 32%, rgba(158,111,72,0.12) 55%, rgba(44,29,19,0) 72%)",
             }}
           />
         </motion.div>
@@ -205,13 +205,13 @@ export default function LightLineageSection() {
           style={{ opacity: introOpacity, y: introY }}
           className="absolute z-10 text-center max-w-2xl"
         >
-          <span className="text-amber-300 text-xs font-bold tracking-[0.3em] uppercase">
+          <span className="text-brand-gold text-xs font-bold tracking-[0.3em] uppercase">
             The Lineage
           </span>
-          <h2 className="mt-4 text-3xl md:text-6xl font-bold text-white leading-tight tracking-tight">
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold text-white leading-tight">
             장로교 개혁주의란<br />무엇인가요?
           </h2>
-          <p className="mt-5 text-sm md:text-base text-slate-300 leading-relaxed">
+          <p className="mt-5 text-sm md:text-base text-brand-grey/80 leading-relaxed">
             이 신앙은 홀로 고립되어 생겨난 것이 아닙니다.<br />
             예수 그리스도로부터 시작된 가르침이<br className="md:hidden" />
             역사 속에서 면면히 이어져 내려온 것입니다.

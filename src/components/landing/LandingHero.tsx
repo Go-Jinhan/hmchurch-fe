@@ -1,187 +1,185 @@
 "use client";
 
-import { useRef } from "react";
-import dynamic from "next/dynamic";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { Particles } from "./Particles";
-import { EASE } from "./ui";
-
-const LightRays = dynamic(() => import("./LightRays").then((m) => m.LightRays), {
-  ssr: false,
-});
-
-const HEADLINE = ["장로교", "개혁주의란", "무엇인가?"];
+import { useRef, useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import { motion, useScroll, useTransform } from "framer-motion";
+import HeroCursorGlow from "@/components/hero/HeroCursorGlow";
 
 export default function LandingHero() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  // 문을 document.body로 포털 렌더하기 위한 마운트 플래그 (SSR 안전)
+  const [mounted, setMounted] = useState(false);
 
-  // 스크롤 패럴랙스: 배경은 천천히, 콘텐츠는 빠르게 사라진다.
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.25]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  useEffect(() => {
+    // 포털 렌더를 위한 1회성 클라이언트 마운트 플래그
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, []);
 
-  // 마우스를 따라오는 앰버 스포트라이트
-  const mx = useMotionValue(50);
-  const my = useMotionValue(40);
-  const sx = useSpring(mx, { stiffness: 60, damping: 20 });
-  const sy = useSpring(my, { stiffness: 60, damping: 20 });
-  const spot = useMotionTemplate`radial-gradient(600px circle at ${sx}% ${sy}%, rgba(251,191,36,0.16), transparent 65%)`;
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  // 텍스트 위치: 스크롤 시작 후 진행도 0~0.3 동안 중앙으로 안착 후 0.3~1.0 고정 유지
+  const yText = useTransform(scrollYProgress, [0, 0.3, 1], ["40px", "0px", "0px"]);
+
+  // 텍스트 투명도: 진행도 0~0.3 동안 페이드인 후 0.3~1.0 고정 유지
+  const opacityText = useTransform(scrollYProgress, [0, 0.3, 1], [0, 1, 1]);
+
+  // 밝은 흰색 오버레이 투명도: 0~0.3 동안 0.05→0.85 로 덮은 뒤 0.3~1.0 고정 유지
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.3, 1], [0.05, 0.85, 0.85]);
 
   return (
     <div
-      ref={ref}
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set(((e.clientX - r.left) / r.width) * 100);
-        my.set(((e.clientY - r.top) / r.height) * 100);
-      }}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#0B0F17]"
+      ref={containerRef}
+      className="relative w-full h-[240vh] bg-white"
     >
-      {/* 교회 이미지 배경 (어둡게 처리) */}
-      <motion.div
-        aria-hidden
-        style={{ y: bgY, scale: bgScale }}
-        className="absolute inset-0 bg-[url('/images/hmchurch-img.jpg')] bg-cover bg-center opacity-[0.28] saturate-50 will-change-transform"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,15,23,0.2)_0%,#0B0F17_75%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0B0F17] to-transparent"
-      />
+      {/* 콘텐츠를 고정하기 위한 Sticky 뷰포트 컨테이너 */}
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
+        {/* 배경 이미지 컨테이너 (블러 처리된 꽉 찬 배경 + 축소되어 전체가 보이는 중앙 이미지) */}
+        <div
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-cover bg-center filter blur-xl scale-110 opacity-40 dark:opacity-40"
+        />
+        <div
+          className="absolute inset-0 w-full h-full bg-[url('/images/hmchurch-img.jpg')] bg-contain bg-no-repeat bg-center opacity-90 dark:opacity-90"
+        />
 
-      {/* 빛의 파동 */}
-      <div aria-hidden className="absolute inset-0 opacity-70">
-        <LightRays count={6} color="rgba(251,191,36,0.35)" blur={26} speed={11} length="85vh" />
-      </div>
-      <Particles
-        className="absolute inset-0"
-        quantity={60}
-        staticity={45}
-        ease={40}
-        size={0.5}
-        color="#FCD34D"
-      />
-      <motion.div aria-hidden style={{ background: spot }} className="absolute inset-0" />
+        {/* 커서를 따라다니는 은은한 흰 빛 */}
+        <HeroCursorGlow className="absolute inset-0 z-[5] overflow-hidden pointer-events-none" />
 
-      {/* 중앙 후광 */}
-      <motion.div
-        aria-hidden
-        initial={{ scale: 0.6, opacity: 0 }}
-        animate={{ scale: [0.9, 1.08, 0.9], opacity: [0.35, 0.6, 0.35] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-1/2 top-1/2 h-[80vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.22)_0%,rgba(251,191,36,0.05)_45%,transparent_70%)]"
-      />
-
-      {/* 콘텐츠 */}
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 flex max-w-5xl flex-col items-center px-6 pb-40 pt-32 text-center"
-      >
-        <motion.span
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-          className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/[0.06] px-4 py-1.5 text-[11px] font-semibold tracking-[0.25em] text-amber-300 backdrop-blur"
-        >
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
-          분당한마음개혁교회
-        </motion.span>
-
-        <h1 className="mt-8 text-[2.6rem] font-extrabold leading-[1.08] tracking-tight text-white min-[390px]:text-5xl md:text-7xl lg:text-[5.5rem]">
-          {HEADLINE.map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-2">
-              <motion.span
-                initial={{ y: "110%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 1.1, delay: 0.4 + i * 0.15, ease: EASE }}
-                className={`block ${
-                  i === 2
-                    ? "bg-gradient-to-r from-amber-200 via-white to-amber-400 bg-clip-text text-transparent"
-                    : ""
-                }`}
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.1, ease: EASE }}
-          className="mt-8 max-w-2xl break-keep font-serif text-base leading-relaxed text-slate-300 md:text-xl"
-        >
-          그 답은 2천 년의 역사가 이미 증명해 왔습니다.
-          <br className="hidden md:block" />
-          예수 그리스도로부터 이어진 <strong className="font-semibold text-amber-200">빛의 계보</strong>를
-          따라, 스크롤을 내려 걸어 보세요.
-        </motion.p>
-
+        {/* 아이보리/어두운 갈색 동적 오버레이 -> 다크모드에서도 흰색(bg-white)으로 통일 */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.3, ease: EASE }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
-        >
-          <button
-            type="button"
-            onClick={() =>
-              document.getElementById("lineage-section")?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="rounded-full bg-gradient-to-b from-amber-300 to-amber-500 px-7 py-3 text-sm font-bold text-[#0B0F17] shadow-[0_0_30px_-4px_rgba(251,191,36,0.6)] transition hover:-translate-y-0.5 hover:shadow-[0_0_40px_-2px_rgba(251,191,36,0.8)]"
-          >
-            이야기 시작하기
-          </button>
-          <a
-            href="/about"
-            className="rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white backdrop-blur transition hover:border-amber-400/40 hover:bg-white/[0.08]"
-          >
-            교회 소개
-          </a>
-          <a
-            href="/services"
-            className="rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white backdrop-blur transition hover:border-amber-400/40 hover:bg-white/[0.08]"
-          >
-            예배 안내
-          </a>
-          <a
-            href="/contact"
-            className="rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white backdrop-blur transition hover:border-amber-400/40 hover:bg-white/[0.08]"
-          >
-            찾아오시는 길
-          </a>
-        </motion.div>
-      </motion.div>
+          style={{ opacity: overlayOpacity }}
+          className="absolute inset-0 bg-white dark:bg-white"
+        />
 
-      {/* 스크롤 유도 인디케이터 */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 1 }}
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3"
-      >
-        <span className="text-[10px] font-semibold tracking-[0.35em] text-amber-300/80">SCROLL</span>
-        <div className="relative h-12 w-px overflow-hidden bg-white/15">
+        {/* ========================================================
+            분당한마음개혁교회 문 (이미지 슬라이딩 효과)
+            document.body로 포털 렌더하여 sticky 컨테이너의 stacking
+            context를 탈출 → 로딩 시 모든 fixed 요소(헤더/FAQ 버튼) 위에 표시
+           ======================================================== */}
+        {false && mounted &&
+          createPortal(
+            <>
+              {/* 왼쪽 문 */}
+              <motion.div
+                initial={{ x: "0%" }}
+                animate={isLoaded ? { x: "-100%" } : { x: "0%" }}
+                transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
+                className="fixed left-0 top-0 w-[50%] h-screen bg-[url('/images/left-door-cropped.png')] bg-cover bg-left bg-no-repeat z-[60] pointer-events-none drop-shadow-[10px_0_15px_rgba(0,0,0,0.2)]"
+              />
+
+              {/* 오른쪽 문 */}
+              <motion.div
+                initial={{ x: "0%" }}
+                animate={isLoaded ? { x: "100%" } : { x: "0%" }}
+                transition={{ duration: 2.0, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
+                className="fixed right-0 top-0 w-[50%] h-screen bg-[url('/images/right-door-cropped.png')] bg-cover bg-right bg-no-repeat z-[60] pointer-events-none drop-shadow-[-10px_0_15px_rgba(0,0,0,0.2)]"
+              />
+            </>,
+            document.body
+          )}
+
+        {/* 히어로 콘텐츠 */}
+        <motion.div
+          style={{ y: yText, opacity: opacityText }}
+          className="relative z-10 text-center px-6 max-w-4xl flex flex-col items-center gap-6"
+        >
+          <motion.span
+            initial={{ opacity: 0, y: 30 }}
+            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="text-[#9E6F48] dark:text-[#9E6F48] font-bold tracking-widest text-sm md:text-base uppercase"
+          >
+            성경을 배우고, 성경대로 예배하는 교회
+          </motion.span>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1.2, delay: 1.0 }}
+            className="text-3xl min-[390px]:text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#2C1D13] dark:text-[#2C1D13] tracking-tight leading-tight"
+          >
+            분당<br />
+            <span className="text-[#9E6F48] dark:text-[#9E6F48]">
+              한마음개혁교회
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="text-[#583F2F] dark:text-[#583F2F] text-base md:text-xl font-medium max-w-2xl leading-relaxed mt-2"
+          >
+            우리 교회는 신구약 성경 66권을 신앙과 생활의 최종 권위로 믿으며,<br />
+            웨스트민스터 신앙고백서와 대소요리문답을 따르는 <strong className="font-bold">개혁주의 장로교회</strong>입니다.
+          </motion.p>
+
           <motion.div
-            animate={{ y: ["-100%", "100%"] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-amber-300 to-transparent"
-          />
-        </div>
-      </motion.div>
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={isLoaded ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.6, delay: 1.4 }}
+            className="mt-8 flex flex-row gap-2 sm:gap-4 justify-center items-center w-full"
+          >
+            <a
+              href="/about"
+              data-glass="glow"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#9E6F48] hover:bg-[#7A5333] text-white rounded-full font-bold border border-white/20 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+            >
+              교회 소개
+            </a>
+            <a
+              href="/services"
+              data-glass="glow"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#EADFC9] hover:bg-[#DBCAB9] text-[#2C1D13] rounded-full font-extrabold border border-white/30 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+            >
+              예배 안내
+            </a>
+            <a
+              href="/contact"
+              data-glass="glow"
+              className="relative px-3.5 py-2.5 sm:px-8 sm:py-3.5 bg-[#2C1D13] hover:bg-[#453123] text-white rounded-full font-bold border border-white/20 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-xs sm:text-sm whitespace-nowrap overflow-hidden"
+            >
+              찾아오시는 길
+            </a>
+          </motion.div>
+        </motion.div>
+
+        {/* 하단 스크롤 표시기 */}
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
+          onClick={() => {
+            document.getElementById("lineage-section")?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }}
+        >
+          <span className="text-xs text-[#9E6F48] tracking-widest font-semibold">SCROLL</span>
+          <svg
+            className="w-5 h-5 text-[#9E6F48]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            />
+          </svg>
+        </motion.div>
+      </div>
     </div>
   );
 }
