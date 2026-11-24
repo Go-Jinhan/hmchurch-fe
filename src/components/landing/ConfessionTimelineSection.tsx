@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
+import { Check, Copy } from "lucide-react";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 
 interface ConfessionDoc {
@@ -201,6 +202,30 @@ export default function ConfessionTimelineSection() {
   const [fillHeight, setFillHeight] = useState(0);
   const [isBibleExpanded, setIsBibleExpanded] = useState(false);
   const [selected, setSelected] = useState<{ doc: ConfessionDoc; imageLeft: boolean } | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  // 모달 설명 내용을 클립보드에 복사 (2초 후 상태 원복)
+  const handleCopy = useCallback(async (doc: ConfessionDoc) => {
+    const lines = [
+      `[${doc.name} (${doc.nameEng})] - ${doc.yearLabel}`,
+      `"${doc.summary}"`,
+      "",
+      doc.desc,
+      "",
+      `채택 공의회 / 총회: ${doc.council}`,
+      `문서의 성격과 의의: ${doc.nature}`,
+    ];
+    if (doc.structure) lines.push(`문서 구조 및 체계: ${doc.structure}`);
+    if (doc.significance) lines.push(`신학적 핵심 의의: ${doc.significance}`);
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }, []);
 
   // 모달 열림 시 ESC 닫기 + 배경 스크롤 잠금
   useEffect(() => {
@@ -425,6 +450,8 @@ export default function ConfessionTimelineSection() {
           {/* 역사적 문서 카드 목록 */}
           {HISTORICAL_CONFESSIONS.map((doc, i) => {
             const isActive = activeSet.has(i);
+            const isHovered = hoveredIndex === i;
+            const isHot = isActive || isHovered;
             const isLeft = i % 2 === 0;
 
             return (
@@ -467,10 +494,10 @@ export default function ConfessionTimelineSection() {
 
                 {/* [모바일 전용] 가로 커넥터 (< lg) */}
                 <motion.div
-                  animate={isActive ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.45, opacity: 0.3 }}
+                  animate={isHot ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.45, opacity: 0.3 }}
                   transition={{ duration: 0.45, ease: "easeOut" }}
                   className={`absolute left-[var(--mobile-rail)] top-[40px] z-10 h-[2px] w-[var(--mobile-gap)] origin-left -translate-y-1/2 rounded-full lg:hidden ${
-                    isActive
+                    isHot
                       ? "bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
                       : "bg-brand-gold/30"
                   }`}
@@ -479,7 +506,7 @@ export default function ConfessionTimelineSection() {
                 {/* [모바일 전용] 라인 위 노드 (< lg) */}
                 <motion.div
                   className={`absolute left-[var(--mobile-rail)] top-[40px] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full pointer-events-auto cursor-pointer transition-all duration-300 lg:hidden ${
-                    isActive
+                    isHot
                       ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_16px_5px_rgba(158,111,72,0.8),0_0_25px_rgba(212,175,55,0.65),0_0_35px_rgba(255,255,255,0.4)] opacity-100 scale-100"
                       : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-35 scale-90"
                   }`}
@@ -497,7 +524,7 @@ export default function ConfessionTimelineSection() {
                 <div className="absolute left-1/2 top-[40px] hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center z-30 lg:flex">
                   <motion.div
                     className={`flex h-4 w-4 items-center justify-center rounded-full pointer-events-auto cursor-pointer transition-all duration-300 ${
-                      isActive
+                      isHot
                         ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_18px_5px_rgba(158,111,72,0.85),0_0_25px_rgba(212,175,55,0.7),0_0_30px_rgba(255,255,255,0.5)] opacity-100 scale-100"
                         : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-35 scale-90"
                     }`}
@@ -531,19 +558,21 @@ export default function ConfessionTimelineSection() {
 
                 {/* [데스크탑 전용] 중앙 라인에서 카드로 이어지는 직선 커넥터 */}
                 <motion.div
-                  animate={isActive ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.4, opacity: 0.3 }}
+                  animate={isHot ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.4, opacity: 0.3 }}
                   transition={{ duration: 0.45, ease: "easeOut" }}
                   className={`absolute top-[40px] z-10 hidden h-[2px] w-10 -translate-y-1/2 rounded-full lg:block ${
                     isLeft
                       ? "right-1/2 origin-right bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
                       : "left-1/2 origin-left bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
                   } ${
-                    isActive ? "bg-brand-gold" : "bg-brand-gold/30 shadow-none"
+                    isHot ? "bg-brand-gold" : "bg-brand-gold/30 shadow-none"
                   }`}
                 />
 
                 {/* 카드 본체 */}
                 <div
+                  onMouseEnter={() => setHoveredIndex(i)}
+                  onMouseLeave={() => setHoveredIndex((cur) => (cur === i ? null : cur))}
                   className={`relative w-full pl-[calc(var(--mobile-rail)+var(--mobile-gap))] lg:w-[calc(50%-40px)] lg:pl-0 ${
                     isLeft ? "lg:mr-[40px]" : "lg:ml-[40px]"
                   }`}
@@ -551,9 +580,11 @@ export default function ConfessionTimelineSection() {
                   <motion.div
                     aria-hidden="true"
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: isActive ? 1 : 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="pointer-events-none absolute -inset-1 -z-10 rounded-[24px] bg-brand-gold/15 blur-xl"
+                    animate={{ opacity: isActive ? 1 : isHovered ? 0.8 : 0 }}
+                    transition={{ duration: 0.5 }}
+                    className={`pointer-events-none absolute -inset-1 -z-10 rounded-[24px] blur-xl transition-colors duration-500 ${
+                      isHovered ? "bg-brand-gold/25" : "bg-brand-gold/15"
+                    }`}
                   />
 
                   <motion.div
@@ -678,7 +709,7 @@ export default function ConfessionTimelineSection() {
                 {/* 이미지 뒤에 고정된 후광 */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/20 via-amber-200/25 to-brand-gold/20 blur-2xl"
+                  className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/30 via-amber-200/35 to-brand-gold/30 blur-2xl sm:-inset-5"
                 />
                 {selected.doc.image ? (
                   <div className="relative h-full w-full overflow-hidden rounded-2xl border border-brand-gold/30 bg-black/30 p-2 shadow-2xl ring-1 ring-brand-gold/40 md:rounded-3xl md:p-3">
@@ -703,18 +734,28 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? -30 : 30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300, delay: 0.05 }}
-                className={`relative min-h-0 ${isApostles ? "w-full min-h-0 flex-1 overflow-hidden" : "flex-1"}`}
+                className={`relative min-h-0 overflow-visible ${isApostles ? "w-full flex-1" : "flex-1"}`}
               >
                 {/* 설명 카드 뒤에 고정된 후광 */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/20 via-amber-200/25 to-brand-gold/20 blur-2xl"
+                  className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/30 via-amber-200/35 to-brand-gold/30 blur-2xl sm:-inset-5"
                 />
-                <div className={`h-full overflow-y-auto overscroll-contain rounded-2xl border border-brand-gold/30 bg-white/95 p-6 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey ${
+                <div className="relative h-full overflow-hidden rounded-2xl border border-brand-gold/30 bg-white/95 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey">
+                <button
+                  type="button"
+                  onClick={() => handleCopy(selected.doc)}
+                  aria-label={copied ? "복사됨" : "내용 복사하기"}
+                  className="absolute right-3 top-3 z-10 flex cursor-pointer items-center gap-1 rounded-full border border-brand-gold/40 bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-brand-gold backdrop-blur-md transition-colors hover:bg-brand-gold/15 dark:bg-black/30"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? "복사됨" : "복사하기"}
+                </button>
+                <div className={`h-full overflow-y-auto overscroll-contain ${
                     isApostles ? "p-5 md:p-6 lg:p-7" : "p-6 md:p-8"
                   }`}>
-                  <p className="text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
-                  <h3 className="mt-1 text-xl font-extrabold leading-snug">{selected.doc.name}</h3>
+                  <p className="pr-24 text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
+                  <h3 className="mt-1 pr-24 text-xl font-extrabold leading-snug">{selected.doc.name}</h3>
                   <p className="mb-4 text-[11px] font-semibold uppercase tracking-wide text-brand-gold/90">
                     {selected.doc.nameEng}
                   </p>
@@ -777,6 +818,7 @@ export default function ConfessionTimelineSection() {
                       #{tag}
                     </span>
                   ))}
+                </div>
                 </div>
                 </div>
               </motion.div>
