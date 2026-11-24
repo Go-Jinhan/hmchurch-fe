@@ -1,236 +1,250 @@
 "use client";
 
-// 신앙고백문서 상세 타임라인 섹션
-// 믿음의 선조들(TheologicalLineageSection)과 동일한 스타일의 세로 연표로 구현되었으며, 
-// 각 신조에 대한 상세 메타데이터(시기, 배경, 작성자, 의의)를 풍성하게 담고 있습니다.
-
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 
-// ─── 데이터 구조 정의 ──────────────────────────────────────────────────────
-type ConfessionDoc = {
-  year: number;
-  yearLabel: string;
+interface ConfessionDoc {
   name: string;
   nameEng: string;
+  year: number;
+  yearLabel: string;
   category: string;
+  council: string;
+  nature: string;
+  summary: string;
   desc: string;
+  structure?: string;
+  significance?: string;
+  tags: string[];
   image?: string;
-  // 상세 메타데이터
-  period: string;       // 작성 시기/기간
-  author: string;       // 작성 주체 (주도 인물/회의)
-  background: string;   // 작성 배경
-  significance: string; // 역사적 의의
-  detail: string;       // 핵심 내용 및 설명
-};
+}
 
-const CONFESSION_DOCS: ConfessionDoc[] = [
-  {
-    year: 0,
-    yearLabel: "초대교회",
-    name: "성경",
-    nameEng: "Holy Scripture",
-    category: "최고 표준",
-    desc: "하나님의 말씀, 신앙과 생활의 유일한 최종 권위",
-    period: "구약(B.C. 1500년경 - 400년경) / 신약(A.D. 45년경 - 95년경)",
-    author: "모세, 다윗, 선지자들 및 사도들을 포함한 약 40여 명의 기록자들",
-    background: "인류를 향한 하나님의 점진적인 자기 계시를 보존하고 오고 오는 모든 세대에게 전달하기 위함",
-    significance: "모든 교리와 신학적 전통을 판단하는 절대적이고 무오한 척도이며, 종교개혁의 핵심 원리인 '오직 성경(Sola Scriptura)'의 기반입니다.",
-    detail: "성경은 성령의 영감으로 기록된 하나님의 무오한 말씀입니다. 구약 39권과 신약 27권은 예수 그리스도를 통한 하나님의 구원 역사를 완전하게 계시하며, 교회가 고백하는 모든 신조와 고백서의 궁극적인 기초이자 권위의 원천이 됩니다.",
-  },
-  {
-    year: 100,
-    yearLabel: "A.D. 2세기",
-    image: "/images/confessions/apostles.jpg",
-    name: "사도신경",
-    nameEng: "Apostles' Creed",
-    category: "초대교회 신조",
-    desc: "초대교회가 고백한 신앙의 요약",
-    period: "2세기경(초기 형태인 '로마 신조')부터 시작해 8세기경 현재 문항으로 최종 완성",
-    author: "초대교회 사도적 전승에 기초한 속사도들과 교부들",
-    background: "성부·성자·성령 삼위일체 교리를 왜곡하는 영지주의(Gnosticism)와 마르키온파 등 초대교회 이단을 분별하고, 세례자들의 신앙 고백을 점검하기 위함",
-    significance: "기독교 신앙의 가장 본질적인 뼈대를 이룬 역사적인 신조로서, 전 세계 모든 정통 교회가 공통으로 인정하고 고백하는 보편교회의 유산입니다.",
-    detail: "성부 하나님의 창조, 성자 예수 그리스도의 성육신과 십자가 고난 및 부활과 승천, 성령 하나님과 보편교회 및 성도의 교통과 부활 등 삼위일체론을 기초로 한 기독교의 기본 진리를 가장 함축적이고 암송하기 쉬운 형태로 선언합니다.",
-  },
-  {
-    year: 325,
-    yearLabel: "A.D. 325",
-    image: "/images/confessions/nicaea.jpg",
-    name: "니케아 신경",
-    nameEng: "Nicene Creed",
-    category: "공의회 신조",
-    desc: "삼위일체와 그리스도의 신성을 고백하는 신조",
-    period: "A.D. 325년 (제1차 니케아 공의회 기간 중 작성)",
-    author: "로마 황제 콘스탄티누스 1세가 소집한 318명의 주교단 (아타나시우스가 신학적으로 주도)",
-    background: "예수 그리스도가 성부와 동등한 신성을 가진 분이 아니라, 단지 피조물에 불과하다고 가르쳐 교회를 어지럽히던 아리우스(Arius) 파의 주장을 배격하기 위함",
-    significance: "그리스도의 신성을 강력하게 변증하며, 교회가 공식적으로 소집하여 결정한 최초의 보편적(Ecumenical) 신경으로서 정통 기독론 수호의 초석이 되었습니다.",
-    detail: "예수 그리스도는 성부와 '동일한 본질(Homoousios)'이시며, 창조된 분이 아니라 참 하나님이심을 고백합니다. 이는 이단 사상에 대한 정교한 신학적 반박이자 정통 삼위일체 정초의 핵심적인 도약이었습니다.",
-  },
-  {
-    year: 381,
-    yearLabel: "A.D. 381",
-    image: "/images/confessions/constantinople.jpg",
-    name: "니케아-콘스탄티노플 신경",
-    nameEng: "Niceno-Constantinopolitan Creed",
-    category: "공의회 신조",
-    desc: "초대교회의 정통 신앙을 계승한 신조",
-    period: "A.D. 381년 (제1차 콘스탄티노플 공의회)",
-    author: "테오도시우스 1세 황제가 소집한 150명의 정통 교부들 (갑바도기아 교부들이 주도)",
-    background: "성령을 성부와 성자보다 열등한 피조물로 간주하던 성령피조설(Pneumatomachianism)을 정죄하고, 니케아 신경의 문구들을 다듬어 확실히 정립하기 위함",
-    significance: "성부, 성자뿐만 아니라 성령 하나님의 완전한 신성과 인격을 분명하게 명시함으로써 정통 삼위일체 교리를 최종 확립하고 고착화한 의의가 있습니다.",
-    detail: "325년의 니케아 신경을 고도로 세련되게 발전시켰습니다. 특히 성령에 대하여 '생명을 주시는 분'이자 '성부와 성자와 더불어 동등하게 예배와 영광을 받으실 분'으로 고백하며 정통 삼위일체 신학의 마침표를 찍었습니다.",
-  },
-  {
-    year: 451,
-    yearLabel: "A.D. 451",
-    image: "/images/confessions/chalcedon.jpg",
-    name: "칼케돈 신조",
-    nameEng: "Chalcedonian Creed",
-    category: "공의회 신조",
-    desc: "그리스도의 참 하나님·참 사람 되심을 고백하는 신조",
-    period: "A.D. 451년 (제4차 칼케돈 공의회)",
-    author: "마르키아누스 황제의 소집으로 모인 500~600여 명의 주교들",
-    background: "그리스도의 인성이 신성에 흡수되었다고 주장한 유티케스(Eutyches)의 단성론(Monophysitism)과, 그리스도의 인성과 신성이 완전히 분리된 두 개의 인격이라고 본 네스토리우스(Nestorius) 학파의 잘못된 주장을 배격하기 위함",
-    significance: "예수 그리스도가 성육신하셨을 때 지니셨던 신성과 인성의 올바른 관계를 규정하여, 기독교 역사 전체에서 정통 기독론(Christology)의 절대적인 표준이 되었습니다.",
-    detail: "예수 그리스도는 한 인격(Person) 안에 참된 신성과 참된 인성을 가진 분이심을 선언합니다. 이 두 신·인성은 '혼합되지 않고(inconfuse), 변화되지 않고(immutabiliter), 분할되지 않고(indivise), 분리되지 않는다(inseparabiliter)'는 이른바 '칼케돈 4대 부정어'를 통해 성육신의 진리를 탁월하게 수호하였습니다.",
-  },
-  {
-    year: 1563,
-    yearLabel: "A.D. 1563",
-    image: "/images/confessions/heidelberg.jpg",
-    name: "하이델베르크 요리문답",
-    nameEng: "Heidelberg Catechism",
-    category: "개혁주의 교리문답",
-    desc: "복음의 위로와 신앙생활을 가르치는 문답서",
-    period: "A.D. 1562년 - 1563년 초 완성 및 출판",
-    author: "선제후 프리드리히 3세의 주도 하에 젊은 신학자 자카리아스 우르시누스와 카스파르 올레비아누스를 포함한 위원회",
-    background: "팔츠 선제후국 내에서 계속되던 루터파와 개혁파 간의 신학적 논쟁(특히 성찬 교리 관련)을 중재하고, 백성들과 학생들에게 따뜻하고 명확한 기독교 신앙 교육을 보급하기 위함",
-    significance: "인간의 전폭적인 비참함 속에서 찾아오는 복음의 위로를 담아 가장 목회적이고 서술적으로 작성된 문서로서, 도르트 신조 및 벨직 신앙고백서와 함께 개혁교회 3대 표준문서(Three Forms of Unity) 중 하나로 꼽힙니다.",
-    detail: "총 129개의 문답으로 이루어졌으며, '살아서나 죽어서나 당신의 유일한 위로는 무엇입니까?'로 시작합니다. 로마서의 구조를 따라 [1부: 인간의 죄와 비참함], [2부: 인간의 구원(사도신경)], [3부: 감사의 삶(십계명과 주기도문)]의 3부 구조로 구원의 은혜를 고백합니다.",
-  },
-  {
-    year: 1619,
-    yearLabel: "A.D. 1619",
-    image: "/images/confessions/dort.jpg",
-    name: "도르트 신조",
-    nameEng: "Canons of Dort",
-    category: "개혁주의 신조",
-    desc: "하나님의 은혜와 구원의 교리를 정리한 신조",
-    period: "A.D. 1618년 11월 - 1619년 5월 (네덜란드 도르트레흐트 총회)",
-    author: "네덜란드 정통 개혁교회 목회자들과 전 유럽의 개혁주의 신학자 대표단 84명",
-    background: "야코부스 알미니우스(Arminius)의 추종자들(항론파)이 '인간의 자유의지'를 앞세우며 하나님의 무조건적인 은혜의 선택과 견인을 부인하는 5개 조항의 항의서를 제출하자, 이에 신학적으로 답하기 위함",
-    significance: "하나님의 절대적인 주권과 오직 하나님의 은혜로만 주어지는 인간 구원 방식을 방어함으로써, 오늘날 개혁주의 신학의 뼈대를 이루는 '칼빈주의 5대 교리(TULIP)'를 확립시켰습니다.",
-    detail: "항론파의 주장을 성경에 기초하여 논리적으로 반박하며 5대 정통 교리([T] 전적 타락, [U] 무조건적 선택, [L] 제한 속죄, [I] 불가항력적 은혜, [P] 성도의 견인)를 조항별로 정교하게 규명하였습니다. 구원의 주체가 인간이 아닌 오직 삼위일체 하나님이심을 엄숙히 선포합니다.",
-  },
-  {
-    year: 1647,
-    yearLabel: "A.D. 1647",
-    image: "/images/confessions/westminster-confession.jpg",
-    name: "웨스트민스터 신앙고백서",
-    nameEng: "Westminster Confession of Faith",
-    category: "장로교 표준 문서",
-    desc: "성경의 가르침을 체계적으로 정리한 장로교회의 표준 신앙고백",
-    period: "A.D. 1643년 7월 - 1647년 (약 4년 동안 총 1,163회 이상의 회의를 거쳐 확정)",
-    author: "영국 의회가 소집한 121명의 저명한 청교도 신학자들과 30명의 의원 및 스코틀랜드 대표 신학자들",
-    background: "찰스 1세 치하의 청교도 혁명기에 영국(잉글랜드), 스코틀랜드, 아일랜드 세 나라 교회를 성경 말씀대로 개혁하고 교리와 예배, 정치를 하나로 통일하기 위함",
-    significance: "기독교 역사상 가장 방대하고 정교하게 조직된 개혁주의 성경교리의 집대성이자 정수로서, 전 세계 장로교회가 신앙을 입증하고 보존하기 위해 채택한 최고의 표준문서입니다.",
-    detail: "총 33장으로 구성되어 있으며, 성경론을 1장에 배치하여 '오직 성경'을 천명한 뒤 하나님의 주권, 언약 신학, 칭의, 성화, 양심의 자유, 교회 정치, 종말론 등 기독교 교리 전체를 매우 명징하고 체계적인 신학 용어로 설명합니다.",
-  },
-  {
-    year: 1648,
-    yearLabel: "A.D. 1648",
-    image: "/images/confessions/westminster-catechism-v2.jpg",
-    name: "대요리문답 · 소요리문답",
-    nameEng: "Larger & Shorter Catechisms",
-    category: "장로교 표준 문서",
-    desc: "성경의 교리를 배우고 가르치기 위한 문답서",
-    period: "A.D. 1647년 - 1648년",
-    author: "웨스트민스터 총회 교리문답 특별 작성 위원회",
-    background: "앞서 작성된 웨스트민스터 신앙고백서의 내용을 교회의 회중들과 자녀들에게 효과적으로 교육하고 전달하기 위해 문답(Q&A) 형태로 정립할 필요가 대두됨",
-    significance: "소요리문답은 역사상 가장 탁월하고 깊이 있는 아동 및 청년 신앙 교육서로 활용되어 왔으며, 대요리문답은 성도와 설교자 모두에게 정교한 신학적 지침을 제공하여 교회의 건강성을 지켜왔습니다.",
-    detail: "대요리문답(196문답)은 한 단계 높은 깊은 이해와 해설을 제공하며, 소요리문답(107문답)은 한눈에 이해하기 쉽게 축약되어 있습니다. '사람의 제일 되는 목적은 하나님을 영화롭게 하고 영원토록 그를 즐거워하는 것'이라는 유명한 정의에서 출발하여 십계명과 주기도문 해설을 매우 훌륭하게 다룹니다.",
-  },
-  {
-    year: 1645,
-    yearLabel: "A.D. 1645-48",
-    image: "/images/confessions/westminster-directory.jpg",
-    name: "예배모범 · 정치모범",
-    nameEng: "Directory for Worship & Form of Government",
-    category: "장로교 표준 문서",
-    desc: "성경적 예배와 교회 질서를 위한 지침",
-    period: "A.D. 1644년 - 1648년",
-    author: "웨스트민스터 총회",
-    background: "성경적 근거가 박약한 로마 가톨릭과 성공회의 인위적·의식주의적 예배와 계급적 감독 정치 체제를 배격하고, 성경이 직접 명령하고 명시한 원리대로만 예배하고 교회를 운영하기 위함",
-    significance: "교회의 교리(신앙고백)뿐만 아니라 성도들이 모여 행하는 예배와 교회를 지탱하는 법(정치) 또한 하나님 말씀 위에 똑바로 세워져야 함을 선포하며 장로정치의 성경적 기초를 다졌습니다.",
-    detail: "성경의 규정적 원리(Worship Principle)에 따른 참된 예배 가이드라인(설교, 성례, 기도 등)을 제시한 '예배모범'과, 평등한 목사와 장로들로 구성된 대의적 의회 치리(당회, 노회, 총회) 제도를 체계화한 '정치모범'을 정립했습니다. 이는 참된 장로교회가 세속 정권과 감독들의 지배에서 벗어나도록 보호해 주었습니다.",
-  },
-];
+// 노드 행 내부 세로 오프셋(px)
+const NODE_OFFSET_PX = 40;
+const TRACK_TOP_PX = 24 + 18;
+const TRACK_BOTTOM_PAD_PX = 40;
 
-// 연도순 정렬
-const SORTED_DOCS = [...CONFESSION_DOCS].sort((a, b) => a.year - b.year);
-
-// ─── 상수 ────────────────────────────────────────────────────────────────
-const NODE_OFFSET_PX = 60;
-const TRACK_TOP_PX = 42;
-const TRACK_BOTTOM_PAD_PX = 24;
-
-// ─── 카드 모션 variant ────────────────────────────────────────────────────
 const cardVariants = {
-  inactive: { opacity: 0.45, x: 16, filter: "blur(1.5px)" },
+  inactive: { opacity: 0.45, y: 16, filter: "blur(1.5px)" },
   active: {
     opacity: 1,
-    x: 0,
+    y: 0,
     filter: "blur(0px)",
     transition: { duration: 0.5, ease: [0.25, 1, 0.5, 1] as const },
   },
 };
 
-// ─── 메인 컴포넌트 ────────────────────────────────────────────────────────
-export default function ConfessionTimelineSection() {
-  const [activeSet, setActiveSet] = useState<Set<number>>(new Set());
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+const CONFESSION_DOCS: ConfessionDoc[] = [
+  {
+    name: "사도신경",
+    nameEng: "Apostles' Creed",
+    year: 140,
+    yearLabel: "A.D. 140 ~",
+    category: "초대교회 기본 신조",
+    council: "로마교회 고대 세례 신조 기반",
+    nature: "공교회의 가장 보편적인 신앙고백",
+    summary: "삼위일체 하나님과 구속 사역의 핵심을 고백",
+    desc: "사도들의 신앙 가르침에 뿌리를 둔 고대 공교회의 가장 오래된 신앙고백으로, 모든 정통 개혁교회가 신앙의 기초로 고백합니다.",
+    structure: "제1부 성부 하나님 / 제2부 성자 예수 그리스도 / 제3부 성령 하나님과 공교회",
+    significance: "교회의 일치와 정통 신앙의 기본 시금석",
+    tags: ["삼위일체", "성육신", "부활", "교회의 일치"],
+    image: "/images/confessions/apostles-creed.jpg",
+  },
+  {
+    name: "성경 (신구약 66권)",
+    nameEng: "The Holy Scripture (Old & New Testaments)",
+    year: 397,
+    yearLabel: "A.D. 397",
+    category: "정경 확정",
+    council: "카르타고 공의회 (Council of Carthage)",
+    nature: "신앙과 생활의 유일무이한 최종 규범 (Norma Normans)",
+    summary: "성령 하나님의 영감으로 기록된 무오한 하나님의 말씀",
+    desc: "신구약 66권은 모든 신앙고백서와 교리 문답의 유일한 최고 원천이며, 교회의 모든 신조를 시험하는 궁극적이고 절대적인 표준입니다.",
+    structure: "구약 39권(율법서·역사서·시가서·선지서) + 신약 27권(복음서·역사서·서신서·묵시록)",
+    significance: "오직 성경(Sola Scriptura) — 신앙과 삶의 최고 무오한 법칙",
+    tags: ["축자영감", "정경 66권", "무오성", "최고권위"],
+  },
+  {
+    name: "니케아-콘스탄티노플 신조",
+    nameEng: "Niceno-Constantinopolitan Creed",
+    year: 381,
+    yearLabel: "A.D. 325 / 381",
+    category: "4대 에큐메니칼 신조",
+    council: "제1차 니케아 공의회(325) / 제1차 콘스탄티노플 공의회(381)",
+    nature: "기독교 삼위일체 정통 교리의 초석",
+    summary: "성자의 참된 신성과 성부와의 동일본질(Homoousios) 확증",
+    desc: "아리우스주의에 맞서 예수 그리스도의 참된 신성과 성부와의 '동일본질'을 천명하고, 성령의 참된 신성을 정립한 정통 교회의 핵심 신조입니다.",
+    structure: "성부·성자·성령 삼위일체 교리와 하나의 거룩하고 보편적이며 사도적인 교회",
+    significance: "삼위일체 정통 신학의 불변의 기초",
+    tags: ["동일본질", "참 하나님", "성령의 신성", "삼위일체"],
+    image: "/images/confessions/nicene-creed.jpg",
+  },
+  {
+    name: "칼케돈 신조",
+    nameEng: "Chalcedonian Definition",
+    year: 451,
+    yearLabel: "A.D. 451",
+    category: "4대 에큐메니칼 신조",
+    council: "칼케돈 공의회 (Council of Chalcedon)",
+    nature: "정통 기독론(그리스도의 양성)의 최종 정립",
+    summary: "한 위격 안에 혼합·변화·분할·분리 없이 연합된 신성과 인성",
+    desc: "그리스도께서 참 하나님이시며 참 사람으로서 '혼합 없이, 변화 없이, 분할 없이, 분리 없이' 한 인격 안에 신성과 인성을 지니심을 선언했습니다.",
+    structure: "그리스도의 참 신성과 참 인성, 양성의 완전성과 한 인격(위격적 연합)",
+    significance: "기독론 이단(단성론·네스토리우스주의)을 배격한 정통 기독론의 표준",
+    tags: ["위격적 연합", "참 하나님 참 사람", "혼합없이", "분리없이"],
+    image: "/images/confessions/chalcedon-creed.jpg",
+  },
+  {
+    name: "아타나시우스 신조",
+    nameEng: "Athanasian Creed (Quicunque Vult)",
+    year: 500,
+    yearLabel: "A.D. 500경",
+    category: "4대 에큐메니칼 신조",
+    council: "갈리아 남부 정통 신학 전통",
+    nature: "삼위일체론과 기독론의 가장 정밀하고 엄밀한 진술",
+    summary: "삼위의 동일본질과 위격 구별, 그리스도의 성육신 신비",
+    desc: "삼위일체 하나님과 예수 그리스도의 성육신에 대한 공교회의 교리를 가장 정교하고 체계적인 라틴 정통 신학 언어로 완성한 신조입니다.",
+    structure: "제1부 삼위일체 하나님의 본질과 삼위의 구별 / 제2부 그리스도의 인격과 사역",
+    significance: "구원 신앙으로서의 삼위일체 신앙의 절대적 중요성 천명",
+    tags: ["삼위일체 완성", "위격적 연합", "구원과 교리"],
+    image: "/images/confessions/athanasian-creed.jpg",
+  },
+  {
+    name: "벨직 신앙고백서",
+    nameEng: "Belgic Confession",
+    year: 1561,
+    yearLabel: "A.D. 1561",
+    category: "네덜란드 개혁교회 삼일치신조 (Three Forms of Unity)",
+    council: "기 드 브레(Guido de Brès) 기초, 도르트 총회(1618-1619) 공인",
+    nature: "박해 속에서 피로 쓴 정통 개혁주의 신앙고백",
+    summary: "성경관부터 종말론까지 37개 조항으로 개혁 신앙을 명료하게 천명",
+    desc: "스페인 필립 2세의 잔혹한 박해 속에서 저자 기 드 브레가 순교하며 지켜낸 고백서로, 개혁교회가 이단이 아닌 참된 성경적 교회임을 증명합니다.",
+    structure: "총 37개 조항 (성경·하나님·창조·타락·그리스도·칭의·교회·성례·국가)",
+    significance: "대륙 개혁주의 교회의 기틀을 다진 최초의 표준 고백서",
+    tags: ["기드브레 순교", "37개조항", "참된교회의표지", "삼일치신조"],
+    image: "/images/confessions/belgic-confession.jpg",
+  },
+  {
+    name: "하이델베르크 요리문답",
+    nameEng: "Heidelberg Catechism",
+    year: 1563,
+    yearLabel: "A.D. 1563",
+    category: "네덜란드 개혁교회 삼일치신조 (Three Forms of Unity)",
+    council: "프리드리히 3세 위촉, 우르시누스·올레비아누스 작성",
+    nature: "따뜻한 목회적 위로와 견고한 교리의 조화",
+    summary: "살아서나 죽어서나 유일한 위로인 그리스도께 속함",
+    desc: "'살아서나 죽어서나 당신의 유일한 위로는 무엇입니까?'라는 제1문으로 시작하여, 죄와 비참, 구속의 은혜, 감사의 삶으로 이어지는 개혁교회의 대표 교육서입니다.",
+    structure: "총 129문답, 52주 교육용 (1부 죄와 비참 / 2부 구원과 믿음 / 3부 감사의 삶과 십계명·주기도문)",
+    significance: "전 세계 개혁교회 성도들에게 가장 사랑받는 목회적 요리문답",
+    tags: ["유일한위로", "우르시누스", "129문답", "52주일교육", "삼일치신조"],
+    image: "/images/confessions/heidelberg-catechism.jpg",
+  },
+  {
+    name: "도르트 신조",
+    nameEng: "Canons of Dort",
+    year: 1619,
+    yearLabel: "A.D. 1618 - 1619",
+    category: "네덜란드 개혁교회 삼일치신조 (Three Forms of Unity)",
+    council: "국제 도르트 총회 (Synod of Dort)",
+    nature: "오직 하나님의 전적인 주권적 은혜 교리의 수호",
+    summary: "알미니안주의 항론파에 맞선 칼빈주의 5대 교리(TULIP)의 원천",
+    desc: "인간의 자유의지를 강조하는 알미니안주의에 맞서, 무조건적 선택과 오직 하나님의 주권적 구원 은혜를 천명한 국제 개혁교회 총회의 기념비적 결정문입니다.",
+    structure: "5대 교리 교령 (무조건적 선택 / 그리스도의 죽음과 속죄 / 전적 타락과 회심 / 성도의 견인)",
+    significance: "오직 은혜(Sola Gratia) 교리를 신학적으로 완전하게 방어",
+    tags: ["칼빈주의5대교리", "TULIP", "도르트총회", "삼일치신조", "주권적은혜"],
+    image: "/images/confessions/canons-of-dort.jpg",
+  },
+  {
+    name: "웨스트민스터 신앙고백서",
+    nameEng: "Westminster Confession of Faith",
+    year: 1647,
+    yearLabel: "A.D. 1647",
+    category: "영국·장로교회 표준문서 (Westminster Standards)",
+    council: "영국 런던 웨스트민스터 총회 (1643-1649)",
+    nature: "개혁주의 정통 조직신학의 최고봉 체계화",
+    summary: "성경관부터 하나님 나라 종말론까지 33장에 걸친 완벽한 신학 체계",
+    desc: "121명의 청교도 신학자들과 스코틀랜드 총대들이 모여 5년 이상 기도와 토론 끝에 집대성한, 역사상 가장 정확하고 균형 잡힌 장로교회의 표준 고백서입니다.",
+    structure: "총 33장 (1장 성경론 ~ 33장 최후 심판, 언약신학의 완벽한 전개)",
+    significance: "전 세계 정통 장로교회가 목사 임직 시 서약하는 헌법적 표준",
+    tags: ["웨스트민스터총회", "언약신학", "33장체계", "장로교표준", "청교도"],
+    image: "/images/confessions/westminster-confession.jpg",
+  },
+  {
+    name: "웨스트민스터 대·소요리문답",
+    nameEng: "Westminster Larger & Shorter Catechisms",
+    year: 1648,
+    yearLabel: "A.D. 1647 - 1648",
+    category: "영국·장로교회 표준문서 (Westminster Standards)",
+    council: "웨스트민스터 총회 (Westminster Assembly)",
+    nature: "성도를 위한 정통 교리 문답 교육서의 금자탑",
+    summary: "사람의 제일 되는 목적 — 하나님을 영화롭게 하고 영원토록 즐거워하는 것",
+    desc: "목회자와 성인을 위한 대요리문답(196문)과 자녀와 초신자를 위한 소요리문답(107문)으로 구성되어, 평생에 걸쳐 개혁주의 신앙을 전수하는 교육 규범입니다.",
+    structure: "소요리문답 107문 (1~38문 믿어야 할 것 / 39~107문 행할 의무, 십계명과 은혜의 방도) + 대요리문답 196문",
+    significance: "가정과 교회의 순결한 개혁 신앙 전수를 위한 영원한 나침반",
+    tags: ["소요리문답107문", "대요리문답196문", "사람의제일되는목적", "장로교교육표준"],
+    image: "/images/confessions/westminster-catechism-v2.jpg",
+  },
+];
 
+export default function ConfessionTimelineSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [activeSet, setActiveSet] = useState<Set<number>>(new Set([0]));
   const [fillHeight, setFillHeight] = useState(0);
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
-  // 스크롤 진행도 추적
-  const { scrollY } = useScroll();
+  // 스크롤 연동 게이지
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start 80%", "end 60%"],
+  });
 
-  const recalc = useCallback(() => {
-    if (!trackRef.current) return;
-    const trackRect = trackRef.current.getBoundingClientRect();
-    const trackTop = trackRect.top + window.scrollY + TRACK_TOP_PX;
-    const viewBottom = window.scrollY + window.innerHeight * 0.72;
-    const raw = viewBottom - trackTop;
-    const trackH =
-      trackRef.current.offsetHeight - TRACK_TOP_PX - TRACK_BOTTOM_PAD_PX;
-    const clamped = Math.min(Math.max(raw, 0), trackH);
-    setFillHeight(clamped);
+  const updateGauge = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
 
-    // 활성 노드 판별
+    const trackH = track.getBoundingClientRect().height;
+    if (trackH <= 0) return;
+
+    const progress = scrollYProgress.get();
+    const maxTravel = Math.max(0, trackH - TRACK_TOP_PX - TRACK_BOTTOM_PAD_PX);
+    const targetFill = progress * maxTravel;
+    setFillHeight(targetFill);
+
+    const gaugeY = TRACK_TOP_PX + targetFill;
+
     const next = new Set<number>();
     nodeRefs.current.forEach((el, i) => {
-      if (!el || !trackRef.current) return;
-      const nodeTop =
-        el.offsetTop + NODE_OFFSET_PX - TRACK_TOP_PX;
-      if (clamped >= nodeTop) next.add(i);
+      if (!el) return;
+      const nodeY = el.offsetTop + NODE_OFFSET_PX;
+      if (gaugeY >= nodeY - 10) {
+        next.add(i);
+      }
     });
-    setActiveSet(next);
-  }, []);
 
-  useMotionValueEvent(scrollY, "change", recalc);
+    if (next.size === 0) next.add(0);
+    setActiveSet(next);
+  }, [scrollYProgress]);
+
+  useMotionValueEvent(scrollYProgress, "change", updateGauge);
 
   useEffect(() => {
-    recalc();
-    window.addEventListener("resize", recalc);
-    return () => window.removeEventListener("resize", recalc);
-  }, [recalc]);
+    const timer = setTimeout(updateGauge, 100);
+    window.addEventListener("resize", updateGauge);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", updateGauge);
+    };
+  }, [updateGauge]);
+
+  const SORTED_DOCS = useMemo(() => {
+    return [...CONFESSION_DOCS].sort((a, b) => a.year - b.year);
+  }, []);
 
   return (
-    <section className="overflow-hidden bg-brand-beige px-6 pt-24 pb-40 dark:bg-[#38261B] md:px-12">
-      <div className="mx-auto max-w-5xl">
+    <section className="overflow-hidden bg-brand-beige px-4 pt-24 pb-40 dark:bg-[#38261B] sm:px-6 md:px-12">
+      <div className="mx-auto max-w-6xl">
         {/* 헤더 */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -259,24 +273,40 @@ export default function ConfessionTimelineSection() {
           className="relative"
           style={
             {
-              "--rail": "98px",
-              "--gap": "24px",
-              "--node-top": `${NODE_OFFSET_PX}px`,
+              "--mobile-rail": "84px",
+              "--mobile-gap": "20px",
             } as React.CSSProperties
           }
         >
-          {/* 배경 트랙 (믿음의 선조들과 100% 동일한 고급 발광 레일) */}
+          {/* ========================================= */}
+          {/* 1. 모바일 전용 좌측 레일 (< lg)            */}
+          {/* ========================================= */}
           <div
             aria-hidden="true"
-            className="absolute left-[var(--rail)] top-[calc(1.5rem+18px)] w-2 -translate-x-1/2 rounded-full bg-brand-gold/15 backdrop-blur-sm border border-white/20 shadow-[0_0_15px_rgba(212,175,55,0.15)]"
+            className="absolute left-[var(--mobile-rail)] top-[calc(1.5rem+18px)] w-2 -translate-x-1/2 rounded-full bg-brand-gold/15 backdrop-blur-sm border border-white/20 shadow-[0_0_15px_rgba(212,175,55,0.15)] lg:hidden"
             style={{
               height: `calc(100% - ${TRACK_TOP_PX + TRACK_BOTTOM_PAD_PX}px)`,
             }}
           />
-          {/* 게이지 채움선 (빛나는 골드 라인 & 아우라 글로우 - 믿음의 선조들 원본 동일) */}
           <motion.div
             aria-hidden="true"
-            className="absolute left-[var(--rail)] top-[calc(1.5rem+18px)] w-2.5 origin-top -translate-x-1/2 rounded-full backdrop-blur-md border border-white/70 dark:border-white/30 transition-[background-color,box-shadow] duration-500 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)]"
+            className="absolute left-[var(--mobile-rail)] top-[calc(1.5rem+18px)] w-2.5 origin-top -translate-x-1/2 rounded-full backdrop-blur-md border border-white/70 dark:border-white/30 transition-[background-color,box-shadow] duration-500 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)] lg:hidden"
+            style={{ height: `${fillHeight}px` }}
+          />
+
+          {/* ========================================= */}
+          {/* 2. 데스크탑 전용 중앙 레일 (>= lg)           */}
+          {/* ========================================= */}
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[calc(1.5rem+18px)] hidden w-2 -translate-x-1/2 rounded-full bg-brand-gold/15 backdrop-blur-sm border border-white/20 shadow-[0_0_15px_rgba(212,175,55,0.15)] lg:block"
+            style={{
+              height: `calc(100% - ${TRACK_TOP_PX + TRACK_BOTTOM_PAD_PX}px)`,
+            }}
+          />
+          <motion.div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[calc(1.5rem+18px)] hidden w-2.5 origin-top -translate-x-1/2 rounded-full backdrop-blur-md border border-white/70 dark:border-white/30 transition-[background-color,box-shadow] duration-500 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)] lg:block"
             style={{ height: `${fillHeight}px` }}
           />
 
@@ -284,17 +314,26 @@ export default function ConfessionTimelineSection() {
           {SORTED_DOCS.map((doc, i) => {
             const isActive = activeSet.has(i);
             const isExpanded = expandedIndex === i;
+            const isLeft = i % 2 === 0;
 
             return (
               <div
                 key={`${doc.name}-${i}`}
-                ref={(el) => { nodeRefs.current[i] = el; }}
-                className="relative pb-10 pl-[calc(var(--rail)+var(--gap))]"
+                ref={(el) => {
+                  nodeRefs.current[i] = el;
+                }}
+                className={`relative pb-16 lg:pb-24 ${
+                  isLeft
+                    ? "lg:flex lg:flex-row-reverse lg:justify-end"
+                    : "lg:flex lg:flex-row lg:justify-end"
+                }`}
               >
-                {/* 좌측 거터: 연도 */}
-                <div className="absolute left-0 top-[var(--node-top)] flex w-[calc(var(--rail)-22px)] -translate-y-1/2 flex-col items-end pr-1 text-right leading-none">
+                {/* ---------------------------------------------------- */}
+                {/* [모바일 전용] 좌측 연도 라벨 (< lg)                     */}
+                {/* ---------------------------------------------------- */}
+                <div className="absolute left-0 top-[40px] flex w-[calc(var(--mobile-rail)-18px)] -translate-y-1/2 flex-col items-end pr-1 text-right leading-none lg:hidden">
                   <span
-                    className={`text-[10px] font-bold tracking-wider transition-colors duration-500 md:text-xs ${
+                    className={`text-[10px] font-bold tracking-wider transition-colors duration-500 sm:text-xs ${
                       isActive
                         ? "text-brand-gold"
                         : "text-brand-navy-light/40 dark:text-brand-grey/40"
@@ -317,20 +356,24 @@ export default function ConfessionTimelineSection() {
                   )}
                 </div>
 
-                {/* 직선 가로 커넥터 (믿음의 선조들과 100% 동일) */}
+                {/* ---------------------------------------------------- */}
+                {/* [모바일 전용] 가로 커넥터 (< lg)                         */}
+                {/* ---------------------------------------------------- */}
                 <motion.div
                   animate={isActive ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.45, opacity: 0.3 }}
                   transition={{ duration: 0.45, ease: "easeOut" }}
-                  className={`absolute left-[var(--rail)] top-[var(--node-top)] z-10 h-[2px] w-[var(--gap)] origin-left -translate-y-1/2 rounded-full ${
+                  className={`absolute left-[var(--mobile-rail)] top-[40px] z-10 h-[2px] w-[var(--mobile-gap)] origin-left -translate-y-1/2 rounded-full lg:hidden ${
                     isActive
                       ? "bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
                       : "bg-brand-gold/30"
                   }`}
                 />
 
-                {/* 라인 위의 노드 (믿음의 선조들: 골드-앰버 그라데이션 + 화이트 코어 + 아우라 조명) */}
+                {/* ---------------------------------------------------- */}
+                {/* [모바일 전용] 라인 위 노드 (< lg)                        */}
+                {/* ---------------------------------------------------- */}
                 <motion.div
-                  className={`absolute left-[var(--rail)] top-[var(--node-top)] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full pointer-events-auto cursor-pointer transition-all duration-300 ${
+                  className={`absolute left-[var(--mobile-rail)] top-[40px] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full pointer-events-auto cursor-pointer transition-all duration-300 lg:hidden ${
                     isActive
                       ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_16px_5px_rgba(158,111,72,0.8),0_0_25px_rgba(212,175,55,0.65),0_0_35px_rgba(255,255,255,0.4)] opacity-100 scale-100"
                       : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-35 scale-90"
@@ -345,9 +388,70 @@ export default function ConfessionTimelineSection() {
                   />
                 </motion.div>
 
-                {/* 카드 */}
-                <div className="relative">
-                  {/* 카드 뒤 글로우 (믿음의 선조들 원본 동일) */}
+                {/* ---------------------------------------------------- */}
+                {/* [데스크탑 전용] 중앙 라인 위 노드 & 연도 라벨 (>= lg)     */}
+                {/* ---------------------------------------------------- */}
+                <div className="absolute left-1/2 top-[40px] hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center z-30 lg:flex">
+                  {/* 중앙 원형 노드 (믿음의 선조들 원본 동일 앰버 아우라) */}
+                  <motion.div
+                    className={`flex h-4 w-4 items-center justify-center rounded-full pointer-events-auto cursor-pointer transition-all duration-300 ${
+                      isActive
+                        ? "border-2 border-white/80 dark:border-white/40 bg-gradient-to-br from-brand-gold/90 via-amber-300/80 to-brand-gold/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_18px_5px_rgba(158,111,72,0.85),0_0_25px_rgba(212,175,55,0.7),0_0_30px_rgba(255,255,255,0.5)] opacity-100 scale-100"
+                        : "border border-white/20 bg-[#2A1B12] dark:bg-[#170E09] shadow-none opacity-35 scale-90"
+                    }`}
+                  >
+                    <div
+                      className={`rounded-full transition-all duration-300 ${
+                        isActive
+                          ? "w-2 h-2 bg-white shadow-[0_0_8px_rgba(255,255,255,1)]"
+                          : "w-1.5 h-1.5 bg-brand-gold/50"
+                      }`}
+                    />
+                  </motion.div>
+
+                  {/* 반대편에 플로팅되는 고풍스러운 연도 뱃지 */}
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: isActive ? 1 : 0.4 }}
+                    transition={{ duration: 0.5 }}
+                    className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-extrabold tracking-wide transition-colors duration-500 ${
+                      isLeft
+                        ? "left-7 text-left"
+                        : "right-7 text-right"
+                    } ${
+                      isActive
+                        ? "text-brand-gold text-base md:text-lg drop-shadow-[0_0_12px_rgba(212,175,55,0.4)]"
+                        : "text-brand-navy-light/40 dark:text-brand-grey/40 text-sm"
+                    }`}
+                  >
+                    {doc.yearLabel}
+                  </motion.div>
+                </div>
+
+                {/* ---------------------------------------------------- */}
+                {/* [데스크탑 전용] 중앙 라인에서 카드로 이어지는 직선 커넥터   */}
+                {/* ---------------------------------------------------- */}
+                <motion.div
+                  animate={isActive ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.4, opacity: 0.3 }}
+                  transition={{ duration: 0.45, ease: "easeOut" }}
+                  className={`absolute top-[40px] z-10 hidden h-[2px] w-10 -translate-y-1/2 rounded-full lg:block ${
+                    isLeft
+                      ? "right-1/2 origin-right bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
+                      : "left-1/2 origin-left bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
+                  } ${
+                    isActive ? "bg-brand-gold" : "bg-brand-gold/30 shadow-none"
+                  }`}
+                />
+
+                {/* ---------------------------------------------------- */}
+                {/* 카드 본체 (모바일: pl-offset, 데스크탑: w-[calc(50%-40px)]) */}
+                {/* ---------------------------------------------------- */}
+                <div
+                  className={`relative w-full pl-[calc(var(--mobile-rail)+var(--mobile-gap))] lg:w-[calc(50%-40px)] lg:pl-0 ${
+                    isLeft ? "lg:mr-[40px]" : "lg:ml-[40px]"
+                  }`}
+                >
+                  {/* 카드 뒤 글로우 */}
                   <motion.div
                     aria-hidden="true"
                     initial={{ opacity: 0 }}
@@ -356,112 +460,123 @@ export default function ConfessionTimelineSection() {
                     className="pointer-events-none absolute -inset-1 -z-10 rounded-[24px] bg-brand-gold/15 blur-xl"
                   />
 
+                  {/* 카드 컨테이너 (위: 고화질 역사 에셋 이미지 / 아래: 메타데이터 및 설명) */}
                   <motion.div
                     variants={cardVariants}
                     initial="inactive"
                     animate={isActive ? "active" : "inactive"}
-                    className={`rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 dark:bg-[#2C1D13] md:p-6 ${
+                    onClick={() =>
+                      isActive && setExpandedIndex(isExpanded ? null : i)
+                    }
+                    className={`group overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 dark:bg-[#2C1D13] ${
                       isActive
                         ? "border-brand-gold/55 shadow-[0_0_35px_rgba(184,144,60,0.18)] hover:shadow-md cursor-pointer"
                         : "border-brand-navy-light/8 dark:border-brand-grey/8"
                     }`}
-                    onClick={() =>
-                      isActive && setExpandedIndex(isExpanded ? null : i)
-                    }
-                >
-                  {/* 카드 상단: 카테고리 뱃지 + 이름 + 우측 톤앤매너 이미지 */}
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span
-                          className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase transition-colors duration-300 ${
+                  >
+                    {/* [카드 상단] 역사 이미지 (성경은 최고 표준 텍스트 배너, 나머지는 상단 이미지) */}
+                    {doc.image ? (
+                      <div className="relative h-48 w-full overflow-hidden bg-[#1A120B] sm:h-56 md:h-60">
+                        <Image
+                          src={doc.image}
+                          alt={doc.name}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 500px"
+                          className={`object-cover object-top transition-all duration-700 ${
                             isActive
-                              ? "bg-brand-gold/10 border border-brand-gold/55 text-brand-gold dark:bg-[#4A3527] dark:text-[#E5D5C5]"
-                              : "bg-brand-navy-light/5 border border-brand-navy-light/10 text-brand-navy-light/50 dark:text-brand-grey/40"
+                              ? "sepia-[0.2] contrast-105 scale-100 group-hover:scale-105"
+                              : "sepia-[0.4] contrast-95 grayscale-[0.2] scale-100"
                           }`}
-                        >
-                          {doc.category}
-                        </span>
-                        {isActive && (
-                          <span
-                            className="text-brand-gold/60 transition-transform duration-300 sm:hidden shrink-0"
-                            style={{
-                              transform: isExpanded
-                                ? "rotate(180deg)"
-                                : "rotate(0deg)",
-                            }}
-                          >
-                            <svg
-                              className="w-4 h-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth="2.5"
-                                d="M19 9l-7 7-7-7"
-                              />
-                            </svg>
-                          </span>
-                        )}
-                      </div>
-                      <h3
-                        className={`text-lg font-extrabold md:text-xl transition-colors duration-300 ${
-                          isActive
-                            ? "text-brand-navy dark:text-brand-grey"
-                            : "text-brand-navy/50 dark:text-brand-grey/50"
-                        }`}
-                      >
-                        {doc.name}
-                      </h3>
-                      <p
-                        className={`text-xs md:text-sm font-medium tracking-wide mt-0.5 transition-colors duration-300 ${
-                          isActive
-                            ? "text-brand-navy-light/60 dark:text-brand-grey/60"
-                            : "text-brand-navy-light/30 dark:text-brand-grey/30"
-                        }`}
-                      >
-                        {doc.nameEng}
-                      </p>
-                    </div>
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
 
-                    {/* 우측 톤앤매너 이미지 프레임 (믿음의 선조들과 동일한 고풍스러운 양피지/성화 스타일) */}
-                    <div className="flex items-center gap-3 shrink-0">
-                      {doc.image && (
-                        <div
-                          className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-all duration-500 shadow-md ${
-                            isActive
-                              ? "border-brand-gold/60 shadow-[0_0_15px_rgba(184,144,60,0.3)] ring-1 ring-brand-gold/40"
-                              : "border-brand-navy-light/10 dark:border-brand-grey/10 opacity-60"
-                          } bg-[#1A120B]`}
-                        >
-                          <Image
-                            src={doc.image}
-                            alt={doc.name}
-                            fill
-                            sizes="(max-width: 640px) 64px, 80px"
-                            className={`object-cover transition-all duration-700 ${
-                              isActive
-                                ? "sepia-[0.25] contrast-105 scale-100"
-                                : "sepia-[0.5] contrast-90 grayscale-[0.3]"
-                            }`}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                        {/* 이미지 상단 카테고리 뱃지 & 연도 */}
+                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                          <span className="inline-block rounded-full bg-black/60 px-3 py-1 text-[10px] font-bold tracking-widest uppercase text-brand-gold backdrop-blur-md border border-brand-gold/40 shadow-sm">
+                            {doc.category}
+                          </span>
+                          <span className="rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-bold text-white/90 backdrop-blur-md border border-white/20">
+                            {doc.yearLabel}
+                          </span>
                         </div>
-                      )}
-                      {isActive && (
+
+                        {/* 이미지 하단에 얹혀진 문서 타이틀 */}
+                        <div className="absolute bottom-3 left-4 right-4 z-10">
+                          <h3 className="text-lg font-extrabold text-white sm:text-xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                            {doc.name}
+                          </h3>
+                          <p className="text-xs font-medium text-brand-gold/90 tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                            {doc.nameEng}
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      /* 성경 카드: 이미지 없이 최고 권위의 골드 그라데이션 타이틀 배너 */
+                      <div className="relative overflow-hidden bg-gradient-to-br from-[#2A1D13] via-[#38261B] to-[#1F140C] p-6 text-white border-b border-brand-gold/30">
+                        <div className="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-brand-gold/10 blur-2xl pointer-events-none" />
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="inline-block rounded-full bg-brand-gold/20 px-3 py-1 text-[10px] font-bold tracking-widest uppercase text-brand-gold border border-brand-gold/50 shadow-sm">
+                            {doc.category}
+                          </span>
+                          <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-white/90 border border-white/20">
+                            {doc.yearLabel}
+                          </span>
+                        </div>
+                        <h3 className="text-xl font-extrabold text-white sm:text-2xl tracking-tight">
+                          {doc.name}
+                        </h3>
+                        <p className="text-xs font-medium text-brand-gold/90 mt-1 tracking-wide">
+                          {doc.nameEng}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* [카드 하단] 첫 메타데이터 및 설명 영역 */}
+                    <div className="p-5 md:p-6">
+                      {/* 메타데이터 그리드 (공의회 / 성격) */}
+                      <div className="mb-4 grid grid-cols-1 gap-2.5 rounded-xl bg-brand-navy-light/5 p-3.5 text-xs dark:bg-white/5 sm:grid-cols-2">
+                        <div>
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-brand-gold/90 mb-0.5">
+                            채택 공의회 / 총회
+                          </span>
+                          <span className="font-medium text-brand-navy dark:text-brand-grey line-clamp-1">
+                            {doc.council}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-brand-gold/90 mb-0.5">
+                            문서의 성격과 의의
+                          </span>
+                          <span className="font-medium text-brand-navy dark:text-brand-grey line-clamp-1">
+                            {doc.nature}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* 한 줄 설명 */}
+                      <p
+                        className={`text-sm leading-relaxed transition-colors duration-300 ${
+                          isActive
+                            ? "text-brand-navy-light dark:text-brand-grey/85"
+                            : "text-brand-navy-light/40 dark:text-brand-grey/40"
+                        }`}
+                      >
+                        {doc.desc}
+                      </p>
+
+                      {/* 더보기 / 접기 토글 힌트 버튼 */}
+                      <div className="mt-4 flex items-center justify-between border-t border-brand-gold/15 pt-3 text-xs">
+                        <span className="font-semibold text-brand-gold/90">
+                          {isExpanded ? "상세 닫기" : "자세히 보기 (구조 및 조항)"}
+                        </span>
                         <span
-                          className="text-brand-gold/60 transition-transform duration-300 hidden sm:inline-block shrink-0"
+                          className="text-brand-gold/80 transition-transform duration-300"
                           style={{
-                            transform: isExpanded
-                              ? "rotate(180deg)"
-                              : "rotate(0deg)",
+                            transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)",
                           }}
                         >
                           <svg
-                            className="w-4 h-4"
+                            className="h-4 w-4"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -474,71 +589,55 @@ export default function ConfessionTimelineSection() {
                             />
                           </svg>
                         </span>
+                      </div>
+
+                      {/* 펼쳐지는 상세 영역 */}
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.35, ease: "easeOut" }}
+                          className="mt-4 space-y-3 border-t border-brand-gold/15 pt-4 text-xs leading-relaxed"
+                        >
+                          {doc.structure && (
+                            <div className="rounded-lg bg-brand-navy-light/5 p-3 dark:bg-white/5">
+                              <span className="block mb-1 font-bold text-brand-gold">
+                                문서 구조 및 체계
+                              </span>
+                              <span className="text-brand-navy-light dark:text-brand-grey/90">
+                                {doc.structure}
+                              </span>
+                            </div>
+                          )}
+                          {doc.significance && (
+                            <div className="rounded-lg bg-brand-navy-light/5 p-3 dark:bg-white/5">
+                              <span className="block mb-1 font-bold text-brand-gold">
+                                신학적 핵심 의의
+                              </span>
+                              <span className="text-brand-navy-light dark:text-brand-grey/90">
+                                {doc.significance}
+                              </span>
+                            </div>
+                          )}
+                          {/* 태그 */}
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {doc.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-full border border-brand-gold/30 bg-brand-gold/10 px-2 py-0.5 text-[10px] text-brand-gold"
+                              >
+                                #{tag}
+                              </span>
+                            ))}
+                          </div>
+                        </motion.div>
                       )}
                     </div>
-                  </div>
-
-                  {/* 한 줄 설명 */}
-                  <p
-                    className={`mt-3 text-sm leading-relaxed transition-colors duration-300 ${
-                      isActive
-                        ? "text-brand-navy-light dark:text-brand-grey/80"
-                        : "text-brand-navy-light/40 dark:text-brand-grey/40"
-                    }`}
-                  >
-                    {doc.desc}
-                  </p>
-
-                  {/* 펼쳐지는 상세 설명 */}
-                  {isExpanded && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="mt-5 pt-5 border-t border-brand-gold/15 space-y-4 text-xs md:text-sm leading-relaxed"
-                    >
-                      {/* 메타데이터 표 스타일 레이아웃 */}
-                      <div data-glass className="relative grid grid-cols-1 md:grid-cols-2 gap-4 bg-brand-beige/40 dark:bg-brand-navy-light/25 p-4 rounded-xl border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
-                        <div>
-                          <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">작성 시기 / 기간</span>
-                          <p className="font-semibold text-brand-navy dark:text-brand-grey mt-0.5">
-                            {doc.period}
-                          </p>
-                        </div>
-                        <div>
-                          <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">작성 주체 (주도 회의)</span>
-                          <p className="font-semibold text-brand-navy dark:text-brand-grey mt-0.5">
-                            {doc.author}
-                          </p>
-                        </div>
-                        <div className="md:col-span-2">
-                          <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">작성 배경</span>
-                          <p className="font-medium text-brand-navy-light dark:text-[#DBCAB9] mt-0.5 break-keep">
-                            {doc.background}
-                          </p>
-                        </div>
-                        <div className="md:col-span-2">
-                          <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">역사적 의의</span>
-                          <p className="font-semibold text-brand-navy dark:text-[#DBCAB9] mt-0.5 break-keep">
-                            {doc.significance}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* 핵심 상세 정보 */}
-                      <div className="pl-1 text-brand-navy-light/95 dark:text-brand-grey/90 font-medium">
-                        <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block mb-1">핵심 내용</span>
-                        <p className="text-sm md:text-base leading-relaxed break-keep">
-                          {doc.detail}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </motion.div>
+                  </motion.div>
+                </div>
               </div>
-            </div>
-          );
+            );
           })}
         </div>
       </div>
