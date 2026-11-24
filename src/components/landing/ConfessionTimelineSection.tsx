@@ -1,13 +1,11 @@
 "use client";
 
-// 신앙고백문서 상세 타임라인 섹션
-// 믿음의 선조들(TheologicalLineageSection)과 동일한 스타일의 세로 연표로 구현되었으며, 
-// 각 신조에 대한 상세 메타데이터(시기, 배경, 작성자, 의의)를 풍성하게 담고 있습니다.
+// 신앙고백문서 타임라인: 스크롤에 따라 빛이 이어지는 세로 연표. 각 카드를 눌러 상세 메타데이터를 펼친다.
 
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { EASE, GlowLine, Reveal, Section, SectionHeader, SpotlightCard } from "./ui";
 
-// ─── 데이터 구조 정의 ──────────────────────────────────────────────────────
 type ConfessionDoc = {
   year: number;
   yearLabel: string;
@@ -159,310 +157,117 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
 // 연도순 정렬
 const SORTED_DOCS = [...CONFESSION_DOCS].sort((a, b) => a.year - b.year);
 
-// ─── 상수 ────────────────────────────────────────────────────────────────
-const NODE_OFFSET_PX = 60;
-const TRACK_TOP_PX = 42;
-const TRACK_BOTTOM_PAD_PX = 24;
+const DETAIL_FIELDS: { key: "period" | "author" | "background" | "significance"; label: string }[] = [
+  { key: "period", label: "작성 시기 / 기간" },
+  { key: "author", label: "작성 주체 (주도 회의)" },
+  { key: "background", label: "작성 배경" },
+  { key: "significance", label: "역사적 의의" },
+];
 
-// ─── 카드 모션 variant ────────────────────────────────────────────────────
-const cardVariants = {
-  inactive: { opacity: 0.45, x: 16, filter: "blur(1.5px)" },
-  active: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.5, ease: [0.25, 1, 0.5, 1] as const },
-  },
-};
-
-// ─── 메인 컴포넌트 ────────────────────────────────────────────────────────
 export default function ConfessionTimelineSection() {
-  const [activeSet, setActiveSet] = useState<Set<number>>(new Set());
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [fillHeight, setFillHeight] = useState(0);
-
-  // 스크롤 진행도 추적
-  const { scrollY } = useScroll();
-
-  const recalc = useCallback(() => {
-    if (!trackRef.current) return;
-    const trackRect = trackRef.current.getBoundingClientRect();
-    const trackTop = trackRect.top + window.scrollY + TRACK_TOP_PX;
-    const viewBottom = window.scrollY + window.innerHeight * 0.72;
-    const raw = viewBottom - trackTop;
-    const trackH =
-      trackRef.current.offsetHeight - TRACK_TOP_PX - TRACK_BOTTOM_PAD_PX;
-    const clamped = Math.min(Math.max(raw, 0), trackH);
-    setFillHeight(clamped);
-
-    // 활성 노드 판별
-    const next = new Set<number>();
-    nodeRefs.current.forEach((el, i) => {
-      if (!el || !trackRef.current) return;
-      const nodeTop =
-        el.offsetTop + NODE_OFFSET_PX - TRACK_TOP_PX;
-      if (clamped >= nodeTop) next.add(i);
-    });
-    setActiveSet(next);
-  }, []);
-
-  useMotionValueEvent(scrollY, "change", recalc);
-
-  useEffect(() => {
-    recalc();
-    window.addEventListener("resize", recalc);
-    return () => window.removeEventListener("resize", recalc);
-  }, [recalc]);
 
   return (
-    <section className="overflow-hidden bg-brand-beige px-6 pt-24 pb-40 dark:bg-[#38261B] md:px-12">
-      <div className="mx-auto max-w-5xl">
-        {/* 헤더 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-20 text-center"
-        >
-          <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
-            Creeds &amp; Confessions
-          </span>
-          <h2 className="mt-2 text-3xl font-bold text-brand-navy dark:text-brand-grey">
-            교회가 사용하는 신앙고백 문서
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-brand-navy-light dark:text-brand-grey/90 md:text-sm">
-            초대교회의 신조부터 종교개혁 시대의 고백서까지,{" "}
-            <br className="hidden md:inline" />
-            믿음의 선조들이 피로써 지키고 전승해 온 신앙의 유산입니다.
-          </p>
-          <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
-        </motion.div>
+    <Section>
+      <SectionHeader
+        eyebrow="Creeds & Confessions"
+        title="교회가 사용하는 신앙고백 문서"
+        desc="초대교회의 신조부터 종교개혁 시대의 고백서까지, 믿음의 선조들이 피로써 지키고 전승해 온 신앙의 유산입니다. 카드를 눌러 작성 배경과 핵심 내용을 확인해 보세요."
+      />
 
-        {/* 타임라인 본체 */}
-        <div
-          ref={trackRef}
-          className="relative"
-          style={
-            {
-              "--rail": "98px",
-              "--gap": "24px",
-              "--node-top": `${NODE_OFFSET_PX}px`,
-            } as React.CSSProperties
-          }
-        >
-          {/* 배경 트랙 (회색 선) */}
-          <div
-            className="absolute left-[calc(var(--rail)-1px)] top-[calc(1.5rem+18px)] w-0.5 bg-brand-navy-light/10 dark:bg-brand-grey/10"
-            style={{
-              height: `calc(100% - ${TRACK_TOP_PX + TRACK_BOTTOM_PAD_PX}px)`,
-            }}
-          />
-          {/* 게이지 채움선 (gold) */}
-          <div
-            className="absolute left-[calc(var(--rail)-1px)] top-[calc(1.5rem+18px)] w-0.5 bg-brand-gold/70 origin-top transition-none"
-            style={{ height: `${fillHeight}px` }}
-          />
+      <div ref={trackRef} className="relative pl-12 md:pl-0">
+        <GlowLine targetRef={trackRef} className="bottom-0 left-4 top-0 md:left-[168px]" />
 
-          {/* 문서 카드 목록 */}
+        <div className="space-y-6 md:space-y-8">
           {SORTED_DOCS.map((doc, i) => {
-            const isActive = activeSet.has(i);
-            const isExpanded = expandedIndex === i;
-
+            const open = openIdx === i;
             return (
-              <div
-                key={`${doc.name}-${i}`}
-                ref={(el) => { nodeRefs.current[i] = el; }}
-                className="relative pb-10 pl-[calc(var(--rail)+var(--gap))]"
-              >
-                {/* 좌측 거터: 연도 */}
-                <div className="absolute left-0 top-[var(--node-top)] flex w-[calc(var(--rail)-24px)] -translate-y-1/2 flex-col items-end pr-1 text-right leading-none">
-                  <span
-                    className={`text-[10px] font-bold tracking-wider transition-colors duration-500 md:text-xs ${
-                      isActive
-                        ? "text-brand-gold/90"
-                        : "text-brand-navy-light/40 dark:text-brand-grey/40"
-                    }`}
-                  >
-                    {doc.yearLabel.includes("A.D.")
-                      ? doc.yearLabel.replace("A.D.", "").trim()
-                      : doc.yearLabel}
+              <Reveal key={doc.name} className="relative md:grid md:grid-cols-[168px_1fr] md:gap-0">
+                {/* 연도 라벨 */}
+                <div className="mb-2 md:mb-0 md:pr-12 md:pt-7 md:text-right">
+                  <span className="font-mono text-xs font-bold tracking-widest text-amber-300 md:text-sm">
+                    {doc.yearLabel}
                   </span>
-                  {doc.yearLabel.includes("A.D.") && (
-                    <span
-                      className={`mt-0.5 text-[9px] font-bold tracking-widest transition-colors duration-500 ${
-                        isActive
-                          ? "text-brand-gold/60"
-                          : "text-brand-navy-light/30 dark:text-brand-grey/30"
-                      }`}
-                    >
-                      A.D.
-                    </span>
-                  )}
                 </div>
-
-                {/* 커넥터 선 (노드 → 카드) */}
-                <div
-                  className={`absolute top-[var(--node-top)] h-px w-[calc(var(--gap)+4px)] -translate-y-1/2 transition-colors duration-500 ${
-                    isActive
-                      ? "bg-brand-gold/60"
-                      : "bg-brand-navy-light/15 dark:bg-brand-grey/15"
+                {/* 노드 */}
+                <span
+                  aria-hidden
+                  className={`absolute -left-8 top-1 z-10 h-3 w-3 -translate-x-1/2 rounded-full border-2 transition-all duration-300 md:left-[168px] md:top-8 ${
+                    open
+                      ? "border-amber-300 bg-amber-300 shadow-[0_0_16px_4px_rgba(251,191,36,0.6)]"
+                      : "border-amber-400/60 bg-[#0B0F17]"
                   }`}
-                  style={{ left: "calc(var(--rail) - 2px)" }}
                 />
-
-                {/* 노드 원 */}
-                <div
-                  className={`absolute top-[var(--node-top)] -translate-y-1/2 transition-all duration-500 ${
-                    isActive ? "scale-110" : "scale-90"
-                  }`}
-                  style={{ left: "calc(var(--rail) - 7px)" }}
-                >
-                  <div
-                    className={`h-3.5 w-3.5 rounded-full border-2 transition-colors duration-500 ${
-                      isActive
-                        ? "border-brand-gold bg-brand-gold shadow-[0_0_8px_rgba(184,144,60,0.5)]"
-                        : "border-brand-navy-light/25 bg-brand-beige dark:border-brand-grey/25 dark:bg-[#38261B]"
-                    }`}
-                  />
-                </div>
-
-                {/* 카드 */}
-                <motion.div
-                  variants={cardVariants}
-                  animate={isActive ? "active" : "inactive"}
-                  className={`rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 dark:bg-[#2C1D13] md:p-6 ${
-                    isActive
-                      ? "border-brand-gold/55 hover:border-brand-gold/40 hover:shadow-md cursor-pointer"
-                      : "border-brand-navy-light/8 dark:border-brand-grey/8"
-                  }`}
-                  onClick={() =>
-                    isActive && setExpandedIndex(isExpanded ? null : i)
-                  }
-                >
-                  {/* 카드 상단: 카테고리 뱃지 + 이름 */}
-                  <div className="flex items-start justify-between gap-3 flex-wrap">
-                    <div className="flex-1 min-w-0">
-                      <span
-                        className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase mb-2 transition-colors duration-300 ${
-                          isActive
-                            ? "bg-brand-gold/10 border border-brand-gold/55 text-brand-gold dark:bg-[#4A3527] dark:text-[#E5D5C5]"
-                            : "bg-brand-navy-light/5 border border-brand-navy-light/10 text-brand-navy-light/50 dark:text-brand-grey/40"
-                        }`}
-                      >
-                        {doc.category}
-                      </span>
-                      <h3
-                        className={`text-lg font-extrabold md:text-xl transition-colors duration-300 ${
-                          isActive
-                            ? "text-brand-navy dark:text-brand-grey"
-                            : "text-brand-navy/50 dark:text-brand-grey/50"
-                        }`}
-                      >
-                        {doc.name}
-                      </h3>
-                      <p
-                        className={`text-xs md:text-sm font-medium tracking-wide mt-0.5 transition-colors duration-300 ${
-                          isActive
-                            ? "text-brand-navy-light/60 dark:text-brand-grey/60"
-                            : "text-brand-navy-light/30 dark:text-brand-grey/30"
-                        }`}
-                      >
-                        {doc.nameEng}
-                      </p>
-                    </div>
-                    {isActive && (
-                      <span
-                        className="text-brand-gold/60 transition-transform duration-300 mt-1 shrink-0"
-                        style={{
-                          transform: isExpanded
-                            ? "rotate(180deg)"
-                            : "rotate(0deg)",
-                        }}
-                      >
-                        <svg
-                          className="w-4 h-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2.5"
-                            d="M19 9l-7 7-7-7"
-                          />
-                        </svg>
-                      </span>
-                    )}
-                  </div>
-
-                  {/* 한 줄 설명 */}
-                  <p
-                    className={`mt-3 text-sm leading-relaxed transition-colors duration-300 ${
-                      isActive
-                        ? "text-brand-navy-light dark:text-brand-grey/80"
-                        : "text-brand-navy-light/40 dark:text-brand-grey/40"
-                    }`}
-                  >
-                    {doc.desc}
-                  </p>
-
-                  {/* 펼쳐지는 상세 설명 */}
-                  {isExpanded && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="mt-5 pt-5 border-t border-brand-gold/15 space-y-4 text-xs md:text-sm leading-relaxed"
+                <div className="md:pl-12">
+                  <SpotlightCard active={open}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIdx(open ? null : i)}
+                      aria-expanded={open}
+                      className="flex w-full items-start justify-between gap-4 p-6 text-left md:p-7"
                     >
-                      {/* 메타데이터 표 스타일 레이아웃 */}
-                      <div data-glass className="relative grid grid-cols-1 md:grid-cols-2 gap-4 bg-brand-beige/40 dark:bg-brand-navy-light/25 p-4 rounded-xl border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
-                        <div>
-                          <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">작성 시기 / 기간</span>
-                          <p className="font-semibold text-brand-navy dark:text-brand-grey mt-0.5">
-                            {doc.period}
-                          </p>
-                        </div>
-                        <div>
-                          <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">작성 주체 (주도 회의)</span>
-                          <p className="font-semibold text-brand-navy dark:text-brand-grey mt-0.5">
-                            {doc.author}
-                          </p>
-                        </div>
-                        <div className="md:col-span-2">
-                          <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">작성 배경</span>
-                          <p className="font-medium text-brand-navy-light dark:text-[#DBCAB9] mt-0.5 break-keep">
-                            {doc.background}
-                          </p>
-                        </div>
-                        <div className="md:col-span-2">
-                          <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block">역사적 의의</span>
-                          <p className="font-semibold text-brand-navy dark:text-[#DBCAB9] mt-0.5 break-keep">
-                            {doc.significance}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* 핵심 상세 정보 */}
-                      <div className="pl-1 text-brand-navy-light/95 dark:text-brand-grey/90 font-medium">
-                        <span className="text-[10px] font-black text-brand-gold uppercase tracking-widest block mb-1">핵심 내용</span>
-                        <p className="text-sm md:text-base leading-relaxed break-keep">
-                          {doc.detail}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </motion.div>
-              </div>
+                      <span className="min-w-0">
+                        <span className="inline-block rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">
+                          {doc.category}
+                        </span>
+                        <span className="mt-3 block break-keep text-xl font-bold tracking-tight text-white md:text-2xl">
+                          {doc.name}
+                        </span>
+                        <span className="mt-1 block text-xs italic text-slate-500">{doc.nameEng}</span>
+                        <span className="mt-3 block break-keep text-sm leading-relaxed text-slate-400">
+                          {doc.desc}
+                        </span>
+                      </span>
+                      <motion.span
+                        animate={{ rotate: open ? 45 : 0 }}
+                        aria-hidden
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-lg leading-none text-amber-300"
+                      >
+                        +
+                      </motion.span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {open && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.45, ease: EASE }}
+                          className="overflow-hidden"
+                        >
+                          <div className="space-y-6 border-t border-white/10 p-6 md:p-7">
+                            <div className="grid gap-5 sm:grid-cols-2">
+                              {DETAIL_FIELDS.map((f) => (
+                                <div key={f.key}>
+                                  <p className="text-[10px] font-black uppercase tracking-widest text-amber-300">
+                                    {f.label}
+                                  </p>
+                                  <p className="mt-1 break-keep text-sm leading-relaxed text-slate-300">
+                                    {doc[f.key]}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                            <div className="rounded-2xl border border-amber-400/15 bg-amber-400/[0.04] p-5">
+                              <p className="mb-1 text-[10px] font-black uppercase tracking-widest text-amber-300">
+                                핵심 내용
+                              </p>
+                              <p className="break-keep text-sm leading-relaxed text-slate-200 md:text-base">
+                                {doc.detail}
+                              </p>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </SpotlightCard>
+                </div>
+              </Reveal>
             );
           })}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,6 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { EASE, Reveal, Section, SectionHeader, SpotlightCard } from "./ui";
+
 
 // ─── 7대 교리 데이터 ────────────────────────────────────────────────────────
 const SEVEN_DOCTRINES = [
@@ -83,104 +86,95 @@ const SEVEN_DOCTRINES = [
   },
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
-
 export default function SevenDoctrinesSection() {
-  return (
-    // 다크 모드에서도 라이트 모드와 동일한 테마(bg-brand-beige)를 항시 유지합니다.
-    <section className="py-24 px-6 bg-brand-beige border-t border-brand-gold/15">
-      <div className="max-w-6xl mx-auto">
-        
-        {/* 섹션 헤더 (언제나 라이트 모드 스타일로 유지) */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          custom={0}
-          viewport={{ once: true, margin: "-80px" }}
-          className="text-center mb-16"
-        >
-          <span className="text-brand-gold text-xs font-bold tracking-widest uppercase">
-            Systematic Theology
-          </span>
-          <h2 className="mt-3 text-3xl md:text-4xl font-bold text-brand-navy leading-tight">
-            개혁주의 7대 교리란 무엇인가요?
-          </h2>
-          <p className="mt-4 text-sm md:text-base text-brand-navy-light max-w-2xl mx-auto leading-relaxed">
-            성경의 풍성한 가르침을 체계화한 7대 교리는 우리 신앙의 단단한 기초입니다.<br className="hidden md:block" />
-            선조들이 목숨 걸고 지키고 계승한 진리의 정수를 한눈에 확인해 보세요.
-          </p>
-        </motion.div>
+  const [idx, setIdx] = useState(0);
+  const doc = SEVEN_DOCTRINES[idx];
 
-        {/* 카드 그리드 레이아웃 (배경 백색으로 항시 고정) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {SEVEN_DOCTRINES.map((doc, i) => (
+  return (
+    <Section tone="alt">
+      <SectionHeader
+        eyebrow="Systematic Theology"
+        title="개혁주의 7대 교리란 무엇인가요?"
+        desc="성경의 풍성한 가르침을 체계화한 7대 교리는 우리 신앙의 단단한 기초입니다. 선조들이 목숨 걸고 지키고 계승한 진리의 정수를 하나씩 눌러 확인해 보세요."
+      />
+
+      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
+        {/* 목록: 모바일은 가로 스크롤 칩, 데스크탑은 sticky 세로 리스트 */}
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 lg:mx-0 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:px-0 lg:pb-0">
+            {SEVEN_DOCTRINES.map((d, i) => (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => setIdx(i)}
+                onMouseEnter={() => setIdx(i)}
+                className={`relative flex shrink-0 items-center gap-4 rounded-2xl border px-5 py-3.5 text-left transition-colors lg:shrink ${
+                  i === idx
+                    ? "border-amber-400/40 text-white"
+                    : "border-white/5 text-slate-400 hover:text-white"
+                }`}
+              >
+                {i === idx && (
+                  <motion.span
+                    layoutId="doctrine-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-2xl bg-gradient-to-r from-amber-400/15 to-transparent"
+                  />
+                )}
+                <span className="relative font-mono text-xs text-amber-300/80">{d.num}</span>
+                <span className="relative whitespace-nowrap text-base font-bold lg:text-lg">{d.title}</span>
+                <span className="relative hidden text-[10px] uppercase tracking-widest text-slate-500 lg:ml-auto lg:block">
+                  {d.eng}
+                </span>
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* 상세 패널 */}
+        <SpotlightCard className="min-h-[460px] p-8 md:p-12" active>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-4 -top-10 select-none font-mono text-[11rem] font-black leading-none text-white/[0.03] md:text-[16rem]"
+          >
+            {doc.num}
+          </span>
+          <AnimatePresence mode="wait">
             <motion.div
               key={doc.id}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              custom={i * 0.08}
-              viewport={{ once: true, margin: "-40px" }}
-              className="bg-white border border-brand-gold/40 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-md hover:border-brand-gold/45 transition-all duration-300 flex flex-col justify-between"
+              initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
+              transition={{ duration: 0.45, ease: EASE }}
+              className="relative"
             >
-              <div className="space-y-5">
-                {/* 카드 상단 헤더 */}
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">{doc.icon}</span>
-                    <div>
-                      <span className="text-brand-gold text-[10px] font-bold tracking-widest uppercase font-mono block leading-none">
-                        No. {doc.num}
-                      </span>
-                      <h3 className="text-lg md:text-xl font-bold text-brand-navy mt-1">
-                        {doc.title}
-                      </h3>
-                    </div>
-                  </div>
-                  <div className="px-2.5 py-0.5 bg-brand-gold/10 border border-brand-gold/40 rounded-full">
-                    <span className="text-[10px] font-bold text-brand-gold tracking-wide">
-                      {doc.tagline}
-                    </span>
-                  </div>
-                </div>
-
-                {/* 영문명 */}
-                <p className="text-xs text-gray-400 font-mono tracking-widest uppercase leading-none">
-                  {doc.eng}
-                </p>
-
-                {/* 요약 */}
-                <p className="text-sm md:text-base font-serif font-semibold italic text-brand-navy leading-relaxed border-l-2 border-brand-gold/55 pl-3">
-                  &ldquo;{doc.summary}&rdquo;
-                </p>
-
-                {/* 세부 내용 */}
-                <p className="text-xs md:text-sm text-gray-500 leading-relaxed">
-                  {doc.description}
-                </p>
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/10 text-3xl">
+                  {doc.icon}
+                </span>
+                <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-bold tracking-wide text-amber-200">
+                  {doc.tagline}
+                </span>
               </div>
-
-              {/* 하단 기여 선조들 */}
-              <div className="mt-6 pt-5 border-t border-brand-gold/10 flex items-center gap-2">
-                <span className="text-xs shrink-0">👴</span>
-                <p className="text-[11px] md:text-xs text-brand-navy-light font-medium leading-tight">
-                  <strong className="text-brand-gold font-bold">계보: </strong>
+              <p className="mt-8 font-mono text-xs uppercase tracking-[0.25em] text-slate-500">{doc.eng}</p>
+              <h3 className="mt-2 text-4xl font-bold tracking-tight text-white md:text-6xl">{doc.title}</h3>
+              <p className="mt-8 break-keep border-l-2 border-amber-400/60 pl-5 font-serif text-lg font-medium italic leading-relaxed text-amber-50 md:text-2xl">
+                &ldquo;{doc.summary}&rdquo;
+              </p>
+              <p className="mt-6 break-keep text-sm leading-relaxed text-slate-400 md:text-base">
+                {doc.description}
+              </p>
+              <div className="mt-8 flex items-center gap-3 border-t border-white/10 pt-6 text-sm">
+                <span className="text-lg">👴</span>
+                <p className="text-slate-400">
+                  <strong className="mr-2 font-bold text-amber-300">계보</strong>
                   {doc.forefathers}
                 </p>
               </div>
             </motion.div>
-          ))}
-        </div>
-        
+          </AnimatePresence>
+        </SpotlightCard>
       </div>
-    </section>
+    </Section>
   );
 }

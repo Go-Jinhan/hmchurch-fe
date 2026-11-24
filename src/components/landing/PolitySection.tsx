@@ -1,15 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "framer-motion";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay, ease: "easeOut" as const },
-  }),
-};
+import { GlowLine, GradientText, Reveal, Section, SectionHeader, SpotlightCard } from "./ui";
 
 // ─── 1. 3대 교회 정치 체제 비교 데이터 (도식화 배제, 텍스트 가독성 중심) ───────────────────
 const POLITY_COMPARISON = [
@@ -97,143 +90,129 @@ const PILLARS = [
   },
 ];
 
-export default function PolitySection() {
+function SubTitle({ num, children }: { num: string; children: React.ReactNode }) {
   return (
-    <section className="py-24 px-6 bg-brand-beige/10 dark:bg-[#120b05] border-t border-brand-gold/55">
-      <div className="max-w-5xl mx-auto">
-        
-        {/* ─── 섹션 헤더 ────────────────────────────────────────────────── */}
-        <div className="text-center mb-20">
-          <span data-glass className="relative text-brand-gold text-[11px] font-bold tracking-[0.2em] uppercase bg-brand-gold/10 px-4 py-1.5 rounded-full border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
-            PRESBYTERIAN POLITY
-          </span>
-          <h2 className="mt-5 text-3xl min-[390px]:text-4xl font-extrabold text-brand-navy dark:text-brand-grey tracking-tight">
-            장로교 정치 질서와 3대 정체 비교
-          </h2>
-          <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto leading-relaxed">
-            성경이 계시한 장로교의 기본 치리 구조와 신학적 특징을 도식 없이 명확한 텍스트와 세밀한 비교표로 확인하실 수 있습니다.
-          </p>
-        </div>
+    <Reveal className="mb-8 flex items-center gap-4 border-b border-white/10 pb-4">
+      <span className="font-mono text-sm text-amber-300">{num}</span>
+      <h3 className="text-xl font-bold tracking-tight text-white md:text-2xl">{children}</h3>
+    </Reveal>
+  );
+}
 
-        {/* ─── 1. 3대 교회 정치 체제 핵심 비교 (도식을 없애고 즉각적 텍스트 그리드로 구성) ─── */}
-        <div className="mb-24">
-          <h3 className="text-lg md:text-xl font-bold text-brand-navy dark:text-brand-grey mb-8 flex items-center gap-2 pb-3 border-b border-brand-gold/15">
-            <span className="text-brand-gold font-mono">01.</span> 3대 교회 정치 체제 본질 비교
-          </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {POLITY_COMPARISON.map((polity) => (
-              <div 
-                key={polity.title}
-                className={`p-6 rounded-2xl border transition-all duration-200 ${
-                  polity.isRecommended 
-                    ? "bg-white dark:bg-[#1f150d] border-brand-gold shadow-md" 
-                    : "bg-white/65 dark:bg-[#1a1208]/45 border-brand-gold/10"
-                }`}
+export default function PolitySection() {
+  const courtsRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <Section tone="alt">
+      <SectionHeader
+        eyebrow="Presbyterian Polity"
+        title={
+          <>
+            장로교 정치 질서와 <GradientText>3대 정체</GradientText> 비교
+          </>
+        }
+        desc="성경이 계시한 장로교의 기본 치리 구조와 신학적 특징을 명확한 비교로 확인하실 수 있습니다."
+      />
+
+      {/* 01. 3대 정체 비교 */}
+      <div className="mb-28">
+        <SubTitle num="01">3대 교회 정치 체제 본질 비교</SubTitle>
+        <div className="grid gap-5 md:grid-cols-3">
+          {POLITY_COMPARISON.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.1} className={p.isRecommended ? "md:-translate-y-4" : ""}>
+              <SpotlightCard
+                active={!!p.isRecommended}
+                className={`h-full p-7 ${p.isRecommended ? "bg-amber-400/[0.05] shadow-[0_0_60px_-20px_rgba(251,191,36,0.5)]" : ""}`}
               >
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="text-2xl">{polity.icon}</span>
-                  <div>
-                    <h4 className="font-extrabold text-brand-navy dark:text-brand-grey text-sm md:text-base leading-tight">
-                      {polity.title}
-                    </h4>
-                    <span className={`text-[10px] font-bold mt-1 inline-block ${polity.isRecommended ? "text-brand-gold" : "text-gray-400"}`}>
-                      {polity.badge}
-                    </span>
+                {p.isRecommended && (
+                  <span className="absolute right-5 top-5 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold text-[#0B0F17]">
+                    성경적
+                  </span>
+                )}
+                <span className="text-3xl">{p.icon}</span>
+                <h4 className="mt-4 break-keep text-lg font-bold leading-tight text-white">{p.title}</h4>
+                <span className={`mt-1 inline-block text-xs font-bold ${p.isRecommended ? "text-amber-300" : "text-slate-500"}`}>
+                  {p.badge}
+                </span>
+                <dl className="mt-6 space-y-4 border-t border-white/10 pt-5 text-sm">
+                  {[
+                    ["🔑 통치 주권자", p.power],
+                    ["🏛️ 조직 구조", p.structure],
+                    ["🛡️ 교리적 평가", p.critique],
+                  ].map(([k, v]) => (
+                    <div key={k}>
+                      <dt className="mb-1 text-xs font-bold text-amber-300/90">{k}</dt>
+                      <dd className="break-keep leading-relaxed text-slate-400">{v}</dd>
+                    </div>
+                  ))}
+                  <div className="rounded-xl bg-white/[0.04] p-3.5">
+                    <dt className="mb-1 text-xs font-bold text-amber-300">👍 주된 장점</dt>
+                    <dd className="break-keep text-xs leading-relaxed text-slate-300">{p.pros}</dd>
                   </div>
-                </div>
-
-                <div className="space-y-3.5 text-xs text-gray-600 dark:text-gray-400 pt-3 border-t border-brand-gold/10">
-                  <div>
-                    <span className="font-bold text-brand-navy dark:text-brand-gold block mb-1">🔑 통치 주권자</span>
-                    <p className="font-light leading-relaxed">{polity.power}</p>
-                  </div>
-                  <div>
-                    <span className="font-bold text-brand-navy dark:text-brand-gold block mb-1">🏛️ 조직 구조</span>
-                    <p className="font-light leading-relaxed">{polity.structure}</p>
-                  </div>
-                  <div>
-                    <span className="font-bold text-brand-navy dark:text-brand-gold block mb-1">🛡️ 교리적 평가</span>
-                    <p className="font-light leading-relaxed text-gray-700 dark:text-gray-300">{polity.critique}</p>
-                  </div>
-                  <div className="p-2.5 bg-brand-gold/5 rounded-lg text-[11px]">
-                    <span className="font-bold text-brand-gold block mb-0.5">👍 주된 장점</span>
-                    <p className="font-light">{polity.pros}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                </dl>
+              </SpotlightCard>
+            </Reveal>
+          ))}
         </div>
-
-        {/* ─── 2. 3단계 치리회 사법 계통 (1심 -> 2심 -> 3심의 명료한 전개) ─── */}
-        <div className="mb-24">
-          <h3 className="text-lg md:text-xl font-bold text-brand-navy dark:text-brand-grey mb-8 flex items-center gap-2 pb-3 border-b border-brand-gold/15">
-            <span className="text-brand-gold font-mono">02.</span> 상향식 연대의 3심제 치리회 계통
-          </h3>
-
-          <div className="flex flex-col gap-5">
-            {COURTS.map((court, i) => (
-              <div 
-                key={court.level}
-                data-glass className="relative bg-[#F1E4D3] dark:bg-[#1a1208]/70 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-6 rounded-2xl flex flex-col md:flex-row gap-4 md:gap-8 items-start md:items-center"
-              >
-                {/* 1심/2심/3심 구분 뱃지 */}
-                <div data-glass className="relative w-12 h-12 shrink-0 rounded-xl bg-brand-gold/12 text-brand-gold flex items-center justify-center font-mono font-black text-xs border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8 shadow-inner">
-                  {court.step}
-                </div>
-
-                {/* 치리회 명칭 */}
-                <div className="md:w-1/4 shrink-0 text-left">
-                  <span className="text-[10px] text-brand-gold font-bold uppercase tracking-wider block">{court.scope}</span>
-                  <h4 className="text-base md:text-lg font-extrabold text-brand-navy dark:text-brand-grey mt-0.5">{court.level}</h4>
-                </div>
-
-                {/* 상세 설명 표 */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 text-xs md:text-sm text-left">
-                  <div className="pl-4 border-l-2 border-brand-gold/55">
-                    <span className="font-semibold text-brand-navy dark:text-brand-gold block mb-1">👥 조직 대표 구성</span>
-                    <p className="text-gray-500 dark:text-gray-400 font-light leading-relaxed">{court.composition}</p>
-                  </div>
-                  <div className="pl-4 border-l-2 border-brand-gold/55">
-                    <span className="font-semibold text-brand-navy dark:text-brand-gold block mb-1">🎯 주요 사역 및 권한</span>
-                    <p className="text-gray-500 dark:text-gray-400 font-light leading-relaxed">{court.duty}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── 3. 장로교 대의정치의 5대 신학 기둥 ─── */}
-        <div>
-          <h3 className="text-lg md:text-xl font-bold text-brand-navy dark:text-brand-grey mb-8 flex items-center gap-2 pb-3 border-b border-brand-gold/15">
-            <span className="text-brand-gold font-mono">03.</span> 장로정치 대의제의 5대 신학적 기둥
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-            {PILLARS.map((pillar, i) => (
-              <div 
-                key={pillar.num}
-                data-glass className="relative bg-[#F1E4D3] dark:bg-[#1a1208]/60 border border-brand-gold/55 ring-1 ring-inset ring-brand-gold/35 backdrop-blur-xl backdrop-saturate-150 dark:border-white/12 dark:ring-white/8 p-5 rounded-xl text-center flex flex-col justify-between"
-              >
-                <div>
-                  <div data-glass className="relative w-8 h-8 rounded-full bg-brand-gold/10 text-brand-gold text-xs font-mono font-bold mx-auto mb-3.5 flex items-center justify-center border border-white/50 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:ring-white/8">
-                    {pillar.num}
-                  </div>
-                  <h4 className="text-xs md:text-sm font-black text-brand-navy dark:text-brand-grey mb-2.5">
-                    {pillar.title}
-                  </h4>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed font-light">
-                    {pillar.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
       </div>
-    </section>
+
+      {/* 02. 3심제 치리회: 스크롤에 따라 이어지는 빛의 라인 */}
+      <div className="mb-28">
+        <SubTitle num="02">상향식 연대의 3심제 치리회 계통</SubTitle>
+        <div ref={courtsRef} className="relative pl-12 md:pl-20">
+          <GlowLine targetRef={courtsRef} className="bottom-4 left-4 top-4 md:left-8" />
+          <div className="space-y-6">
+            {COURTS.map((c, i) => (
+              <Reveal key={c.level} delay={i * 0.05}>
+                <div className="relative">
+                  <span className="absolute -left-[50px] top-7 flex h-9 w-9 items-center justify-center rounded-full border border-amber-400/40 bg-[#0F172A] font-mono text-[11px] font-bold text-amber-300 md:-left-[72px] md:h-12 md:w-12 md:text-xs">
+                    {c.step}
+                  </span>
+                  <SpotlightCard className="p-6 md:p-8">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">{c.scope}</span>
+                    <h4 className="mt-1 text-xl font-bold text-white md:text-2xl">{c.level}</h4>
+                    <div className="mt-5 grid gap-5 text-sm md:grid-cols-2">
+                      <div className="border-l-2 border-amber-400/40 pl-4">
+                        <p className="mb-1 font-semibold text-amber-200">👥 조직 대표 구성</p>
+                        <p className="break-keep leading-relaxed text-slate-400">{c.composition}</p>
+                      </div>
+                      <div className="border-l-2 border-amber-400/40 pl-4">
+                        <p className="mb-1 font-semibold text-amber-200">🎯 주요 사역 및 권한</p>
+                        <p className="break-keep leading-relaxed text-slate-400">{c.duty}</p>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 03. 5대 신학 기둥 */}
+      <div>
+        <SubTitle num="03">장로정치 대의제의 5대 신학적 기둥</SubTitle>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {PILLARS.map((p, i) => (
+            <motion.div
+              key={p.num}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
+              className="h-full"
+            >
+              <SpotlightCard className="h-full rounded-2xl p-5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-400/10 font-serif text-sm font-bold text-amber-200">
+                  {p.num}
+                </span>
+                <h4 className="mt-4 break-keep text-sm font-bold text-white">{p.title}</h4>
+                <p className="mt-2 break-keep text-xs leading-relaxed text-slate-400">{p.desc}</p>
+              </SpotlightCard>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </Section>
   );
 }
