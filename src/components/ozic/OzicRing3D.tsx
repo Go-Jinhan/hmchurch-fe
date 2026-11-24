@@ -125,10 +125,10 @@ export default function OzicRing3D({
       side: THREE.DoubleSide,
     });
 
-    // 링을 레퍼런스 시점처럼 입체감 있게 살짝 기울인 그룹
+    // 링 기본 그룹: 레퍼런스 정면 타원 뫼비우스 시점 그대로 유지
     const tiltGroup = new THREE.Group();
-    tiltGroup.rotation.x = 0.38; // 살짝 위에서 내려다보는 입체 투시각
-    tiltGroup.rotation.z = -0.12;
+    tiltGroup.rotation.x = 0.08; // 미세한 상단 입체감만 유지
+    tiltGroup.rotation.z = 0.0;
     scene.add(tiltGroup);
 
     // 수평 회전 축 (Z축 중심 회전)

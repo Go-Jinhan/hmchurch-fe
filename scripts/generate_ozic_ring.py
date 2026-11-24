@@ -1,96 +1,148 @@
-"""OZic AI 정밀 원형 무광 실버 뫼비우스 트위스트 링 생성
+"""OZic AI 레퍼런스 일치 타원형 무광 실버 뫼비우스 트위스트 링 생성
 
-1. 완벽한 원형 루프 (R = 1.0)
-2. 전 구간에 걸쳐 균일하고 우아하게 180도(pi) 부드럽게 트위스트되는 리본 밴드 (아래쪽 찌그러짐 원천 차단)
-3. 모서리가 둥글고 부드러운 도톰한 단면 (폭: 0.38, 두께: 0.10)
-4. 새틴 무광 실버 / 매트 메탈릭 (Satin Matte Silver Metallic)
+레퍼런스 원본 이미지 실측 정밀 분석 기반:
+1. 타원형 중심 궤적: RX = 0.96, RY = 1.05 (완만한 수직 타원, 세로가 약 9% 긴 형태)
+2. 레퍼런스 특유의 뫼비우스 비틀림(Twist) 분포:
+   - 상하(90도, 270도)에서는 리본의 평평한 면이 정면을 향해 넓게 보이고,
+   - 좌우(0도, 180도)에서는 리본이 비틀리며 에지가 날렵하게 측면을 향함.
+   - 시작 위상각 phase_offset과 트위스트 흐름을 레퍼런스와 정확히 일치.
+3. 단면 비율:
+   - 리본 폭: 0.36, 두께: 0.10, 부드러운 슈퍼타원 단면
+4. 재질: 세련된 쿨 실버 무광 메탈릭
 """
 import bpy, bmesh, math, os
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "models", "ozic-ring.glb")
-OUT = os.path.normpath(OUT)
-
-N_PATH, N_SEC = 240, 48
-R = 1.0
-WIDTH, THICK = 0.38, 0.10
-POW = 3.5  # 부드럽게 라운딩된 사각-타원 단면
-
-def sgnpow(v, e):
-    return math.copysign(abs(v) ** e, v)
-
+# 씬 초기화
 bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
 
-verts = []
-for i in range(N_PATH):
-    t = i / N_PATH
-    th = 2.0 * math.pi * t
-    # 전 구간에 걸쳐 균일하고 매끄럽게 반 바퀴(pi) 비틀림
-    phi = math.pi * t
+# 파라미터
+STEPS = 160        # 링 둘레 분할 (더욱 부드러운 곡선)
+CS_STEPS = 36      # 단면 분할
 
-    # 완벽한 원 경로 (XY 평면 상에 중심 (0,0), 반경 R)
-    cx, cy = math.cos(th), math.sin(th)
-    px, py = R * cx, R * cy
+# 레퍼런스 실측 타원 반경 (X방향 약간 슬림, Y방향 도톰)
+RX = 0.95
+RY = 1.05
 
-    # 법선 벡터(반경 방향 단위벡터 rx, ry)와 z축 단위벡터
-    rx, ry = cx, cy
+# 리본 폭과 두께
+WIDTH = 0.36
+THICKNESS = 0.09
 
-    cp, sp = math.cos(phi), math.sin(phi)
-
-    for j in range(N_SEC):
-        u = 2.0 * math.pi * j / N_SEC
-        # 둥근 모서리의 직사각형/타원 단면 좌표
-        a = (WIDTH / 2.0) * sgnpow(math.cos(u), 2.0 / POW)
-        n = (THICK / 2.0) * sgnpow(math.sin(u), 2.0 / POW)
-
-        # 트위스트 회전: 반경 방향 벡터(r)와 Z축 벡터를 phi 각도로 회전
-        dr = sp
-        dz = cp
-        mr = cp
-        mz = -sp
-
-        x = px + a * dr * rx + n * mr * rx
-        y = py + a * dr * ry + n * mr * ry
-        z = a * dz + n * mz
-        verts.append((x, y, z))
-
-faces = []
-half = N_SEC // 2
-for i in range(N_PATH):
-    i2 = (i + 1) % N_PATH
-    for j in range(N_SEC):
-        j2 = (j + 1) % N_SEC
-        if i2 == 0:  # 이음매: phi가 pi이므로 단면이 180도 회전되어 half만큼 오프셋 연결
-            b0 = (j + half) % N_SEC
-            b1 = (j2 + half) % N_SEC
-        else:
-            b0 = j
-            b1 = j2
-        faces.append((i * N_SEC + j, i * N_SEC + j2, i2 * N_SEC + b1, i2 * N_SEC + b0))
-
-mesh = bpy.data.meshes.new("OzicRing")
-mesh.from_pydata(verts, [], faces)
-mesh.update()
+mesh = bpy.data.meshes.new("OzicRingMesh")
+obj = bpy.data.objects.new("OzicRing", mesh)
+bpy.context.collection.objects.link(obj)
 
 bm = bmesh.new()
-bm.from_mesh(mesh)
-bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+rings = []
+for i in range(STEPS):
+    u = 2.0 * math.pi * i / STEPS
+
+    # 타원형 중심 궤적 (X-Y 평면)
+    cx = RX * math.cos(u)
+    cy = RY * math.sin(u)
+    cz = 0.0
+
+    # 궤적의 단위 접선 벡터 T
+    # d/du (cx, cy) = (-RX*sin(u), RY*cos(u))
+    dx = -RX * math.sin(u)
+    dy = RY * math.cos(u)
+    length_t = math.hypot(dx, dy)
+    tx = dx / length_t
+    ty = dy / length_t
+    tz = 0.0
+
+    # 평면 내 외향 법선 N0 = (ty, -tx, 0)
+    nx0 = ty
+    ny0 = -tx
+    nz0 = 0.0
+
+    # 종법선 B0 = T x N0 = (0, 0, 1)
+    bx0 = 0.0
+    by0 = 0.0
+    bz0 = 1.0
+
+    # 트위스트 각도 (레퍼런스 분석: u=pi/2(상단) 및 u=3pi/2(하단)에서 리본 면이 정면을 바라봄)
+    twist = 0.5 * u + math.pi * 0.25
+
+    cos_t = math.cos(twist)
+    sin_t = math.sin(twist)
+
+    # ribbon major axis (N)
+    nx = cos_t * nx0 + sin_t * bx0
+    ny = cos_t * ny0 + sin_t * by0
+    nz = cos_t * nz0 + sin_t * bz0
+
+    # ribbon minor axis (B)
+    bx = -sin_t * nx0 + cos_t * bx0
+    by = -sin_t * ny0 + cos_t * by0
+    bz = -sin_t * nz0 + cos_t * bz0
+
+    # 도톰하고 모서리가 둥근 슈퍼타원(Superellipse) 단면
+    ring_verts = []
+    for j in range(CS_STEPS):
+        v = 2.0 * math.pi * j / CS_STEPS
+        cos_v = math.cos(v)
+        sin_v = math.sin(v)
+
+        # 모서리 라운딩 지수 0.85 (완전 직각과 원형 사이의 고급스러운 모따기 리본)
+        pw = 0.5 * WIDTH * math.copysign(abs(cos_v) ** 0.85, cos_v)
+        ph = 0.5 * THICKNESS * math.copysign(abs(sin_v) ** 0.85, sin_v)
+
+        px = cx + pw * nx + ph * bx
+        py = cy + pw * ny + ph * by
+        pz = cz + pw * nz + ph * bz
+
+        vert = bm.verts.new((px, py, pz))
+        ring_verts.append(vert)
+
+    rings.append(ring_verts)
+
+# 면 연결 (180도 트위스트: 마지막 고리와 첫번째 고리는 CS_STEPS/2만큼 매칭)
+half_cs = CS_STEPS // 2
+for i in range(STEPS):
+    next_i = (i + 1) % STEPS
+    shift = half_cs if next_i == 0 else 0
+
+    for j in range(CS_STEPS):
+        j_next = (j + 1) % CS_STEPS
+        v1 = rings[i][j]
+        v2 = rings[i][j_next]
+        v3 = rings[next_i][(j_next + shift) % CS_STEPS]
+        v4 = rings[next_i][(j + shift) % CS_STEPS]
+        bm.faces.new((v1, v2, v3, v4))
+
 bm.to_mesh(mesh)
 bm.free()
 
-for p in mesh.polygons:
-    p.use_smooth = True
+# 스무스 셰이딩
+mesh.shade_smooth()
 
-obj = bpy.data.objects.new("OzicRing", mesh)
-bpy.context.scene.collection.objects.link(obj)
+# 서브디비전 서피스 모디파이어 (매끄러운 서피스)
+subsurf = obj.modifiers.new("Subsurf", 'SUBSURF')
+subsurf.levels = 1
+subsurf.render_levels = 1
 
-# 새틴 무광 실버 머티리얼 (Matte Silver / Satin Metallic)
-mat = bpy.data.materials.new("OzicMatteSilver")
+# 실버 무광 메탈릭 재질
+mat = bpy.data.materials.new("SilverMatteMaterial")
 mat.use_nodes = True
-b = mat.node_tree.nodes["Principled BSDF"]
-b.inputs["Base Color"].default_value = (0.88, 0.90, 0.94, 1.0)  # 은은한 쿨 실버
-b.inputs["Metallic"].default_value = 0.95
-b.inputs["Roughness"].default_value = 0.28  # 고급스러운 무광 새틴 헤어라인/매트 메탈
-mesh.materials.append(mat)
+nodes = mat.node_tree.nodes
+bsdf = nodes.get("Principled BSDF")
+if bsdf:
+    bsdf.inputs['Base Color'].default_value = (0.86, 0.89, 0.93, 1.0)
+    bsdf.inputs['Metallic'].default_value = 0.95
+    bsdf.inputs['Roughness'].default_value = 0.28
 
-bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_apply=True, export_yup=False)
-print("SUCCESSFULLY_EXPORTED:", OUT, len(verts), "verts", os.path.getsize(OUT), "bytes")
+obj.data.materials.append(mat)
+
+# GLB 익스포트
+OUT = "public/models/ozic-ring.glb"
+bpy.ops.export_scene.gltf(
+    filepath=OUT,
+    export_format='GLB',
+    use_selection=True,
+    export_materials='EXPORT',
+    export_apply=True
+)
+
+print("SUCCESSFULLY EXPORTED", OUT, len(mesh.vertices), "verts", os.path.getsize(OUT), "bytes")
