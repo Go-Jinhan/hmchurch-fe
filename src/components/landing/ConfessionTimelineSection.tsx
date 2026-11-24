@@ -650,10 +650,10 @@ export default function ConfessionTimelineSection() {
               role="dialog"
               aria-modal="true"
               aria-label={selected.doc.name}
-              className={`relative z-10 flex max-h-[90vh] w-full flex-col gap-6 md:max-h-[85vh] ${
+              className={`relative z-10 flex w-full flex-col ${
                 isApostles
-                  ? "max-w-4xl md:gap-8"
-                  : `max-w-5xl md:items-stretch md:gap-10 ${selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"}`
+                  ? "max-h-[92vh] max-w-4xl gap-3 md:gap-4"
+                  : `max-h-[90vh] max-w-5xl gap-6 md:max-h-[85vh] md:items-stretch md:gap-10 ${selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"}`
               }`}
             >
               <button
@@ -673,7 +673,7 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? 30 : -30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className={`relative shrink-0 ${isApostles ? "h-48 w-full md:h-80" : "h-64 md:h-auto md:min-h-[480px] md:w-[42%]"}`}
+                className={`relative shrink-0 ${isApostles ? "h-36 max-h-[25vh] w-full sm:h-44 md:h-52 lg:h-56" : "h-64 md:h-auto md:min-h-[480px] md:w-[42%]"}`}
               >
                 {/* 이미지 뒤에 고정된 후광 */}
                 <div
@@ -703,14 +703,16 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? -30 : 30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300, delay: 0.05 }}
-                className={`relative min-h-0 ${isApostles ? "w-full overflow-hidden" : "flex-1"}`}
+                className={`relative min-h-0 ${isApostles ? "w-full min-h-0 flex-1 overflow-hidden" : "flex-1"}`}
               >
                 {/* 설명 카드 뒤에 고정된 후광 */}
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/20 via-amber-200/25 to-brand-gold/20 blur-2xl"
                 />
-                <div className="h-full overflow-y-auto overscroll-contain rounded-2xl border border-brand-gold/30 bg-white/95 p-6 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey md:p-8">
+                <div className={`h-full overflow-y-auto overscroll-contain rounded-2xl border border-brand-gold/30 bg-white/95 p-6 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey ${
+                    isApostles ? "p-5 md:p-6 lg:p-7" : "p-6 md:p-8"
+                  }`}>
                   <p className="text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
                   <h3 className="mt-1 text-xl font-extrabold leading-snug">{selected.doc.name}</h3>
                   <p className="mb-4 text-[11px] font-semibold uppercase tracking-wide text-brand-gold/90">
@@ -720,12 +722,16 @@ export default function ConfessionTimelineSection() {
                   “{selected.doc.summary}”
                 </blockquote>
 
-                <p className="mt-5 text-sm leading-relaxed break-keep text-brand-navy-light dark:text-brand-grey/90">
+                <p className={`${isApostles ? "mt-3" : "mt-5"} text-sm leading-relaxed break-keep text-brand-navy-light dark:text-brand-grey/90`}>
                   {selected.doc.desc}
                 </p>
 
-                <div className="mt-5 space-y-3 rounded-xl border border-brand-gold/20 bg-brand-navy-light/5 p-4 dark:bg-white/5">
-                  <div className="border-b border-brand-gold/15 pb-3">
+                <div
+                  className={`rounded-xl border border-brand-gold/20 bg-brand-navy-light/5 dark:bg-white/5 ${
+                    isApostles ? "mt-3 grid grid-cols-1 gap-3 p-3 md:grid-cols-2 md:gap-4" : "mt-5 space-y-3 p-4"
+                  }`}
+                >
+                  <div className={isApostles ? "" : "border-b border-brand-gold/15 pb-3"}>
                     <span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-brand-gold">
                       채택 공의회 / 총회
                     </span>
@@ -739,8 +745,9 @@ export default function ConfessionTimelineSection() {
                   </div>
                 </div>
 
+                <div className={isApostles ? "mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4" : ""}>
                 {selected.doc.structure && (
-                  <div className="mt-4">
+                  <div className={isApostles ? "" : "mt-4"}>
                     <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-brand-gold">
                       문서 구조 및 체계
                     </span>
@@ -750,7 +757,7 @@ export default function ConfessionTimelineSection() {
                   </div>
                 )}
                 {selected.doc.significance && (
-                  <div className="mt-4">
+                  <div className={isApostles ? "" : "mt-4"}>
                     <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-brand-gold">
                       신학적 핵심 의의
                     </span>
@@ -759,8 +766,9 @@ export default function ConfessionTimelineSection() {
                     </p>
                   </div>
                 )}
+                </div>
 
-                <div className="mt-5 flex flex-wrap gap-1.5">
+                <div className={`${isApostles ? "mt-3" : "mt-5"} flex flex-wrap gap-1.5`}>
                   {selected.doc.tags.map((tag) => (
                     <span
                       key={tag}
