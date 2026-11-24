@@ -171,7 +171,7 @@ export default function OzicRing3D({
     // 4. Material: 다크 브러쉬드 티타늄 (헤어라인 이방성 반사 + 웜 브론즈 하이라이트)
     const brushedTexture = createBrushedTitaniumTexture();
     const material = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x5a6068),
+      color: new THREE.Color(0x848a94),
       metalness: 0.98,
       roughness: 0.32,
       roughnessMap: brushedTexture,
@@ -230,18 +230,18 @@ export default function OzicRing3D({
     );
 
     // 5. Lights (웜 브론즈 조명, 딥 티타늄 암부)
-    const ambientLight = new THREE.AmbientLight(0x4a4e55, 1.6);
+    const ambientLight = new THREE.AmbientLight(0x5c626b, 1.8);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffbe85, 4.5);
+    const keyLight = new THREE.DirectionalLight(0xffe5cc, 2.8);
     keyLight.position.set(2.5, 3.5, 3.0);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x8c6b4f, 2.0);
+    const fillLight = new THREE.DirectionalLight(0xdce4ec, 2.8);
     fillLight.position.set(-2.5, -1.0, 2.0);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xffaa5e, 3.5, 8);
+    const rimLight = new THREE.PointLight(0xdce4ec, 2.8, 8);
     rimLight.position.set(0, 2.5, -2.5);
     scene.add(rimLight);
 
@@ -291,10 +291,11 @@ export default function OzicRing3D({
     // 호버 시 Y축으로 부드럽게 가속 회전, 해제 시 가장 가까운 180° 배수(정면)로 감속하며 정렬
     let currentRot = 0;
     let rotationVelocity = 0;
-    const targetFastVelocity = 0.34;
+    const targetFastVelocity = 0.36;
+    const startVelocity = 0.13;
     // 호버 지속 프레임 수: 시동 걸리듯 ease-in으로 서서히 가속
     let hoverFrames = 0;
-    const rampFrames = 70;
+    const rampFrames = 50;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
@@ -302,8 +303,9 @@ export default function OzicRing3D({
       if (isHoveredRef.current) {
         hoverFrames = Math.min(rampFrames, hoverFrames + 1);
         const t = hoverFrames / rampFrames;
-        const target = targetFastVelocity * t * t * t;
-        rotationVelocity += (target - rotationVelocity) * 0.12;
+        const target =
+          startVelocity + (targetFastVelocity - startVelocity) * Math.pow(t, 1.8);
+        rotationVelocity += (target - rotationVelocity) * 0.25;
         currentRot += rotationVelocity;
       } else {
         hoverFrames = 0;
