@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ChevronUp, Moon, RotateCcw, SunMedium, Bug } from "lucide-react";
@@ -406,7 +407,7 @@ export default function Header() {
             })}
           </nav>
 
-          {!pathname?.startsWith("/ozic") && (
+          {pathname === "/landing" && (
             <div className="relative group/ozic-tooltip">
               {/* 툴팁 뱃지 — 헤더가 화면 최상단에 고정돼 있어 버튼 아래쪽으로 노출 */}
               <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 text-[11px] font-semibold text-white dark:text-[#2A1B12] bg-[#583F2F] dark:bg-brand-gold rounded-md opacity-0 -translate-y-1 group-hover/ozic-tooltip:opacity-100 group-hover/ozic-tooltip:translate-y-0 transition-all duration-300 pointer-events-none whitespace-nowrap z-30 shadow-md">
@@ -417,9 +418,19 @@ export default function Header() {
 
               <Link
                 href="/ozic"
-                className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold/45 bg-gradient-to-br from-white/70 via-white/35 to-white/15 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-navy shadow-[0_2px_8px_rgba(88,63,47,0.12)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md transition-all duration-300 hover:border-brand-gold/60 hover:text-brand-gold dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] dark:text-brand-grey dark:ring-white/8 dark:hover:text-brand-gold"
+                className="group/ozic-btn inline-flex items-center gap-2 rounded-full border border-brand-gold/45 bg-gradient-to-br from-white/70 via-white/35 to-white/15 py-1.5 pl-2 pr-4 text-xs font-bold tracking-wide text-brand-navy shadow-[0_2px_8px_rgba(88,63,47,0.12)] ring-1 ring-inset ring-brand-gold/35 backdrop-blur-md transition-all duration-300 hover:border-brand-gold/60 hover:text-brand-gold dark:from-white/14 dark:via-white/6 dark:to-white/[0.03] dark:text-brand-grey dark:ring-white/8 dark:hover:text-brand-gold"
               >
-                OZic AI
+                <span className="inline-block h-6 w-6 shrink-0 [perspective:400px]">
+                  <Image
+                    src="/images/ozic-ring-3d.png"
+                    alt=""
+                    width={24}
+                    height={24}
+                    aria-hidden
+                    className="h-6 w-6 object-contain transition-transform duration-700 ease-in-out [transform-style:preserve-3d] group-hover/ozic-btn:[transform:rotateY(360deg)_rotateZ(15deg)] motion-reduce:transition-none motion-reduce:group-hover/ozic-btn:transform-none"
+                  />
+                </span>
+                <span className="whitespace-nowrap">OZic AI</span>
               </Link>
             </div>
           )}
@@ -613,15 +624,27 @@ export default function Header() {
                     );
                   })}
 
-                  {/* OZic AI 바로가기 */}
-                  <Link
-                    href="/ozic"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    data-glass
-                    className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
-                  >
-                    <span>OZic AI</span>
-                  </Link>
+                  {/* OZic AI 바로가기 (landing 전용 임시 노출) */}
+                  {pathname === "/landing" && (
+                    <Link
+                      href="/ozic"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      data-glass
+                      className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Image
+                          src="/images/ozic-ring-3d.png"
+                          alt=""
+                          width={20}
+                          height={20}
+                          aria-hidden
+                          className="h-5 w-5 object-contain"
+                        />
+                        <span>OZic AI</span>
+                      </span>
+                    </Link>
+                  )}
                 </motion.div>
               </div>
 

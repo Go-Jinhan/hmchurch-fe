@@ -186,7 +186,12 @@ export default function ChatInputMenu({
                           <UserRound className="h-5 w-5" />
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-sm font-bold">답변 눈높이 설정</span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-sm font-bold">답변 눈높이 설정</span>
+                            <span className="rounded-md bg-brand-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light">
+                              Beta
+                            </span>
+                          </div>
                           <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
                             현재: {AGE_TIERS.find((t) => t.id === selectedAge)?.label ?? "일반"}
                           </span>
@@ -307,7 +312,12 @@ export default function ChatInputMenu({
         >
           <div className="flex items-center gap-2.5">
             <UserRound className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
-            <span>답변 눈높이 설정</span>
+            <span className="flex items-center gap-1.5">
+              답변 눈높이 설정
+              <span className="rounded-md bg-brand-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light">
+                Beta
+              </span>
+            </span>
           </div>
           <ChevronRight
             className={`h-4 w-4 transition-transform text-brand-navy-light/50 dark:text-brand-grey/50 ${
