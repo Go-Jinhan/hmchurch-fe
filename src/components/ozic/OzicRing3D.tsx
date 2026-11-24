@@ -319,8 +319,8 @@ export default function OzicRing3D({
       // 마우스 틸트 (이징)
       // 기본 배치: 왼쪽으로 살짝 기울어진 각도
       const baseRotX = 0.15;
-      const baseRotY = -0.09;
-      const baseRotZ = 0.04;
+      const baseRotY = -0.12;
+      const baseRotZ = 0.05;
       const targetX = baseRotX + pointer.y * 0.25;
       const targetY = baseRotY + pointer.x * 0.3;
       const targetZ = baseRotZ - pointer.x * 0.12;
