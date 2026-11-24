@@ -181,10 +181,17 @@ const NODE_OFFSET_PX = 40;
 const TRACK_BOTTOM_PAD_PX = 40;
 
 const cardVariants = {
-  inactive: { opacity: 0.45, y: 16, filter: "blur(1.5px)" },
+  inactive: {
+    opacity: 0.55,
+    y: 16,
+    scale: 0.94,
+    filter: "blur(1px)",
+    transition: { duration: 0.4, ease: [0.25, 1, 0.5, 1] as const },
+  },
   active: {
     opacity: 1,
     y: 0,
+    scale: 1,
     filter: "blur(0px)",
     transition: { duration: 0.5, ease: [0.25, 1, 0.5, 1] as const },
   },
@@ -568,14 +575,16 @@ export default function ConfessionTimelineSection() {
 
                 {/* [데스크탑 전용] 중앙 라인에서 카드로 이어지는 직선 커넥터 */}
                 <motion.div
-                  animate={isHot ? { scaleX: 1, opacity: 0.95 } : { scaleX: 0.4, opacity: 0.3 }}
-                  transition={{ duration: 0.45, ease: "easeOut" }}
+                  animate={isHot ? { scaleX: 1, opacity: 1 } : { scaleX: 0.4, opacity: 0.3 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
                   className={`absolute top-[40px] z-10 hidden h-[2px] w-10 -translate-y-1/2 rounded-full lg:block ${
                     isLeft
-                      ? "right-1/2 origin-right bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
-                      : "left-1/2 origin-left bg-brand-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
+                      ? "right-1/2 origin-right"
+                      : "left-1/2 origin-left"
                   } ${
-                    isHot ? "bg-brand-gold" : "bg-brand-gold/30 shadow-none"
+                    isHot
+                      ? "bg-brand-gold shadow-[0_0_12px_rgba(212,175,55,0.9),0_0_20px_rgba(255,255,255,0.5)]"
+                      : "bg-brand-gold/30 shadow-none"
                   }`}
                 />
 
@@ -583,17 +592,19 @@ export default function ConfessionTimelineSection() {
                 <div
                   onMouseEnter={() => setHoveredIndex(i)}
                   onMouseLeave={() => setHoveredIndex((cur) => (cur === i ? null : cur))}
-                  className={`relative w-full pl-[calc(var(--mobile-rail)+var(--mobile-gap))] lg:w-[calc(50%-40px)] lg:pl-0 ${
-                    isLeft ? "lg:mr-[40px]" : "lg:ml-[40px]"
+                  className={`group/card relative w-full pl-[calc(var(--mobile-rail)+var(--mobile-gap))] lg:w-[calc(50%-40px)] lg:pl-0 ${
+                    isLeft ? "lg:mr-[40px] lg:origin-right" : "lg:ml-[40px] lg:origin-left"
                   }`}
                 >
-                  <motion.div
+                  {/* 비활성화 시에도 호버 시 또는 활성화 시 카드 뒷배경 앰비언트 골드 후광 */}
+                  <div
                     aria-hidden="true"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: isActive ? 1 : isHovered ? 0.8 : 0 }}
-                    transition={{ duration: 0.5 }}
-                    className={`pointer-events-none absolute -inset-1 -z-10 rounded-[24px] blur-xl transition-colors duration-500 ${
-                      isHovered ? "bg-brand-gold/25" : "bg-brand-gold/15"
+                    className={`pointer-events-none absolute -inset-2 -z-10 rounded-[28px] transition-all duration-500 ${
+                      isActive
+                        ? "bg-brand-gold/25 blur-2xl opacity-100"
+                        : isHovered
+                        ? "bg-brand-gold/35 blur-2xl opacity-100 scale-105"
+                        : "bg-transparent blur-xl opacity-0 scale-95"
                     }`}
                   />
 
@@ -601,6 +612,7 @@ export default function ConfessionTimelineSection() {
                     variants={cardVariants}
                     initial="inactive"
                     animate={isActive ? "active" : "inactive"}
+                    whileHover={!isActive ? { scale: 0.97, opacity: 0.9, transition: { duration: 0.25 } } : { scale: 1.02, transition: { duration: 0.25 } }}
                     role="button"
                     tabIndex={0}
                     onClick={() => setSelected({ doc, imageLeft: isLeft })}
@@ -610,9 +622,11 @@ export default function ConfessionTimelineSection() {
                         setSelected({ doc, imageLeft: isLeft });
                       }
                     }}
-                    className={`group cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 hover:scale-[1.02] hover:border-brand-gold dark:bg-[#2C1D13] ${
+                    className={`cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 dark:bg-[#2C1D13] ${
                       isActive
                         ? "border-brand-gold/55 shadow-[0_0_35px_rgba(184,144,60,0.18)] hover:shadow-md"
+                        : isHovered
+                        ? "border-brand-gold/70 shadow-[0_0_25px_rgba(212,175,55,0.3)] dark:border-brand-gold/60"
                         : "border-brand-navy-light/8 dark:border-brand-grey/8"
                     }`}
                   >
