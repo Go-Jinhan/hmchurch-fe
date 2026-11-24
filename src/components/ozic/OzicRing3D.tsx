@@ -317,10 +317,16 @@ export default function OzicRing3D({
       spinGroup.rotation.y = currentRot;
 
       // 마우스 틸트 (이징)
-      const targetX = 0.12 + pointer.y * 0.25;
+      // 기본 배치: 왼쪽 사선 각도
+      const baseRotX = 0.15;
+      const baseRotY = -0.35;
+      const baseRotZ = 0.2;
+      const targetX = baseRotX + pointer.y * 0.25;
+      const targetY = baseRotY + pointer.x * 0.3;
+      const targetZ = baseRotZ - pointer.x * 0.12;
       tiltGroup.rotation.x += (targetX - tiltGroup.rotation.x) * 0.1;
-      tiltGroup.rotation.y += (pointer.x * 0.3 - tiltGroup.rotation.y) * 0.1;
-      tiltGroup.rotation.z += (-pointer.x * 0.12 - tiltGroup.rotation.z) * 0.1;
+      tiltGroup.rotation.y += (targetY - tiltGroup.rotation.y) * 0.1;
+      tiltGroup.rotation.z += (targetZ - tiltGroup.rotation.z) * 0.1;
 
       renderer.render(scene, camera);
     };
