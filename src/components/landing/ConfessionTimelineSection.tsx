@@ -642,17 +642,6 @@ export default function ConfessionTimelineSection() {
               onClick={() => setSelected(null)}
               className="absolute inset-0 cursor-pointer bg-black/75 backdrop-blur-md"
             />
-            {/* 후광: 두 카드 뒤에서 퍼져나가는 골드빛 */}
-            <motion.div
-              aria-hidden
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[70vh] w-[90vw] max-w-5xl -translate-x-1/2 -translate-y-1/2"
-            >
-              <div className="h-full w-full animate-pulse rounded-full bg-gradient-to-r from-brand-gold/30 via-amber-200/25 to-brand-gold/30 blur-3xl" />
-            </motion.div>
             <div
               role="dialog"
               aria-modal="true"
@@ -678,29 +667,24 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? 30 : -30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className="relative h-64 shrink-0 overflow-hidden rounded-2xl border border-brand-gold/40 bg-[#1A120B] shadow-[0_0_40px_rgba(212,175,55,0.25)] md:h-auto md:min-h-[480px] md:w-[42%]"
+                className="relative h-64 shrink-0 md:h-auto md:min-h-[480px] md:w-[42%]"
               >
+                {/* 이미지 뒤에 고정된 후광 */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/20 via-amber-200/25 to-brand-gold/20 blur-2xl"
+                />
                 {selected.doc.image ? (
                   <Image
                     src={selected.doc.image}
                     alt={selected.doc.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 380px"
-                    className="object-contain"
+                    className="object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] drop-shadow-[0_0_25px_rgba(212,175,55,0.35)]"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#2A1D13] via-[#38261B] to-[#1F140C]">
-                    <div className="absolute left-1/2 top-1/3 h-40 w-40 -translate-x-1/2 rounded-full bg-brand-gold/20 blur-3xl" />
-                  </div>
+                  <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/30 blur-3xl" />
                 )}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-5 pt-16 text-white">
-                  <p className="text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
-                  <h3 className="mt-1 text-xl font-extrabold leading-snug">{selected.doc.name}</h3>
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-gold/90">
-                    {selected.doc.nameEng}
-                  </p>
-                  <p className="mt-2 text-[10px] font-bold tracking-widest text-white/70">{selected.doc.category}</p>
-                </div>
               </motion.div>
 
               {/* 상세 정보 영역 (이미지 카드와 분리된 독립 카드) */}
@@ -709,8 +693,19 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? -30 : 30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300, delay: 0.05 }}
-                className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl border border-brand-gold/30 bg-white/95 p-6 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey md:p-8"
+                className="relative min-h-0 flex-1"
               >
+                {/* 설명 카드 뒤에 고정된 후광 */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/20 via-amber-200/25 to-brand-gold/20 blur-2xl"
+                />
+                <div className="h-full overflow-y-auto overscroll-contain rounded-2xl border border-brand-gold/30 bg-white/95 p-6 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey md:p-8">
+                  <p className="text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
+                  <h3 className="mt-1 text-xl font-extrabold leading-snug">{selected.doc.name}</h3>
+                  <p className="mb-4 text-[11px] font-semibold uppercase tracking-wide text-brand-gold/90">
+                    {selected.doc.nameEng}
+                  </p>
                 <blockquote className="border-l-4 border-brand-gold bg-brand-gold/10 px-4 py-3 text-sm font-bold leading-relaxed break-keep">
                   “{selected.doc.summary}”
                 </blockquote>
@@ -764,6 +759,7 @@ export default function ConfessionTimelineSection() {
                       #{tag}
                     </span>
                   ))}
+                </div>
                 </div>
               </motion.div>
             </div>
