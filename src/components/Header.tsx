@@ -16,6 +16,11 @@ import {
 import ChannelIcon from "@/components/ChannelIcon";
 import { DesktopAuth, MobileAuth } from "@/components/auth/HeaderAuth";
 import { useTheme } from "@/hooks/useTheme";
+import dynamic from "next/dynamic";
+
+const OzicRing3D = dynamic(() => import("@/components/ozic/OzicRing3D"), {
+  ssr: false,
+});
 
 const NAV_ITEMS = [
   {
