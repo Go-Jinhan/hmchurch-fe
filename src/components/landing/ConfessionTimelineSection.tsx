@@ -413,8 +413,18 @@ export default function ConfessionTimelineSection() {
             </AnimatePresence>
           </motion.div>
 
-          {/* 성경 카드 하단 중앙 → 타임라인 레일로 이어지는 연결선 + 핀 */}
+          {/* 성경 카드 하단 중앙 → 타임라인 레일로 이어지는 연결선 */}
           <div className="relative h-12">
+            {/* 배경 레일 가이드선 */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[var(--mobile-rail)] top-0 h-full w-2 -translate-x-1/2 rounded-full border border-white/20 bg-brand-gold/15 shadow-[0_0_15px_rgba(212,175,55,0.15)] lg:hidden"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute left-1/2 top-0 hidden h-full w-2 -translate-x-1/2 rounded-full border border-white/20 bg-brand-gold/15 shadow-[0_0_15px_rgba(212,175,55,0.15)] lg:block"
+            />
+            {/* 활성화 골드 글로우 레일 */}
             <div className="absolute left-[var(--mobile-rail)] top-0 flex h-full -translate-x-1/2 flex-col items-center lg:left-1/2">
               <div className="w-2.5 flex-1 rounded-full border border-white/70 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)] dark:border-white/30" />
             </div>
@@ -422,7 +432,7 @@ export default function ConfessionTimelineSection() {
         </div>
 
         {/* 타임라인 본체 */}
-        <div ref={trackRef} className="relative" style={RAIL_VARS}>
+        <div ref={trackRef} className="relative -mt-1" style={RAIL_VARS}>
           {/* 모바일 좌측 레일 (< lg) */}
           <div
             aria-hidden="true"
