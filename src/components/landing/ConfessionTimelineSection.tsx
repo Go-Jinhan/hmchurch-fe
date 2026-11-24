@@ -438,6 +438,17 @@ export default function ConfessionTimelineSection() {
 
         {/* 타임라인 본체 */}
         <div ref={trackRef} className="relative -mt-1" style={RAIL_VARS}>
+          {/* 중앙 레일 SVG 그라디언트 정의 (믿음의 선조들과 동일한 골드 발광) */}
+          <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
+            <defs>
+              <linearGradient id="confession-connector-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FFA834" stopOpacity="1" />
+                <stop offset="50%" stopColor="#FFE8B5" stopOpacity="1" />
+                <stop offset="100%" stopColor="#D4AF37" stopOpacity="1" />
+              </linearGradient>
+            </defs>
+          </svg>
+
           {/* 모바일 좌측 레일 (< lg) */}
           <div
             aria-hidden="true"
@@ -613,11 +624,11 @@ export default function ConfessionTimelineSection() {
                       }
                     }}
                     className={`cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 ease-out hover:scale-[1.025] hover:-translate-y-1 dark:bg-[#2C1D13] ${
-                      isActive
-                        ? "border-brand-gold/60 shadow-[0_0_35px_rgba(184,144,60,0.22)]"
-                        : isHovered
-                        ? "border-brand-gold shadow-[0_0_25px_rgba(212,175,55,0.35)] dark:border-brand-gold/80"
-                        : "border-brand-navy-light/10 dark:border-brand-grey/10"
+                      isHovered
+                        ? "border-2 border-[#FFA834] shadow-[0_0_28px_rgba(255,168,52,0.45)] dark:shadow-[0_0_35px_rgba(255,168,52,0.4)]"
+                        : isActive
+                        ? "border-2 border-brand-gold/70 shadow-[0_0_20px_rgba(184,144,60,0.25)]"
+                        : "border border-brand-navy-light/10 dark:border-brand-grey/10"
                     }`}
                   >
                     {/* [1. 카드 상단] 선명한 역사 에셋 이미지 (오버레이 없이 순수 이미지 전면 노출) */}
