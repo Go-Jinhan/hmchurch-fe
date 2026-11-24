@@ -427,7 +427,7 @@ export default function Header() {
                     width={24}
                     height={24}
                     aria-hidden
-                    className="h-6 w-6 object-contain transition-transform duration-700 ease-in-out [transform-style:preserve-3d] group-hover/ozic-btn:[transform:rotateY(360deg)_rotateZ(15deg)] motion-reduce:transition-none motion-reduce:group-hover/ozic-btn:transform-none"
+                    className="h-6 w-6 object-contain transition-transform duration-700 ease-in-out [transform-style:preserve-3d] group-hover/ozic-btn:[transform:rotateY(180deg)] motion-reduce:transition-none motion-reduce:group-hover/ozic-btn:transform-none"
                   />
                 </span>
                 <span className="whitespace-nowrap">OZic AI</span>
