@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 interface OzicRing3DProps {
   size?: number;
+  className?: string;
   interactive?: boolean;
   hovered?: boolean;
   /** true면 부모 크기에 꽉 차게 렌더링 (대형 쇼케이스용) */
@@ -97,6 +98,7 @@ function createBrushedTitaniumTexture(): THREE.CanvasTexture {
 
 export default function OzicRing3D({
   size = 40,
+  className = "",
   interactive = true,
   hovered = false,
   fill = false,
@@ -294,14 +296,14 @@ export default function OzicRing3D({
     }
 
     // 7. 애니메이션 루프
-    // 호버 시 Y축으로 부드럽게 가속 회전, 해제 시 가장 가까운 180° 배수(정면)로 감속하며 정렬
+    // 호버 시 빠른 가속 회전, 호버 해제 시 autoRotateSpeed(기본 천천히 회전) 또는 정지
     let currentRot = 0;
     let rotationVelocity = 0;
-    const targetFastVelocity = 0.48;
+    const targetFastVelocity = fastRotateSpeed > 0 ? fastRotateSpeed * 0.1 : 0.48;
     const startVelocity = 0.13;
-    // 호버 지속 프레임 수: 시동 걸리듯 ease-in으로 서서히 가속
+    const idleVelocity = autoRotateSpeed > 0 ? autoRotateSpeed * 0.025 : 0;
     let hoverFrames = 0;
-    const rampFrames = 50;
+    const rampFrames = 40;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
@@ -312,6 +314,10 @@ export default function OzicRing3D({
         const target =
           startVelocity + (targetFastVelocity - startVelocity) * Math.pow(t, 1.8);
         rotationVelocity += (target - rotationVelocity) * 0.25;
+        currentRot += rotationVelocity;
+      } else if (idleVelocity > 0) {
+        hoverFrames = 0;
+        rotationVelocity += (idleVelocity - rotationVelocity) * 0.1;
         currentRot += rotationVelocity;
       } else {
         hoverFrames = 0;

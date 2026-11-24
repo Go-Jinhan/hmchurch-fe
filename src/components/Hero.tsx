@@ -155,8 +155,25 @@ export default function Hero() {
         {/* 히어로 콘텐츠 (스크롤을 내릴 때 비로소 서서히 페이드인되어 올라옴) */}
         <motion.div
           style={{ y: yText, opacity: opacityText }}
-          className="relative z-10 text-center px-6 max-w-4xl flex flex-col items-center gap-6"
+          className="relative z-10 text-center px-6 max-w-4xl flex flex-col items-center gap-5 sm:gap-6"
         >
+          {/* 메인 텍스트 위쪽 3D 뫼비우스 링 (평소 천천히 회전, 호버 시 빠르게 가속 회전) */}
+          <Link
+            href="/landing"
+            className="relative group cursor-pointer inline-flex items-center justify-center focus:outline-none -mb-1 sm:-mb-2"
+            title="OZic AI & 바른 신앙의 유산 알아보기"
+          >
+            {/* 링 주변의 부드러운 앰비언트 골드 광채 */}
+            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-gold/30 via-amber-200/20 to-transparent blur-2xl group-hover:scale-125 transition-transform duration-700 pointer-events-none" />
+            <OzicRing3D
+              size={120}
+              interactive={true}
+              autoRotateSpeed={0.5}
+              fastRotateSpeed={4.5}
+              className="drop-shadow-[0_10px_25px_rgba(88,63,47,0.22)] dark:drop-shadow-[0_12px_30px_rgba(200,165,90,0.3)] transition-transform duration-300 group-hover:scale-110"
+            />
+          </Link>
+
           <span className="text-[#9E6F48] dark:text-[#9E6F48] font-bold tracking-widest text-sm md:text-base uppercase">
             성경을 배우고, 성경대로 예배하는 교회
           </span>
