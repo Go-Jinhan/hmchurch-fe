@@ -29,7 +29,6 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 0,
     yearLabel: "초대교회",
-    image: "/images/confessions/bible.jpg",
     name: "성경",
     nameEng: "Holy Scripture",
     category: "최고 표준",
@@ -85,6 +84,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 451,
     yearLabel: "A.D. 451",
+    image: "/images/confessions/chalcedon.jpg",
     name: "칼케돈 신조",
     nameEng: "Chalcedonian Creed",
     category: "공의회 신조",
@@ -126,6 +126,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 1647,
     yearLabel: "A.D. 1647",
+    image: "/images/confessions/westminster-confession.jpg",
     name: "웨스트민스터 신앙고백서",
     nameEng: "Westminster Confession of Faith",
     category: "장로교 표준 문서",
@@ -139,6 +140,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 1648,
     yearLabel: "A.D. 1648",
+    image: "/images/confessions/westminster-catechism.jpg",
     name: "대요리문답 · 소요리문답",
     nameEng: "Larger & Shorter Catechisms",
     category: "장로교 표준 문서",
@@ -152,6 +154,7 @@ const CONFESSION_DOCS: ConfessionDoc[] = [
   {
     year: 1645,
     yearLabel: "A.D. 1645-48",
+    image: "/images/confessions/westminster-directory.jpg",
     name: "예배모범 · 정치모범",
     nameEng: "Directory for Worship & Form of Government",
     category: "장로교 표준 문서",
