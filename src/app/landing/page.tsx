@@ -103,6 +103,12 @@ function NarrativeBridge({ text, subText }: { text: string; subText?: string }) 
 }
 
 // ─── 메인 컴포넌트 ────────────────────────────────────────────────────────
+import dynamic from "next/dynamic";
+
+const OzicRing3D = dynamic(() => import("@/components/ozic/OzicRing3D"), {
+  ssr: false,
+});
+
 export default function LandingPage() {
   const [selectedFaq, setSelectedFaq] = useState<CafeFaqItem | null>(null);
 
