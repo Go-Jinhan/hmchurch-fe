@@ -11,83 +11,46 @@ interface OzicRing3DProps {
 }
 
 /**
- * 뫼비우스의 띠(Mobius Strip / Twisted Ribbon) 커스텀 지오메트리 생성 함수
- * @param radius 중심 반경
- * @param width 리본 너비
- * @param thickness 입체감을 위한 리본 두께
- * @param segmentsU 원주 방향 분할 수
- * @param segmentsV 단면 방향 분할 수
+ * 고광택 메탈릭 골드 반사를 위한 스튜디오 환경맵(HDRI 유사) 캔버스 텍스처 생성
  */
-function createMobiusRibbonGeometry(
-  radius = 0.85,
-  width = 0.32,
-  thickness = 0.08,
-  segmentsU = 120,
-  segmentsV = 16
-): THREE.BufferGeometry {
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const uvs: number[] = [];
-  const indices: number[] = [];
+function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  pmremGenerator.compileEquirectangularShader();
 
-  for (let i = 0; i <= segmentsU; i++) {
-    const u = (i / segmentsU) * Math.PI * 2;
-    const twist = u / 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
 
-    const cx = radius * Math.cos(u);
-    const cy = radius * Math.sin(u);
-    const cz = 0;
+  if (ctx) {
+    // 1. 베이스 앰비언트 그라데이션 (스튜디오 룸 리플렉션)
+    const grad = ctx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, "#ffffff");
+    grad.addColorStop(0.15, "#fff5e0");
+    grad.addColorStop(0.4, "#d49c42");
+    grad.addColorStop(0.65, "#543610");
+    grad.addColorStop(1, "#0d0803");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 512, 256);
 
-    const cosU = Math.cos(u);
-    const sinU = Math.sin(u);
-    const cosT = Math.cos(twist);
-    const sinT = Math.sin(twist);
+    // 2. 강렬한 메탈 스펙큘러 하이라이트 소프트박스 조명
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(80, 20, 110, 150);
+    ctx.fillRect(320, 30, 90, 130);
 
-    const wx = -sinT * cosU;
-    const wy = -sinT * sinU;
-    const wz = cosT;
-
-    const tx = cosT * cosU;
-    const ty = cosT * sinU;
-    const tz = sinT;
-
-    for (let j = 0; j <= segmentsV; j++) {
-      const v = (j / segmentsV - 0.5) * width;
-      const h = Math.sin((j / segmentsV) * Math.PI) * thickness;
-
-      const px = cx + v * wx + h * tx;
-      const py = cy + v * wy + h * ty;
-      const pz = cz + v * wz + h * tz;
-
-      positions.push(px, py, pz);
-
-      normals.push(tx, ty, tz);
-      uvs.push(i / segmentsU, j / segmentsV);
-    }
+    // 3. 골드 보조 반사광
+    ctx.fillStyle = "#ffe8bf";
+    ctx.fillRect(210, 10, 70, 160);
   }
 
-  const stride = segmentsV + 1;
-  for (let i = 0; i < segmentsU; i++) {
-    for (let j = 0; j < segmentsV; j++) {
-      const a = i * stride + j;
-      const b = (i + 1) * stride + j;
-      const c = (i + 1) * stride + (j + 1);
-      const d = i * stride + (j + 1);
+  const canvasTexture = new THREE.CanvasTexture(canvas);
+  canvasTexture.mapping = THREE.EquirectangularReflectionMapping;
+  const renderTarget = pmremGenerator.fromEquirectangular(canvasTexture);
 
-      indices.push(a, b, d);
-      indices.push(b, c, d);
-      indices.push(d, b, a);
-      indices.push(d, c, b);
-    }
-  }
+  canvasTexture.dispose();
+  pmremGenerator.dispose();
 
-  const geom = new THREE.BufferGeometry();
-  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geom.setIndex(indices);
-  geom.computeVertexNormals();
-  return geom;
+  return renderTarget.texture;
 }
 
 export default function OzicRing3D({
@@ -100,7 +63,6 @@ export default function OzicRing3D({
   const [mounted, setMounted] = useState(false);
   const isHoveredRef = useRef(false);
 
-  // 외부에서 hovered prop이 전달되면 이를 우선 반영
   useEffect(() => {
     if (typeof hovered === "boolean") {
       isHoveredRef.current = hovered;
@@ -119,8 +81,8 @@ export default function OzicRing3D({
 
     // 1. Scene & Camera
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.set(0, 0, 3.2);
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(0, 0, 3.4);
 
     // 2. Renderer
     let renderer: THREE.WebGLRenderer;
@@ -133,7 +95,7 @@ export default function OzicRing3D({
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(size, size);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.2;
+      renderer.toneMappingExposure = 1.35;
     } catch (err) {
       console.warn("WebGL initialization failed for OzicRing3D:", err);
       return;
@@ -141,36 +103,47 @@ export default function OzicRing3D({
 
     container.appendChild(renderer.domElement);
 
-    // 3. Geometry & Material (트위스트 뫼비우스의 띠 링)
-    const geometry = createMobiusRibbonGeometry(0.85, 0.32, 0.08, 120, 16);
-    const material = new THREE.MeshStandardMaterial({
-      color: 0xe2ba82, // 샴페인 골드
-      metalness: 0.9,
-      roughness: 0.18,
-      side: THREE.DoubleSide,
+    // 3. 스튜디오 환경맵 (진짜 거울 같은 메탈릭 반사 생성)
+    const envMap = createStudioEnvMap(renderer);
+    scene.environment = envMap;
+
+    // 4. Geometry & Material (원작의 매끄럽고 묵직한 솔리드 골드 메탈 링)
+    // radius: 0.82, tube: 0.22, radialSegments: 36, tubularSegments: 120
+    const geometry = new THREE.TorusGeometry(0.82, 0.22, 36, 120);
+    const material = new THREE.MeshPhysicalMaterial({
+      color: 0xf6c874, // 따뜻한 리퀴드 샴페인 골드
+      metalness: 0.98, // 완전 금속 질감
+      roughness: 0.08, // 극도로 매끄러운 고광택 크롬 반사
+      clearcoat: 0.4,
+      clearcoatRoughness: 0.05,
+      reflectivity: 1.0,
+      envMap: envMap,
+      envMapIntensity: 1.5,
     });
 
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.rotation.x = 0.35;
+    // 사선으로 자연스럽게 기울여 입체감과 깊이감 표현
+    mesh.rotation.x = 0.42;
+    mesh.rotation.z = -0.15;
     scene.add(mesh);
 
-    // 4. Lights (3점 조명 + 포인트 광원)
-    const ambientLight = new THREE.AmbientLight(0xfff5ea, 1.2);
+    // 5. Lights (하이라이트 및 금속 음영 강조)
+    const ambientLight = new THREE.AmbientLight(0xfff7ed, 1.0);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffeedd, 3.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
     keyLight.position.set(2.5, 3.5, 3.0);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xddeeff, 1.6);
-    fillLight.position.set(-2.5, -1.5, 2.0);
+    const fillLight = new THREE.DirectionalLight(0xffdfa8, 1.8);
+    fillLight.position.set(-2.5, -1.0, 2.0);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xffffff, 2.5, 10);
+    const rimLight = new THREE.PointLight(0xffffff, 2.5, 8);
     rimLight.position.set(0, 2.5, -2.5);
     scene.add(rimLight);
 
-    // 5. 호버 인터랙션 이벤트 바인딩
+    // 6. 호버 인터랙션 이벤트 바인딩
     let cleanupListeners: (() => void) | undefined;
     if (interactive) {
       const parentButton =
@@ -198,10 +171,10 @@ export default function OzicRing3D({
       };
     }
 
-    // 6. 애니메이션 렌더 루프 (호버 시 연속 회전, 마우스 떼면 부드럽게 정지)
+    // 7. 애니메이션 루프 (호버 시 부드럽게 연속 회전, 마우스 떼면 서서히 정지)
     let currentRotY = 0;
     let rotationVelocity = 0;
-    const maxVelocity = 0.055; // 호버 시 연속 회전 속도
+    const maxVelocity = 0.05;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
@@ -220,12 +193,13 @@ export default function OzicRing3D({
 
     animate();
 
-    // 7. Cleanup
+    // 8. Cleanup
     return () => {
       cancelAnimationFrame(animationFrameId);
       if (cleanupListeners) cleanupListeners();
       geometry.dispose();
       material.dispose();
+      envMap.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
