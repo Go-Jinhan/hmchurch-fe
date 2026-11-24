@@ -100,7 +100,7 @@ export default function OzicRing3D({
   size = 40,
   className = "",
   interactive = true,
-  hovered = false,
+  hovered,
   fill = false,
   autoRotateSpeed = 0,
   fastRotateSpeed = 4.5,
@@ -109,7 +109,7 @@ export default function OzicRing3D({
   const [mounted, setMounted] = useState(false);
   const isHoveredRef = useRef(false);
 
-  // 외부 제어 hovered prop 지옐
+  // 외부 제어 hovered prop 지원 (hovered prop이 명시적으로 전달된 경우에만 외부 제어 모드로 동작)
   const controlledRef = useRef(false);
   controlledRef.current = typeof hovered === "boolean";
 
