@@ -642,15 +642,22 @@ export default function ConfessionTimelineSection() {
               onClick={() => setSelected(null)}
               className="absolute inset-0 cursor-pointer bg-black/75 backdrop-blur-md"
             />
+            {/* 후광: 두 카드 뒤에서 퍼져나가는 골드빛 */}
             <motion.div
+              aria-hidden
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[70vh] w-[90vw] max-w-5xl -translate-x-1/2 -translate-y-1/2"
+            >
+              <div className="h-full w-full animate-pulse rounded-full bg-gradient-to-r from-brand-gold/30 via-amber-200/25 to-brand-gold/30 blur-3xl" />
+            </motion.div>
+            <div
               role="dialog"
               aria-modal="true"
               aria-label={selected.doc.name}
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ type: "spring", duration: 0.4 }}
-              className={`relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-[#2C1D13] ${
+              className={`relative z-10 flex max-h-[90vh] w-full max-w-5xl flex-col gap-4 md:max-h-[85vh] md:items-stretch md:gap-8 ${
                 selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"
               }`}
             >
@@ -658,7 +665,7 @@ export default function ConfessionTimelineSection() {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="닫기"
-                className="absolute right-4 top-4 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/40 text-white backdrop-blur-md transition-colors hover:bg-brand-gold/85"
+                className="absolute -top-3 right-0 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/40 text-white backdrop-blur-md transition-colors hover:bg-brand-gold/85"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -666,7 +673,13 @@ export default function ConfessionTimelineSection() {
               </button>
 
               {/* 이미지 영역 (전체가 보이도록 contain) */}
-              <div className="relative h-72 shrink-0 overflow-hidden bg-[#1A120B] md:h-auto md:min-h-[480px] md:w-[42%]">
+              <motion.div
+                initial={{ x: selected.imageLeft ? 30 : -30, opacity: 0, scale: 0.95 }}
+                animate={{ x: 0, opacity: 1, scale: 1 }}
+                exit={{ x: selected.imageLeft ? 30 : -30, opacity: 0, scale: 0.95 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                className="relative h-64 shrink-0 overflow-hidden rounded-2xl border border-brand-gold/40 bg-[#1A120B] shadow-[0_0_40px_rgba(212,175,55,0.25)] md:h-auto md:min-h-[480px] md:w-[42%]"
+              >
                 {selected.doc.image ? (
                   <Image
                     src={selected.doc.image}
@@ -688,10 +701,16 @@ export default function ConfessionTimelineSection() {
                   </p>
                   <p className="mt-2 text-[10px] font-bold tracking-widest text-white/70">{selected.doc.category}</p>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* 상세 정보 영역 */}
-              <div className="flex-1 overflow-y-auto overscroll-contain p-6 text-brand-navy dark:text-brand-grey md:p-8">
+              {/* 상세 정보 영역 (이미지 카드와 분리된 독립 카드) */}
+              <motion.div
+                initial={{ x: selected.imageLeft ? -30 : 30, opacity: 0, scale: 0.95 }}
+                animate={{ x: 0, opacity: 1, scale: 1 }}
+                exit={{ x: selected.imageLeft ? -30 : 30, opacity: 0, scale: 0.95 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300, delay: 0.05 }}
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl border border-brand-gold/30 bg-white/95 p-6 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey md:p-8"
+              >
                 <blockquote className="border-l-4 border-brand-gold bg-brand-gold/10 px-4 py-3 text-sm font-bold leading-relaxed break-keep">
                   “{selected.doc.summary}”
                 </blockquote>
@@ -746,8 +765,8 @@ export default function ConfessionTimelineSection() {
                     </span>
                   ))}
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
         )}
       </AnimatePresence>
