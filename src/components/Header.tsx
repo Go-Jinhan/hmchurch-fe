@@ -626,7 +626,8 @@ export default function Header() {
                     <Link
                       href="/ozic"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="w-full flex items-center justify-center py-2.5 text-brand-navy dark:text-brand-grey hover:text-brand-gold dark:hover:text-brand-gold font-bold text-[11px] tracking-wider transition-colors duration-300"
+                      data-glass
+                      className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
                     >
                       <span className="inline-flex items-center gap-2">
                         {pathname?.startsWith("/landing") && <OzicRing3D size={20} />}
