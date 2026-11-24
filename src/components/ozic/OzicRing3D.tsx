@@ -140,9 +140,9 @@ export default function OzicRing3D({
 
     // 4. Material: 웜 샴페인 메탈릭 (갈색 조명을 머금는 새틴 메탈)
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xecd8c6, // 갈색 조명을 머금는 웜 샴페인 실버
-      metalness: 0.95, // 금속 질감 유지
-      roughness: 0.28, // 부드럽고 묵직한 무광 새틴 반사
+      color: new THREE.Color(0xc5c9ce), // 중립 무광 그레이
+      metalness: 0.6, // 세미매트 메탈
+      roughness: 0.42, // 무광 서페이스
       clearcoat: 0.15, // 은은한 코팅감
       clearcoatRoughness: 0.35,
       envMap: envMap,
@@ -196,18 +196,18 @@ export default function OzicRing3D({
     );
 
     // 5. Lights (웜 브라운/앰버 조명)
-    const ambientLight = new THREE.AmbientLight(0xecd9c6, 1.2);
+    const ambientLight = new THREE.AmbientLight(0x999999, 1.2);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xf4b282, 3.5);
+    const keyLight = new THREE.DirectionalLight(0xd49b6a, 3.5);
     keyLight.position.set(2.5, 3.5, 3.0);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xa07855, 1.8);
+    const fillLight = new THREE.DirectionalLight(0x9a6538, 1.8);
     fillLight.position.set(-2.5, -1.0, 2.0);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xd98e55, 2.5, 8);
+    const rimLight = new THREE.PointLight(0xd97706, 2.5, 8);
     rimLight.position.set(0, 2.5, -2.5);
     scene.add(rimLight);
 

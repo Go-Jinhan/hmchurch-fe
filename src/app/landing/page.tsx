@@ -118,11 +118,9 @@ export default function LandingPage() {
       {/* 1. 히어로 */}
       <LandingHero />
 
-      {/* 1-1. OZic 3D 링 쇼케이스 (섹터 호버 시 회전) */}
+      {/* 1-1. OZic 3D 링 쇼케이스 (이미지 박스 호버 시 회전) */}
       <section
         id="ozic-ring-showcase"
-        onMouseEnter={() => setRingHovered(true)}
-        onMouseLeave={() => setRingHovered(false)}
         className="relative overflow-hidden bg-gradient-to-b from-[#0d0704] via-[#1a1208] to-[#2a1a10] py-20 md:py-28 px-6"
       >
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(217,142,85,0.22),transparent_60%)]" />
@@ -133,11 +131,15 @@ export default function LandingPage() {
           <h2 className="mt-3 text-3xl md:text-5xl font-bold text-brand-grey text-center">
             3D Mobius Ring
           </h2>
-          <div className="mt-10 w-full max-w-[800px] aspect-square max-h-[80vh] rounded-[2.5rem] border border-brand-gold/20 bg-white/[0.03] backdrop-blur-md shadow-[0_0_80px_rgba(217,142,85,0.15)]">
+          <div
+            onMouseEnter={() => setRingHovered(true)}
+            onMouseLeave={() => setRingHovered(false)}
+            className="mt-10 w-full max-w-[800px] aspect-square max-h-[80vh] rounded-[2.5rem] border border-brand-gold/20 bg-white/[0.03] backdrop-blur-md shadow-[0_0_80px_rgba(217,142,85,0.15)]"
+          >
             <OzicRing3D fill hovered={ringHovered} />
           </div>
           <p className="mt-8 text-sm md:text-base text-gray-400 tracking-wide">
-            마우스를 올리면 링이 회전합니다
+            이미지 박스에 마우스를 올리면 180도 수평 회전하며, 드래그하여 전방향에서 감상할 수 있습니다.
           </p>
         </div>
       </section>
