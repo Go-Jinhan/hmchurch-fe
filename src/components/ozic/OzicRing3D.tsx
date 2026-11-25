@@ -306,13 +306,13 @@ export default function OzicRing3D({
         pointer.y = Math.max(-1, Math.min(1, ny));
       };
 
-      // 누르는 순간(PointerDown): '팅!' 충격 반동과 함께 브레이크가 걸리며, 누르고 있는 동안 천천히 회전 유지
+      // 누르는 순간(PointerDown): '팅!' 충격 반동과 함께 짧게 살짝 브레이크가 걸리고, 누르고 있는 동안 적당히 빠른 속도로 회전
       const onPointerDown = (e: MouseEvent | TouchEvent) => {
         isPressed = true;
-        // 1. 회전을 딱 0으로 얼리는 게 아니라, 속도를 강하게 브레이크(감속) 걸면서 살짝 돌다 멈추도록 설정
-        rotationVelocity *= 0.28; // 순간적으로 70% 이상 급제동
-        stunFrames = 22; // 약 0.35초 동안 브레이크 유지
-        jitterMag = 0.025; // '팅!' 하는 미세 금속 충격 잔진동
+        // 1. 너무 확 멈추지 않고 '살짝만' 브레이크를 걸고 바로 빠르게 돌 수 있도록 설정
+        rotationVelocity = Math.max(rotationVelocity * 0.6, 0.03); // 속도 급정지 대신 약 40%만 완만하게 제동
+        stunFrames = 8; // 약 0.12초만 아주 짧게 제동 유지 후 곧바로 회전 복귀
+        jitterMag = 0.02; // '팅!' 하는 미세 금속 충격 잔진동
 
         // 2. 클릭한 부위가 뒤로 꺾이는 물리적 반동(Recoil Impulse)
         const clientX = "touches" in e && e.touches[0] ? e.touches[0].clientX : (e as MouseEvent).clientX;
@@ -373,20 +373,20 @@ export default function OzicRing3D({
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      // 1) 누르고 있는 동안(isPressed): 약간 천천히 돌게 설정 (슬로우 모션 회전)
-      // 2) 클릭 순간(stunFrames > 0): 살짝 돌면서 감속 제동
+      // 1) 누르고 있는 동안(isPressed): 너무 느리지 않고 적당히 경쾌하게 도는 속도 유지
+      // 2) 클릭 순간(stunFrames > 0): 아주 잠깐만 브레이크 걸린 뒤 곧바로 빠르게 회전 복귀
       // 3) 호버(isHovered): 부드럽게 가속 회전
       // 4) 기본(idle): 기본 잔잔한 회전
-      const slowVelocity = Math.max(idleVelocity * 0.7, 0.008); // 약간 천천히 도는 속도
+      const pressedVelocity = Math.max(idleVelocity * 1.8, 0.035); // 누르고 있을 때 시원하고 경쾌하게 도는 속도
 
       if (isPressed) {
-        // 누르고 있으면 천천히 일정 속도로 부드럽게 유지하며 회전
+        // 누르고 있으면 적당히 빠른 속도로 안정감 있게 회전 유지
         hoverFrames = 0;
-        rotationVelocity += (slowVelocity - rotationVelocity) * 0.12;
+        rotationVelocity += (pressedVelocity - rotationVelocity) * 0.15;
         currentRot += rotationVelocity;
       } else if (stunFrames > 0) {
         stunFrames--;
-        rotationVelocity *= 0.84; // 매 프레임 빠르게 감속하여 부드럽게 멈춤
+        rotationVelocity *= 0.92; // 너무 급감속되지 않고 부드럽게 유지
         currentRot += rotationVelocity;
       } else if (isHoveredRef.current) {
         hoverFrames = Math.min(rampFrames, hoverFrames + 1);
