@@ -264,13 +264,16 @@ export default function OzicRing3D({
     // 마우스 위치 기반 틸트 목표값 (-1 ~ 1)
     const pointer = { x: 0, y: 0 };
 
-    // 물리적 클릭 탄성 펄스 (용수철 시뮬레이션)
-    let springScale = 1.0;
-    let springVelocity = 0;
-    let impulsePitch = 0;
-    let impulsePitchVel = 0;
-    let impulseRoll = 0;
-    let impulseRollVel = 0;
+    // 물리적 '팅!' 피격(Hit/Stun) & 고주파 진동 시뮬레이션
+    // 총에 맞은 듯 클릭 지점이 꺾이면서 순간 회전이 '딱!' 멈추고 고주파로 진동하다가 서서히 회전 회복
+    let stunFrames = 0; // 회전 정지 틱 카운터
+    let recoilX = 0;
+    let recoilY = 0;
+    let recoilZ = 0;
+    let recoilVelX = 0;
+    let recoilVelY = 0;
+    let recoilVelZ = 0;
+    let jitterMag = 0; // 피격 순간 고주파 떨림 강도
 
     let cleanupListeners: (() => void) | undefined;
     if (interactive) {
@@ -301,23 +304,28 @@ export default function OzicRing3D({
         pointer.y = Math.max(-1, Math.min(1, ny));
       };
 
-      // 클릭 시 물리적인 3D 펄스 충격량(Impulse) 부여: 누르는 순간 링이 눌렸다가 튕겨 오르는 탄성 스프링 진동
+      // 클릭 시 '팅!' 총에 맞은 듯한 급제동 + 타격 반동 꺾임 + 고주파 잔진동
       const onPointerDown = (e: MouseEvent | TouchEvent) => {
-        springVelocity = -0.18; // 살짝 쑥 눌리는 탄성 속도
-        // 클릭한 위치에 따라 물리적으로 반동 틸팅
+        // 1. 회전 속도 급정지 (총알 박힌 듯 회전 모멘텀 즉시 0 및 스턴)
+        rotationVelocity = 0;
+        stunFrames = 28; // 약 0.45초간 회전이 멈추고 타격 반동 집중
+        jitterMag = 0.035; // '팅!' 하는 금속성 고주파 떨림
+
+        // 2. 클릭한 부위가 뒤로 꺾이는 강한 물리적 반동(Recoil Impulse)
         const clientX = "touches" in e && e.touches[0] ? e.touches[0].clientX : (e as MouseEvent).clientX;
         const clientY = "touches" in e && e.touches[0] ? e.touches[0].clientY : (e as MouseEvent).clientY;
         const rect = interactiveTarget.getBoundingClientRect();
         if (rect.width && rect.height) {
           const clickX = ((clientX - rect.left) / rect.width - 0.5) * 2;
           const clickY = ((clientY - rect.top) / rect.height - 0.5) * 2;
-          impulsePitchVel = -clickY * 0.28;
-          impulseRollVel = clickX * 0.28;
+          // 클릭한 지점이 뒤로 푹 꺾이도록 반동 각속도 부여
+          recoilVelX = -clickY * 0.45;
+          recoilVelY = -clickX * 0.45;
+          recoilVelZ = clickX * 0.35;
         } else {
-          impulsePitchVel = -0.15;
+          recoilVelX = -0.3;
+          recoilVelZ = 0.2;
         }
-        // 스핀 회전 가속에도 임펄스 부여
-        rotationVelocity += 0.08;
       };
 
       interactiveTarget.addEventListener("mouseenter", onMouseEnter);
@@ -352,7 +360,12 @@ export default function OzicRing3D({
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      if (isHoveredRef.current) {
+      // 총에 맞은 순간 스턴(stunFrames > 0): 회전이 '딱!' 멈추고 제자리 유지
+      if (stunFrames > 0) {
+        stunFrames--;
+        // 피격 순간 회전 속도는 완전히 0으로 고정
+        rotationVelocity = 0;
+      } else if (isHoveredRef.current) {
         hoverFrames = Math.min(rampFrames, hoverFrames + 1);
         const t = hoverFrames / rampFrames;
         // 시작 속도(idle)에서 목표 최고 속도까지 부드러운 스무스스텝(smoothstep)으로 점진적 가속
@@ -374,32 +387,39 @@ export default function OzicRing3D({
       }
       spinGroup.rotation.y = currentRot;
 
-      // 스프링 탄성 물리 시뮬레이션 (F = -k*x - c*v)
-      const springForce = (1.0 - springScale) * 0.22;
-      springVelocity = (springVelocity + springForce) * 0.82;
-      springScale += springVelocity;
-      spinGroup.scale.set(springScale, springScale, springScale);
+      // 물리적 반동 감쇠 복원 (탄성 계수 k=0.18, 감쇠율 c=0.78)
+      const springForceX = -recoilX * 0.22;
+      recoilVelX = (recoilVelX + springForceX) * 0.76;
+      recoilX += recoilVelX;
 
-      // 클릭 임펄스 틸트 감쇠 진동
-      const pitchForce = -impulsePitch * 0.2;
-      impulsePitchVel = (impulsePitchVel + pitchForce) * 0.8;
-      impulsePitch += impulsePitchVel;
+      const springForceY = -recoilY * 0.22;
+      recoilVelY = (recoilVelY + springForceY) * 0.76;
+      recoilY += recoilVelY;
 
-      const rollForce = -impulseRoll * 0.2;
-      impulseRollVel = (impulseRollVel + rollForce) * 0.8;
-      impulseRoll += impulseRollVel;
+      const springForceZ = -recoilZ * 0.22;
+      recoilVelZ = (recoilVelZ + springForceZ) * 0.76;
+      recoilZ += recoilVelZ;
 
-      // 마우스 틸트 (이징) + 클릭 충격량(Impulse)
+      // '팅!' 하는 금속 피격 고주파 잔진동 (빠르게 감쇠)
+      let jitterX = 0;
+      let jitterY = 0;
+      if (jitterMag > 0.001) {
+        jitterX = (Math.random() - 0.5) * jitterMag;
+        jitterY = (Math.random() - 0.5) * jitterMag;
+        jitterMag *= 0.82; // 매 프레임 빠르게 감쇠하여 '팅!' 순간 느낌만 강조
+      }
+
+      // 마우스 틸트 (이징) + 총알 피격 반동(Recoil) + 고주파 떨림(Jitter)
       // 기본 배치: 왼쪽으로 살짝 기울어진 각도
       const baseRotX = 0.15;
       const baseRotY = -0.12;
       const baseRotZ = 0.05;
-      const targetX = baseRotX + pointer.y * 0.25 + impulsePitch;
-      const targetY = baseRotY + pointer.x * 0.3;
-      const targetZ = baseRotZ - pointer.x * 0.12 + impulseRoll;
-      tiltGroup.rotation.x += (targetX - tiltGroup.rotation.x) * 0.1;
-      tiltGroup.rotation.y += (targetY - tiltGroup.rotation.y) * 0.1;
-      tiltGroup.rotation.z += (targetZ - tiltGroup.rotation.z) * 0.1;
+      const targetX = baseRotX + pointer.y * 0.25 + recoilX + jitterX;
+      const targetY = baseRotY + pointer.x * 0.3 + recoilY + jitterY;
+      const targetZ = baseRotZ - pointer.x * 0.12 + recoilZ;
+      tiltGroup.rotation.x += (targetX - tiltGroup.rotation.x) * 0.15;
+      tiltGroup.rotation.y += (targetY - tiltGroup.rotation.y) * 0.15;
+      tiltGroup.rotation.z += (targetZ - tiltGroup.rotation.z) * 0.15;
 
       renderer.render(scene, camera);
     };
