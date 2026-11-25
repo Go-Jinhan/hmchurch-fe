@@ -73,6 +73,7 @@ export default function Header() {
   const [activeDesktopNavHref, setActiveDesktopNavHref] = useState<string | null>(null);
   const [expandedMobileNavHref, setExpandedMobileNavHref] = useState<string | null>(null);
   const pathname = usePathname();
+  const isOzic = pathname?.startsWith("/ozic");
   const [shouldShow, setShouldShow] = useState(pathname !== "/");
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [showNewChatTooltip, setShowNewChatTooltip] = useState(false);
@@ -220,18 +221,26 @@ export default function Header() {
     };
   }, [pathname]);
 
+  const headerBgClass = isOzic
+    ? "bg-transparent border-b border-transparent py-4.5 md:py-6 overflow-hidden"
+    : isScrolled
+    ? "bg-white/92 dark:bg-brand-navy/92 backdrop-blur-md shadow-md border-b border-brand-gold/10 py-4.5"
+    : "bg-white/90 dark:bg-brand-navy/90 backdrop-blur-sm py-6";
+
   return (
     <>
       <header
-      className={`fixed top-0 left-0 right-0 z-50 ${
-        isScrolled
-          ? "bg-white/92 dark:bg-brand-navy/92 backdrop-blur-md shadow-md border-b border-brand-gold/10 py-4.5"
-          : "bg-white/90 dark:bg-brand-navy/90 backdrop-blur-sm py-6"
-      } ${
+      className={`fixed top-0 left-0 right-0 z-50 ${headerBgClass} ${
         shouldShow ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       } transition-all duration-500`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      {/* /ozic 페이지: body의 ozic-aura 광채가 GNB 상단 및 우측까지 자연스럽게 이어지도록 확장 */}
+      {isOzic && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <div className="ozic-aura" />
+        </div>
+      )}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         <div className="flex items-center gap-2.5 md:gap-3">
           <Link href="/" className="flex items-center gap-2.5 md:gap-3 group">
             <img
