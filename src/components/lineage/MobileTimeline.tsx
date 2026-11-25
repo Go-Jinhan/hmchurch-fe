@@ -109,7 +109,7 @@ function PersonRow({
           }
           transition={{ duration: 0.5 }}
           data-glass="glow"
-          className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#4A3527] transition-all hover:border-brand-gold/45"
+          className="group relative flex flex-col overflow-hidden rounded-3xl border bg-white dark:bg-[#4A3527] transition-all hover:border-brand-gold/45"
         >
           {/* 상단 이미지 및 기본 정보 */}
           <div className="flex flex-row gap-4 bg-brand-beige/30 p-4 dark:bg-[#38261B]/60">
