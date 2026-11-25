@@ -132,9 +132,9 @@ export default function OzicRing3D({
     // 1. Scene
     const scene = new THREE.Scene();
 
-    // 2. Camera: 정면, 링 전체가 여유 있게 들어오는 거리 (상하단 잘림 방지 3.8 -> 4.25)
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0, 4.25);
+    // 2. Camera: 정면, 링 전체가 넉넉하게 들어오도록 FOV 36, 거리 4.85 설정 (어떤 각도로 회전해도 상단 잘림 전혀 없음)
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    camera.position.set(0, 0, 4.85);
     camera.lookAt(0, 0, 0);
 
     // 3. Renderer
@@ -204,6 +204,13 @@ export default function OzicRing3D({
     const ownedGeometries: THREE.BufferGeometry[] = [];
 
     const addMesh = (geometry: THREE.BufferGeometry) => {
+      // 지오메트리 중심을 원점(0,0,0)에 정확히 맞추어 회전 및 바운딩 박스 오프셋으로 인한 상단 쏠림/잘림 원천 방지
+      geometry.computeBoundingBox();
+      if (geometry.boundingBox) {
+        const center = new THREE.Vector3();
+        geometry.boundingBox.getCenter(center);
+        geometry.translate(-center.x, -center.y, -center.z);
+      }
       ownedGeometries.push(geometry);
       spinGroup.add(new THREE.Mesh(geometry, material));
     };
@@ -253,13 +260,21 @@ export default function OzicRing3D({
     rimLight.position.set(0, 2.5, -2.5);
     scene.add(rimLight);
 
-    // 6. 호버 인터랙션 이벤트 바인딩
+    // 6. 호버 및 물리적 클릭(Impulse/Spring) 인터랙션 이벤트 바인딩
     // 마우스 위치 기반 틸트 목표값 (-1 ~ 1)
     const pointer = { x: 0, y: 0 };
 
+    // 물리적 클릭 탄성 펄스 (용수철 시뮬레이션)
+    let springScale = 1.0;
+    let springVelocity = 0;
+    let impulsePitch = 0;
+    let impulsePitchVel = 0;
+    let impulseRoll = 0;
+    let impulseRollVel = 0;
+
     let cleanupListeners: (() => void) | undefined;
     if (interactive) {
-      // 호버 대상: 지정된 부모 인터랙티브 요소(a, button, [role='button'], .group) 또는 직계 부모 또는 container 자체
+      // 대상: 지정된 부모 인터랙티브 요소 또는 container
       const interactiveTarget =
         (container.closest("a, button, [role='button'], .group") as HTMLElement | null) ||
         container.parentElement ||
@@ -286,20 +301,42 @@ export default function OzicRing3D({
         pointer.y = Math.max(-1, Math.min(1, ny));
       };
 
-      // target 요소 및 container 자체 둘 다에 리스너 등록하여 호버 누락 완전 방지
+      // 클릭 시 물리적인 3D 펄스 충격량(Impulse) 부여: 누르는 순간 링이 눌렸다가 튕겨 오르는 탄성 스프링 진동
+      const onPointerDown = (e: MouseEvent | TouchEvent) => {
+        springVelocity = -0.18; // 살짝 쑥 눌리는 탄성 속도
+        // 클릭한 위치에 따라 물리적으로 반동 틸팅
+        const clientX = "touches" in e && e.touches[0] ? e.touches[0].clientX : (e as MouseEvent).clientX;
+        const clientY = "touches" in e && e.touches[0] ? e.touches[0].clientY : (e as MouseEvent).clientY;
+        const rect = interactiveTarget.getBoundingClientRect();
+        if (rect.width && rect.height) {
+          const clickX = ((clientX - rect.left) / rect.width - 0.5) * 2;
+          const clickY = ((clientY - rect.top) / rect.height - 0.5) * 2;
+          impulsePitchVel = -clickY * 0.28;
+          impulseRollVel = clickX * 0.28;
+        } else {
+          impulsePitchVel = -0.15;
+        }
+        // 스핀 회전 가속에도 임펄스 부여
+        rotationVelocity += 0.08;
+      };
+
       interactiveTarget.addEventListener("mouseenter", onMouseEnter);
       interactiveTarget.addEventListener("mouseleave", onMouseLeave);
       interactiveTarget.addEventListener("mousemove", onMouseMove);
+      interactiveTarget.addEventListener("mousedown", onPointerDown);
 
       interactiveTarget.addEventListener("touchstart", onMouseEnter, { passive: true });
       interactiveTarget.addEventListener("touchend", onMouseLeave, { passive: true });
+      interactiveTarget.addEventListener("touchstart", onPointerDown, { passive: true });
 
       cleanupListeners = () => {
         interactiveTarget.removeEventListener("mouseenter", onMouseEnter);
         interactiveTarget.removeEventListener("mouseleave", onMouseLeave);
         interactiveTarget.removeEventListener("mousemove", onMouseMove);
+        interactiveTarget.removeEventListener("mousedown", onPointerDown);
         interactiveTarget.removeEventListener("touchstart", onMouseEnter);
         interactiveTarget.removeEventListener("touchend", onMouseLeave);
+        interactiveTarget.removeEventListener("touchstart", onPointerDown);
       };
     }
 
@@ -337,14 +374,29 @@ export default function OzicRing3D({
       }
       spinGroup.rotation.y = currentRot;
 
-      // 마우스 틸트 (이징)
+      // 스프링 탄성 물리 시뮬레이션 (F = -k*x - c*v)
+      const springForce = (1.0 - springScale) * 0.22;
+      springVelocity = (springVelocity + springForce) * 0.82;
+      springScale += springVelocity;
+      spinGroup.scale.set(springScale, springScale, springScale);
+
+      // 클릭 임펄스 틸트 감쇠 진동
+      const pitchForce = -impulsePitch * 0.2;
+      impulsePitchVel = (impulsePitchVel + pitchForce) * 0.8;
+      impulsePitch += impulsePitchVel;
+
+      const rollForce = -impulseRoll * 0.2;
+      impulseRollVel = (impulseRollVel + rollForce) * 0.8;
+      impulseRoll += impulseRollVel;
+
+      // 마우스 틸트 (이징) + 클릭 충격량(Impulse)
       // 기본 배치: 왼쪽으로 살짝 기울어진 각도
       const baseRotX = 0.15;
       const baseRotY = -0.12;
       const baseRotZ = 0.05;
-      const targetX = baseRotX + pointer.y * 0.25;
+      const targetX = baseRotX + pointer.y * 0.25 + impulsePitch;
       const targetY = baseRotY + pointer.x * 0.3;
-      const targetZ = baseRotZ - pointer.x * 0.12;
+      const targetZ = baseRotZ - pointer.x * 0.12 + impulseRoll;
       tiltGroup.rotation.x += (targetX - tiltGroup.rotation.x) * 0.1;
       tiltGroup.rotation.y += (targetY - tiltGroup.rotation.y) * 0.1;
       tiltGroup.rotation.z += (targetZ - tiltGroup.rotation.z) * 0.1;

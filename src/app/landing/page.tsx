@@ -144,7 +144,7 @@ export default function LandingPage() {
             />
           </div>
           <p className="mt-8 text-sm md:text-base text-gray-400 tracking-wide">
-            이미지 박스에 마우스를 올리면 180도 수평 회전하며, 드래그하여 전방향에서 감상할 수 있습니다.
+            이미지 박스에 마우스를 올리면 서서히 회전하며, 클릭 시 물리적인 탄성 펄스(Impulse) 인터랙션이 발생합니다.
           </p>
         </div>
       </section>
