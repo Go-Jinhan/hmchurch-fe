@@ -267,6 +267,7 @@ export default function OzicRing3D({
     // 물리적 '팅!' 피격(Hit/Stun) & 고주파 진동 시뮬레이션
     // 총에 맞은 듯 클릭 지점이 꺾이면서 순간 회전이 '딱!' 멈추고 고주파로 진동하다가 서서히 회전 회복
     let stunFrames = 0; // 회전 정지 틱 카운터
+    let isPressed = false; // 마우스/터치 누르고 있는 상태 (누르고 있으면 천천히 회전)
     let recoilX = 0;
     let recoilY = 0;
     let recoilZ = 0;
@@ -292,6 +293,7 @@ export default function OzicRing3D({
         if (!controlledRef.current) {
           isHoveredRef.current = false;
         }
+        isPressed = false;
         pointer.x = 0;
         pointer.y = 0;
       };
@@ -304,8 +306,9 @@ export default function OzicRing3D({
         pointer.y = Math.max(-1, Math.min(1, ny));
       };
 
-      // 클릭 시 '팅!' 충격량과 함께 완전히 딱 멈추지 않고, 잔여 회전 관성으로 살짝 부드럽게 돌면서 멈추는 물리 제동
+      // 누르는 순간(PointerDown): '팅!' 충격 반동과 함께 브레이크가 걸리며, 누르고 있는 동안 천천히 회전 유지
       const onPointerDown = (e: MouseEvent | TouchEvent) => {
+        isPressed = true;
         // 1. 회전을 딱 0으로 얼리는 게 아니라, 속도를 강하게 브레이크(감속) 걸면서 살짝 돌다 멈추도록 설정
         rotationVelocity *= 0.28; // 순간적으로 70% 이상 급제동
         stunFrames = 22; // 약 0.35초 동안 브레이크 유지
@@ -328,23 +331,33 @@ export default function OzicRing3D({
         }
       };
 
+      const onPointerUp = () => {
+        isPressed = false;
+      };
+
       interactiveTarget.addEventListener("mouseenter", onMouseEnter);
       interactiveTarget.addEventListener("mouseleave", onMouseLeave);
       interactiveTarget.addEventListener("mousemove", onMouseMove);
       interactiveTarget.addEventListener("mousedown", onPointerDown);
+      window.addEventListener("mouseup", onPointerUp);
 
       interactiveTarget.addEventListener("touchstart", onMouseEnter, { passive: true });
       interactiveTarget.addEventListener("touchend", onMouseLeave, { passive: true });
       interactiveTarget.addEventListener("touchstart", onPointerDown, { passive: true });
+      window.addEventListener("touchend", onPointerUp, { passive: true });
+      window.addEventListener("touchcancel", onPointerUp, { passive: true });
 
       cleanupListeners = () => {
         interactiveTarget.removeEventListener("mouseenter", onMouseEnter);
         interactiveTarget.removeEventListener("mouseleave", onMouseLeave);
         interactiveTarget.removeEventListener("mousemove", onMouseMove);
         interactiveTarget.removeEventListener("mousedown", onPointerDown);
+        window.removeEventListener("mouseup", onPointerUp);
         interactiveTarget.removeEventListener("touchstart", onMouseEnter);
         interactiveTarget.removeEventListener("touchend", onMouseLeave);
         interactiveTarget.removeEventListener("touchstart", onPointerDown);
+        window.removeEventListener("touchend", onPointerUp);
+        window.removeEventListener("touchcancel", onPointerUp);
       };
     }
 
@@ -360,8 +373,18 @@ export default function OzicRing3D({
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      // 클릭 충격 직후 브레이크 구간(stunFrames > 0): 완전히 멈추지 않고 서서히 살짝 돌면서 멈춤
-      if (stunFrames > 0) {
+      // 1) 누르고 있는 동안(isPressed): 약간 천천히 돌게 설정 (슬로우 모션 회전)
+      // 2) 클릭 순간(stunFrames > 0): 살짝 돌면서 감속 제동
+      // 3) 호버(isHovered): 부드럽게 가속 회전
+      // 4) 기본(idle): 기본 잔잔한 회전
+      const slowVelocity = Math.max(idleVelocity * 0.7, 0.008); // 약간 천천히 도는 속도
+
+      if (isPressed) {
+        // 누르고 있으면 천천히 일정 속도로 부드럽게 유지하며 회전
+        hoverFrames = 0;
+        rotationVelocity += (slowVelocity - rotationVelocity) * 0.12;
+        currentRot += rotationVelocity;
+      } else if (stunFrames > 0) {
         stunFrames--;
         rotationVelocity *= 0.84; // 매 프레임 빠르게 감속하여 부드럽게 멈춤
         currentRot += rotationVelocity;
