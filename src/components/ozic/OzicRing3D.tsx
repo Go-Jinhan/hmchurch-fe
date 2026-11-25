@@ -132,9 +132,9 @@ export default function OzicRing3D({
     // 1. Scene
     const scene = new THREE.Scene();
 
-    // 2. Camera: 정면, 링 전체가 여유 있게 들어오는 거리
+    // 2. Camera: 정면, 링 전체가 여유 있게 들어오는 거리 (상하단 잘림 방지 3.8 -> 4.25)
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0, 3.8);
+    camera.position.set(0, 0, 4.25);
     camera.lookAt(0, 0, 0);
 
     // 3. Renderer

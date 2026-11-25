@@ -11,6 +11,7 @@ import {
   CHURCH_ADDRESS,
   CHURCH_LOT_ADDRESS,
   PASTOR_PHONE,
+  CHURCH_LINKS,
   PRIMARY_ONLINE_LINKS,
 } from "@/data/churchLinks";
 import ChannelIcon from "@/components/ChannelIcon";
@@ -594,7 +595,15 @@ export default function Header() {
                   transition={{ delay: NAV_ITEMS.length * 0.05 }}
                   className="grid grid-cols-2 gap-2 pt-1"
                 >
-                  {PRIMARY_ONLINE_LINKS.map((link) => {
+                  {/* 좌측 열: 카페, 밴드, 인스타 */}
+                  {/* 우측 열: 유튜브, 페이스북, OZic AI */}
+                  {[
+                    CHURCH_LINKS.naverCafe,
+                    CHURCH_LINKS.youtube,
+                    CHURCH_LINKS.naverBand,
+                    CHURCH_LINKS.facebook,
+                    CHURCH_LINKS.instagram,
+                  ].map((link) => {
                     const iconName =
                       link.shortLabel === "카페"
                         ? "naverCafe"
@@ -609,8 +618,6 @@ export default function Header() {
                         : "message";
 
                     return (
-                      // 메뉴 패널이 이미 backdrop-blur-2xl 이므로 중첩 블러 없이
-                      // 반투명 배경 + 흰 보더/링으로 유리감을 낸다 (isolate 는 ::before 광택용)
                       <a
                         key={link.href}
                         href={link.href}
@@ -625,7 +632,7 @@ export default function Header() {
                     );
                   })}
 
-                  {/* OZic AI 바로가기 */}
+                  {/* OZic AI 바로가기: 페이스북 바로 아래(우측 열 3번째) */}
                   {!pathname?.startsWith("/ozic") && (
                     <Link
                       href="/ozic"
