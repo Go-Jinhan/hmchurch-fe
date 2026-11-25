@@ -102,8 +102,8 @@ export default function OzicRing3D({
   interactive = true,
   hovered,
   fill = false,
-  autoRotateSpeed = 0,
-  fastRotateSpeed = 4.5,
+  autoRotateSpeed = 0.5,
+  fastRotateSpeed = 4.0,
 }: OzicRing3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
