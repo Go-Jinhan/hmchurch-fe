@@ -146,9 +146,11 @@ export default function Header() {
     };
   }, [isMobileMenuOpen]);
 
-  // 페이지 이동 시 열려 있는 모바일 메뉴 자동 닫기
+  // 페이지 이동 시 열려 있는 모바일 메뉴 자동 닫기 및 헤더 링 호버 상태 리셋
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setHeaderRingHovered(false);
+    setMobileRingHovered(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -427,6 +429,7 @@ export default function Header() {
 
               <Link
                 href="/ozic"
+                onClick={() => setHeaderRingHovered(false)}
                 onMouseEnter={() => setHeaderRingHovered(true)}
                 onMouseLeave={() => setHeaderRingHovered(false)}
                 className={`group/ozic-btn inline-flex items-center gap-2 py-1.5 px-2 text-xs font-bold tracking-wide text-brand-navy transition-colors duration-300 hover:text-brand-gold dark:text-brand-grey dark:hover:text-brand-gold`}
@@ -636,7 +639,10 @@ export default function Header() {
                   {!pathname?.startsWith("/ozic") && (
                     <Link
                       href="/ozic"
-                      onClick={() => setIsMobileMenuOpen(false)}
+                      onClick={() => {
+                        setMobileRingHovered(false);
+                        setIsMobileMenuOpen(false);
+                      }}
                       onMouseEnter={() => setMobileRingHovered(true)}
                       onMouseLeave={() => setMobileRingHovered(false)}
                       data-glass="button"

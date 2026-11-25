@@ -441,6 +441,8 @@ export default function OzicRing3D({
       cancelAnimationFrame(animationFrameId);
       resizeObserver?.disconnect();
       if (cleanupListeners) cleanupListeners();
+      isHoveredRef.current = false;
+      isPressed = false;
       disposed = true;
       ownedGeometries.forEach((g) => g.dispose());
       material.dispose();
