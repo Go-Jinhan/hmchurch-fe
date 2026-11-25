@@ -139,12 +139,12 @@ export default function LandingPage() {
             <OzicRing3D
               fill
               hovered={ringHovered}
-              autoRotateSpeed={0.5}
+              autoRotateSpeed={0}
               fastRotateSpeed={2.8}
             />
           </div>
           <p className="mt-8 text-sm md:text-base text-gray-400 tracking-wide">
-            이미지 박스에 마우스를 올리면 서서히 회전하며, 클릭 시 물리적인 탄성 펄스(Impulse) 인터랙션이 발생합니다.
+            이미지 박스에 마우스를 올리면 서서히 회전하며, 클릭하거나 누르면 물리적인 인터랙션이 발생합니다.
           </p>
         </div>
       </section>
