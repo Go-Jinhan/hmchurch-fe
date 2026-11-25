@@ -434,7 +434,7 @@ export default function Header() {
                 onMouseLeave={() => setHeaderRingHovered(false)}
                 className={`group/ozic-btn inline-flex items-center gap-2 py-1.5 px-2 text-xs font-bold tracking-wide text-brand-navy transition-colors duration-300 hover:text-brand-gold dark:text-brand-grey dark:hover:text-brand-gold`}
               >
-                <OzicRing3D size={24} hovered={headerRingHovered} autoRotateSpeed={0} fastRotateSpeed={2.4} />
+                <OzicRing3D size={24} hovered={headerRingHovered} autoRotateSpeed={0.4} fastRotateSpeed={2.4} />
                 <span className="whitespace-nowrap">OZic AI</span>
               </Link>
             </div>
