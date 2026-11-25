@@ -304,27 +304,27 @@ export default function OzicRing3D({
         pointer.y = Math.max(-1, Math.min(1, ny));
       };
 
-      // 클릭 시 '팅!' 총에 맞은 듯한 급제동 + 타격 반동 꺾임 + 고주파 잔진동
+      // 클릭 시 '팅!' 충격량과 함께 완전히 딱 멈추지 않고, 잔여 회전 관성으로 살짝 부드럽게 돌면서 멈추는 물리 제동
       const onPointerDown = (e: MouseEvent | TouchEvent) => {
-        // 1. 회전 속도 급정지 (총알 박힌 듯 회전 모멘텀 즉시 0 및 스턴)
-        rotationVelocity = 0;
-        stunFrames = 28; // 약 0.45초간 회전이 멈추고 타격 반동 집중
-        jitterMag = 0.035; // '팅!' 하는 금속성 고주파 떨림
+        // 1. 회전을 딱 0으로 얼리는 게 아니라, 속도를 강하게 브레이크(감속) 걸면서 살짝 돌다 멈추도록 설정
+        rotationVelocity *= 0.28; // 순간적으로 70% 이상 급제동
+        stunFrames = 22; // 약 0.35초 동안 브레이크 유지
+        jitterMag = 0.025; // '팅!' 하는 미세 금속 충격 잔진동
 
-        // 2. 클릭한 부위가 뒤로 꺾이는 강한 물리적 반동(Recoil Impulse)
+        // 2. 클릭한 부위가 뒤로 꺾이는 물리적 반동(Recoil Impulse)
         const clientX = "touches" in e && e.touches[0] ? e.touches[0].clientX : (e as MouseEvent).clientX;
         const clientY = "touches" in e && e.touches[0] ? e.touches[0].clientY : (e as MouseEvent).clientY;
         const rect = interactiveTarget.getBoundingClientRect();
         if (rect.width && rect.height) {
           const clickX = ((clientX - rect.left) / rect.width - 0.5) * 2;
           const clickY = ((clientY - rect.top) / rect.height - 0.5) * 2;
-          // 클릭한 지점이 뒤로 푹 꺾이도록 반동 각속도 부여
-          recoilVelX = -clickY * 0.45;
-          recoilVelY = -clickX * 0.45;
-          recoilVelZ = clickX * 0.35;
+          // 클릭 지점이 뒤로 꺾이도록 반동 각속도 부여
+          recoilVelX = -clickY * 0.35;
+          recoilVelY = -clickX * 0.35;
+          recoilVelZ = clickX * 0.25;
         } else {
-          recoilVelX = -0.3;
-          recoilVelZ = 0.2;
+          recoilVelX = -0.25;
+          recoilVelZ = 0.15;
         }
       };
 
@@ -360,11 +360,11 @@ export default function OzicRing3D({
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      // 총에 맞은 순간 스턴(stunFrames > 0): 회전이 '딱!' 멈추고 제자리 유지
+      // 클릭 충격 직후 브레이크 구간(stunFrames > 0): 완전히 멈추지 않고 서서히 살짝 돌면서 멈춤
       if (stunFrames > 0) {
         stunFrames--;
-        // 피격 순간 회전 속도는 완전히 0으로 고정
-        rotationVelocity = 0;
+        rotationVelocity *= 0.84; // 매 프레임 빠르게 감속하여 부드럽게 멈춤
+        currentRot += rotationVelocity;
       } else if (isHoveredRef.current) {
         hoverFrames = Math.min(rampFrames, hoverFrames + 1);
         const t = hoverFrames / rampFrames;
