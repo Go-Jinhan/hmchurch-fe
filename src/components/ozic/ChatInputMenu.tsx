@@ -283,7 +283,7 @@ export default function ChatInputMenu({
       className={`absolute ${positionClass} z-50 select-none animate-in fade-in-0 zoom-in-95 duration-150`}
     >
       {/* 1차 주 메뉴 (relative 기준점) */}
-      <div className="relative w-52 rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl dark:border-brand-gold/25 dark:bg-[#2C1D13]/95">
+      <div className="relative w-52 rounded-2xl border border-brand-gold/40 bg-[#FFFFFF] p-1.5 shadow-xl dark:border-brand-gold/30 dark:bg-[#2C1D13]">
         {/* 1) 사진 첨부 메뉴 */}
         <button
           type="button"
@@ -291,7 +291,7 @@ export default function ChatInputMenu({
             onClose();
             onAttachImage?.();
           }}
-          className="group flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium text-brand-navy hover:bg-black/5 dark:text-brand-beige dark:hover:bg-white/5 transition-colors"
+          className="group flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium text-brand-navy hover:bg-brand-gold/10 dark:text-brand-beige dark:hover:bg-white/5 transition-colors"
         >
           <div className="flex items-center gap-2.5">
             <ImageIcon className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
@@ -306,15 +306,15 @@ export default function ChatInputMenu({
           onClick={() => setActiveSubmenu(activeSubmenu === "age" ? null : "age")}
           className={`group flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
             activeSubmenu === "age"
-              ? "bg-brand-gold/15 text-brand-navy font-semibold dark:bg-brand-gold/25 dark:text-brand-beige"
-              : "text-brand-navy hover:bg-black/5 dark:text-brand-beige dark:hover:bg-white/5"
+              ? "bg-brand-gold/20 text-brand-navy font-semibold dark:bg-brand-gold/25 dark:text-brand-beige"
+              : "text-brand-navy hover:bg-brand-gold/10 dark:text-brand-beige dark:hover:bg-white/5"
           }`}
         >
           <div className="flex items-center gap-2.5">
             <UserRound className="h-4 w-4 text-brand-gold dark:text-brand-gold-light" />
             <span className="flex items-center gap-1.5">
               답변 눈높이 설정
-              <span className="rounded-md bg-brand-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light">
+              <span className="rounded-md bg-brand-gold/25 px-1.5 py-0.5 text-[10px] font-bold text-brand-burgundy dark:bg-brand-gold/30 dark:text-brand-gold-light">
                 Beta
               </span>
             </span>
@@ -326,14 +326,12 @@ export default function ChatInputMenu({
           />
         </div>
 
-        {/* 데스크톱 우측 플로팅 2차 서브메뉴 */}
+        {/* 데스크톱 우측 플로팅 2차 서브메뉴: 1차 드롭다운과 하단 라인 일치(bottom-0) */}
         {activeSubmenu === "age" && (
           <div
             onMouseEnter={handleSubmenuMouseEnter}
             onMouseLeave={handleMouseLeaveItem}
-            className={`absolute left-full ml-1.5 w-60 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl border border-brand-gold/30 bg-white/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/25 dark:bg-[#2C1D13]/95 z-50 ${
-              direction === "up" ? "bottom-0" : "top-0"
-            }`}
+            className="absolute left-full bottom-0 ml-1.5 w-60 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl border border-brand-gold/40 bg-[#FFFFFF] p-1.5 shadow-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/30 dark:bg-[#2C1D13] z-50"
           >
             <div className="space-y-0.5">
               {AGE_TIERS.map((tier) => {
