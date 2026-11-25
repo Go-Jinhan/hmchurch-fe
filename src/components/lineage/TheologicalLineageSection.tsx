@@ -341,7 +341,7 @@ export default function TheologicalLineageSection() {
                     className="grid grid-cols-1 md:grid-cols-[320px_1fr] overflow-y-auto flex-1 min-h-0 custom-scrollbar overscroll-contain touch-pan-y pb-6 md:pb-0"
                   >
                     {/* 이미지 영역 */}
-                    <div className="relative h-96 sm:h-[480px] md:h-auto min-h-[350px] md:min-h-[350px] overflow-hidden bg-[#1F1712] shrink-0">
+                    <div className="relative h-96 sm:h-[480px] md:h-auto min-h-[350px] md:min-h-[350px] overflow-hidden rounded-t-3xl md:rounded-tr-none md:rounded-l-3xl bg-[#1F1712] shrink-0">
                       {person.portrait && (
                         <Image
                           src={person.portrait}

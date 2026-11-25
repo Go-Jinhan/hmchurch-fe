@@ -60,7 +60,7 @@ export default function ChurchMarksSection() {
                 <span className="text-brand-gold">순수한 강해설교</span>
               </h3>
               
-              <div className="bg-brand-navy/5 dark:bg-[#2A1B12]/20 border-l-4 border-brand-gold p-5 rounded-r-2xl italic text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
+              <div className="bg-brand-navy/5 dark:bg-[#2A1B12]/20 border-l-4 border-brand-gold p-5 rounded-2xl italic text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
                 &ldquo;하나님은 우리의 지독한 연약함을 배려하사, 귀로 듣는 **가청적 말씀(Audible Word)**을 성경대로 먼저 강단에 세우셨다. 들음이 없이는 봄의 은혜 또한 없다.&rdquo; <br />
                 <span className="block mt-2 font-semibold text-xs text-brand-gold">— 존 칼빈 (기독교 강요 4.14)</span>
               </div>
@@ -124,7 +124,7 @@ export default function ChurchMarksSection() {
                 <span className="text-brand-gold">순수한 성례의 거행</span>
               </h3>
               
-              <div className="bg-brand-burgundy/5 dark:bg-[#2A1B12]/20 border-l-4 border-brand-burgundy p-5 rounded-r-2xl italic text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
+              <div className="bg-brand-burgundy/5 dark:bg-[#2A1B12]/20 border-l-4 border-brand-burgundy p-5 rounded-2xl italic text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
                 &ldquo;원소에 하나님의 약속의 말씀이 가해질 때 비로소 거룩한 성례가 된다. 그것은 눈으로 직접 보고 만지고 맛보는 **또 다른 형태의 은혜의 시각적 말씀**이다.&rdquo; <br />
                 <span className="block mt-2 font-semibold text-xs text-brand-gold">— 성 아우구스티누스 (요한복음 강해)</span>
               </div>
@@ -187,7 +187,7 @@ export default function ChurchMarksSection() {
                 <span className="text-brand-gold">신실한 권징과 치리</span>
               </h3>
               
-              <div className="bg-brand-gold/5 dark:bg-[#2A1B12]/20 border-l-4 border-brand-gold/60 p-5 rounded-r-2xl italic text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
+              <div className="bg-brand-gold/5 dark:bg-[#2A1B12]/20 border-l-4 border-brand-gold/60 p-5 rounded-2xl italic text-sm text-brand-navy-light dark:text-brand-grey/90 leading-relaxed">
                 &ldquo;권징은 교회의 뼈대를 지탱하는 **튼튼한 근육이자 영적 신경**이다. 권징이 상실된 교회는 형체는 있으나 전혀 움직이지 못하고 이내 썩어 들어가는 병든 몸과 같다.&rdquo; <br />
                 <span className="block mt-2 font-semibold text-xs text-brand-gold">— 존 칼빈 (기독교 강요 4.12)</span>
               </div>

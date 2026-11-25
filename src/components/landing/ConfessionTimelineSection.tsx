@@ -421,7 +421,7 @@ export default function ConfessionTimelineSection() {
                         ["성경의 구조", BIBLE_DOC.structure],
                         ["신학적 핵심", BIBLE_DOC.significance],
                       ].map(([label, text]) => (
-                        <div key={label} className="rounded-xl border border-brand-gold/25 bg-white/5 p-4">
+                        <div key={label} className="rounded-2xl border border-brand-gold/25 bg-white/5 p-4">
                           <span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-brand-gold">
                             {label}
                           </span>
@@ -869,7 +869,7 @@ export default function ConfessionTimelineSection() {
                   <p className="mb-4 text-[11px] font-semibold uppercase tracking-wide text-brand-gold/90">
                     {selected.doc.nameEng}
                   </p>
-                <blockquote className="rounded-2xl border-l-4 border-brand-gold bg-brand-gold/10 px-4 py-3 text-sm font-bold leading-relaxed break-keep">
+                <blockquote className="rounded-2xl border-l-4 border-brand-gold bg-brand-gold/10 px-4 py-3 text-sm font-bold leading-relaxed break-keep overflow-hidden">
                   “{selected.doc.summary}”
                 </blockquote>
 
