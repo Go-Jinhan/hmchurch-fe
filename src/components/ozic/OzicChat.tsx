@@ -859,7 +859,7 @@ export default function OzicChat() {
                     fill
                     size={150}
                     interactive={true}
-                    autoRotateSpeed={0}
+                    autoRotateSpeed={0.5}
                     fastRotateSpeed={4.5}
                     className="h-full w-full drop-shadow-[0_12px_30px_rgba(88,63,47,0.2)] dark:drop-shadow-[0_14px_35px_rgba(200,165,90,0.28)] transition-transform duration-300 group-hover:scale-105"
                   />
