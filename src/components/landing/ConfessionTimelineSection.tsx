@@ -486,7 +486,7 @@ export default function ConfessionTimelineSection() {
                 ref={(el) => {
                   nodeRefs.current[i] = el;
                 }}
-                className={`relative pb-16 lg:pb-24 ${
+                className={`relative pb-10 sm:pb-12 lg:pb-24 ${
                   isLeft
                     ? "lg:flex lg:flex-row-reverse lg:justify-end"
                     : "lg:flex lg:flex-row lg:justify-end"
@@ -635,7 +635,7 @@ export default function ConfessionTimelineSection() {
                   >
                     {/* [1. 카드 상단] 선명한 역사 에셋 이미지 (오버레이 없이 순수 이미지 전면 노출) */}
                     {doc.image && (
-                      <div className="relative h-44 w-full overflow-hidden bg-[#1A120B] sm:h-52 md:h-56 border-b border-brand-gold/20">
+                      <div className="relative h-36 w-full overflow-hidden bg-[#1A120B] sm:h-44 md:h-52 border-b border-brand-gold/20">
                         <Image
                           src={doc.image}
                           alt={doc.name}
@@ -646,8 +646,8 @@ export default function ConfessionTimelineSection() {
                           }`}
                         />
                         {/* 이미지 우측 상단 깔끔한 연도 태그 하나만 작게 유지 */}
-                        <div className="absolute top-2.5 right-2.5 z-10">
-                          <span className="rounded-full bg-black/75 px-2.5 py-0.5 text-[10px] font-bold text-brand-gold backdrop-blur-md border border-brand-gold/30 shadow-sm">
+                        <div className="absolute top-2 right-2 z-10">
+                          <span className="rounded-full bg-black/75 px-2 py-0.5 text-[9px] font-bold text-brand-gold backdrop-blur-md border border-brand-gold/30 shadow-sm">
                             {doc.yearLabel}
                           </span>
                         </div>
@@ -655,23 +655,23 @@ export default function ConfessionTimelineSection() {
                     )}
 
                     {/* [2. 카드 본문 상단] 문서 이름 및 영문명 박스 */}
-                    <div className="p-4 md:p-5">
-                      <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-                        <span className="inline-block rounded-full bg-brand-gold/15 px-2.5 py-0.5 text-[9px] font-bold tracking-widest uppercase text-brand-gold border border-brand-gold/30">
+                    <div className="p-3.5 sm:p-4 md:p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                        <span className="inline-block rounded-full bg-brand-gold/15 px-2 py-0.5 text-[8.5px] font-bold tracking-widest uppercase text-brand-gold border border-brand-gold/30">
                           {doc.category}
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-extrabold text-brand-navy dark:text-brand-grey sm:text-xl tracking-tight leading-snug">
+                      <h3 className="text-base font-extrabold text-brand-navy dark:text-brand-grey sm:text-lg md:text-xl tracking-tight leading-snug">
                         {doc.name}
                       </h3>
-                      <p className="text-[11px] font-semibold text-brand-gold/90 mt-0.5 tracking-wide uppercase">
+                      <p className="text-[10px] font-semibold text-brand-gold/90 mt-0.5 tracking-wide uppercase sm:text-[11px]">
                         {doc.nameEng}
                       </p>
 
                       {/* [3. 한 줄 설명] */}
                       <p
-                        className={`mt-3 text-xs md:text-sm leading-relaxed transition-colors duration-300 break-keep ${
+                        className={`mt-2 sm:mt-3 text-[11px] sm:text-xs md:text-sm leading-relaxed transition-colors duration-300 break-keep ${
                           isHot
                             ? "text-brand-navy-light dark:text-brand-grey/90"
                             : "text-brand-navy-light/50 dark:text-brand-grey/50"
@@ -680,7 +680,7 @@ export default function ConfessionTimelineSection() {
                         {doc.summary}
                       </p>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-brand-gold/15 pt-3 text-xs">
+                      <div className="mt-3 flex items-center justify-between border-t border-brand-gold/15 pt-2.5 text-[11px] sm:text-xs">
                         <span className="font-bold text-brand-gold">자세히 보기 →</span>
                       </div>
                     </div>
@@ -694,31 +694,31 @@ export default function ConfessionTimelineSection() {
       {/* 상세 모달: 카드가 있던 쪽에 이미지, 반대편에 상세 정보 */}
       <AnimatePresence>
         {selected && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 lg:p-10">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelected(null)}
-              className="absolute inset-0 cursor-pointer bg-black/75 backdrop-blur-md"
+              className="absolute inset-0 cursor-pointer bg-black/80 backdrop-blur-md"
             />
             <div
               role="dialog"
               aria-modal="true"
               aria-label={selected.doc.name}
-              className={`relative z-10 flex w-full flex-col ${
+              className={`relative z-10 flex w-full flex-col max-h-[92dvh] sm:max-h-[90vh] md:max-h-[85vh] ${
                 isApostles
-                  ? "max-h-[92vh] max-w-4xl gap-3 md:gap-4"
-                  : `max-h-[90vh] max-w-5xl gap-6 md:max-h-[85vh] md:items-stretch md:gap-10 ${selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"}`
+                  ? "max-w-2xl sm:max-w-3xl lg:max-w-4xl gap-2.5 sm:gap-3 md:gap-4"
+                  : `max-w-xl sm:max-w-3xl lg:max-w-5xl gap-3 sm:gap-4 md:gap-8 lg:gap-10 md:items-stretch ${selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"}`
               }`}
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="닫기"
-                className="absolute -top-3 right-0 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/40 text-white backdrop-blur-md transition-colors hover:bg-brand-gold/85"
+                className="absolute -top-3.5 right-0 z-20 flex h-7 w-7 sm:h-8 sm:w-8 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur-md transition-colors hover:bg-brand-gold/85"
               >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
@@ -729,7 +729,11 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? 30 : -30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className={`relative shrink-0 ${isApostles ? "h-36 max-h-[25vh] w-full sm:h-44 md:h-52 lg:h-56" : "h-64 md:h-auto md:min-h-[480px] md:w-[42%]"}`}
+                className={`relative shrink-0 ${
+                  isApostles
+                    ? "h-28 max-h-[20vh] w-full sm:h-36 md:h-44 lg:h-52"
+                    : "h-40 max-h-[28vh] sm:h-52 md:max-h-none md:h-auto md:min-h-[420px] md:w-[40%]"
+                }`}
               >
                 {/* 이미지 뒤에 고정된 후광 */}
                 <div
