@@ -515,7 +515,7 @@ export default function ConfessionTimelineSection() {
                   transition={{ duration: 0.35, delay: i * 0.04 }}
                   whileHover={{ y: -6 }}
                   onClick={() => setSelected({ doc, imageLeft: i % 2 === 0 })}
-                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-brand-gold/30 bg-white/80 shadow-md backdrop-blur-md transition-all duration-300 hover:border-brand-gold/70 hover:shadow-2xl dark:bg-[#2C1D13]/70"
+                  className="group relative cursor-pointer overflow-hidden rounded-3xl border border-brand-gold/30 bg-white/80 shadow-md backdrop-blur-md transition-all duration-300 hover:border-brand-gold/70 hover:shadow-2xl dark:bg-[#2C1D13]/70"
                 >
                   <div className="relative h-48 w-full overflow-hidden bg-brand-navy">
                     {doc.image && (

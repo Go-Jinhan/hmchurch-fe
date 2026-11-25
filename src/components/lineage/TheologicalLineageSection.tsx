@@ -247,7 +247,7 @@ export default function TheologicalLineageSection() {
                     key={person.name}
                     onClick={() => setSelectedPersonIndex(index)}
                     data-glass="glow"
-                    className="group relative overflow-hidden rounded-2xl border border-brand-gold/35 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/55 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
+                    className="group relative overflow-hidden rounded-3xl border border-brand-gold/35 bg-white shadow-sm dark:bg-[#2C1D13] dark:border-brand-gold/15 flex flex-col transition-all duration-300 hover:border-brand-gold/55 hover:shadow-md cursor-pointer w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0"
                   >
                     {/* 이미지 */}
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1F1712]">

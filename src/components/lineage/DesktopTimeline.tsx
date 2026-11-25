@@ -905,7 +905,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
               {/* 데스크탑용 작은 카드 (활성화 시 뒤쪽 50px 앰버-골드 백드롭 후광 피어남) */}
               <div
                 data-glass="glow"
-                className={`group relative grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-2xl transition-all duration-300 sm:grid-cols-[160px_1fr] ${
+                className={`group relative grid min-h-[240px] grid-cols-[120px_1fr] overflow-hidden rounded-3xl transition-all duration-300 sm:grid-cols-[160px_1fr] ${
                   hoveredIndex === index
                     ? "border-2 border-white dark:border-white/80 bg-white dark:bg-[#4A3527] shadow-[0_0_50px_12px_rgba(255,168,52,0.55),0_0_90px_25px_rgba(255,255,255,0.4)] dark:shadow-[0_0_50px_12px_rgba(245,208,137,0.45)]"
                     : "border border-brand-gold/40 bg-white shadow-sm dark:bg-[#4A3527] dark:shadow-black/20"
@@ -989,7 +989,7 @@ export default function DesktopTimeline({ copiedProfile, handleCopyProfileText }
                   left: isLeft ? "64%" : "0%",
                 }}
               >
-                <div data-glass className="rounded-2xl border-2 border-white dark:border-white/80 bg-white/97 dark:bg-[#4A3527]/97 p-7 md:p-8 shadow-[0_0_50px_12px_rgba(255,168,52,0.5),0_0_90px_25px_rgba(255,255,255,0.35)] dark:shadow-[0_0_50px_12px_rgba(245,208,137,0.4)] backdrop-blur-2xl relative overflow-hidden transition-all duration-300">
+                <div data-glass className="rounded-3xl border-2 border-white dark:border-white/80 bg-white/97 dark:bg-[#4A3527]/97 p-7 md:p-8 shadow-[0_0_50px_12px_rgba(255,168,52,0.5),0_0_90px_25px_rgba(255,255,255,0.35)] dark:shadow-[0_0_50px_12px_rgba(245,208,137,0.4)] backdrop-blur-2xl relative overflow-hidden transition-all duration-300">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
