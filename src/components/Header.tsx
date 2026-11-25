@@ -73,7 +73,6 @@ export default function Header() {
   const [activeDesktopNavHref, setActiveDesktopNavHref] = useState<string | null>(null);
   const [expandedMobileNavHref, setExpandedMobileNavHref] = useState<string | null>(null);
   const pathname = usePathname();
-  const isOzic = pathname?.startsWith("/ozic");
   const [shouldShow, setShouldShow] = useState(pathname !== "/");
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [showNewChatTooltip, setShowNewChatTooltip] = useState(false);
@@ -225,9 +224,7 @@ export default function Header() {
     <>
       <header
       className={`fixed top-0 left-0 right-0 z-50 ${
-        isOzic
-          ? "bg-white/90 dark:bg-brand-navy/90 backdrop-blur-sm py-6 border-b border-transparent shadow-none"
-          : isScrolled
+        isScrolled
           ? "bg-white/92 dark:bg-brand-navy/92 backdrop-blur-md shadow-md border-b border-brand-gold/10 py-4.5"
           : "bg-white/90 dark:bg-brand-navy/90 backdrop-blur-sm py-6"
       } ${
