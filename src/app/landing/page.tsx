@@ -136,7 +136,12 @@ export default function LandingPage() {
             onMouseLeave={() => setRingHovered(false)}
             className="mt-10 w-full max-w-[800px] aspect-square max-h-[80vh] rounded-[2.5rem] border border-brand-gold/20 bg-white/[0.03] backdrop-blur-md shadow-[0_0_80px_rgba(217,142,85,0.15)]"
           >
-            <OzicRing3D fill hovered={ringHovered} />
+            <OzicRing3D
+              fill
+              hovered={ringHovered}
+              autoRotateSpeed={0.5}
+              fastRotateSpeed={2.8}
+            />
           </div>
           <p className="mt-8 text-sm md:text-base text-gray-400 tracking-wide">
             이미지 박스에 마우스를 올리면 180도 수평 회전하며, 드래그하여 전방향에서 감상할 수 있습니다.

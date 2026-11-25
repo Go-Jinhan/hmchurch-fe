@@ -304,14 +304,13 @@ export default function OzicRing3D({
     }
 
     // 7. 애니메이션 루프
-    // 호버 시 빠른 가속 회전, 호버 해제 시 autoRotateSpeed(기본 천천히 회전) 또는 정지
+    // 호버 시 점진적으로 서서히 가속 회전, 호버 해제 시 자연스럽게 감속
     let currentRot = 0;
     let rotationVelocity = 0;
     const targetFastVelocity = fastRotateSpeed > 0 ? fastRotateSpeed * 0.1 : 0.48;
-    const startVelocity = 0.13;
     const idleVelocity = autoRotateSpeed > 0 ? autoRotateSpeed * 0.025 : 0;
     let hoverFrames = 0;
-    const rampFrames = 40;
+    const rampFrames = 100; // 약 1.6초에 걸쳐 서서히 부드럽게 가속
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
@@ -319,20 +318,22 @@ export default function OzicRing3D({
       if (isHoveredRef.current) {
         hoverFrames = Math.min(rampFrames, hoverFrames + 1);
         const t = hoverFrames / rampFrames;
-        const target =
-          startVelocity + (targetFastVelocity - startVelocity) * Math.pow(t, 1.8);
-        rotationVelocity += (target - rotationVelocity) * 0.25;
+        // 시작 속도(idle)에서 목표 최고 속도까지 부드러운 스무스스텝(smoothstep)으로 점진적 가속
+        const smoothT = t * t * (3 - 2 * t);
+        const baseSpeed = Math.max(idleVelocity, 0.015);
+        const target = baseSpeed + (targetFastVelocity - baseSpeed) * smoothT;
+        rotationVelocity += (target - rotationVelocity) * 0.06;
         currentRot += rotationVelocity;
       } else if (idleVelocity > 0) {
-        hoverFrames = 0;
-        rotationVelocity += (idleVelocity - rotationVelocity) * 0.1;
+        hoverFrames = Math.max(0, hoverFrames - 2);
+        rotationVelocity += (idleVelocity - rotationVelocity) * 0.05;
         currentRot += rotationVelocity;
       } else {
         hoverFrames = 0;
-        rotationVelocity *= 0.85;
+        rotationVelocity *= 0.88;
         currentRot += rotationVelocity;
         const rest = Math.round(currentRot / Math.PI) * Math.PI;
-        currentRot += (rest - currentRot) * 0.12;
+        currentRot += (rest - currentRot) * 0.08;
       }
       spinGroup.rotation.y = currentRot;
 
