@@ -810,7 +810,7 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? 30 : -30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className={`relative shrink-0 ${
+                className={`relative shrink-0 rounded-3xl ${
                   isApostles
                     ? "h-28 max-h-[20vh] w-full sm:h-36 md:h-44 lg:h-52"
                     : "h-40 max-h-[28vh] sm:h-52 md:max-h-none md:h-auto md:min-h-[420px] md:w-[40%]"
@@ -844,7 +844,7 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? -30 : 30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300, delay: 0.05 }}
-                className={`relative flex min-h-0 flex-1 flex-col overflow-hidden ${isApostles ? "w-full" : ""}`}
+                className={`relative flex min-h-0 flex-1 flex-col rounded-3xl ${isApostles ? "w-full" : ""}`}
               >
                 {/* 설명 카드 뒤에 고정된 후광 */}
                 <div
