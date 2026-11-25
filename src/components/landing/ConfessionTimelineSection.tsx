@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
-import { Check, Copy } from "lucide-react";
+import { Copy, Check, ChevronRight, LayoutGrid, List } from "lucide-react";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 
 interface ConfessionDoc {
@@ -770,7 +770,7 @@ export default function ConfessionTimelineSection() {
                   aria-hidden
                   className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/30 via-amber-200/35 to-brand-gold/30 blur-2xl sm:-inset-5"
                 />
-                <div className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-brand-gold/30 bg-white/95 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey">
+                <div className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-brand-gold/30 bg-white/95 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey">
                 <button
                   type="button"
                   onClick={() => handleCopy(selected.doc)}
@@ -780,7 +780,7 @@ export default function ConfessionTimelineSection() {
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? "복사됨" : "복사하기"}
                 </button>
-                <div className={`flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y ${
+                <div className={`flex-1 min-h-0 overflow-y-auto rounded-3xl overscroll-contain touch-pan-y ${
                     isApostles ? "p-4 sm:p-5 md:p-6 pb-8 md:pb-6" : "p-4 sm:p-6 md:p-8 pb-10 md:pb-8"
                   }`}>
                   <p className="pr-24 text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
