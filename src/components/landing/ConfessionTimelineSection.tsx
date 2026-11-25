@@ -898,7 +898,7 @@ export default function ConfessionTimelineSection() {
 
                 <div className={isApostles ? "mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4" : ""}>
                 {selected.doc.structure && (
-                  <div className={isApostles ? "" : "mt-4"}>
+                  <div className={`rounded-2xl border border-brand-gold/20 bg-brand-navy-light/5 dark:bg-white/5 p-4 ${isApostles ? "" : "mt-4"}`}>
                     <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-brand-gold">
                       문서 구조 및 체계
                     </span>
@@ -908,7 +908,7 @@ export default function ConfessionTimelineSection() {
                   </div>
                 )}
                 {selected.doc.significance && (
-                  <div className={isApostles ? "" : "mt-4"}>
+                  <div className={`rounded-2xl border border-brand-gold/20 bg-brand-navy-light/5 dark:bg-white/5 p-4 ${isApostles ? "" : "mt-4"}`}>
                     <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-brand-gold">
                       신학적 핵심 의의
                     </span>

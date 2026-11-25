@@ -348,7 +348,7 @@ export default function TheologicalLineageSection() {
                           alt={`${person.name} 초상`}
                           fill
                           sizes="(max-width: 768px) 100vw, 320px"
-                          className="object-cover object-top"
+                          className="object-cover object-top rounded-t-3xl md:rounded-tr-none md:rounded-l-3xl"
                         />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent md:from-black/30" />
@@ -402,7 +402,7 @@ export default function TheologicalLineageSection() {
 
                         <div className="space-y-5 pt-5 border-t border-brand-gold/15">
                           {/* 지역 정보 */}
-                          <div className="grid grid-cols-2 gap-4">
+                          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-brand-gold/20 bg-brand-navy-light/5 dark:bg-white/5 p-4">
                             <div>
                               <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">출생 지역 | BIRTH</span>
                               <p className="text-base font-semibold leading-relaxed text-brand-navy dark:text-brand-grey mt-1">
@@ -418,7 +418,7 @@ export default function TheologicalLineageSection() {
                           </div>
 
                           {/* 신학적 영향과 유산 */}
-                          <div>
+                          <div className="rounded-2xl border border-brand-gold/20 bg-brand-navy-light/5 dark:bg-white/5 p-4">
                             <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">신학적 유산 | INFLUENCE</span>
                             <p className="text-lg font-bold leading-relaxed text-brand-navy dark:text-brand-grey mt-1 break-keep">
                               {person.influence}
@@ -426,7 +426,7 @@ export default function TheologicalLineageSection() {
                           </div>
 
                           {/* 계보 및 계승 관계 */}
-                          <div>
+                          <div className="rounded-2xl border border-brand-gold/20 bg-brand-navy-light/5 dark:bg-white/5 p-4">
                             <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">계보 및 연결 | RELATION</span>
                             <p className="text-base leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/80 mt-1 break-keep">
                               {person.relation}
