@@ -434,7 +434,7 @@ export default function TheologicalLineageSection() {
                           </div>
 
                           {/* Theological Focus (연표 호버 상세 문구) */}
-                          <div data-glass className="relative bg-brand-beige/45 dark:bg-brand-navy-light/25 border border-white/50 border-l-4 border-l-brand-gold/60 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:border-l-brand-gold/60 dark:ring-white/8 p-5 rounded-r-xl mt-5">
+                          <div data-glass className="relative bg-brand-beige/45 dark:bg-brand-navy-light/25 border border-white/50 border-l-4 border-l-brand-gold/60 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:border-l-brand-gold/60 dark:ring-white/8 p-5 rounded-2xl mt-5">
                             <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">신학적 조명 | THEOLOGICAL FOCUS</span>
                             <p className="text-base leading-relaxed text-brand-navy-light/95 dark:text-brand-grey/90 font-medium mt-2 break-keep">
                               {person.name}{getJosa(person.name, '은/는')} 장로교 개혁주의 신학의 흐름 위에서 <strong>{person.influence}</strong>{getJosa(person.influence, '을/를')} 정초하여 후대에 지대한 공헌을 하였으며, <strong>{person.relation}</strong>의 밀접한 신학적 계보를 잇고 있습니다.
@@ -442,7 +442,7 @@ export default function TheologicalLineageSection() {
                           </div>
 
                           {/* Books (주요 저서) */}
-                          <div data-glass className="relative bg-brand-beige/45 dark:bg-brand-navy-light/25 border border-white/50 border-l-4 border-l-brand-gold/60 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:border-l-brand-gold/60 dark:ring-white/8 p-5 rounded-r-xl mt-4">
+                          <div data-glass className="relative bg-brand-beige/45 dark:bg-brand-navy-light/25 border border-white/50 border-l-4 border-l-brand-gold/60 ring-1 ring-inset ring-white/30 backdrop-blur-md dark:border-white/12 dark:border-l-brand-gold/60 dark:ring-white/8 p-5 rounded-2xl mt-4">
                             <span className="text-xs font-black text-brand-gold uppercase tracking-widest block">주요 저서 | BOOKS</span>
                             <div className="mt-2.5 flex items-start gap-1.5">
                               <span className="mt-0.5 text-sm text-brand-gold">📖</span>

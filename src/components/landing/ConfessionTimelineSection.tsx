@@ -705,7 +705,7 @@ export default function ConfessionTimelineSection() {
                         setSelected({ doc, imageLeft: isLeft });
                       }
                     }}
-                    className={`cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 ease-out hover:scale-[1.025] hover:-translate-y-1 dark:bg-[#2C1D13] ${
+                    className={`cursor-pointer overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-300 ease-out hover:scale-[1.025] hover:-translate-y-1 dark:bg-[#2C1D13] ${
                       isHovered
                         ? "border-2 border-[#FFA834] shadow-md lg:shadow-[0_0_28px_rgba(255,168,52,0.45)] dark:lg:shadow-[0_0_35px_rgba(255,168,52,0.4)]"
                         : isActive
@@ -869,7 +869,7 @@ export default function ConfessionTimelineSection() {
                   <p className="mb-4 text-[11px] font-semibold uppercase tracking-wide text-brand-gold/90">
                     {selected.doc.nameEng}
                   </p>
-                <blockquote className="border-l-4 border-brand-gold bg-brand-gold/10 px-4 py-3 text-sm font-bold leading-relaxed break-keep">
+                <blockquote className="rounded-2xl border-l-4 border-brand-gold bg-brand-gold/10 px-4 py-3 text-sm font-bold leading-relaxed break-keep">
                   “{selected.doc.summary}”
                 </blockquote>
 
@@ -878,7 +878,7 @@ export default function ConfessionTimelineSection() {
                 </p>
 
                 <div
-                  className={`rounded-xl border border-brand-gold/20 bg-brand-navy-light/5 dark:bg-white/5 ${
+                  className={`rounded-2xl border border-brand-gold/20 bg-brand-navy-light/5 dark:bg-white/5 ${
                     isApostles ? "mt-3 grid grid-cols-1 gap-3 p-3 md:grid-cols-2 md:gap-4" : "mt-5 space-y-3 p-4"
                   }`}
                 >
