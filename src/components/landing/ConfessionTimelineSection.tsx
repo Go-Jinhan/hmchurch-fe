@@ -600,13 +600,15 @@ export default function ConfessionTimelineSection() {
                     isLeft ? "lg:mr-[48px]" : "lg:ml-[48px]"
                   }`}
                 >
-                  {/* 카드 뒷배경 앰비언트 골드 후광 (호버 시 또는 활성화 시 부드럽게 점등) */}
+                  {/* 카드 뒷배경 앰비언트 골드 후광: 호버 시 강한 발광, 활성화 시 은은한 후광, 그 전에는 아주 약간만 점등 */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -inset-3 -z-10 rounded-[32px] transition-all duration-300 ease-out ${
+                    className={`pointer-events-none absolute left-[calc(var(--mobile-rail)+var(--mobile-gap))] right-0 top-0 bottom-0 lg:-inset-3 -z-10 rounded-[24px] lg:rounded-[32px] transition-all duration-500 ease-out ${
                       isHot
-                        ? "bg-brand-gold/30 blur-2xl opacity-100 scale-100"
-                        : "bg-transparent blur-xl opacity-0 scale-95"
+                        ? "bg-gradient-to-r from-[#FFA834]/40 via-[#F5D089]/30 to-[#FFA834]/40 blur-md lg:blur-2xl opacity-80 lg:opacity-100 scale-[1.01] lg:scale-105 shadow-[0_0_20px_4px_rgba(255,168,52,0.25)] lg:shadow-[0_0_45px_12px_rgba(255,168,52,0.45)]"
+                        : isActive
+                        ? "bg-brand-gold/20 blur-sm lg:blur-xl opacity-40 lg:opacity-60 scale-100"
+                        : "bg-brand-gold/10 blur-sm lg:blur-lg opacity-15 lg:opacity-25 scale-95"
                     }`}
                   />
 
@@ -625,9 +627,9 @@ export default function ConfessionTimelineSection() {
                     }}
                     className={`cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 ease-out hover:scale-[1.025] hover:-translate-y-1 dark:bg-[#2C1D13] ${
                       isHovered
-                        ? "border-2 border-[#FFA834] shadow-[0_0_28px_rgba(255,168,52,0.45)] dark:shadow-[0_0_35px_rgba(255,168,52,0.4)]"
+                        ? "border-2 border-[#FFA834] shadow-md lg:shadow-[0_0_28px_rgba(255,168,52,0.45)] dark:lg:shadow-[0_0_35px_rgba(255,168,52,0.4)]"
                         : isActive
-                        ? "border-2 border-brand-gold/70 shadow-[0_0_20px_rgba(184,144,60,0.25)]"
+                        ? "border-2 border-brand-gold/70 shadow-sm lg:shadow-[0_0_20px_rgba(184,144,60,0.25)]"
                         : "border border-brand-navy-light/10 dark:border-brand-grey/10"
                     }`}
                   >
@@ -775,7 +777,7 @@ export default function ConfessionTimelineSection() {
                   {copied ? "복사됨" : "복사하기"}
                 </button>
                 <div className={`h-full overflow-y-auto overscroll-contain ${
-                    isApostles ? "p-5 md:p-6 lg:p-7" : "p-6 md:p-8"
+                    isApostles ? "p-5 md:p-6 lg:p-7 pb-10 md:pb-6" : "p-5 sm:p-6 md:p-8 pb-12 md:pb-8"
                   }`}>
                   <p className="pr-24 text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
                   <h3 className="mt-1 pr-24 text-xl font-extrabold leading-snug">{selected.doc.name}</h3>
