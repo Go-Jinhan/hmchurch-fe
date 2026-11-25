@@ -209,6 +209,7 @@ export default function ConfessionTimelineSection() {
   const [selected, setSelected] = useState<{ doc: ConfessionDoc; imageLeft: boolean } | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  const [viewMode, setViewMode] = useState<"timeline" | "gallery">("timeline");
 
   // 모달 설명 내용을 클립보드에 복사 (2초 후 상태 원복)
   const handleCopy = useCallback(async (doc: ConfessionDoc) => {
@@ -316,6 +317,36 @@ export default function ConfessionTimelineSection() {
             믿음의 선조들이 피로써 지키고 전승해 온 신앙의 유산입니다.
           </p>
           <div className="mx-auto mt-4 h-1 w-8 bg-brand-gold" />
+
+          {/* 데스크톱 전용 뷰 모드 토글 (타임라인 / 갤러리) */}
+          <div className="mt-8 hidden items-center justify-center lg:flex">
+            <div className="flex items-center gap-1 rounded-full border border-brand-gold/30 bg-white/70 p-1.5 shadow-sm backdrop-blur-md dark:border-brand-gold/20 dark:bg-black/40">
+              <button
+                type="button"
+                onClick={() => setViewMode("timeline")}
+                className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
+                  viewMode === "timeline"
+                    ? "bg-brand-gold text-brand-navy shadow-md"
+                    : "text-brand-navy/60 hover:text-brand-navy dark:text-brand-grey/60 dark:hover:text-brand-grey"
+                }`}
+              >
+                <List className="h-4 w-4" />
+                <span>타임라인 뷰</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("gallery")}
+                className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
+                  viewMode === "gallery"
+                    ? "bg-brand-gold text-brand-navy shadow-md"
+                    : "text-brand-navy/60 hover:text-brand-navy dark:text-brand-grey/60 dark:hover:text-brand-grey"
+                }`}
+              >
+                <LayoutGrid className="h-4 w-4" />
+                <span>갤러리 뷰</span>
+              </button>
+            </div>
+          </div>
         </motion.div>
 
         {/* 성경 드롭다운 카드 */}
@@ -461,19 +492,68 @@ export default function ConfessionTimelineSection() {
             style={{ height: `${fillHeight}px` }}
           />
 
-          {/* 데스크탑 중앙 레일 (>= lg) */}
+          {/* 데스크톱 중앙 레일 (>= lg) */}
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-0 hidden w-2 -translate-x-1/2 rounded-full border border-white/20 bg-brand-gold/15 shadow-[0_0_15px_rgba(212,175,55,0.15)] lg:block"
+            className={`absolute left-1/2 top-0 hidden w-2 -translate-x-1/2 rounded-full border border-white/20 bg-brand-gold/15 shadow-[0_0_15px_rgba(212,175,55,0.15)] ${viewMode === "gallery" ? "lg:hidden" : "lg:block"}`}
             style={{ height: `calc(100% - ${TRACK_BOTTOM_PAD_PX}px)` }}
           />
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-0 hidden w-2.5 -translate-x-1/2 rounded-full border border-white/70 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)] dark:border-white/30 lg:block"
+            className={`absolute left-1/2 top-0 hidden w-2.5 -translate-x-1/2 rounded-full border border-white/70 bg-gradient-to-b from-brand-gold via-amber-200 to-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8),0_0_35px_rgba(255,255,255,0.5)] dark:border-white/30 ${viewMode === "gallery" ? "lg:hidden" : "lg:block"}`}
             style={{ height: `${fillHeight}px` }}
           />
 
-          {/* 역사적 문서 카드 목록 */}
+          {/* 데스크톱 갤러리 뷰 (lg 이상) */}
+          {viewMode === "gallery" && (
+            <div className="hidden lg:grid grid-cols-2 gap-6 xl:grid-cols-3 xl:gap-8 pt-8">
+              {HISTORICAL_CONFESSIONS.map((doc, i) => (
+                <motion.div
+                  key={`gallery-${doc.name}-${i}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: i * 0.04 }}
+                  whileHover={{ y: -6 }}
+                  onClick={() => setSelected({ doc, imageLeft: i % 2 === 0 })}
+                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-brand-gold/30 bg-white/80 shadow-md backdrop-blur-md transition-all duration-300 hover:border-brand-gold/70 hover:shadow-2xl dark:bg-[#2C1D13]/70"
+                >
+                  <div className="relative h-48 w-full overflow-hidden bg-brand-navy">
+                    {doc.image && (
+                      <Image
+                        src={doc.image}
+                        alt={doc.name}
+                        fill
+                        sizes="(max-width: 1280px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                    <span className="absolute left-4 top-4 rounded-full border border-brand-gold/60 bg-black/60 px-3 py-1 text-xs font-black tracking-widest text-brand-gold backdrop-blur-md">
+                      {doc.yearLabel}
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-lg font-bold leading-snug text-brand-navy transition-colors group-hover:text-brand-gold dark:text-white">
+                      {doc.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-brand-gold/90">
+                      {doc.nameEng}
+                    </p>
+                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-brand-navy-light/90 dark:text-brand-grey/80">
+                      {doc.summary}
+                    </p>
+                    <div className="mt-4 flex items-center justify-between border-t border-brand-gold/15 pt-3 text-xs font-semibold text-brand-gold">
+                      <span className="text-[11px] text-brand-navy-light/70 dark:text-brand-grey/60">상세 정보 보기</span>
+                      <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
+
+          {/* 역사적 문서 카드 목록 (타임라인 모드) */}
+          <div className={viewMode === "gallery" ? "lg:hidden" : ""}>
           {HISTORICAL_CONFESSIONS.map((doc, i) => {
             const isActive = activeSet.has(i);
             const isHovered = hoveredIndex === i;
@@ -689,6 +769,7 @@ export default function ConfessionTimelineSection() {
               </div>
             );
           })}
+          </div>
         </div>
       </div>
       {/* 상세 모달: 카드가 있던 쪽에 이미지, 반대편에 상세 정보 */}
@@ -741,8 +822,8 @@ export default function ConfessionTimelineSection() {
                   className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/30 via-amber-200/35 to-brand-gold/30 blur-2xl sm:-inset-5"
                 />
                 {selected.doc.image ? (
-                  <div className="relative h-full w-full overflow-hidden rounded-2xl border border-brand-gold/30 bg-black/30 p-2 shadow-2xl ring-1 ring-brand-gold/40 md:rounded-3xl md:p-3">
-                    <div className="relative h-full w-full overflow-hidden rounded-xl md:rounded-2xl">
+                  <div className="relative h-full w-full overflow-hidden rounded-3xl border border-brand-gold/30 bg-black/30 p-2 shadow-2xl ring-1 ring-brand-gold/40 md:p-3">
+                    <div className="relative h-full w-full overflow-hidden rounded-2xl">
                       <Image
                         src={selected.doc.image}
                         alt={selected.doc.name}
