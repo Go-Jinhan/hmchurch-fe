@@ -322,6 +322,9 @@ export default function OzicRing3D({
 
       const onPointerUp = () => {
         isPressed = false;
+        if (!controlledRef.current) {
+          isHoveredRef.current = false;
+        }
       };
 
       interactiveTarget.addEventListener("mouseenter", onMouseEnter);
@@ -329,8 +332,6 @@ export default function OzicRing3D({
       interactiveTarget.addEventListener("mousedown", onPointerDown);
       window.addEventListener("mouseup", onPointerUp);
 
-      interactiveTarget.addEventListener("touchstart", onMouseEnter, { passive: true });
-      interactiveTarget.addEventListener("touchend", onMouseLeave, { passive: true });
       interactiveTarget.addEventListener("touchstart", onPointerDown, { passive: true });
       window.addEventListener("touchend", onPointerUp, { passive: true });
       window.addEventListener("touchcancel", onPointerUp, { passive: true });
@@ -340,8 +341,6 @@ export default function OzicRing3D({
         interactiveTarget.removeEventListener("mouseleave", onMouseLeave);
         interactiveTarget.removeEventListener("mousedown", onPointerDown);
         window.removeEventListener("mouseup", onPointerUp);
-        interactiveTarget.removeEventListener("touchstart", onMouseEnter);
-        interactiveTarget.removeEventListener("touchend", onMouseLeave);
         interactiveTarget.removeEventListener("touchstart", onPointerDown);
         window.removeEventListener("touchend", onPointerUp);
         window.removeEventListener("touchcancel", onPointerUp);

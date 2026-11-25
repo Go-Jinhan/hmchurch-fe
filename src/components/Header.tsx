@@ -645,6 +645,7 @@ export default function Header() {
                       }}
                       onMouseEnter={() => setMobileRingHovered(true)}
                       onMouseLeave={() => setMobileRingHovered(false)}
+                      onTouchEnd={() => setMobileRingHovered(false)}
                       data-glass="button"
                       className="relative isolate overflow-hidden w-full flex items-center justify-center py-2.5 bg-gradient-to-br from-brand-gold/25 via-brand-gold/10 to-transparent border border-brand-gold/55 dark:border-brand-gold/40 ring-1 ring-inset ring-brand-gold/45 dark:ring-brand-gold/30 shadow-[0_2px_8px_rgba(88,63,47,0.12)] text-brand-navy dark:text-brand-grey hover:border-brand-gold/70 font-bold rounded-full text-[11px] tracking-wider transition-all duration-300"
                     >
