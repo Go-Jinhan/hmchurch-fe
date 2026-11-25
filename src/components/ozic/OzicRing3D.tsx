@@ -261,8 +261,7 @@ export default function OzicRing3D({
     scene.add(rimLight);
 
     // 6. 호버 및 물리적 클릭(Impulse/Spring) 인터랙션 이벤트 바인딩
-    // 마우스 위치 기반 틸트 목표값 (-1 ~ 1)
-    const pointer = { x: 0, y: 0 };
+    // 커서 방향 추적(마우스 틸트)은 제거하고 클릭 피격 반동과 회전 속도만 제어
 
     // 물리적 '팅!' 피격(Hit/Stun) & 고주파 진동 시뮬레이션
     // 총에 맞은 듯 클릭 지점이 꺾이면서 순간 회전이 '딱!' 멈추고 고주파로 진동하다가 서서히 회전 회복
@@ -294,16 +293,6 @@ export default function OzicRing3D({
           isHoveredRef.current = false;
         }
         isPressed = false;
-        pointer.x = 0;
-        pointer.y = 0;
-      };
-      const onMouseMove = (e: MouseEvent) => {
-        const rect = interactiveTarget.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-        pointer.x = Math.max(-1, Math.min(1, nx));
-        pointer.y = Math.max(-1, Math.min(1, ny));
       };
 
       // 누르는 순간(PointerDown): '팅!' 충격 반동과 함께 짧게 살짝 브레이크가 걸리고, 누르고 있는 동안 적당히 빠른 속도로 회전
@@ -337,7 +326,6 @@ export default function OzicRing3D({
 
       interactiveTarget.addEventListener("mouseenter", onMouseEnter);
       interactiveTarget.addEventListener("mouseleave", onMouseLeave);
-      interactiveTarget.addEventListener("mousemove", onMouseMove);
       interactiveTarget.addEventListener("mousedown", onPointerDown);
       window.addEventListener("mouseup", onPointerUp);
 
@@ -350,7 +338,6 @@ export default function OzicRing3D({
       cleanupListeners = () => {
         interactiveTarget.removeEventListener("mouseenter", onMouseEnter);
         interactiveTarget.removeEventListener("mouseleave", onMouseLeave);
-        interactiveTarget.removeEventListener("mousemove", onMouseMove);
         interactiveTarget.removeEventListener("mousedown", onPointerDown);
         window.removeEventListener("mouseup", onPointerUp);
         interactiveTarget.removeEventListener("touchstart", onMouseEnter);
@@ -432,14 +419,14 @@ export default function OzicRing3D({
         jitterMag *= 0.82; // 매 프레임 빠르게 감쇠하여 '팅!' 순간 느낌만 강조
       }
 
-      // 마우스 틸트 (이징) + 총알 피격 반동(Recoil) + 고주파 떨림(Jitter)
+      // 기본 배치 각도 유지 + 총알 피격 반동(Recoil) + 고주파 떨림(Jitter) (커서 추적 틸트는 배제)
       // 기본 배치: 왼쪽으로 살짝 기울어진 각도
       const baseRotX = 0.15;
       const baseRotY = -0.12;
       const baseRotZ = 0.05;
-      const targetX = baseRotX + pointer.y * 0.25 + recoilX + jitterX;
-      const targetY = baseRotY + pointer.x * 0.3 + recoilY + jitterY;
-      const targetZ = baseRotZ - pointer.x * 0.12 + recoilZ;
+      const targetX = baseRotX + recoilX + jitterX;
+      const targetY = baseRotY + recoilY + jitterY;
+      const targetZ = baseRotZ + recoilZ;
       tiltGroup.rotation.x += (targetX - tiltGroup.rotation.x) * 0.15;
       tiltGroup.rotation.y += (targetY - tiltGroup.rotation.y) * 0.15;
       tiltGroup.rotation.z += (targetZ - tiltGroup.rotation.z) * 0.15;
