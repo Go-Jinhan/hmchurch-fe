@@ -283,7 +283,7 @@ export default function ChatInputMenu({
       className={`absolute ${positionClass} z-50 select-none animate-in fade-in-0 zoom-in-95 duration-150`}
     >
       {/* 1차 주 메뉴 (relative 기준점) */}
-      <div className="relative w-52 rounded-2xl border border-brand-gold/40 bg-[#FFFFFF] p-1.5 shadow-xl dark:border-brand-gold/30 dark:bg-[#2C1D13]">
+      <div className="relative w-52 rounded-2xl border border-brand-gold/40 bg-[#FFFFFF] p-1.5 shadow-[0_10px_35px_-5px_rgba(0,0,0,0.35)] dark:border-2 dark:border-brand-gold/70 dark:bg-[#3A281C] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.75)]">
         {/* 1) 사진 첨부 메뉴 */}
         <button
           type="button"
@@ -331,7 +331,7 @@ export default function ChatInputMenu({
           <div
             onMouseEnter={handleSubmenuMouseEnter}
             onMouseLeave={handleMouseLeaveItem}
-            className="absolute left-full bottom-0 ml-1.5 w-60 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl border border-brand-gold/40 bg-[#FFFFFF] p-1.5 shadow-xl animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-brand-gold/30 dark:bg-[#2C1D13] z-50"
+            className="absolute left-full bottom-0 ml-1.5 w-60 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl border border-brand-gold/40 bg-[#FFFFFF] p-1.5 shadow-[0_10px_35px_-5px_rgba(0,0,0,0.35)] animate-in fade-in-0 slide-in-from-left-2 duration-150 dark:border-2 dark:border-brand-gold/70 dark:bg-[#3A281C] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.75)] z-50"
           >
             <div className="space-y-0.5">
               {AGE_TIERS.map((tier) => {
