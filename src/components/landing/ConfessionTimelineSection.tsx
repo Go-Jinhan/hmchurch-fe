@@ -706,7 +706,7 @@ export default function ConfessionTimelineSection() {
               role="dialog"
               aria-modal="true"
               aria-label={selected.doc.name}
-              className={`relative z-10 flex w-full flex-col max-h-[92dvh] sm:max-h-[90vh] md:max-h-[85vh] ${
+              className={`relative z-10 flex w-full flex-col h-[88dvh] max-h-[88dvh] sm:h-[86vh] sm:max-h-[86vh] md:h-auto md:max-h-[85vh] ${
                 isApostles
                   ? "max-w-2xl sm:max-w-3xl lg:max-w-4xl gap-2.5 sm:gap-3 md:gap-4"
                   : `max-w-xl sm:max-w-3xl lg:max-w-5xl gap-3 sm:gap-4 md:gap-8 lg:gap-10 md:items-stretch ${selected.imageLeft ? "md:flex-row" : "md:flex-row-reverse"}`
@@ -763,25 +763,25 @@ export default function ConfessionTimelineSection() {
                 animate={{ x: 0, opacity: 1, scale: 1 }}
                 exit={{ x: selected.imageLeft ? -30 : 30, opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300, delay: 0.05 }}
-                className={`relative min-h-0 overflow-visible ${isApostles ? "w-full flex-1" : "flex-1"}`}
+                className={`relative flex min-h-0 flex-1 flex-col overflow-hidden ${isApostles ? "w-full" : ""}`}
               >
                 {/* 설명 카드 뒤에 고정된 후광 */}
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-r from-brand-gold/30 via-amber-200/35 to-brand-gold/30 blur-2xl sm:-inset-5"
                 />
-                <div className="relative h-full overflow-hidden rounded-2xl border border-brand-gold/30 bg-white/95 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey">
+                <div className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-brand-gold/30 bg-white/95 text-brand-navy shadow-2xl backdrop-blur-xl dark:bg-[#2C1D13]/95 dark:text-brand-grey">
                 <button
                   type="button"
                   onClick={() => handleCopy(selected.doc)}
                   aria-label={copied ? "복사됨" : "내용 복사하기"}
-                  className="absolute right-3 top-3 z-10 flex cursor-pointer items-center gap-1 rounded-full border border-brand-gold/40 bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-brand-gold backdrop-blur-md transition-colors hover:bg-brand-gold/15 dark:bg-black/30"
+                  className="absolute right-3 top-3 z-20 flex cursor-pointer items-center gap-1 rounded-full border border-brand-gold/40 bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-brand-gold backdrop-blur-md transition-colors hover:bg-brand-gold/15 dark:bg-black/30"
                 >
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? "복사됨" : "복사하기"}
                 </button>
-                <div className={`h-full overflow-y-auto overscroll-contain ${
-                    isApostles ? "p-5 md:p-6 lg:p-7 pb-10 md:pb-6" : "p-5 sm:p-6 md:p-8 pb-12 md:pb-8"
+                <div className={`flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y ${
+                    isApostles ? "p-4 sm:p-5 md:p-6 pb-8 md:pb-6" : "p-4 sm:p-6 md:p-8 pb-10 md:pb-8"
                   }`}>
                   <p className="pr-24 text-xs font-bold tracking-widest text-brand-gold">{selected.doc.yearLabel}</p>
                   <h3 className="mt-1 pr-24 text-xl font-extrabold leading-snug">{selected.doc.name}</h3>
