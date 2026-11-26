@@ -350,7 +350,7 @@ export default function ChatInput({
       <div
         data-glass
         onClick={() => textareaRef.current?.focus()}
-        className="flex cursor-pointer items-center gap-1.5 rounded-2xl border-2 border-brand-gold/40 bg-white/80 p-2 shadow-lg backdrop-blur-md transition-colors focus-within:border-brand-gold dark:border-brand-gold/30 dark:bg-[#3A281C]/90"
+        className="flex cursor-pointer items-center gap-1.5 rounded-2xl border-2 border-brand-gold/40 bg-white p-2 shadow-lg transition-colors focus-within:border-brand-gold dark:border-brand-gold/70 dark:bg-[#3A281C]"
       >
         {/* Gemini 스타일 + / ✕ 버튼 및 메뉴 */}
         {onSelectAge && (
