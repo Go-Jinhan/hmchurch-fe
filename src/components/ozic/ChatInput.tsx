@@ -420,7 +420,7 @@ export default function ChatInput({
             >
               {currentTier.badge}
             </span>
-            <X className="h-3 w-3 shrink-0 opacity-70 hover:opacity-100" />
+            {!isCompactViewport && <X className="h-3 w-3 shrink-0 opacity-70 hover:opacity-100" />}
           </button>
         )}
 
