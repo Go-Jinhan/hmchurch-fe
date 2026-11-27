@@ -358,7 +358,7 @@ function renderInline(
 ): ReactNode[] {
   const nodes: ReactNode[] = [];
   // `백틱코드`, **굵게**, OZic 이름, ![alt](src) 이미지, [1, 2] 인용 배지, [버튼 텍스트](url) 링크 박스, 또는 <br/> 줄바꿈 태그 분리
-  const pattern = /(`[^`]+`|==[^=]+==|\*\*[^*]+\*\*|\*(?!\*)[^*]+(?!\*)\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\)|<\/?(?:br|BR)\s*\/?>)/g;
+  const pattern = /(`[^`]+`|==[^=]+==|\*\*[^*]+\*\*|\*(?![\s*])[^*\n]*?[^\s*]\*|OZic|!\[[^\]]*\]\([^)]+\)|\[\d+(?:,\s*\d+)*\](?:\s*,\s*\[\d+(?:,\s*\d+)*\])*|\[[^\]]+\]\([^)]+\)|<\/?(?:br|BR)\s*\/?>)/g;
   const parts = text.split(pattern);
 
   let lastWasBr = false;
@@ -389,7 +389,7 @@ function renderInline(
           {renderInline(part.slice(2, -2), `${keyPrefix}-${i}-s`, sources, animateTokens)}
         </strong>,
       );
-    } else if (/^\*(?!\*)[^*]+(?!\*)\*$/.test(part)) {
+    } else if (/^\*(?![\s*])[^*\n]*?[^\s*]\*$/.test(part)) {
       nodes.push(
         <em key={`${keyPrefix}-${i}`} className="italic font-medium text-brand-navy dark:text-zinc-300">
           {renderInline(part.slice(1, -1), `${keyPrefix}-${i}-e`, sources, animateTokens)}
