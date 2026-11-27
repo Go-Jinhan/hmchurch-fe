@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useDragControls } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Image as ImageIcon, UserRound, X } from "lucide-react";
-import { AGE_TIERS, type AgeTierId } from "@/lib/ozicAgeTiers";
+import { AGE_TIERS, getAgeTier, type AgeTierId } from "@/lib/ozicAgeTiers";
 
 interface ChatInputMenuProps {
   isOpen: boolean;
@@ -27,6 +27,9 @@ export default function ChatInputMenu({
   direction = "down",
   triggerRef,
 }: ChatInputMenuProps) {
+  const dragControls = useDragControls();
+  const [expanded, setExpanded] = useState(false);
+  const currentTier = getAgeTier(selectedAge);
   const containerRef = useRef<HTMLDivElement>(null);
   // 모바일: 1단계는 메인(사진 첨부 / 답변 눈높이 설정), 'age' 선택 시 연령대 상세 선택으로 전환
   const [mobileView, setMobileView] = useState<"main" | "age">("main");
@@ -42,6 +45,7 @@ export default function ChatInputMenu({
   // 메뉴가 닫힐 때 서브메뉴 상태 초기화
   useEffect(() => {
     if (!isOpen) {
+      setExpanded(false);
       setActiveSubmenu(null);
       setMobileView("main");
     }
@@ -103,7 +107,7 @@ export default function ChatInputMenu({
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen && !isCompactViewport) return null;
 
   // ==========================================
   // 1. 모바일 전용: 바텀 시트 (2단계 계층형)
@@ -125,18 +129,40 @@ export default function ChatInputMenu({
 
             {/* 바텀 시트 패널 */}
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={mobileView === "main" ? "메뉴 선택" : "답변 눈높이 선택"}
+              drag="y"
+              dragControls={dragControls}
+              dragListener={false}
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={{ top: 0.18, bottom: 0.65 }}
+              dragMomentum={false}
+              onDragEnd={(_, { offset, velocity }) => {
+                if (offset.y < -36 || velocity.y < -450) setExpanded(true);
+                else if (offset.y > 36 || velocity.y > 450) {
+                  if (expanded) setExpanded(false);
+                  else onClose();
+                }
+              }}
+              style={{ height: expanded ? "80dvh" : undefined }}
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              className="relative z-10 w-full max-w-lg rounded-t-3xl border-t border-brand-gold/40 bg-[#FBF5EB] p-4 pb-8 shadow-2xl dark:border-brand-gold/30 dark:bg-[#2C1D13]"
+              className="relative z-10 flex max-h-[90dvh] w-full max-w-lg flex-col rounded-t-3xl border-t border-brand-gold/40 bg-[#FBF5EB] px-4 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-2xl dark:border-brand-gold/30 dark:bg-[#2C1D13]"
             >
               {/* 상단 드래그 핸들 바 */}
-              <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-brand-navy-light/25 dark:bg-brand-grey/25" />
+              <div
+                onPointerDown={(event) => dragControls.start(event)}
+                className="flex h-11 shrink-0 touch-none items-center justify-center"
+              >
+                <span className="h-1.5 w-12 rounded-full bg-brand-navy-light/25 dark:bg-brand-grey/25" />
+              </div>
 
               {/* 1단계: 메인 메뉴 (사진 첨부 / 답변 눈높이 설정) */}
               {mobileView === "main" ? (
-                <div>
+                <div className="min-h-0 overflow-y-auto overscroll-contain">
                   <div className="mb-3 flex items-center justify-between px-2">
                     <span className="text-sm font-bold text-brand-navy dark:text-brand-beige">
                       메뉴 선택
@@ -163,7 +189,7 @@ export default function ChatInputMenu({
                     >
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold/20 text-brand-gold dark:bg-brand-gold/25 dark:text-brand-gold-light">
-                          <ImageIcon className="h-5 w-5" />
+                          <span aria-hidden="true" className="text-2xl leading-none">📷</span>
                         </div>
                         <div className="flex flex-col">
                           <span className="text-sm font-bold">사진 첨부</span>
@@ -183,7 +209,7 @@ export default function ChatInputMenu({
                     >
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold/20 text-brand-gold dark:bg-brand-gold/25 dark:text-brand-gold-light">
-                          <UserRound className="h-5 w-5" />
+                          <span aria-hidden="true" className="text-2xl leading-none">{currentTier.emoji}</span>
                         </div>
                         <div className="flex flex-col">
                           <div className="flex items-center gap-1.5">
@@ -193,7 +219,7 @@ export default function ChatInputMenu({
                             </span>
                           </div>
                           <span className="text-xs text-brand-navy-light/60 dark:text-brand-grey/60">
-                            현재: {AGE_TIERS.find((t) => t.id === selectedAge)?.label ?? "일반"}
+                            현재: {currentTier.label}
                           </span>
                         </div>
                       </div>
@@ -203,7 +229,7 @@ export default function ChatInputMenu({
                 </div>
               ) : (
                 /* 2단계: 답변 눈높이 세부 선택 */
-                <div>
+                <div className="min-h-0 overflow-y-auto overscroll-contain">
                   <div className="mb-3 flex items-center justify-between px-2">
                     <button
                       type="button"

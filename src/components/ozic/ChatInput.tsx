@@ -91,13 +91,13 @@ export default function ChatInput({
 
   // 페이지 진입 시 바로 타이핑할 수 있도록 자동 포커스
   useEffect(() => {
-    textareaRef.current?.focus();
+    if (!getCompactViewportSnapshot()) textareaRef.current?.focus();
   }, []);
 
   // 입력창에 포커스가 없을 때 사용자가 타이핑을 시작하면 자동으로 포커스 이동
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      if (document.activeElement === textareaRef.current) return;
+      if (getCompactViewportSnapshot() || document.activeElement === textareaRef.current) return;
 
       const active = document.activeElement as HTMLElement | null;
       if (
@@ -349,7 +349,9 @@ export default function ChatInput({
 
       <div
         data-glass
-        onClick={() => textareaRef.current?.focus()}
+        onClick={(event) => {
+          if (event.target === event.currentTarget && !isCompactViewport) textareaRef.current?.focus();
+        }}
         className="flex cursor-pointer items-center gap-1.5 rounded-2xl border-2 border-brand-gold/40 bg-white/80 p-2 shadow-lg backdrop-blur-md transition-colors focus-within:border-brand-gold dark:border-brand-gold/30 dark:bg-[#3A281C]/90"
       >
         {/* Gemini 스타일 + / ✕ 버튼 및 메뉴 */}
@@ -360,6 +362,7 @@ export default function ChatInput({
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
+                if (isCompactViewport) textareaRef.current?.blur();
                 setIsMenuOpen((prev) => !prev);
               }}
               disabled={isStreaming}
