@@ -188,8 +188,8 @@ export default function ChatInputMenu({
                       className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3.5 text-left transition-colors text-brand-navy hover:bg-black/5 active:bg-black/10 dark:text-brand-beige dark:hover:bg-white/5 dark:active:bg-white/10"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold/20 text-brand-gold dark:bg-brand-gold/25 dark:text-brand-gold-light">
-                          <span aria-hidden="true" className="text-2xl leading-none">📷</span>
+                        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-gold/20 text-brand-gold dark:bg-brand-gold/25 dark:text-brand-gold-light">
+                          <span aria-hidden="true" className="-translate-y-[0.16em] text-2xl leading-none">📷</span>
                         </div>
                         <div className="flex flex-col">
                           <span className="text-sm font-bold">사진 첨부</span>
@@ -208,8 +208,8 @@ export default function ChatInputMenu({
                       className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3.5 text-left transition-colors text-brand-navy hover:bg-black/5 active:bg-black/10 dark:text-brand-beige dark:hover:bg-white/5 dark:active:bg-white/10"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold/20 text-brand-gold dark:bg-brand-gold/25 dark:text-brand-gold-light">
-                          <span aria-hidden="true" className="text-2xl leading-none">{currentTier.emoji}</span>
+                        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-gold/20 text-brand-gold dark:bg-brand-gold/25 dark:text-brand-gold-light">
+                          <span aria-hidden="true" className="-translate-y-[0.16em] text-2xl leading-none">{currentTier.emoji}</span>
                         </div>
                         <div className="flex flex-col">
                           <div className="flex items-center gap-1.5">
