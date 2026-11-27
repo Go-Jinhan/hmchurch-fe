@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { createPortal } from "react-dom";
 import { Check, Copy, ExternalLink, Pencil, RotateCcw } from "lucide-react";
 import { buildSourceLink } from "@/lib/ozicApi";
@@ -378,7 +379,7 @@ function renderInline(
       nodes.push(<CopyableCode key={`${keyPrefix}-${i}`} codeText={codeText} />);
     } else if (/^==[^=]+==$/.test(part)) {
       nodes.push(
-        <mark key={`${keyPrefix}-${i}`} className="bg-brand-gold/25 text-brand-navy-dark dark:bg-brand-gold/30 dark:text-amber-200 px-1 py-0.5 rounded font-semibold">
+        <mark key={`${keyPrefix}-${i}`} className="bg-brand-gold/25 text-brand-navy-dark dark:bg-brand-gold/30 dark:text-amber-200 px-1 py-0.5 rounded font-semibold max-md:box-decoration-clone max-md:rounded-[5px] max-md:px-[5px] max-md:py-[3px] max-md:leading-[2.2]">
           {renderInline(part.slice(2, -2), `${keyPrefix}-${i}-m`, sources, animateTokens)}
         </mark>,
       );
@@ -548,7 +549,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
                 {renderInline(item.rawTitle, `${key}-li${i}`, sources, animateTokens)}
               </div>
               {item.subLines.length > 0 && (
-                <div className="mt-1.5 space-y-1.5 pl-0.5 text-[13px] sm:text-[14px] md:text-[16px] lg:text-[16.5px] leading-relaxed text-brand-navy-light/95 dark:text-brand-beige/85">
+                <div className="mt-1.5 space-y-1.5 pl-0.5 text-[14px] sm:text-[15px] md:text-[16px] lg:text-[16.5px] leading-relaxed text-brand-navy-light/95 dark:text-brand-beige/85">
                   {item.subLines.map((sub, si) => (
                     <p key={si} className="my-1 first:mt-0 last:mb-0">
                       {renderInline(sub, `${key}-li${i}-s${si}`, sources, animateTokens)}
@@ -559,7 +560,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
               {item.nestedItems && item.nestedItems.length > 0 && (
                 <ul className="mt-2.5 space-y-2.5 pl-3 sm:pl-4 border-l-2 border-brand-gold/30 dark:border-brand-gold/20">
                   {item.nestedItems.map((nested, ni) => (
-                    <li key={ni} className="flex items-start gap-2 text-[13px] sm:text-[14px] md:text-[15.5px] lg:text-[16px]">
+                    <li key={ni} className="flex items-start gap-2 text-[14px] sm:text-[15px] md:text-[15.5px] lg:text-[16px]">
                       <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-gold/70 shrink-0" />
                       <div className="min-w-0 flex-1">
                         <div className="font-medium text-brand-navy dark:text-brand-beige">
@@ -600,7 +601,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
                 {renderInline(item.rawTitle, `${key}-oli${i}`, sources, animateTokens)}
               </div>
               {item.subLines.length > 0 && (
-                <div className="mt-1.5 space-y-1.5 pl-0.5 text-[13px] sm:text-[14px] md:text-[16px] lg:text-[16.5px] leading-relaxed text-brand-navy-light/95 dark:text-brand-beige/85">
+                <div className="mt-1.5 space-y-1.5 pl-0.5 text-[14px] sm:text-[15px] md:text-[16px] lg:text-[16.5px] leading-relaxed text-brand-navy-light/95 dark:text-brand-beige/85">
                   {item.subLines.map((sub, si) => (
                     <p key={si} className="my-1 first:mt-0 last:mb-0">
                       {renderInline(sub, `${key}-oli${i}-s${si}`, sources, animateTokens)}
@@ -611,7 +612,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
               {item.nestedItems && item.nestedItems.length > 0 && (
                 <ul className="mt-2.5 space-y-2.5 pl-3 sm:pl-4 border-l-2 border-brand-gold/30 dark:border-brand-gold/20">
                   {item.nestedItems.map((nested, ni) => (
-                    <li key={ni} className="flex items-start gap-2 text-[13px] sm:text-[14px] md:text-[15.5px] lg:text-[16px]">
+                    <li key={ni} className="flex items-start gap-2 text-[14px] sm:text-[15px] md:text-[15.5px] lg:text-[16px]">
                       <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-gold/70 shrink-0" />
                       <div className="min-w-0 flex-1">
                         <div className="font-medium text-brand-navy dark:text-brand-beige">
@@ -664,7 +665,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
         key={key}
         className="my-4.5 w-full max-w-full overflow-x-auto rounded-xl border border-brand-gold/30 bg-brand-gold/[0.03] shadow-xs dark:border-brand-gold/25 dark:bg-brand-gold/[0.02]"
       >
-        <table className="w-full min-w-[320px] border-collapse text-left text-[12.5px] sm:text-[13.5px] md:text-[15px] lg:text-[16px]">
+        <table className="w-full min-w-[320px] border-collapse text-left text-[13.5px] sm:text-[14.5px] md:text-[15px] lg:text-[16px]">
           <thead>
             <tr className="bg-brand-gold/15 font-bold text-brand-gold-dark dark:bg-brand-gold/20 dark:text-brand-gold">
               {headerRow.map((cell, ci) => (
@@ -897,7 +898,7 @@ function renderMarkdown(content: string, sources?: OzicSource[], animateTokens =
     // 9. 리스트 종료 후 일반 문단
     flushAll(String(i));
     blocks.push(
-      <p key={`p-${i}`} className="my-3 sm:my-3.5 text-[14px] sm:text-[14.5px] md:text-[17px] lg:text-[17.5px] leading-[1.75] sm:leading-[1.8] md:leading-[1.88] text-brand-navy/90 dark:text-brand-beige/90 first:mt-0 last:mb-0">
+      <p key={`p-${i}`} className="my-3 sm:my-3.5 text-[15px] sm:text-[15.5px] md:text-[17px] lg:text-[17.5px] leading-[1.75] sm:leading-[1.8] md:leading-[1.88] text-brand-navy/90 dark:text-brand-beige/90 first:mt-0 last:mb-0">
         {renderInline(line, `p-${i}`, sources, animateTokens)}
       </p>,
     );
@@ -1124,7 +1125,7 @@ export default function MessageBubble({
           </div>
         )}
         {content && (
-          <div className="ozic-fade-in max-w-[88%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-3 py-1.5 text-[13px] leading-relaxed text-white shadow-md sm:px-3.5 sm:py-2 sm:text-[14px] md:px-4 md:py-2.5 md:text-[16px] lg:text-[16.5px] dark:bg-brand-gold dark:text-[#2C1D13]">
+          <div className="ozic-fade-in max-w-[88%] break-words rounded-2xl rounded-br-md bg-brand-gold/90 px-3 py-1.5 text-[14px] leading-relaxed text-white shadow-md sm:px-3.5 sm:py-2 sm:text-[15px] md:px-4 md:py-2.5 md:text-[16px] lg:text-[16.5px] dark:bg-brand-gold dark:text-[#2C1D13]">
             <p className="whitespace-pre-wrap break-words">{content}</p>
           </div>
         )}
@@ -1145,12 +1146,16 @@ export default function MessageBubble({
   return (
     <div
       data-glass
-      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/90 via-white/80 to-brand-gold/[0.05] px-4 py-3.5 text-[14px] leading-[1.75] text-brand-navy shadow-md backdrop-blur-md sm:px-5 sm:py-4.5 sm:text-[14.5px] sm:leading-[1.8] md:px-6 md:py-5 md:text-[17px] lg:text-[17.5px] md:leading-[1.88] dark:border-brand-gold/20 dark:from-[#3A281C]/90 dark:via-[#352418]/85 dark:to-brand-gold/[0.04] dark:text-brand-beige ${
+      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/90 via-white/80 to-brand-gold/[0.05] px-4 py-3.5 text-[15px] leading-[1.75] text-brand-navy shadow-md backdrop-blur-md sm:px-5 sm:py-4.5 sm:text-[15.5px] sm:leading-[1.8] md:px-6 md:py-5 md:text-[17px] lg:text-[17.5px] md:leading-[1.88] dark:border-brand-gold/20 dark:from-[#3A281C]/90 dark:via-[#352418]/85 dark:to-brand-gold/[0.04] dark:text-brand-beige ${
         isStreaming && !content && !error
           ? "w-fit transition-all duration-300 ease-in-out"
           : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
       }`}
     >
+      <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold text-brand-navy-light dark:text-brand-beige/85">
+        <Image src="/images/ozic-answer-ring.png" alt="" width={22} height={22} unoptimized />
+        <span>오직 AI</span>
+      </div>
       {content ? (
         (() => {
           try {
