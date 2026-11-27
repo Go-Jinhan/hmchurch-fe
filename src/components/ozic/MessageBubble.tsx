@@ -1144,81 +1144,83 @@ export default function MessageBubble({
     safeContent.includes("자료를 찾지 못했습니다");
 
   return (
-    <div
-      data-glass
-      className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/90 via-white/80 to-brand-gold/[0.05] px-4 py-3.5 text-[15px] leading-[1.75] text-brand-navy shadow-md backdrop-blur-md sm:px-5 sm:py-4.5 sm:text-[15.5px] sm:leading-[1.8] md:px-6 md:py-5 md:text-[17px] lg:text-[17.5px] md:leading-[1.88] dark:border-brand-gold/20 dark:from-[#3A281C]/90 dark:via-[#352418]/85 dark:to-brand-gold/[0.04] dark:text-brand-beige ${
-        isStreaming && !content && !error
-          ? "w-fit transition-all duration-300 ease-in-out"
-          : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
-      }`}
-    >
+    <div className="min-w-0">
       <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold text-brand-navy-light dark:text-brand-beige/85">
         <Image src="/images/ozic-answer-ring.png" alt="" width={22} height={22} unoptimized />
         <span>오직 AI</span>
       </div>
-      {content ? (
-        (() => {
-          try {
-            return renderMarkdown(content, sources, isStreaming);
-          } catch (renderErr) {
-            console.error("[MessageBubble] renderMarkdown failed, falling back to plain text:", renderErr);
-            return <p className="whitespace-pre-wrap leading-relaxed">{content}</p>;
-          }
-        })()
-      ) : isStreaming ? (
-        <LoadingStateMessage />
-      ) : null}
-      {content && isStreaming && (
-        <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
-      )}
-      {error && (
-        <div className={content ? "mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10" : ""}>
-          <ErrorFallback error={error} />
-        </div>
-      )}
-      {/*
-        자료가 없어 답변을 못 드린 경우(isDeclined)에도 노트북은 보여준다.
-        이어서 물어볼 곳이 가장 필요한 순간이기 때문이다.
-      */}
-      {content &&
-        !isStreaming &&
-        !error &&
-        notebookIds &&
-        notebookIds.length > 0 && (
-          <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
-            {notebookIds.length > 1 && (
-              <p className="mb-2.5 text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
-                이 주제는 아래 노트북에서 더 깊이 다루고 있습니다. 이어지는 심화 질문은 Gemini
-                Notebook에서 계속해 보세요.
-              </p>
-            )}
-            <div className="flex flex-col gap-2.5">
-              {notebookIds.map((id) => (
-                <NotebookCard key={id} notebookId={id} compact={notebookIds.length > 1} />
-              ))}
+      <div
+        data-glass
+        className={`ozic-fade-in min-w-0 rounded-2xl rounded-bl-md border border-brand-gold/25 bg-gradient-to-br from-white/90 via-white/80 to-brand-gold/[0.05] px-4 py-3.5 text-[15px] leading-[1.75] text-brand-navy shadow-md backdrop-blur-md sm:px-5 sm:py-4.5 sm:text-[15.5px] sm:leading-[1.8] md:px-6 md:py-5 md:text-[17px] lg:text-[17.5px] md:leading-[1.88] dark:border-brand-gold/20 dark:from-[#3A281C]/90 dark:via-[#352418]/85 dark:to-brand-gold/[0.04] dark:text-brand-beige ${
+          isStreaming && !content && !error
+            ? "w-fit transition-all duration-300 ease-in-out"
+            : "w-full max-w-full overflow-visible break-words [overflow-wrap:anywhere]"
+        }`}
+      >
+        {content ? (
+          (() => {
+            try {
+              return renderMarkdown(content, sources, isStreaming);
+            } catch (renderErr) {
+              console.error("[MessageBubble] renderMarkdown failed, falling back to plain text:", renderErr);
+              return <p className="whitespace-pre-wrap leading-relaxed">{content}</p>;
+            }
+          })()
+        ) : isStreaming ? (
+          <LoadingStateMessage />
+        ) : null}
+        {content && isStreaming && (
+          <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-gold align-middle" />
+        )}
+        {error && (
+          <div className={content ? "mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10" : ""}>
+            <ErrorFallback error={error} />
+          </div>
+        )}
+        {/*
+          자료가 없어 답변을 못 드린 경우(isDeclined)에도 노트북은 보여준다.
+          이어서 물어볼 곳이 가장 필요한 순간이기 때문이다.
+        */}
+        {content &&
+          !isStreaming &&
+          !error &&
+          notebookIds &&
+          notebookIds.length > 0 && (
+            <div className="mt-3.5 border-t border-brand-gold/15 pt-3.5 dark:border-brand-gold/10">
+              {notebookIds.length > 1 && (
+                <p className="mb-2.5 text-xs leading-relaxed text-brand-navy-light/80 dark:text-brand-grey/80">
+                  이 주제는 아래 노트북에서 더 깊이 다루고 있습니다. 이어지는 심화 질문은 Gemini
+                  Notebook에서 계속해 보세요.
+                </p>
+              )}
+              <div className="flex flex-col gap-2.5">
+                {notebookIds.map((id) => (
+                  <NotebookCard key={id} notebookId={id} compact={notebookIds.length > 1} />
+                ))}
+              </div>
             </div>
-          </div>
-        )}
-      {content &&
-        !isStreaming &&
-        !isDeclined &&
-        !error &&
-        sources &&
-        sources.length > 0 && (
-          <div
-            className={`flex items-start gap-1.5 pt-3 text-[11px] sm:text-xs md:text-[13.5px] lg:text-[14px] font-semibold leading-relaxed text-brand-gold-dark dark:text-brand-gold ${
-              notebookIds && notebookIds.length > 0
-                ? ""
-                : "mt-3.5 border-t border-brand-gold/15 dark:border-brand-gold/10"
-            }`}
-          >
-            <span className="shrink-0" aria-hidden="true">⚠️</span>
-            <span>
-              OZic AI는 정확하지 않을 수 있으니, 출처 참고 자료를 다시 한 번 자세히 확인해 주시고
-              중요한 질문은 신원균 목사님께 직접 상담받으시길 권장합니다.
-            </span>
-          </div>
-        )}
+          )}
+        {content &&
+          !isStreaming &&
+          !isDeclined &&
+          !error &&
+          sources &&
+          sources.length > 0 && (
+            <div
+              className={`flex items-start gap-1.5 pt-3 text-[11px] sm:text-xs md:text-[13.5px] lg:text-[14px] font-semibold leading-relaxed text-brand-gold-dark dark:text-brand-gold ${
+                notebookIds && notebookIds.length > 0
+                  ? ""
+                  : "mt-3.5 border-t border-brand-gold/15 dark:border-brand-gold/10"
+              }`}
+            >
+              <span className="shrink-0" aria-hidden="true">⚠️</span>
+              <span>
+                OZic AI는 정확하지 않을 수 있으니, 출처 참고 자료를 다시 한 번 자세히 확인해 주시고
+                중요한 질문은 신원균 목사님께 직접 상담받으시길 권장합니다.
+              </span>
+            </div>
+          )}
+      </div>
     </div>
   );
 }
