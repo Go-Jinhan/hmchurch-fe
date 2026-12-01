@@ -5,12 +5,12 @@ import { Image as ImageIcon, Mic, Plus, SendHorizontal, Square, X } from "lucide
 import useSpeechRecognition from "@/hooks/useSpeechRecognition";
 import ChatInputMenu from "./ChatInputMenu";
 import { getAgeTier, type AgeTierId } from "@/lib/ozicAgeTiers";
-import type { OzicAttachedImage } from "@/lib/ozicApi";
+import { MAX_OZIC_IMAGES, type OzicAttachedImage } from "@/lib/ozicApi";
 
 interface ChatInputProps {
   value: string;
   onChange: (value: string) => void;
-  onSend: (image?: OzicAttachedImage | null) => void;
+  onSend: (images?: OzicAttachedImage[]) => void;
   onStop: () => void;
   isStreaming: boolean;
   userHistory?: string[];
@@ -60,7 +60,8 @@ export default function ChatInput({
   const [showMobileLabel, setShowMobileLabel] = useState(false);
   const mobileLabelTimerRef = useRef<NodeJS.Timeout | null>(null);
   const tempInputRef = useRef<string>("");
-  const [attachedImage, setAttachedImage] = useState<OzicAttachedImage | null>(null);
+  const [attachedImages, setAttachedImages] = useState<OzicAttachedImage[]>([]);
+  const [attachNotice, setAttachNotice] = useState<string | null>(null);
 
   // 모바일에서 연령대가 선택되었을 때, 텍스트 라벨을 2초간 보여준 뒤 아이콘+X만 남기도록 자동 축소
   useEffect(() => {
@@ -200,11 +201,11 @@ export default function ChatInput({
         const mimeType = "image/jpeg";
         const dataUrl = canvas.toDataURL(mimeType, 0.82);
         const base64Data = dataUrl.split(",")[1];
-        setAttachedImage({
-          data: base64Data,
-          mimeType,
-          previewUrl: dataUrl,
-        });
+        setAttachedImages((prev) =>
+          prev.length >= MAX_OZIC_IMAGES
+            ? prev
+            : [...prev, { data: base64Data, mimeType, previewUrl: dataUrl }],
+        );
       };
       if (typeof e.target?.result === "string") {
         img.src = e.target.result;
@@ -213,28 +214,46 @@ export default function ChatInput({
     reader.readAsDataURL(file);
   }, []);
 
+  // 여러 파일을 남은 슬롯만큼만 받아 처리하고, 초과분은 안내한다
+  const addFiles = useCallback(
+    (files: File[]) => {
+      const images = files.filter((f) => f.type.startsWith("image/"));
+      if (images.length === 0) return;
+      const room = MAX_OZIC_IMAGES - attachedImages.length;
+      if (images.length > room) {
+        setAttachNotice(`사진은 최대 ${MAX_OZIC_IMAGES}장까지 첨부할 수 있어요.`);
+      }
+      images.slice(0, Math.max(room, 0)).forEach(processFileToImage);
+    },
+    [attachedImages.length, processFileToImage],
+  );
+
+  useEffect(() => {
+    if (!attachNotice) return;
+    const timer = setTimeout(() => setAttachNotice(null), 3000);
+    return () => clearTimeout(timer);
+  }, [attachNotice]);
+
   // 클립보드 붙여넣기(Paste) 핸들러 (이미지 복사본 붙여넣기 지원)
   const handlePaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
     const items = e.clipboardData?.items;
     if (!items) return;
+    const files: File[] = [];
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       if (item.type.indexOf("image") !== -1) {
         const file = item.getAsFile();
-        if (file) {
-          e.preventDefault();
-          processFileToImage(file);
-          break;
-        }
+        if (file) files.push(file);
       }
+    }
+    if (files.length > 0) {
+      e.preventDefault();
+      addFiles(files);
     }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      processFileToImage(file);
-    }
+    addFiles(Array.from(e.target.files ?? []));
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -251,15 +270,15 @@ export default function ChatInput({
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-    const imgToSend = attachedImage;
-    setAttachedImage(null);
-    onSend(imgToSend);
+    const imagesToSend = attachedImages;
+    setAttachedImages([]);
+    onSend(imagesToSend);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
-      if (!isStreaming && (value.trim() || attachedImage)) handleSend();
+      if (!isStreaming && (value.trim() || attachedImages.length > 0)) handleSend();
       return;
     }
 
@@ -303,7 +322,8 @@ export default function ChatInput({
   };
 
   const currentTier = getAgeTier(selectedAge);
-  const canSend = Boolean(value.trim() || attachedImage);
+  const hasImages = attachedImages.length > 0;
+  const canSend = Boolean(value.trim() || hasImages);
 
   return (
     <div>
@@ -312,39 +332,47 @@ export default function ChatInput({
         ref={fileInputRef}
         type="file"
         accept="image/*"
+        multiple
         className="hidden"
         onChange={handleFileChange}
       />
 
       {/* 첨부된 사진 미리보기 썸네일 바 */}
-      {attachedImage && (
-        <div className="mb-2 flex items-center gap-2 px-1 select-none animate-in fade-in-0 duration-200">
-          <div className="relative group overflow-hidden rounded-xl border border-brand-gold/40 bg-black/5 dark:bg-white/5 p-1 flex items-center gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={attachedImage.previewUrl || `data:${attachedImage.mimeType};base64,${attachedImage.data}`}
-              alt="첨부된 사진"
-              className="h-14 w-14 rounded-lg object-cover border border-black/10 dark:border-white/10"
-            />
-            <div className="flex flex-col pr-2 text-xs">
-              <span className="font-semibold text-brand-navy dark:text-brand-beige flex items-center gap-1">
-                <ImageIcon className="h-3.5 w-3.5 text-brand-gold" />
-                사진 첨부됨
-              </span>
-              <span className="text-[11px] text-brand-navy-light/60 dark:text-brand-grey/60">
-                텍스트 질문과 함께 전송됩니다
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setAttachedImage(null)}
-              className="absolute top-1 right-1 rounded-full bg-black/60 p-1 text-white hover:bg-black/80 transition-colors cursor-pointer"
-              aria-label="첨부 사진 삭제"
-            >
-              <X className="h-3 w-3" />
-            </button>
+      {hasImages && (
+        <div className="mb-2 px-1 select-none animate-in fade-in-0 duration-200">
+          <div className="flex flex-wrap items-center gap-2">
+            {attachedImages.map((img, idx) => (
+              <div
+                key={idx}
+                className="relative overflow-hidden rounded-xl border border-brand-gold/40 bg-black/5 dark:bg-white/5 p-1"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={img.previewUrl || `data:${img.mimeType};base64,${img.data}`}
+                  alt={`첨부된 사진 ${idx + 1}`}
+                  className="h-14 w-14 rounded-lg object-cover border border-black/10 dark:border-white/10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setAttachedImages((prev) => prev.filter((_, i) => i !== idx))}
+                  className="absolute top-1 right-1 rounded-full bg-black/60 p-1 text-white hover:bg-black/80 transition-colors cursor-pointer"
+                  aria-label={`첨부 사진 ${idx + 1} 삭제`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </div>
+            ))}
+            <span className="flex items-center gap-1 text-[11px] text-brand-navy-light/70 dark:text-brand-grey/70">
+              <ImageIcon className="h-3.5 w-3.5 text-brand-gold" />
+              {attachedImages.length}/{MAX_OZIC_IMAGES}장 · 텍스트 질문과 함께 전송됩니다
+            </span>
           </div>
         </div>
+      )}
+      {attachNotice && (
+        <p role="status" className="mb-2 px-1 text-[11px] font-semibold text-brand-gold">
+          {attachNotice}
+        </p>
       )}
 
       <div
@@ -439,10 +467,10 @@ export default function ChatInput({
             isListening
               ? "듣고 있습니다. 말씀해 주세요..."
               : isCompactViewport
-                ? attachedImage
+                ? hasImages
                   ? "사진과 함께 질문할 내용을 입력하세요..."
                   : "궁금한 점을 질문해 보세요\n(개인정보 입력 주의)."
-                : attachedImage
+                : hasImages
                   ? "사진에 대해 궁금한 점이나 질문을 입력해 보세요."
                   : "성경, 교리, 신학 관련 질문들을 해보세요 (개인정보 입력 주의)."
           }

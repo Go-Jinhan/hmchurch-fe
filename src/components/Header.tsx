@@ -76,6 +76,7 @@ export default function Header() {
   const [shouldShow, setShouldShow] = useState(pathname !== "/");
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [showNewChatTooltip, setShowNewChatTooltip] = useState(false);
+  const [isOzicStreaming, setIsOzicStreaming] = useState(false);
   const [isTooltipHovered, setIsTooltipHovered] = useState(false);
   const [isBugModalOpen, setIsBugModalOpen] = useState(false);
 
@@ -187,6 +188,15 @@ export default function Header() {
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
+  // OZic 답변 생성 중에는 좌측 상단 로고를 천천히 회전시킨다
+  useEffect(() => {
+    const onStreamingChange = (e: Event) => {
+      setIsOzicStreaming(Boolean((e as CustomEvent<{ isStreaming: boolean }>).detail?.isStreaming));
+    };
+    window.addEventListener("ozic-streaming-change", onStreamingChange);
+    return () => window.removeEventListener("ozic-streaming-change", onStreamingChange);
+  }, []);
+
   // /ozic 페이지 진입 시 "새 대화 시 클릭!" 가이드 말풍선 툴팁을 주기적으로 노출
   useEffect(() => {
     if (!pathname?.startsWith("/ozic")) {
@@ -237,7 +247,10 @@ export default function Header() {
             <img
               src="/images/church-logo-img.png"
               alt="분당한마음개혁교회 로고"
-              className="h-8 md:h-9 w-auto object-contain dark:brightness-95"
+              style={{ animationPlayState: isOzicStreaming ? "running" : "paused" }}
+              className={`h-8 md:h-9 w-auto object-contain dark:brightness-95 ${
+                pathname?.startsWith("/ozic") ? "ozic-logo-spin" : ""
+              }`}
             />
             <div className="flex flex-col text-left max-lg:items-center max-lg:text-center w-[130px] min-[400px]:w-[140px] md:w-auto">
               {/* 모바일에서는 글자를 쪼개서 w-full justify-between으로 꽉 채움, 데스크톱에서는 기존과 동일하게 tracking 적용 */}

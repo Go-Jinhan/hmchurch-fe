@@ -14,7 +14,7 @@ export function prepareOzicMessages(messages: OzicMessage[]): OzicMessage[] {
   const prepared = messages.map((message, idx) => {
     // 이전 턴의 대용량 base64 이미지는 요청 크기 폭발을 막기 위해 히스토리 전송에서 제외한다 (마지막 현재 질문의 이미지만 유지)
     const stripped: OzicMessage =
-      idx < lastIndex && message.image
+      idx < lastIndex && getMessageImages(message).length > 0
         ? { role: message.role, content: message.content || "[사진 첨부 질문]" }
         : message;
     return stripped.role === "model" && stripped.content.length > MAX_MESSAGE_LENGTH
@@ -50,7 +50,20 @@ export interface OzicAttachedImage {
 export interface OzicMessage {
   role: "user" | "model";
   content: string;
+  images?: OzicAttachedImage[];
+  /** 기존 단일 이미지 히스토리 호환용 */
   image?: OzicAttachedImage;
+}
+
+/** 백엔드가 허용하는 한 번에 첨부 가능한 최대 이미지 수 */
+export const MAX_OZIC_IMAGES = 10;
+
+/** images 배열과 구버전 단일 image를 합쳐 항상 배열로 돌려준다 */
+export function getMessageImages(
+  message: { images?: OzicAttachedImage[]; image?: OzicAttachedImage },
+): OzicAttachedImage[] {
+  if (message.images && message.images.length > 0) return message.images;
+  return message.image ? [message.image] : [];
 }
 
 export interface OzicSource {
@@ -138,9 +151,9 @@ export async function streamOzicChat(
   const preparedMessages = prepareOzicMessages(messages);
   const activeSessionId = sessionId || getOrCreateSessionId();
   const lastMsg = preparedMessages[preparedMessages.length - 1];
-  const attachedImage = lastMsg?.image
-    ? { data: lastMsg.image.data, mimeType: lastMsg.image.mimeType }
-    : undefined;
+  const attachedImages = (lastMsg ? getMessageImages(lastMsg) : [])
+    .slice(0, MAX_OZIC_IMAGES)
+    .map(({ data, mimeType }) => ({ data, mimeType }));
 
   const response = await fetch(getApiUrl("/ozic/chat"), {
     method: "POST",
@@ -152,7 +165,7 @@ export async function streamOzicChat(
       messages: preparedMessages,
       sessionId: activeSessionId,
       requestId,
-      ...(attachedImage ? { image: attachedImage } : {}),
+      ...(attachedImages.length > 0 ? { images: attachedImages } : {}),
     }),
     signal,
   });
