@@ -11,11 +11,13 @@ const OzicRing3D = dynamic(() => import("@/components/ozic/OzicRing3D"), {
 import {
   streamOzicChat,
   getOzicChatStatus,
+  getMessageImages,
   type OzicAttachedImage,
   type OzicMessage,
   type OzicSource,
   resetSessionId,
 } from "@/lib/ozicApi";
+import UpdateNotice from "@/components/ozic/UpdateNotice";
 import MessageBubble, {
   ACTION_ROW_CLASS,
   CopyButton,
@@ -40,12 +42,16 @@ import { injectAgePrompt, type AgeTierId } from "@/lib/ozicAgeTiers";
 interface ChatTurn {
   role: "user" | "model";
   content: string;
+  images?: OzicAttachedImage[];
+  /** 기존 세션 저장본 호환용 단일 이미지 */
   image?: OzicAttachedImage;
   sources?: OzicSource[];
   notebookIds?: string[];
   error?: string;
   isContinuation?: boolean;
 }
+
+const hasImages = (t: ChatTurn) => getMessageImages(t).length > 0;
 
 /** 백엔드로 보낼 이력 메시지 수 제한 (서버도 최근 6개만 사용) */
 const MAX_REQUEST_MESSAGES = 10;
@@ -662,9 +668,10 @@ export default function OzicChat() {
     }
   }, [turns, isRestored]);
 
-  const handleSend = async (question?: string, attachedImg?: OzicAttachedImage | null) => {
+  const handleSend = async (question?: string, attachedImgs?: OzicAttachedImage[]) => {
     const content = (question ?? input).trim();
-    if ((!content && !attachedImg) || isStreaming) return;
+    const imgs = attachedImgs && attachedImgs.length > 0 ? attachedImgs : undefined;
+    if ((!content && !imgs) || isStreaming) return;
 
     if (isEmpty) {
       welcomeInputTopRef.current = inputAreaRef.current?.getBoundingClientRect().top ?? null;
@@ -675,7 +682,7 @@ export default function OzicChat() {
     setInput("");
     setTurns((prev) => [
       ...prev,
-      { role: "user", content, image: attachedImg ?? undefined },
+      { role: "user", content, images: imgs },
       { role: "model", content: "" },
     ]);
 
@@ -686,7 +693,7 @@ export default function OzicChat() {
     });
 
     // 헬퍼 정적 답변(Preset Answer) 검사 — 일반 모드(general)이고 첨부 이미지가 없을 때만 토큰 절약을 위해 정적 답변을 활용
-    const preset = (selectedAge === "general" && !attachedImg) ? PRESET_ANSWERS[content] : undefined;
+    const preset = (selectedAge === "general" && !imgs) ? PRESET_ANSWERS[content] : undefined;
     if (preset) {
       setIsStreaming(true);
       sessionStorage.setItem(STORAGE_KEY_STREAMING, "true");
@@ -722,15 +729,15 @@ export default function OzicChat() {
       return;
     }
 
-    const userPrompt = content ? injectAgePrompt(content, selectedAge) : (attachedImg ? "이 사진 속 내용을 분석하고 설명해 주세요." : "");
+    const userPrompt = content ? injectAgePrompt(content, selectedAge) : (imgs ? "이 사진 속 내용을 분석하고 설명해 주세요." : "");
     const apiMessages: OzicMessage[] = [
       ...turns
-        .filter((t) => (t.content || t.image) && !t.error)
+        .filter((t) => (t.content || hasImages(t)) && !t.error)
         .map((t) => ({
           role: t.role,
-          content: t.content || (t.image ? "[사진 첨부 질문]" : ""),
+          content: t.content || (hasImages(t) ? "[사진 첨부 질문]" : ""),
         })),
-      { role: "user" as const, content: userPrompt, image: attachedImg ?? undefined },
+      { role: "user" as const, content: userPrompt, images: imgs },
     ].slice(-MAX_REQUEST_MESSAGES);
 
     await runStream(apiMessages, targetModelIndex);
@@ -747,18 +754,18 @@ export default function OzicChat() {
 
     const userPrompt = lastUserTurn.content
       ? injectAgePrompt(lastUserTurn.content, selectedAge)
-      : lastUserTurn.image
+      : hasImages(lastUserTurn)
         ? "이 사진 속 내용을 분석하고 설명해 주세요."
         : "";
     const apiMessages: OzicMessage[] = [
       ...priorTurns
         .slice(0, -1)
-        .filter((t) => (t.content || t.image) && !t.error)
+        .filter((t) => (t.content || hasImages(t)) && !t.error)
         .map((t) => ({
           role: t.role,
-          content: t.content || (t.image ? "[사진 첨부 질문]" : ""),
+          content: t.content || (hasImages(t) ? "[사진 첨부 질문]" : ""),
         })),
-      { role: "user" as const, content: userPrompt, image: lastUserTurn.image },
+      { role: "user" as const, content: userPrompt, images: getMessageImages(lastUserTurn) },
     ].slice(-MAX_REQUEST_MESSAGES);
     if (apiMessages.length === 0) return;
 
@@ -803,6 +810,17 @@ export default function OzicChat() {
   const canRegenerate =
     !isStreaming && lastTurn?.role === "model" && Boolean(lastTurn.content || lastTurn.error);
 
+  // 헤더 좌측 상단 로고가 답변 생성 중에만 천천히 회전하도록 상태를 알린다
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("ozic-streaming-change", { detail: { isStreaming } }));
+  }, [isStreaming]);
+  useEffect(
+    () => () => {
+      window.dispatchEvent(new CustomEvent("ozic-streaming-change", { detail: { isStreaming: false } }));
+    },
+    [],
+  );
+
   const userHistory = turns
     .filter((t) => t.role === "user" && t.content)
     .map((t) => t.content);
@@ -814,6 +832,8 @@ export default function OzicChat() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="relative flex h-full w-full min-w-0 flex-col overflow-x-hidden overflow-y-hidden"
     >
+      <UpdateNotice />
+
       {/* 첫 화면 배경 오라 — UI 요소들이 모두 등장한 후 가장 늦게 화사한 황금빛 오라가 서서히 피어난다 */}
       {isEmpty && (
         <motion.div
@@ -928,6 +948,7 @@ export default function OzicChat() {
                   <MessageBubble
                     role={turn.role}
                     content={turn.content}
+                    images={turn.images}
                     image={turn.image}
                     isStreaming={isStreaming && isLastModelTurn}
                     sources={effectiveSources}
@@ -1035,7 +1056,7 @@ export default function OzicChat() {
           <ChatInput
             value={input}
             onChange={setInput}
-            onSend={(attachedImg) => handleSend(undefined, attachedImg)}
+            onSend={(attachedImgs) => handleSend(undefined, attachedImgs)}
             onStop={handleStop}
             isStreaming={isStreaming}
             userHistory={userHistory}

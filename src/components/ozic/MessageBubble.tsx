@@ -10,7 +10,7 @@ import ErrorFallback from "./ErrorFallback";
 import OnlineChannelCards, { SingleChannelCard } from "./OnlineChannelCards";
 import PastorProfileDetail from "./PastorProfileDetail";
 import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
-import type { OzicAttachedImage, OzicSource } from "@/lib/ozicApi";
+import { getMessageImages, type OzicAttachedImage, type OzicSource } from "@/lib/ozicApi";
 
 const emptySubscribe = () => () => {};
 function useIsClient() {
@@ -1029,6 +1029,8 @@ function EditForm({
 interface MessageBubbleProps {
   role: "user" | "model";
   content: string;
+  images?: OzicAttachedImage[];
+  /** 기존 단일 이미지 히스토리 호환용 */
   image?: OzicAttachedImage;
   isStreaming?: boolean;
   sources?: OzicSource[];
@@ -1086,6 +1088,7 @@ function LoadingStateMessage() {
 export default function MessageBubble({
   role,
   content,
+  images,
   image,
   isStreaming,
   sources,
@@ -1094,6 +1097,7 @@ export default function MessageBubble({
   onEdit,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
+  const allImages = getMessageImages({ images, image });
 
   if (role === "user") {
     if (isEditing) {
@@ -1113,14 +1117,27 @@ export default function MessageBubble({
 
     return (
       <div className="group/msg flex min-w-0 flex-col items-end gap-1.5">
-        {image && (
-          <div className="overflow-hidden rounded-2xl border border-brand-gold/40 shadow-md max-w-[88%] sm:max-w-xs">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={image.previewUrl || `data:${image.mimeType};base64,${image.data}`}
-              alt="질문 첨부 사진"
-              className="h-auto max-h-60 w-full object-contain bg-black/10 dark:bg-white/5"
-            />
+        {allImages.length > 0 && (
+          <div
+            className={`grid max-w-[88%] gap-1.5 sm:max-w-xs ${
+              allImages.length === 1 ? "grid-cols-1" : "grid-cols-2"
+            }`}
+          >
+            {allImages.map((img, idx) => (
+              <div
+                key={idx}
+                className="overflow-hidden rounded-2xl border border-brand-gold/40 shadow-md"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={img.previewUrl || `data:${img.mimeType};base64,${img.data}`}
+                  alt={`질문 첨부 사진 ${idx + 1}`}
+                  className={`h-auto w-full bg-black/10 dark:bg-white/5 ${
+                    allImages.length === 1 ? "max-h-60 object-contain" : "aspect-square object-cover"
+                  }`}
+                />
+              </div>
+            ))}
           </div>
         )}
         {content && (
