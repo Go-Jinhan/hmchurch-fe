@@ -7,6 +7,7 @@ import { Sparkles, X } from "lucide-react";
 const NOTICE_VERSION = "2026-12-multi-image";
 const STORAGE_KEY = `OZIC_UPDATE_NOTICE_${NOTICE_VERSION}`;
 const MAX_VIEWS = 3;
+const AUTO_HIDE_MS = 20_000;
 
 interface NoticeState {
   views: number;
@@ -46,8 +47,12 @@ export default function UpdateNotice() {
     if (state.dismissed || state.views >= MAX_VIEWS) return;
     writeState({ ...state, views: state.views + 1 });
     // 하이드레이션 불일치를 피하려고 마운트 이후에 표시한다
-    const timer = setTimeout(() => setVisible(true), 0);
-    return () => clearTimeout(timer);
+    const showTimer = setTimeout(() => setVisible(true), 0);
+    const hideTimer = setTimeout(() => setVisible(false), AUTO_HIDE_MS);
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+    };
   }, []);
 
   if (!visible) return null;
