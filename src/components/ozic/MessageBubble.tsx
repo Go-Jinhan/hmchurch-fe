@@ -1,8 +1,8 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Image from "next/image";
 import { createPortal } from "react-dom";
+import dynamic from "next/dynamic";
 import { Check, Copy, ExternalLink, Pencil, RotateCcw } from "lucide-react";
 import { buildSourceLink } from "@/lib/ozicApi";
 import { SourceCardItem, SourceIcon } from "./SourceCards";
@@ -12,6 +12,8 @@ import OnlineChannelCards, { SingleChannelCard } from "./OnlineChannelCards";
 import PastorProfileDetail from "./PastorProfileDetail";
 import ChannelIcon, { type ChannelIconName } from "@/components/ChannelIcon";
 import { getMessageImages, type OzicAttachedImage, type OzicSource } from "@/lib/ozicApi";
+
+const OzicRing3D = dynamic(() => import("./OzicRing3D"), { ssr: false });
 
 const emptySubscribe = () => () => {};
 function useIsClient() {
@@ -1163,7 +1165,14 @@ export default function MessageBubble({
   return (
     <div className="min-w-0">
       <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold text-brand-navy-light dark:text-brand-beige/85">
-        <Image src="/images/ozic-answer-ring.png" alt="" width={22} height={22} unoptimized />
+        {/* 생성 중에는 hovered 상태로 빠르게, 완료 후에는 idle 속도로 천천히 계속 회전 */}
+        <OzicRing3D
+          size={22}
+          interactive={false}
+          hovered={isStreaming}
+          autoRotateSpeed={0.8}
+          fastRotateSpeed={2.4}
+        />
         <span>오직 AI</span>
       </div>
       <div
