@@ -904,21 +904,3 @@ body {
 .ozic-citation-scroll::-webkit-scrollbar-thumb:hover {
   background: color-mix(in srgb, var(--brand-gold) 75%, transparent);
 }
-
-
-/* OZic 답변 생성 중 헤더 로고 저속 회전 (10초에 1회전, 정지 시 현재 각도 유지) */
-.ozic-logo-spin {
-  animation: ozic-logo-spin 10s linear infinite;
-}
-
-@keyframes ozic-logo-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ozic-logo-spin {
-    animation: none;
-  }
-}
