@@ -1,6 +1,113 @@
 # 분당한마음개혁교회 홈페이지
 
+![Next.js](https://img.shields.io/badge/Next.js-16.2-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?logo=threedotjs&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?logo=framer&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-9-4B32C3?logo=eslint&logoColor=white)
+
 분당한마음개혁교회(Hanmaum Reformed Church)의 공식 온라인 성도 안내 및 웰컴 플랫폼입니다. 본 웹사이트는 교회의 신앙 고백과 정체성을 알리고, 바른 교리와 성경적 예배를 찾는 예배자들을 올바르게 안내하기 위해 구축되었습니다.
+
+## 📸 스크린샷
+
+> 아래 이미지는 자리표시자입니다. 실제 캡처를 `docs/images/` 폴더에 같은 이름으로 추가하면 표시됩니다.
+
+| 홈 | 교회 소개 | 목사님 소개 |
+|---|---|---|
+| ![홈](docs/images/home.png) | ![교회 소개](docs/images/about.png) | ![목사님 소개](docs/images/pastor.png) |
+
+| 예배 안내 | 찾아오시는 길 | 오직 AI (OZic) |
+|---|---|---|
+| ![예배 안내](docs/images/services.png) | ![찾아오시는 길](docs/images/contact.png) | ![오직 AI](docs/images/ozic.png) |
+
+## 🛠 기술 스택
+
+| 구분 | 기술 | 설명 |
+|---|---|---|
+| 프레임워크 | Next.js 16.2 (App Router) | 라우팅, 서버/클라이언트 컴포넌트, API Route |
+| UI 라이브러리 | React 19 | 컴포넌트 기반 UI |
+| 언어 | TypeScript 5 | 정적 타입 |
+| 스타일 | Tailwind CSS 4 | 유틸리티 기반 스타일링 (`@tailwindcss/postcss`) |
+| 애니메이션 | Framer Motion 12 | 인트로 슬라이딩 도어, 전환 모션 |
+| 3D | Three.js 0.187 | 3D 모델·그래픽 표현 (`public/models`) |
+| 아이콘 | lucide-react | 아이콘 세트 |
+| 이미지 캡처 | html-to-image | DOM을 이미지로 변환 |
+| 브라우저 자동화 | Playwright | 화면 검증·스크립트 |
+| 품질 관리 | ESLint 9 + eslint-config-next | 정적 분석 |
+
+> 이 프로젝트의 Next.js는 기존 버전과 변경점이 있습니다. 코드를 작성하기 전 `node_modules/next/dist/docs/`의 가이드를 확인하세요.
+
+## 📁 프로젝트 구조
+
+```text
+hmchurch-fe/
+├── public/                  # 정적 자원 (images, videos, models, 아이콘)
+├── scripts/                 # 보조 스크립트
+├── AI_GUIDE/                # 기획 문서
+├── src/
+│   ├── app/                 # App Router 페이지 및 API Route
+│   │   ├── about/           # 교회 소개
+│   │   ├── pastor/          # 목사님 소개
+│   │   ├── services/        # 예배 및 훈련 안내
+│   │   ├── contact/         # 찾아오시는 길
+│   │   ├── doctrines/       # 교리 안내
+│   │   ├── ozic/            # 오직 AI
+│   │   ├── login/ signup/ mypage/ admin/   # 계정·관리
+│   │   ├── privacy/         # 개인정보 처리방침
+│   │   └── api/             # bible, bug-report, error-report
+│   ├── components/          # 화면별 UI 컴포넌트 (hero, home, about, ozic, ...)
+│   ├── data/                # 정적 데이터 (성경, 교리, 링크, 저서 등)
+│   ├── hooks/               # 커스텀 훅 (useTheme, useIsMobile, ...)
+│   └── lib/                 # API 클라이언트, 유틸리티, 모니터링
+├── next.config.ts
+├── tsconfig.json
+└── package.json
+```
+
+## 🚀 로컬 설치 및 실행
+
+### 사전 요구사항
+
+- Node.js 20 이상
+- npm
+
+### 설치 및 실행
+
+```bash
+# 1. 저장소 복제
+git clone https://github.com/Go-Jinhan/hmchurch-fe.git
+cd hmchurch-fe
+
+# 2. 의존성 설치
+npm install
+
+# 3. 환경 변수 파일 생성 (아래 표 참고)
+touch .env.local
+
+# 4. 개발 서버 실행 (http://localhost:3000)
+npm run dev
+```
+
+### 환경 변수
+
+`.env.local`에 필요에 따라 설정합니다. 값은 저장소에 커밋하지 않습니다.
+
+| 변수 | 용도 |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | 백엔드 API 주소 (로그인, 오직 AI 등) |
+| `DISCORD_BUG_REPORT_WEBHOOK_URL` | 버그 제보 알림 웹훅 |
+| `DISCORD_ERROR_WEBHOOK_URL` | 에러 리포트 알림 웹훅 |
+
+### 주요 스크립트
+
+| 명령 | 설명 |
+|---|---|
+| `npm run dev` | 개발 서버 실행 |
+| `npm run build` | 프로덕션 빌드 |
+| `npm run start` | 빌드 결과 실행 |
+| `npm run lint` | ESLint 검사 |
 
 ## 🎯 왜 만들었나요? (구축 목적)
 
